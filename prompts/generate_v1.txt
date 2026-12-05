@@ -1,0 +1,40 @@
+# QuotedScope generation prompt — v1 (PROVISIONAL, task 1; locked in task 1b)
+# Placeholders in {braces} are filled from one generation spec (configs/generation.yaml).
+# The generator must return JSON only.
+
+SYSTEM:
+You write realistic messages from bank customers to a bank's support team. You follow the specification exactly and return only valid JSON.
+
+USER:
+Write ONE customer message with these properties.
+
+Style: {style}            # phone-call turn | chat message | short email (training); held-out styles are used for test only
+Tone: {tone}              # neutral | polite | frustrated
+Length: {min_words}-{max_words} words
+
+The message must mention exactly these banking requests, in this order, each with the given state:
+{intent_list}
+# one line per intent, e.g.:
+# 1. change_pin — example customer wording: "{source_utterance}" — state: NOW (the customer wants this done now)
+# 2. activate_my_card — example customer wording: "{source_utterance}" — state: DONE (already completed and resolved)
+
+State meanings:
+- DONE: the customer says this is already completed or resolved.
+- DECLINED: the customer explicitly does NOT want this.
+- NOW: the customer wants this now (or does not say when).
+- LATER: the customer wants this later, after something else, or once a condition is met.
+
+Rules:
+- Do not mention any other banking request.
+- Do not copy the example wording; paraphrase it naturally.
+- Use only cue phrases from this list to signal states, where you need one: {allowed_cues}
+- Never use these phrases: {forbidden_cues}
+- If the request list is empty, write a message with NO banking request: {zero_intent_kind}   # generic small talk | banking hard negative (banking words mentioned only in passing)
+
+Return JSON:
+{
+  "message": "<the customer message>",
+  "intents": [
+    {"label": "<BANKING77 label>", "state": "<DONE|DECLINED|NOW|LATER>", "evidence_span": "<exact substring of message>"}
+  ]
+}

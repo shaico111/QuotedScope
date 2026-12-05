@@ -1,0 +1,43 @@
+# QuotedScope generation config — PROVISIONAL (task 1); locked in task 1b.
+# Mirrors MIDTERM_PLAN.md §3.3. Sizes are NOT set here: see docs/sizes.md (task 3).
+
+generator:
+  model: meta-llama/Llama-3.1-8B-Instruct
+  revision: TBD            # HF commit hash, recorded per record
+  temperature: 0.8
+  top_p: 0.95
+  max_new_tokens: 220
+  seed: sha256(record_id)[:8]   # first 8 bytes as an integer
+  prompt: prompts/generate_v1.txt
+  max_attempts_per_spec: 3     # afterwards the whole matched group is regenerated or replaced
+
+dataset:
+  source: PolyAI/banking77
+  revision: TBD
+  split_seed: 13
+  train_dev_split: {train: 0.9, dev: 0.1, stratify: label}
+  dev_halves: {tuning: 0.5, evaluation: 0.5, stratify: label}
+
+spec_sampling:
+  k_shares: {0: 0.10, 1: 0.30, 2: 0.35, 3: 0.25}
+  state_shares: {DONE: 0.25, DECLINED: 0.25, NOW: 0.25, LATER: 0.25}
+  mention_order: random_permutation_balanced_by_state_position
+  zero_intent: {generic: 0.5, banking_hard_negative: 0.5}
+  training_styles: [phone_call_turn, chat_message, short_email]
+  heldout_styles: [disfluent_phone_transcript, relayed_request]   # test only
+  tones: [neutral, polite, frustrated]
+  length_bins: {short: [20, 60], long: [61, 120]}
+  cue_pools: configs/cue_pools.yaml
+
+automatic_checks:
+  - json_schema
+  - word_count_in_range
+  - evidence_spans_verbatim_and_non_overlapping
+  - reserved_cue_scan        # train/dev records only
+  - duplicate_check:
+      method: char_5gram_jaccard
+      threshold: 0.8
+      exempt_within_group: [contrast_pair, probe_and_original, S_CF_skeleton]
+      no_exemption_across_pools: true
+
+logging_fields: [record_id, group_id, source_ids, spec, prompt_id, model_revision, output, spans, checks, decision, rejection_reason]

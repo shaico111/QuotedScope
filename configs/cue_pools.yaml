@@ -1,0 +1,56 @@
+# QuotedScope candidate cue pools — PROVISIONAL (task 1).
+# Task 3 scans every candidate against the original BANKING77 train + dev-tuning utterances,
+# keeps only phrases absent from them, and moves one third of each pool to `reserved_test_only`.
+# Temporal cues are deliberately shared across states (each used with at least two states).
+
+temporal_shared:          # used with DONE and with NOW/LATER to break the "last week => DONE" shortcut
+  - last week
+  - yesterday
+  - a few days ago
+  - earlier this month
+  - back in March
+  - this morning
+  - a while back
+  - the other day
+  - over the weekend
+
+completion:               # DONE
+  - already
+  - sorted it out
+  - got it working
+  - that's been resolved
+  - went through fine
+  - managed to do it myself
+  - it arrived
+  - all taken care of
+  - no longer an issue
+
+negation:                 # DECLINED
+  - I don't want
+  - no need to
+  - I'm not looking to
+  - please don't
+  - I'd rather not
+  - I've decided against
+  - not interested in
+  - hold off on that for good
+
+deferral:                 # LATER
+  - next week
+  - after that
+  - once my salary comes in
+  - later on
+  - when I'm back from my trip
+  - at some point next month
+  - after you've sorted the first thing
+  - not urgent, whenever
+
+immediacy:                # NOW
+  - right away
+  - today
+  - as soon as possible
+  - can you help me
+  - I need to
+  - still haven't
+
+reserved_test_only: []    # filled in task 3

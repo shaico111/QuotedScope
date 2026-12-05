@@ -1,26 +1,40 @@
 # QuotedScope - Dated Tasks
 
-Updated 2026-11-16. QS IDs are planning references. Dates are proposed internal targets in Asia/Jerusalem. Owners and official course dates are to be confirmed by the team.
+Updated 2026-12-05 for plan v4.9. Dates are internal targets in Asia/Jerusalem. Full scope, outputs, risks and fallbacks for every task: [MIDTERM_PLAN.md §6](MIDTERM_PLAN.md#6-completion-plan). Owners are proposed; the team confirms them.
 
-**Ready to submit: 2027-01-17 (internal target).** See [WORK_PLAN.md](WORK_PLAN.md) for milestones, dependencies and scope decisions.
+**Interim presentation: 2026-12-13 · Final deck: 2027-01-07 · Repository ready: 2027-01-17.**
 
-| Task | Planned start | Internal target | Depends on |
-| --- | --- | --- | --- |
-| QS-01 — Proposal follow-up and feedback | 2026-11-16 | 2026-11-18 | Existing proposal deck |
-| QS-02 — BANKING77 inventory, source audit, splits and leakage checks | 2026-11-16 | 2026-11-22 | None |
-| QS-03 — Related work and evaluation protocol | 2026-11-16 | 2026-12-06 | QS-01 for final protocol review |
-| QS-04 — Pilot generation and reviewer calibration | 2026-11-23 | 2026-11-29 | QS-02 |
-| QS-05 — Lock generation/review rules and build composite development set | 2026-11-30 | 2026-12-06 | QS-04 |
-| QS-06 — Build, review and freeze the Role-Swap test | 2026-12-07 | 2026-12-10 | QS-05; start review scheduling during the pilot |
-| QS-07 — Evaluation harness, D0 and interim baselines | 2026-11-23 | 2026-12-10 | QS-02; final development scores after QS-05 |
-| QS-08 — Pilot training augmentation and interim EDA | 2026-11-30 | 2026-12-10 | QS-04 |
-| QS-09 — Interim presentation | 2026-12-07 | 2026-12-13 | QS-03; final deck includes QS-05–QS-08 outputs |
-| QS-10 — Complete D1–D3 generation, QA and matching audit | 2026-12-11 | 2026-12-20 | QS-05, QS-08 |
-| QS-11 — Run matched DistilBERT experiments for D0–D3 | 2026-12-21 | 2026-12-27 | QS-03, QS-05–QS-07, QS-10 |
-| QS-12 — Build and review the human-written challenge set | 2026-11-30 | 2026-12-20 | QS-02, QS-04; disjoint test-source IDs |
-| QS-13 — Complete Qwen, heuristic and extract-then-classify baselines | 2026-12-11 | 2026-12-27 | QS-06, QS-07; locked QS-12 for challenge scores |
-| QS-14 — Compute confidence intervals, analyze errors and write conclusions | 2026-12-28 | 2027-01-03 | QS-11–QS-13 |
-| QS-15 — Final presentation, figures and rehearsal | 2027-01-04 | 2027-01-07 | QS-14 |
-| QS-16 — Clean-environment run and submission-ready repository | 2027-01-08 | 2027-01-17 | QS-14, QS-15; incorporate presentation feedback when received |
+| Task | Owner | Due | Depends on | Status |
+| --- | --- | --- | --- | --- |
+| 1 — Provisional design (annotation guide, prompt, configs, cue pools, references, feedback log, docs update) | Both | 12-06 | — | ✅ done 12-05 |
+| 2 — Source partitioning + leakage audit | Shai | 12-07 | — | ⏳ |
+| 3 — Cue reservation + 20-message timing batch + size decision (`docs/sizes.md`) | Both | 12-07 | 1, 2 | ⏳ |
+| 1b — Design lock | Both | 12-08 | 1, 3 | ⏳ |
+| 4 — Dev tuning + evaluation sets (frozen) | Both | 12-09 | 1b, 2, 3 | ⏳ |
+| 5 — Main pilot training data | Liza | 12-09 | 1b, 2 | ⏳ |
+| 8a — Length + quality EDA, lock max_length | Liza | 12-09 | 2, 4, 5 | ⏳ |
+| 6a — Baselines on the frozen dev set | Shai | 12-10 | 2, 4, 8a | ⏳ |
+| 6b — Model A + Model B main | Shai | 12-10 / 12-11 | 4, 5, 8a | ⏳ |
+| 7 — Matched pilot S-small vs CF-small (optional) | Liza / Shai | 12-11 | 1b, 2, 6b | ⏳ |
+| 6c — Model A fallback milestone (only if 6b slips) | Shai | 12-16 | 5, 8a | — |
+| 8b — Decision EDA | Liza | 12-10 | 4, 5 | ⏳ |
+| 9 — Error analysis | Liza | 12-11 | 6a, 6b | ⏳ |
+| 10 — Evidence freeze + interim deck | Both | 12-12 / 12-13 | 6a, 6b, 8a, 8b, 9 | ⏳ |
+| 11 — Generated test set (frozen + SHA-256) | Both | 12-18 | 1b, 2, 3 | 🔜 |
+| 12 — Full S and CF arms + Model A negatives | Shai | 12-20 | 5, 11 | 🔜 |
+| 13 — Human-written test | Liza | 12-20 | 1b, 2 | 🔜 |
+| 14a — Training runs (3 seeds) | Shai | 12-24 | 12 | 🔜 |
+| L — Experiment lock (git tag `exp-lock`) | Both | 12-24 | 11, 13, 14a | 🔜 |
+| 14b — Final test scoring | Shai + Liza | 12-27 | L | 🔜 |
+| 16 — Statistics + error analysis | Both | 01-03 | 14b | 🔜 |
+| 17 — Final presentation and repository submission | Both | 01-07 / 01-17 | 16 | 🔜 |
 
-If a target slips, defer optional experiments first. Preserve the frozen test, the matched D3–D2 comparison and the repository readiness target.
+Cut order if time slips: task 7 → Qwen baselines → 4-way single-head ablation. Never cut: frozen tests, experiment lock, Models A and B, end-to-end evaluation, the final S vs CF comparison, reproducibility.
+
+## Task 1 outputs (2026-12-05)
+
+- [docs/annotation_guide.md](docs/annotation_guide.md) — provisional rules and open questions for task 1b
+- [prompts/generate_v1.txt](prompts/generate_v1.txt), [configs/generation.yaml](configs/generation.yaml), [configs/cue_pools.yaml](configs/cue_pools.yaml) — provisional
+- [docs/references.md](docs/references.md) — 21 references checked; 1 not yet located (Zamula & Loskutov 2026)
+- [docs/feedback_log.md](docs/feedback_log.md) — lecturer feedback F1–F8 and reviewer-bot rounds
+- README, WORK_PLAN and TASKS updated to v4.9
