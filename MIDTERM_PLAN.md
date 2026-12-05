@@ -1,12 +1,12 @@
-# QuotedScope — Midterm Report Plan (v3)
+# QuotedScope — Midterm Report Plan (v4.9)
 
-**Active Intent Classification in Single-Message Banking Support**
+**Mixed-Intent Detection with Per-Intent Status Tagging for Banking Support Messages**
 HIT LLM course · Authors: Liza and Shai · Plan date: 2026-12-05 · Evidence freeze: 2026-12-12 · Interim presentation: 2026-12-13
 
-This plan maps each section of the course [midterm presentation guide](https://www.apartsin.com/teaching/guides/midterm-presentation.html) to the evidence QuotedScope will show, the artifact that produces it, its owner and its date. It separates **what exists** from **what must be produced before the evidence freeze**. Every number in the deck must come from a committed script and a logged run; empty cells in this plan are placeholders, not estimates.
+This plan maps each section of the course [midterm presentation guide](https://www.apartsin.com/teaching/guides/midterm-presentation.html) to the evidence QuotedScope will show, the artifact that produces it, its owner and its date. Every number in the deck must come from a committed script and a logged run; empty cells are placeholders, not estimates.
 
 > **Status legend:** ✅ done · 🔄 in progress · ⏳ planned before the interim · 🔜 after the interim
-> **v2/v3 changes:** v2 addressed the ten first-round reviewer-bot must-fix items; v3 addresses the four second-round items R1–R4 (see §10).
+> **v4 change:** the project is reframed according to the lecturer's feedback on the proposal presentation (§1.2). v1–v3 (single active-vs-historical intent) were reviewed by the course reviewer bot; v4 keeps their methodological safeguards and applies them to the broader task.
 
 ---
 
@@ -14,74 +14,124 @@ This plan maps each section of the course [midterm presentation guide](https://w
 
 | Guide requirement | QuotedScope evidence | Status | Owner | Due |
 | --- | --- | --- | --- | --- |
-| Refined definition, explicit RQ, changes explained | §1 | ✅ drafted | Shai | 12-07 |
-| ≥3 papers in comparison table | §2: 6 core papers (4 on the slide, 6 in backup) + 15 supporting | ✅ review written; references to verify | Liza | 12-07 |
-| Dataset with sizes, labels, splits | BANKING77 split manifest + frozen dev pairs + pilot training arms | 🔄 | Shai | 12-08 / 12-09 |
-| EDA interpreted | §3.5 — four decision-driving analyses + data-quality checks | ⏳ | Liza | 12-10 |
-| ≥1 credible baseline | D0 DistilBERT (fine-tuned) + Qwen zero-shot + extract-then-classify | ⏳ | Shai | 12-10 |
-| Initial alternative | Matched pilot D2 vs D3 (200 messages each, 1 seed) | ⏳ | Shai | 12-11 |
-| Measurable results | §5.1 tables on the frozen dev evaluation set | ⏳ | Shai | 12-11 |
-| Errors grouped by cause | Two-level taxonomy §5.3 | ⏳ | Liza | 12-11 |
-| Fine-tuned model under way | D0 now; pilot D2/D3; full D0–D3 × 3 seeds after the interim | 🔄 | Shai | 12-10 → 12-27 |
-| Concrete examples | Real accepted, rejected, success and failure examples | ⏳ | Liza | 12-11 |
+| Refined definition, explicit RQ, changes explained | §1, incl. lecturer feedback → action table | ✅ drafted | Shai | 12-07 |
+| ≥3 papers in comparison table | §2: 6 core papers (4 on the slide, 6 in backup) + supporting works | ✅ review written; references to verify | Liza | 12-07 |
+| Dataset with sizes, labels, splits | BANKING77 split manifest; frozen dev evaluation set; pilot training set | 🔄 | Shai | 12-08 / 12-09 |
+| EDA interpreted | §3.6 — four decision-driving analyses + data-quality table | ⏳ | Liza | 12-10 |
+| ≥1 credible baseline | Single-intent DistilBERT (BANKING77 only), cue-word rules, Qwen zero-shot | ⏳ | Shai | 12-10 |
+| Trained models | Model A (multi-label intent detector) + Model B (per-intent attribute tagger), both fine-tuned DistilBERT | ⏳ | Shai | 12-10 / 12-11 |
+| Initial alternative | Pilot matched comparison: standard vs counterfactual training data for Model B (optional, §6 task 7) | ⏳ | Shai | 12-11 |
+| Errors grouped by cause | Two-level taxonomy §5.3; which attributes/states are easy vs hard | ⏳ | Liza | 12-11 |
+| Concrete examples | 3 worked examples (§1.1) + real accepted/rejected/success/failure records | ⏳ | Liza | 12-11 |
 | Completion plan | §6 | ✅ drafted | Both | 12-07 |
 
 ---
 
 ## 1. Project review and refinement
 
-### 1.1 Problem, research question, hypothesis, contribution, success criteria
+### 1.1 Problem, task, research questions, hypothesis
 
-- **Use case (plausible, not a measured prevalence).** A support router reads one customer message. Customers may mention a past, already-handled request next to the one that needs action now: *"My card is active now. Can you help me change my PIN?"* Routing on the past request sends the customer to the wrong queue. Indirect support: Zamula & Loskutov (2026) found quoted earlier text in 96% of 300 corporate email replies, where keyword routing degraded. We do **not** claim a frequency for banking chat; that would need real customer data, which we do not have.
-- **Formal task.** Input: one English message containing two distinct BANKING77 intents, exactly one *active* (still needs action) and one *historical* (already resolved or past). Output: the active intent, one of 77 BANKING77 labels.
-- **Research question.** *Does role-aware counterfactual augmentation (D3) improve a fine-tuned DistilBERT classifier's ability to select the active rather than the historical banking request, compared with equally sized composite augmentation built from the same source utterances (D2), while preserving single-intent accuracy on BANKING77?*
-- **Hypothesis (not a result).** D3 raises pairwise Role-Swap accuracy over D2 by ≥5 pp (mean of 3 seeds) with a paired-bootstrap 95% CI lower bound > 0, and D3's clean BANKING77 accuracy is at least D0's minus 2 pp (an improvement is also acceptable).
-- **Contribution.** (1) A controlled Role-Swap benchmark: pairs of messages that mention the same two requests in the same order but swap which one is active, so the gold label flips. (2) A matched D0–D3 augmentation comparison with fixed model and training configuration.
-- **Not in scope.** Multi-turn dialogue, deployment, RAG/agents, an application UI, larger architectures.
+- **Use case.** Intent classifiers are usually trained on datasets that assume one intent per message (BANKING77 included). A real customer turn, e.g. in a phone call, often mentions several banking topics, and each one has a different status: something already done, something the customer wants now, something for later, something they explicitly do not want. A router must know *which* intents are present **and** what state each is in to decide what to do. We frame this as a plausible use case; we have no real customer data to measure how often it occurs.
+- **Formal task.** Input: one English customer message (a longer, natural turn, 20–120 words). Output: a set of 0–3 BANKING77 intents present in the message, and for each detected intent its attributes:
 
-### 1.2 Feedback received on the proposal
-
-| Proposal feedback | Response | Evidence |
+| Dimension | Values | Applies when |
 | --- | --- | --- |
-| *To be filled from QS-01.* If no lecturer feedback was received in writing, the slide says so explicitly. No feedback will be invented. | — | `docs/feedback_log.md` |
+| **Status** | `done` (already completed/resolved) · `open` (still relevant) | always |
+| **Polarity** | `want` · `not_want` (customer explicitly declines it) | status = open |
+| **Timing** | `now` · `later` (explicitly deferred, or "first X, then Y" → Y later) | status = open and polarity = want |
+
+  The three dimensions are **hierarchically dependent**, not independent binary labels: polarity exists only for open intents and timing only for open + wanted intents. They form four leaf **states**:
+
+| State | Status | Polarity | Timing |
+| --- | --- | --- | --- |
+| `DONE` | done | N/A | N/A |
+| `DECLINED` | open | not_want | N/A |
+| `NOW` | open | want | now |
+| `LATER` | open | want | later |
+
+  N/A attributes are stored explicitly and masked in training and evaluation. Three dimensions keep within the lecturer's "up to three or four labels" guidance.
+
+- **Annotation conventions** (deterministic rules in `docs/annotation_guide.md`; examples are authored for illustration):
+
+| Rule | Example | Label |
+| --- | --- | --- |
+| *Open* = any intent mention that is **not completed**, including an explicitly declined action | "I don't want to close my account." | `terminate_account` → DECLINED |
+| Timing defaults to **now** unless the customer defers it | "I'd like to change my PIN." | NOW |
+| Deferral may be explicit, sequential or conditional | "Once my salary comes in, I'd like to make a transfer." | LATER |
+| A past time reference does not make an unresolved request done | "I asked for a replacement last week and still haven't received it." | NOW |
+| Completed and resolved → done | "My replacement card arrived last week." | DONE |
+| **Completion takes precedence** over refusing further help | "I don't need help activating it anymore, I activated it." | DONE |
+| Incidental mention without any of the four states → **no intent** | "I have a debit card with you." | — |
+| Intent outside BANKING77 → **unsupported**: message rejected | "Can you give me a mortgage quote?" | rejected |
+| Two plausible states or labels after review → **ambiguous**: rejected and logged | — | rejected |
+
+- **Three worked examples** (authored, abbreviated illustrations that do not necessarily satisfy the generated-message length requirement; not model outputs).
+
+| Message | Intents and states |
+| --- | --- |
+| "Hi, I already activated my new card last week, but I'd like to change my PIN today." | `activate_my_card` → DONE · `change_pin` → NOW |
+| "Please sort out the declined card payment first, and after that I'd like to order a physical card. I'm not looking to close my account, though." | `declined_card_payment` → NOW · `order_physical_card` → LATER · `terminate_account` → DECLINED |
+| "Thanks, that's all for today, have a nice evening." | no intent (empty set) |
+
+- **Pipeline.** Model A (intent detector): DistilBERT with 77 sigmoid outputs → set of present intents. Model B (attribute tagger): DistilBERT cross-encoder on `[intent name] [SEP] message` with three heads (status, polarity, timing), masked by the hierarchy above. End-to-end: Model B runs on every intent predicted by Model A.
+- **RQ1 (descriptive, main evaluation).** How accurately can a two-stage fine-tuned pipeline detect 0–3 BANKING77 intents in a longer message and tag each one's status, polarity and timing; which attributes and states are easy and which are hard; and how do errors depend on the number of intents?
+- **RQ2 (controlled experiment).** Does training Model B on **counterfactual** examples (the same message skeleton with one intent's state changed) improve state tagging on contrast pairs and cue-swap probes, compared with an equally sized **standard** training set built from the same skeletons, without materially degrading standard-test state macro-F1 (tolerance: 2 percentage points)? This tests whether the model learns the attribute and not surface cues such as "last week" — the lecturer's main concern.
+- **Hypothesis H2 (not a result).** Mean over 3 seeds: CF − S ≥ 5 pp in contrast-pair accuracy with a paired-bootstrap 95% CI lower bound > 0, and CF's state macro-F1 on the standard test ≥ S's minus 2 pp.
+- **Contribution.** (1) A controlled, human-validated mixed-intent banking dataset derived from BANKING77 with per-intent state labels, contrast pairs and cue-swap probes. (2) A two-stage fine-tuned pipeline with a per-attribute difficulty analysis. (3) A matched test of counterfactual training for attribute tagging.
+- **Not in scope.** Multi-turn dialogue, slot filling, relations between intents ("either X or Y", "do X and Y together"), deployment, RAG/agents, UI, larger architectures.
+
+### 1.2 Lecturer feedback on the proposal → actions
+
+Source: lecturer's spoken feedback at the proposal presentation (class recording, approx. 00:13:00–00:17:52). Paraphrased in English.
+
+| # | Feedback | Action in v4 | Evidence |
+| --- | --- | --- | --- |
+| F1 | "Already done vs. now" alone risks a model that only finds where "last week" appears in the first or second sentence | Broaden to several attributes; add held-out cue phrases, misleading-cue probes and contrast pairs (§3.3–3.4); RQ2 tests cue reliance directly | §1.1, §3.3, §4.4 |
+| F2 | Look at it as mixed / multiple intent detection; BANKING77 assumes one intent per text | Task = detect a **set** of 0–3 intents | §1.1 |
+| F3 | Each detected intent should carry labels on a few dimensions: already done, want / don't want, now / later; open / closed status | Status (done/open), polarity (want/not_want), timing (now/later) | §1.1 |
+| F4 | Keep it to about three or four label dimensions, not a hundred variations or exotic edge cases | Three dimensions, four leaf states; relations between intents out of scope | §1.1 |
+| F5 | Not every message has two intents: some have none, one, or three in different states | k ∈ {0, 1, 2, 3} with a fixed target distribution | §3.3 |
+| F6 | Generate longer, natural texts from BANKING77, like a phone-call turn | 20–120-word turns in phone, chat and email styles generated from BANKING77 sources | §3.3 |
+| F7 | One model detects which intents are present; a separate model tags each aspect | Model A + Model B | §4.2 |
+| F8 | Report how well intents were found, where the status was wrong, and which statuses were easy or hard; show 2–3 examples, not 20 and not only one | Metrics §4.4, error analysis §5.3, three examples §1.1 | §4.4, §5 |
 
 ### 1.3 Changes since the proposal
 
 | # | Change | Motivation | Status |
 | --- | --- | --- | --- |
-| C1 | Scope narrowed to exactly one active + one historical request; "no active", "two active" and "unsupported intent" generations are rejected and logged | Clean metric; Zhang et al. (2022) on out-of-scope | Designed; applied in pilot |
-| C2 | Matched D2 control (same sources, count, generator, filters) | Kaushik et al. (2020), Joshi & He (2022): volume and narrow edits confound gains | Designed (§4.1) |
-| C3 | Clause-reorder control (roles fixed → label must not change) | CheckList (Ribeiro et al., 2020) | Designed; built in pilot |
-| C4 | Blind review: reviewers write the requested action before seeing any label; category vs role disagreement recorded separately | Ying & Thomas (2022) BANKING77 label-noise flags | Designed (§3.4) |
-| C5 | Prediction outcomes split: active / historical / third label / invalid | AGIF (Qin et al., 2020) multi-intent framing | Designed (§5.3) |
-| C6 | Two attribution styles held out for test only; 40-pair human-written challenge set | HINT3 (Arora et al., 2020) | Designed |
-| C7 | Paired bootstrap over pairs, seeds aggregated inside each resample | Dror et al. (2018) | Designed (§4.4) |
-| C8 | RoBERTa repeat, D2b ablation, Qwen LoRA moved to optional | Two-person time and compute budget | Decided |
-| C9 | Clean BANKING77 test is **not** used before the final runs; interim uses dev only | Test-access policy (§3.2) | Decided |
+| C1 | Task broadened from "choose the active one of two intents" to "detect 0–3 intents + tag each with status/polarity/timing" | F1–F5 | Designed |
+| C2 | Two fine-tuned models (A and B) instead of one 77-way classifier | F7 | Designed |
+| C3 | Longer, natural messages; three generation styles plus held-out styles and cue phrases | F6, F1; HINT3 (Arora et al., 2020) | Designed |
+| C4 | Role-Swap pairs generalized to **contrast pairs**: one intent's state changed, everything else fixed | Gardner et al. (2020) | Designed |
+| C5 | Role-aware vs composite augmentation (D3 vs D2) generalized to counterfactual vs standard training data for Model B (RQ2) | Kaushik et al. (2020), Joshi & He (2022) | Designed |
+| C6 | Kept from v1–v3: source-disjoint splits, blind double review, human-only semantic validity, group-aware duplicate checks, test-access policy, experiment lock, 3 seeds, paired bootstrap | Reviewer-approved safeguards | Carried over |
+| C7 | Dropped: 77-way single-label D0–D3 comparison, D1 paraphrase arm, RoBERTa repeat, Qwen LoRA | Superseded by C1–C5; time budget | Decided |
+| C8 | README, WORK_PLAN and TASKS are updated to the current plan version (v4.9) | Consistency | Task 1 in §6 |
 
 ---
 
 ## 2. Previous work
 
-### 2.1 Core comparison (slide shows Gardner, Kaushik, Joshi & He, Qin; full table in backup)
+### 2.1 Core comparison (slide shows Qin, NLU++, Gardner, Kaushik; full table in backup)
 
 | Title (year, venue) | Task | Methods | Data | Metrics | Main results (as reported) | Limitations | Relation to QuotedScope |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Casanueva et al., *Efficient Intent Detection with Dual Sentence Encoders* (2020, NLP4ConvAI @ ACL; arXiv:2003.04807) | Single-intent detection | USE / ConveRT encoders + classifier vs BERT fine-tuning | **BANKING77** (introduced), CLINC150, HWU64 | Accuracy | Encoder-based classifiers competitive with BERT fine-tuning, especially in few-shot settings | One intent per utterance | Label space, sources, D0 setting |
-| Lampert, Dale & Paris, *Detecting Emails Containing Requests for Action* (2010, NAACL-HLT) | Request detection in email | Zone email (incl. quoted text) before classifying | Annotated email | Binary accuracy | 72.28% → 83.76% with zoning | Binary; no intent labels | Extract-then-classify baseline; span vs whole message |
-| Gardner et al., *Evaluating Models' Local Decision Boundaries via Contrast Sets* (2020, Findings of EMNLP; arXiv:2004.02709) | Minimal label-changing evaluation | Expert-written contrast sets | 10 NLP datasets | Accuracy, contrast consistency | Accuracy drops of up to 25% on contrast sets | Evaluation only; manual cost | Role-Swap pair, pairwise accuracy |
-| Kaushik, Hovy & Lipton, *Learning the Difference that Makes a Difference with Counterfactually-Augmented Data* (2020, ICLR; arXiv:1909.12434) | Training on label-flipping edits | Models trained on original + human-revised data | IMDb, SNLI | Accuracy, transfer | Combined original + revised data improved transfer in their experiments | Human editing cost; volume confound | D3 is an LLM-generated banking analogue; D2 controls volume |
-| Joshi & He, *An Investigation of the (In)effectiveness of Counterfactually Augmented Data* (2022, ACL; arXiv:2107.00753) | When counterfactual augmentation generalizes | Theory + controlled experiments | Two crowdsourced CAD datasets | OOD accuracy | Narrow edits can suppress other robust features and reinforce spurious ones | Not intent classification | Matched D2, held-out styles, human-written pairs |
-| Qin et al., *AGIF: An Adaptive Graph-Interactive Framework for Joint Multiple Intent Detection and Slot Filling* (2020, Findings of EMNLP; arXiv:2004.10087) | Multi-intent detection + slots | Graph-interactive network | MixATIS, MixSNIPS | Intent acc., slot F1, overall acc. | Improved over prior multi-intent baselines | Predicts all intents; no active/historical notion | Defines our gap and the "historical selection" outcome |
+| Casanueva et al., *Efficient Intent Detection with Dual Sentence Encoders* (2020, NLP4ConvAI @ ACL; arXiv:2003.04807) | Single-intent detection | USE / ConveRT encoders + classifier vs BERT fine-tuning | **BANKING77** (introduced), CLINC150, HWU64 | Accuracy | Encoder classifiers competitive with BERT fine-tuning, especially few-shot | One intent per utterance | Source utterances, label space, single-intent baseline |
+| Qin et al., *AGIF: An Adaptive Graph-Interactive Framework for Joint Multiple Intent Detection and Slot Filling* (2020, Findings of EMNLP; arXiv:2004.10087) | Multi-intent detection + slots | Graph-interactive network, multi-label intent head | MixATIS, MixSNIPS (built by concatenating single-intent utterances) | Intent accuracy, slot F1, overall accuracy | Improved over prior multi-intent baselines | Intents have no status; data built by concatenation | Model A's multi-label formulation; we generate free-form turns and add per-intent states (we make no claim that they are more natural without human judgments) |
+| Casanueva et al., *NLU++: A Multi-Label, Slot-Rich, Generalisable Dataset for NLU in Task-Oriented Dialogue* (2022, Findings of NAACL; arXiv:2204.13021) | Multi-label intent modules + slots | Encoders and QA-style models | Banking and hotels, expert-annotated | F1 | Multi-label, fine-grained intents remain hard, especially in low-data settings | Intent modules describe one request; no done/declined/later status | Supports the multi-label framing in banking; we add the state dimension |
+| Gardner et al., *Evaluating Models' Local Decision Boundaries via Contrast Sets* (2020, Findings of EMNLP; arXiv:2004.02709) | Minimal label-changing evaluation | Expert-written contrast sets | 10 NLP datasets | Accuracy, contrast consistency | Accuracy drops of up to 25% on contrast sets | Evaluation only | Contrast pairs and contrast-pair accuracy |
+| Kaushik, Hovy & Lipton, *Learning the Difference that Makes a Difference with Counterfactually-Augmented Data* (2020, ICLR; arXiv:1909.12434) | Training on label-flipping edits | Models trained on original + revised data | IMDb, SNLI | Accuracy, transfer | Combined data improved transfer in their experiments | Human editing cost; volume confound | CF training arm; matched S arm controls volume |
+| Joshi & He, *An Investigation of the (In)effectiveness of Counterfactually Augmented Data* (2022, ACL; arXiv:2107.00753) | When CAD generalizes | Theory + controlled experiments | Two crowdsourced CAD datasets | OOD accuracy | Narrow edits can suppress other robust features | Not intent tagging | Diverse cues, held-out styles and cue phrases, human-written test |
 
-All bibliographic details and numbers are re-checked against the PDFs before the deck is locked (task 1 in §6). Supporting works (Ying & Thomas 2022; Ribeiro et al. 2020; Elazar et al. 2024; Chung, Kamar & Amershi 2023; Qiu et al. 2024; Casanueva et al. 2022; Arora et al. 2020; Chen et al. 2021; Zhang et al. 2022; Zamula & Loskutov 2026; Mannekote et al. 2025; Goel et al. 2023; Kim et al. 2020; Tack, Laban & Neville 2026 preprint; Dror et al. 2018) are listed with full references in `docs/references.md`, each with the specific design decision it informs.
+Supporting works, each tied to one design decision (full references in `docs/references.md`): Lampert, Dale & Paris 2010 (zone-then-classify → clause-split baseline) · Ribeiro et al. 2020 CheckList (cue-swap and reorder probes) · Ying & Thomas 2022 (BANKING77 label noise → reviewer protocol) · Arora et al. 2020 HINT3 (human-written test) · Chung, Kamar & Amershi 2023 (diversity vs label fit → rejection log per style) · Zhang et al. 2022 (out-of-scope → zero-intent messages) · Mannekote et al. 2025 (indirect requests) · Goel et al. 2023 PRESTO (revisions within a turn) · Kim et al. 2020 SOM-DST (carried-over vs changed state) · Chen et al. 2021 ABCD (routing vs resolution) · Tack, Laban & Neville 2026 preprint (evolving intent) · Dror et al. 2018 (significance testing) · Zamula & Loskutov 2026 (quoted text in 96% of 300 corporate email replies). All references and numbers are re-checked against the PDFs before the deck is locked (§6 task 1).
 
 ### 2.2 How the review shapes decisions
 
-- **Reused:** contrast pairs (Gardner) → Role-Swap; counterfactual augmentation (Kaushik) → D3; zoning (Lampert) → extract-then-classify; behavioral controls (CheckList) → reorder control.
-- **Baselines chosen:** fine-tuned encoder (Casanueva), zero-shot LLM, extract-then-classify, plus oracle position diagnostics.
-- **Standard metrics:** accuracy, macro-F1, contrast/pairwise accuracy, paired bootstrap.
-- **Gap (qualified):** *Among the studies we reviewed (search on Google Scholar, ACL Anthology and Semantic Scholar for "multi-intent", "contrast set", "counterfactual augmentation" + "intent"/"banking"; log in `docs/references.md`), we did not find a benchmark that tests active-versus-historical intent selection within a single banking message using controlled role-reversal pairs.*
+- **Reused:** multi-label intent formulation (AGIF, NLU++); contrast pairs (Gardner); counterfactual training data (Kaushik); behavioral probes (CheckList); clause splitting (Lampert) for a baseline.
+- **Baselines chosen:** single-intent fine-tuned encoder (Casanueva 2020), clause-split + single-intent classifier, cue-word rules, zero-shot LLM.
+- **Standard metrics:** micro/macro-F1 and exact-set accuracy for multi-intent detection; accuracy/macro-F1 per attribute; contrast-pair accuracy; paired bootstrap.
+- **Attribute tagging:** the state dimension relates to dialogue state tracking (Kim et al., 2020: which state values carry over vs change) and to in-turn revisions (Goel et al., 2023); we keep these as supporting works and do not add a literature phase.
+- **Gap (qualified):** *Among the studies we reviewed (Google Scholar, ACL Anthology, Semantic Scholar; queries "multi-intent detection", "multi-label intent", "contrast set", "counterfactual augmentation" + "banking"/"status"; log in `docs/references.md`), multi-intent work detects which intents are present but we did not find a banking dataset that labels each detected intent with whether it is done, declined, wanted now or wanted later.*
 
 ---
 
@@ -91,156 +141,205 @@ All bibliographic details and numbers are re-checked against the PDFs before the
 
 | Pool | Source | Size | Use |
 | --- | --- | --- | --- |
-| Train | BANKING77 official train (HF `PolyAI/banking77`, version/commit recorded), stratified 90% | ≈9,003 utterances | D0 training; **only** source pool for any training augmentation (pilot and full) |
-| Dev | BANKING77 official train, stratified 10% | ≈1,000 utterances | Clean dev accuracy; sources for the frozen dev evaluation pairs |
-| Dev eval pairs | Generated from dev sources only | target 100 Role-Swap pairs (200 msgs) + 50 reorder controls | All interim results; frozen 12-09 and never edited afterwards |
-| Dev stress subset | Dev sources, created after baselines if errors are rare | ≤50 pairs | Reported separately, never merged into the frozen set |
-| Clean test | BANKING77 official test | 3,080 | Final only |
-| Role-Swap test | 600 distinct official-test sources | target 300 pairs | Final only; frozen + SHA-256 before D1–D3 training |
-| Challenge | 80 other official-test sources, human-written | target 40 pairs | Final only |
+| Train sources | BANKING77 official train (HF `PolyAI/banking77`, revision recorded), stratified 90% | ≈9,003 utterances | Model A single-intent examples; the **only** source pool for any generated training data |
+| Dev sources | BANKING77 official train, stratified 10% | ≈1,000 utterances | Sources for the frozen dev evaluation set |
+| Dev tuning set | Generated from a disjoint half of the dev sources | 60 messages (k = 0/1/2/3 = 10%/30%/35%/25% = 6/18/21/15), one reviewer, plus the clean dev utterances **of the tuning source half only** | **All model selection**: Model A threshold and early stopping, Model B early stopping, clause-split τ, Qwen prompt choice |
+| Dev evaluation set | Generated from the other half of the dev sources | **100 messages** (k = 0/1/2/3 = 10%/30%/35%/25% = 10/30/35/25) + **25 contrast pairs** + **20 cue-swap probes** (stretch: 150 / 40 / 30 if the timed review rate allows; sizes fixed on 12-07 before any model is scored). Each probe's **original** is one of the 90 standard messages with k ≥ 1 (never a k = 0 message), so only the 20 modified messages are new; zero-intent robustness is measured separately at the detection level on the k = 0 messages, incl. hard negatives; contrast pairs are 50 new messages | **Reporting only**; frozen 12-09, never edited, never used for selection. Interim scores are still labeled development results |
+| Dev stress subset | Dev sources, made only if errors are rare | ≤ 50 messages | Reported separately |
+| Main pilot training set | Generated from train sources | ≈ 1,000 standard messages (fallback 500) | Interim Model A and main Model B |
+| Matched pilot (optional) | Generated from train sources, disjoint from the main pilot | S-small and CF-small, 150 k ≥ 1 specs → 300 messages each | Optional RQ2 pilot only |
+| Full training arms | Generated from train sources | S and CF, 1,500 k ≥ 1 specs → 3,000 messages each (§4.1) | Final RQ2 experiment |
+| Test (generated) | Distinct official-test sources; each source used in exactly one test record or pair | **300 messages + 100 contrast pairs + 50 cue-swap probes** (stretch 600 / 200 / 100; sizes fixed before any test scoring). Probe originals are drawn from the 270 standard messages with k ≥ 1 (50 new modified messages); contrast pairs are 200 new messages. **Subgroup targets** (proportions, see below; at base size: 150 held-out-style messages (75 each) and 150 training-style; ≥ 100 messages, 50 contrast pairs and 25 probes with a reserved cue); actual support reported | Final only; frozen + SHA-256 |
+| Test (human-written) | Other official-test sources | target 40 messages written by the team (20 each). **Documented exception to blind review:** the author records the intended labels; the other team member annotates blind; disagreements are adjudicated and reported | Final only |
+| Clean single-intent test | BANKING77 official test | 3,080 | Final only: checks that Model A still handles single-intent texts |
 
-Source IDs are disjoint across pools; `data/manifests/overlap_report.csv` records exact duplicates and near duplicates (character 5-gram Jaccard ≥ 0.8, threshold checked on 50 sampled pairs).
+**Authoritative sizes.** The counts in this table are the **base** sizes. The selected size level (contingency / base / stretch), the exact counts per pool, the k-cardinality counts and the subgroup counts are recorded once in `docs/sizes.md` (task 3) and every construction, audit and reporting task follows that manifest. Subgroup targets are defined as proportions so that they fit every size level: 50% of standard generated test messages in held-out styles (split evenly between the two) and 50% in training styles; at least one third of standard messages, one half of contrast pairs and one half of probes contain a reserved cue phrase.
+
+Source IDs are disjoint across the train, dev-tuning, dev-evaluation and test partitions, and between generated test families (standard, contrast, human-written), except that a probe reuses its original's sources by design. One intentional overlap is documented: the generated and human-written tests are built from BANKING77 **official-test** utterances, which are also the clean single-intent test; both are test-only, so no training or selection data touches them. `data/manifests/overlap_report.csv` records exact and near duplicates.
 
 ### 3.2 Test-access policy
 
-The official test, the Role-Swap test and the challenge set are not scored by any method (DistilBERT or baseline) until the experiment-lock milestone (task L, §6) is tagged in git. Interim model selection uses dev data only. Any accidental test access is logged in `docs/test_access_log.md`.
+No test pool is scored by any method until the experiment-lock milestone (task L, §6) is tagged in git. Interim results use the dev evaluation set; all model selection uses the dev tuning set only. Any accidental access is logged in `docs/test_access_log.md`.
+
+**Development-data policy.** All model selection, threshold calibration, checkpoint selection, prompt selection, sequence-length decisions and sampling adjustments use training data and the dev **tuning** partition only; clean dev utterances used for selection belong to the tuning source half. The frozen dev **evaluation** set is used only for reporting, descriptive EDA and error analysis, never to modify the evaluated configurations. Any change informed by evaluation-set errors is documented as post-hoc development and re-reported.
 
 ### 3.3 Generation specification
 
 | Parameter | Specification |
 | --- | --- |
-| Source labels | Two different BANKING77 labels; both sources from the same pool |
-| Active label | Chosen before generation; taken from the source utterance's label |
-| Historical request | Must be described as completed, resolved or past; must not ask for action |
-| Mention order | Active first / second, balanced 50/50 per arm |
-| Training attribution styles | (1) explicit past ("I already …"), (2) status update ("X is working now"), (3) contrast connector ("X went fine, but …"), (4) time reference ("last week I …") |
-| Held-out test styles | (5) quoted earlier message, (6) third-party report ("the branch already …") — never used in training or dev |
-| Tone | neutral / polite / frustrated, uniform sampling |
-| Length | short 15–35 / long 36–70 words, 50/50 |
-| Intent similarity | Cosine similarity of label centroids (`all-MiniLM-L6-v2` embeddings of train utterances); terciles low/mid/high, sampled uniformly |
-| Generator | `meta-llama/Llama-3.1-8B-Instruct`, HF revision hash recorded in each record |
-| Decoding | temperature 0.8, top-p 0.95, max_new_tokens 120, seed = first 8 bytes of SHA-256(record_id) as an integer (stable across runs) |
-| Prompt | `prompts/generate_v1.txt` (versioned; prompt ID stored per record) |
-| Automatic checks (mandatory, model-free) | (a) JSON schema and required metadata; (b) 8–90 words; (c) historical clause contains no request form ("can you", "please", "I need", "?") — **except** in the quoted-earlier-message style, where a quoted past request may contain them; (d) duplicate checks with the scope below |
-| Duplicate scope | Exact and near-duplicate checks (char 5-gram Jaccard ≥ 0.8) prevent unintended redundancy and cross-pool leakage. Intentional similarity **within** a matched group — the two messages of a Role-Swap pair, a message and its reorder control, the identical first version shared by D2 and D3, and the D2/D3 second versions of the same source pair — is permitted by design and logged. No exemption applies **across** train, dev and test pools or across different matched groups. |
-| Semantic validity | Decided by human review only (§3.4). D0 clause-level top-5 predictions are recorded **after** acceptance as diagnostic metadata; they never accept or reject a record, so the evaluation sets are not conditioned on D0. |
-| Retry / replacement | Up to 3 attempts per message spec. If a message still fails generation or QA, the **whole matched group** is regenerated or replaced (for training: the source pair with its shared first version, D2 second version and D3 second version, plus the D1 paraphrases of both sources; for eval: the pair and its reorder control). Distributions (order, style, active label) are re-checked after replacement. |
-| Logging | Every attempt: record_id, group_id, source_ids, pair_id, spec, prompt ID, model revision, output, check results, decision, rejection reason |
+| Number of intents k | 0, 1, 2, 3 with target shares 10% / 30% / 35% / 25% |
+| Intent labels | k distinct BANKING77 labels, each taken from a source utterance in the same pool; one mention per label per message |
+| "Intent present" | The message refers to that banking service as something done, wanted now, wanted later or explicitly declined. An incidental mention is **not** an intent: a record that labels an incidental mention as an intent is rejected, while a message whose only banking mentions are incidental is a valid zero-intent **hard negative** |
+| States | Sampled per intent from DONE / DECLINED / NOW / LATER with target shares 25% each over the arm; at least one non-DONE intent when k ≥ 1 is **not** required |
+| Zero-intent messages | Half generic (greetings, thanks, small talk), half **banking hard negatives**: incidental mentions with banking vocabulary but no intent under the conventions ("I've had my debit card with you for years and I'm happy with it"). Zero-intent messages are used by Model A and in evaluation, never in Model B's S/CF arms |
+| Mention order | Random permutation; for k ≥ 2 the position of each state is balanced |
+| Training styles | phone-call turn · chat message · short email |
+| Held-out test styles | disfluent phone transcript (fillers, self-corrections) · request relayed for someone else |
+| Cue lexicon | Pools of temporal, completion, negation and deferral cue phrases (e.g. "already", "last week", "sorted it", "next week", "after that", "I don't want", "no need for"). Temporal cues are deliberately **shared across states** (each temporal cue is used with at least two states, e.g. "last week" with DONE and NOW). One third of each pool is **reserved for test only** |
+| Held-out cue enforcement | Before reservation, each candidate reserved phrase is scanned against the original BANKING77 **train and dev-tuning** utterances only (the evaluation source half is not inspected for this decision); only phrases absent from them are reserved (an unavoidable occurrence is documented and that original utterance is excluded from use, never edited). A regex/lemma search for every reserved phrase then runs over all generated train and dev records (tuning and evaluation alike, as a fixed exclusion rule); any hit is rejected and regenerated. Held-out styles are confirmed by the reviewers on every test record |
+| Cue-swap probes | **Label-preserving**: same intent set and gold states, wording changed to add a misleading cue. E.g. "I requested a replacement card and still haven't received it" (NOW) → "I requested a replacement card **last week** and still haven't received it" (still NOW). Reviewers verify that the intent set and gold states are unchanged. (By contrast, "… last week, and it has arrived" → DONE changes the label and is a **contrast pair**, not a probe.) A probe and its original share a group_id and are exempt from within-group duplicate filtering |
+| Contrast transitions | Exactly one intent changes state; any of the 12 transitions between the four states is allowed if the reviewers judge the result coherent; incoherent transitions are rejected |
+| Tone / length | neutral · polite · frustrated; 20–60 or 61–120 words, 50/50 |
+| Generator | `meta-llama/Llama-3.1-8B-Instruct`, HF revision hash stored per record |
+| Decoding | temperature 0.8, top-p 0.95, max_new_tokens 220, seed = first 8 bytes of SHA-256(record_id) |
+| Prompt | `prompts/generate_v1.txt` (versioned); the generator returns the message plus one evidence span per intent |
+| Automatic checks (model-free) | (a) JSON schema and metadata; (b) word count in range; (c) every evidence span occurs verbatim in the message and spans do not overlap; (d) duplicate checks (scope below) |
+| Duplicate scope | Exact and near duplicates (char 5-gram Jaccard ≥ 0.8) are removed within and across pools, **except** intended similarity inside a matched group (the two versions of a contrast pair; a cue-swap probe and its original; the shared first version and the S/CF second versions of the same skeleton), which is permitted and logged. No exemption across train, dev and test pools |
+| Semantic validity | Never decided by a model. **Evaluation records** (dev evaluation, generated test, human-written test) are each individually human-validated; dev-tuning records are individually single-reviewed; **training records** pass the automatic checks and are validated by sampled audits (§3.4), not record by record. Model predictions are stored after acceptance as diagnostics and never accept or reject a record |
+| Retry / replacement | Up to 3 attempts per spec; afterwards the whole matched group is regenerated or replaced and distributions re-checked |
+| Logging | Every attempt: record_id, group_id, source_ids, spec, prompt ID, model revision, output, spans, check results, decision, rejection reason |
 
-The specification does not prove correctness; human review (§3.4) does. Dataset and model licences (BANKING77 CC-BY-4.0 as listed on HF, Llama 3.1 Community Licence, Qwen licences, DistilBERT Apache-2.0) and generator hardware/runtime are recorded in `docs/data_card.md`.
+Licences (BANKING77 CC-BY-4.0 as listed on HF, Llama 3.1 Community Licence, Qwen licences, DistilBERT Apache-2.0) and generator hardware/runtime are recorded in `docs/data_card.md`.
 
 ### 3.4 Human review protocol
 
-- **Dev eval pairs (100):** each message reviewed independently by Liza and Shai. Reviewers see only the message, not the source labels or intended role.
-- **Step 1 — blind message-level judgments (fields):** number of active requests (0/1/2/unclear); free-text active request; active position (first/second/unclear); active category (1 of 77/unclear); historical request present (yes/no/unclear); **historical category (1 of 77/unclear)**; naturalness (ok/not ok).
-- **Message acceptance:** both reviewers mark exactly 1 active and 1 historical request, the active request at the intended position, active category = intended active label, historical category = intended historical label, and natural. Otherwise → adjudication (joint discussion with labels revealed) → accept or reject, reason logged.
-- **Step 2 — pair-level validation** (after blind judgments, labels visible), all must hold:
-  1. Both messages contain exactly one active and one historical request.
-  2. Active and historical categories are verified in both messages.
-  3. The same two intent categories appear in both messages.
-  4. Mention order is preserved within the Role-Swap pair.
-  5. Active and historical roles switch correctly between the two messages.
-  6. The reorder control preserves both roles and the gold label.
-  7. No extra request or material semantic change is introduced.
-  8. Both messages are natural and understandable on their own.
-  A pair failing any item is rejected as a whole (with its reorder control) and the reason logged.
-- **Agreement:** Cohen's κ on active position, active category and historical category, computed **before** adjudication, reported with N.
-- **Training arms (pilot and full):** stratified random audit by one reviewer (pilot: 60 per arm; full: 120 per arm), applying the message-level rule plus checks 3–5 for D3 pairs and the role-preservation equivalent for D2. The threshold applies **per arm** (per-style samples are too small for a reliable interval; per-style rates are reported descriptively). Report observed validity with a Wilson 95% interval. If observed validity < 95% or the lower bound < 88%, the failing style is fixed, its matched groups regenerated, and the arm re-audited.
-- **Workload:** time a 20-message batch on 12-07. Planning assumption: 1 min per message per reviewer. Dev eval: (200 Role-Swap msgs + 50 reorder controls + ~20 cue probes) × 2 reviewers ≈ 9 h, plus pair-level validation ≈ 1.5 h; pilot audits 120 msgs ≈ 2 h; total ≈ 12.5 person-hours over 12-07–12-09. If the timed rate is >1.5 min/message, the dev set is cut to 70 pairs and the change reported.
+- **Step 1 — blind judgments.** For dev-evaluation and generated test messages, Liza and Shai each annotate independently, seeing only the message (two documented exceptions: the dev tuning set is single-reviewed, §3.1; the human-written test uses author labels plus one blind annotation, §3.1). Fields: number of intents (0–3/unclear); for each intent: free-text description, BANKING77 label (or unclear), status, polarity, timing, evidence span; naturalness (ok/not ok).
+- **Acceptance.** Both annotations match the intended intent set and every intent's state, and the message is natural. Single-reviewed dev-tuning messages must pass the same semantic validity rules with the one annotation. Otherwise → adjudication (labels revealed, joint discussion) → accept or reject, reason logged.
+- **Step 2 — pair and probe validation** (labels visible). Contrast pairs: same intent set in both versions; exactly one intent's state differs, in the intended direction; all other states unchanged; no extra request or material change; both versions natural. Cue-swap probes: wording changed, intent set and all gold states unchanged. A failing pair or probe is rejected as a whole.
+- **Agreement before adjudication:** intent-set exact agreement and Cohen's κ for each attribute dimension (on intents both reviewers found, with N per dimension).
+- **Training data audit:** the sampling unit is the **standalone message** for the main pilot (no paired records) and the **complete matched group** for paired data (shared first version + its S and/or CF second version); two messages from one group are never counted as independent observations. A matched group is **valid** only if every constituent message passes the message-level rules and the intended relation holds (S: all states unchanged; CF: exactly the intended intent changes to the intended state, others unchanged). One reviewer audits a stratified random sample: main pilot 60 messages; S-small and CF-small **30 groups each**; full S and CF arms **60 groups each** (S: 120 messages; CF: 120 messages). Threshold per arm: observed validity ≥ 95% and Wilson 95% lower bound ≥ 88% (at 30 groups with no failures the lower bound is ≈ 88.6%, so the rule is attainable; at 60 groups ≈ 94.0%). Otherwise the failing style is fixed, its matched groups regenerated, and the arm re-audited. The final 30-message audit of Model A's zero-intent negatives uses the same rule (≥ 95% observed, Wilson lower bound ≥ 88%; 30/30 gives ≈ 88.6%).
+- **Workload** (2 min per message per reviewer; to be replaced by the timed rate from task 3):
 
-### 3.5 EDA: four decisions, plus data-quality checks
+| Item | Messages | Reviews | Person-hours |
+| --- | --- | --- | --- |
+| Timing batch (task 3): 20 messages from train/tuning sources, independently double-reviewed | 20 | × 2 | 1.3 |
+| Dev evaluation: 100 messages + 25 pairs (50 new) + 20 probes (20 new; originals reused) | 170 | × 2 | 11.3 |
+| Dev tuning set | 60 | × 1 | 2.0 |
+| Dev pair/probe validation + adjudication | — | — | ≈ 1.5 |
+| Pilot audits (60 messages + 2 × 30 groups × 2 messages) | 180 | × 1 | 6.0 |
+| **Interim total (12-07 – 12-11)** | | | **≈ 22.1** (≈ 11 each) |
+| Test: 300 messages + 100 pairs (200 new) + 50 probes (50 new; originals reused) | 550 | × 2 | 36.7 |
+| Test pair/probe validation, adjudication, retries | — | — | ≈ 6 |
+| Full-arm audits (2 × 120) + zero-intent audit (30) | 270 | × 1 | 9 |
+| Human-written test (write + cross-review 40) | 40 | — | ≈ 5 |
+| **Final total (12-12 – 12-20)** | | | **≈ 57** (≈ 28.5 each) |
+
+  **Size budget rule (task 3).** Total workload is recomputed from the timed rate (incl. pair/probe validation and adjudication) and the pilot acceptance rate (extra generations needed per accepted record). Stretch sizes are chosen only if the recomputed interim total fits **≤ 24 person-hours** (12-07 – 12-11) and the final total fits **≤ 60 person-hours** (12-12 – 12-20); otherwise base sizes are used. If even base sizes exceed the budget, the **annotation** budget is reduced first by dropping task 7 (its 120 audit messages) and, if still over budget, by the predefined **contingency sizes**: dev evaluation 70 messages + 15 contrast pairs + 10 probes; generated test 200 messages + 60 contrast pairs + 30 probes. Deferring the Qwen baselines saves implementation and inference time, not annotation time, and is used only for compute or schedule pressure (§6 cut order). Sizes are fixed before any scoring and never reduced after seeing results.
+
+### 3.5 Data cards
+
+Per pool: message count, intent count distribution, state distribution, label coverage (of 77), style/tone/length coverage, acceptance and rejection counts by reason.
+
+### 3.6 EDA: four decisions, plus data-quality checks
 
 | Observed evidence | Decision it supports |
 | --- | --- |
-| Token-length percentiles of sources vs composites; % > 128 tokens | DistilBERT `max_length` and truncation strategy |
-| Active-position and mention-order distribution in accepted pairs; first/last oracle scores | Balanced sampling and position controls |
-| Attempts / acceptances / rejection reasons per style, tone, similarity bucket | Prompt revisions; keep or drop a style |
-| Reviewer disagreement and source-label noise (sampled sources vs Ying & Thomas flags) | Annotation rules; exclude noisy sources from eval pairs |
+| Token-length percentiles by k and style; % over 128/256 tokens | Max sequence length for Models A and B |
+| Cue–state and intent–state association (heatmaps, Cramér's V) in accepted data; accuracy of the cue-word rule on dev | How strong the cue and label shortcuts are; whether to rebalance cues or intent–state sampling |
+| Rejections by style, k and state | Prompt revisions; keep or drop a style |
+| Reviewer disagreement per attribute on the double-reviewed timing batch (train/tuning sources); source-label noise (sampled train/tuning sources vs Ying & Thomas flags) | Annotation rules finalized **before** the evaluation set is generated and frozen; exclude noisy sources |
 
-Data-quality checks reported as a table: null/empty/malformed text, missing metadata fields, exact duplicates (before/after filtering), near duplicates, cross-pool overlap, label distribution per split (77-class bar chart), active vs historical label distributions and label co-occurrence for composites, and the *"jacket"* shortcut (11 training utterances, all `card_linking`) with a probe that changes that cue while keeping the role fixed. Hypothetical consequences are never presented as actions taken.
+Decision-driving analyses (the table above) use training, pilot and dev-tuning data only; statistics of the dev evaluation set are descriptive. Because task 8b runs after the main pilot is generated and training has started, its decisions (prompt revisions, cue or sampling rebalancing) apply to **subsequent** generation (tasks 11–13) and the final experiments; an earlier change is made only if it is actually implemented, logged and re-reported. Data-quality table: null/empty/malformed text, missing metadata, exact and near duplicates before/after filtering, cross-pool overlap, label distribution per pool, intent co-occurrence, k distribution, state distribution per position. Hypothetical consequences are never presented as actions taken.
 
 ---
 
 ## 4. Experimental design and baselines
 
-### 4.1 Training conditions (D0–D3)
+### 4.1 Training data for the models
 
-| Condition | Training data | Extra messages | Purpose |
-| --- | --- | --- | --- |
-| D0 | Clean train split | 0 | Standard intent classifier |
-| D1 | D0 + single-intent paraphrases of the same 2,000 source utterances | 2,000 | Controls for generic augmentation |
-| D2 | D0 + composites from 1,000 source pairs; **both versions of a pair keep the same request active** (reworded second version) | 2,000 | Controls for multi-intent exposure |
-| D3 | D0 + composites from the same 1,000 source pairs; **the active request switches between the two versions** | 2,000 | Tests role-aware augmentation |
+Model A and Model B use different training units. Model A learns from **messages** (including k = 0). Model B learns from **message–intent instances**: a message with k intents yields k instances `(intent, message) → state`; k = 0 messages yield none. Every data card reports both counts.
 
-**Matched between D2 and D3:** source pairs and utterances; first version of each pair (shared, identical text); mention order (balanced, identical per pair); style, tone, length and similarity specs; generator, decoding and filters; training configuration, seeds and checkpoint selection.
-**Not identical by construction:** the active-label distribution (D3 sees each source label as active once; D2 sees one label active twice) and the wording diversity of active requests. To keep D2's aggregate active-label distribution close to D3's, the request kept active in D2 is chosen per source pair so that each label's total active count is balanced across pairs. Remaining differences are measured and reported; D3 − D2 is therefore interpreted as the effect of the **complete role-aware procedure**, as stated in the proposal. Pilot: 100 train-source pairs → 200 messages per arm, same rules.
+| Model / run | Training data | Size |
+| --- | --- | --- |
+| Model A (interim) | Train-pool BANKING77 single utterances (k = 1) + main pilot standard messages (k = 0–3) | ≈ 9,000 + 1,000 messages |
+| Model A (final) | Same singles + 3,000 generated standard messages: **2,700 intent-bearing** messages (k = 1–3) taken from the S arm (first and reworded second versions, sampled to keep the k = 1/2/3 shares of the generation targets) + **150 generic zero-intent** + **150 banking hard negatives** (k = 0 = 10%) | ≈ 9,000 + 3,000 messages |
+| Model B main (interim) | All instances from the main pilot messages with k ≥ 1 | ≈ 1,000 messages → estimated ≈ 1,750 instances from the target k distribution; actual count measured and reported |
+| Model B S-small / CF-small (optional interim) | 150 k ≥ 1 specs each, as below | 300 messages each, equal instance counts |
+| Model B **S** (final) | 1,500 specs with k ≥ 1. Each spec → a shared first version + a second version that **rewords it with all states unchanged** | 3,000 messages |
+| Model B **CF** (final) | Same 1,500 specs. Same shared first version + a second version that **changes exactly one intent's state** | 3,000 messages |
 
-### 4.2 D0 training configuration
+**Matched between S and CF:** specs (all k ≥ 1), source utterances, intent sets, k distribution and therefore **identical instance counts**, the shared first version, styles, tone, length, cue pools, generator, decoding, filters, Model B configuration, initialization, seeds and checkpoint selection. **Not identical by construction:** state distribution (CF's changed versions shift it) and state diversity per skeleton. The changed intent and target state are chosen per spec so that CF's aggregate state distribution stays as close as possible to S's; remaining differences are measured and reported. CF − S is interpreted as the effect of the **complete counterfactual procedure**.
 
-`distilbert-base-uncased` + linear head (77). AdamW, lr 5e-5, weight decay 0.01, batch 32 messages, linear schedule with 10% warmup, up to 5 epochs, early stopping on clean dev accuracy (patience 1), max_length set from the length EDA (task 8a) **before** D0 is trained and then locked for D0, pilot D2/D3 and the final runs (default 128), seed 13 for the interim (13/21/42 for final). Saved per run: config YAML, checkpoint ID, `transformers`/`torch` versions, hardware, runtime, git commit.
+**Model A imbalance check:** in the interim, ≈ 90% of Model A's training messages are BANKING77 singles. Dev-tuning results by k are monitored; if Model A under-predicts k ≥ 2, generated messages are up-weighted (balanced batch sampling) and the change is reported.
+
+### 4.2 Model configurations
+
+- **Model A:** `distilbert-base-uncased`, 77 sigmoid outputs, binary cross-entropy; decision threshold tuned on the dev tuning set (single global threshold); empty set if no score passes it; output capped at the **top 3** scores above the threshold (task contract 0–3), with the number of capped messages reported.
+- **Model B:** `distilbert-base-uncased`, input `"<intent label in words> [SEP] <message>"`; heads: status (2), polarity (2), timing (2); loss = sum of masked cross-entropies, with applicability masks taken from the **gold** parent attributes (polarity loss only on gold-open instances; timing only on gold open + want instances); a conditional loss term is skipped when a batch has no applicable instances; predicted state derived from the heads. An alternative 4-way single-head variant is a reported ablation if time allows.
+- **Shared:** AdamW, lr 5e-5, weight decay 0.01, batch 32, linear schedule with 10% warmup, ≤ 5 epochs, early stopping on the dev tuning set (patience 1; Model A: micro-F1, Model B: state macro-F1), max_length set from EDA task 8a then locked, seed 13 for the interim, 13/21/42 for final. Saved per run: config YAML, checkpoint ID, library versions, hardware, runtime, git commit.
 
 ### 4.3 Baselines and diagnostics
 
 | Method | Input | Type | Specification |
 | --- | --- | --- | --- |
-| D0 DistilBERT | Raw message | End-to-end | §4.2 |
-| Qwen2.5-1.5B-Instruct zero-shot | Raw message + 77 label names with one-line definitions | End-to-end | Prompt chosen on 20 dev messages outside the frozen set; greedy; output parsed by exact match then case/space-normalized match; anything else = **invalid, counted wrong** and reported |
-| Extract-then-classify | Raw message | End-to-end | Qwen extracts the clause with the open request → D0 classifies that clause; extraction failure = invalid |
-| Cue-word + D0 | Raw message | End-to-end | Split into clauses; pick the clause with an active cue (now, still, can you, please, need, ?) and no past cue (already, last week, was, fixed); several qualify → last qualifying clause; none qualifies → whole message; D0 classifies the chosen text |
-| First / last mention | Gold topic labels in mention order | **Oracle diagnostic** | Separate table; never compared head-to-head with end-to-end methods |
+| Single-intent DistilBERT (BANKING77 only) | Raw message | End-to-end, intent detection | 77-way softmax; predicts exactly one intent — shows the cost of the one-intent assumption |
+| Clause-split + single-intent DistilBERT | Raw message | End-to-end, intent detection | Split on sentence and conjunction boundaries; keep clause predictions with probability ≥ τ (tuned on the dev tuning set); de-duplicate |
+| Cue-word rules | Message + intent label (gold in the oracle setting; in end-to-end, the predicted intents of the detector of the evaluated pipeline — Model A or clause-split) | Attribute tagging | Split the message into clauses; align the intent to the clause with the highest single-intent-classifier probability for that label; in that clause: DONE if a completion cue, else DECLINED if a negation cue, else LATER if a deferral cue, else NOW. Gold evidence spans are **never** used |
+| Majority state | Intent label | Attribute tagging | **Intent-specific** majority state in the training data, with the global majority state as fallback for intent labels unseen in training; it also measures how much an intent–state shortcut alone achieves |
+| Qwen2.5-1.5B-Instruct zero-shot — joint | Message + 77 label names with short definitions | End-to-end | One prompt returns intents and states as JSON |
+| Qwen2.5-1.5B-Instruct zero-shot — tagging | Message + one gold intent | Oracle tagging | Separate prompt returns the state of the given intent |
 
-All methods are evaluated on the same frozen dev evaluation set.
+Both Qwen prompts are chosen on the dev tuning set; greedy decoding; output parsed by exact match, then case/space-normalized match. Oracle results (gold intents supplied) and end-to-end results are reported in separate tables.
 
 ### 4.4 Metrics
 
-- **Message accuracy:** correct messages / all messages.
-- **Pairwise accuracy:** fraction of pairs with both messages correct (primary).
-- **Prediction-change rate:** fraction of pairs whose two predictions differ (diagnostic only; can be high while both are wrong). A pair with any invalid output counts as **not changed correctly** and is reported in a separate "invalid" column.
-- **Reorder consistency / correctness:** same valid prediction for the original and reordered message / both correct. Any invalid output counts as inconsistent and incorrect.
-- **Outcome shares:** active / historical / third label / invalid.
-- **Macro-F1:** over labels present in the gold set (absent labels excluded; stated on slide).
-- **Clean dev accuracy** (interim) and clean test accuracy (final).
-- Every table shows N per cell and subgroup.
-- **Final statistics:** for each seed s, Δ_s = pairacc(D3_s) − pairacc(D2_s) on the same pairs; report mean Δ and seed SD. Paired bootstrap (10,000 resamples of pairs): in each resample, recompute mean over seeds of Δ_s on the resampled pairs; 2.5/97.5 percentiles give the 95% CI. Pairs, not messages or seeds, are the resampling unit; the interval is therefore **conditional on the three selected training seeds** and seed variability is reported separately.
+**Intent detection (Model A and baselines).** Micro- and macro-F1 over the 77 labels (macro over labels present in the gold set); exact-set accuracy; intent-count accuracy; breakdown by k; on k = 0 messages, the **zero-intent FP rate** (share with ≥ 1 predicted intent) and, separately, the **zero-intent failure rate** (FP or invalid output); invalid-output share in its own column.
+
+**Attribute tagging with gold intents (oracle setting).** Two kinds of metrics are kept apart:
+- **Cross-method comparison (all taggers):** every method's output is reduced to a **decoded state**; status, polarity and timing are then read off the decoded state (e.g. a decoded DONE yields no polarity/timing). **Decoded-attribute accuracy** is computed on gold-applicable instances, and a missing applicable attribute counts as incorrect. Plus 4-state accuracy, macro-F1 and a 4 × 4 confusion matrix with support — **which states are easy and which are hard**; accuracy by position and by k.
+- **Model B head diagnostics only:** each conditional head's raw prediction on gold-applicable instances regardless of the predicted parent, with its N. These are not compared with rules or Qwen, which have no separate heads.
+
+**End-to-end (A → B).** Tuple micro-F1 over (intent, state) pairs (correct only if both match); **exact tuple-set accuracy** per message (a k = 0 message is correct only if the prediction is empty).
+
+**Robustness.** Contrast-pair accuracy: share of pairs where the changed intent's state is right in **both** versions and all unchanged intents' states are right. Cue-swap probes: **modified-message accuracy** (all intents' states correct in the modified message) and **pairwise probe robustness** (original and modified both fully correct; primary probe metric). Held-out styles and held-out cue phrases vs in-distribution. Human-written test (final).
+
+**Invalid outputs** (Qwen; reported in their own column). Detection: an invalid output is scored as an empty prediction for set F1 (every gold intent becomes a false negative) and as **incorrect** for exact-set accuracy and k-accuracy, even when the gold set is empty. On k = 0 messages an invalid output counts toward the **zero-intent failure rate** but **not** toward the zero-intent FP rate (it predicts no intent). Tagging: an invalid state is wrong for every decoded attribute and for the decoded state; the state confusion matrix gets an extra **INVALID** prediction column (counts per gold state). End-to-end: invalid = no tuples, and the exact tuple-set is incorrect. Every table shows N per cell.
+
+**RQ2** is measured in the **oracle tagging setting** (identical gold intents given to S and CF), which isolates attribute training from detection errors; end-to-end comparisons use the same frozen Model A for both taggers. Contrast pairs are built from distinct test sources, so pairs are independent resampling units. For each seed s, Δ_s = contrast-pair accuracy(CF_s) − (S_s) on the same pairs; report mean Δ and seed SD. Paired bootstrap, 10,000 resamples of contrast pairs; in each resample compute the mean over seeds of Δ_s; 2.5/97.5 percentiles give the 95% CI, **conditional on the three selected seeds**.
 
 ---
 
-## 5. Initial results and error analysis (to be populated by measured values only)
+## 5. Initial results and error analysis (to be populated with measured values only)
 
-### 5.1 Main table (frozen dev evaluation set)
+### 5.1 Tables planned for the interim (frozen dev set)
 
-| Method | Clean dev acc. | Composite message acc. | Pairwise acc. | Macro-F1 | Invalid % |
-| --- | --- | --- | --- | --- | --- |
-| D0 | — | — | — | — | n/a |
-| Qwen2.5-1.5B zero-shot | — | — | — | — | — |
-| Extract-then-classify | — | — | — | — | — |
-| Cue-word + D0 | — | — | — | — | n/a |
-| Pilot D2 (200, seed 13) | — | — | — | — | n/a |
-| Pilot D3 (200, seed 13) | — | — | — | — | n/a |
+| Intent detection | Micro-F1 | Macro-F1 | Exact set | k-accuracy | Zero-intent FP rate | Zero-intent failure rate | Invalid % |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Single-intent DistilBERT | — | — | — | — | — | — | n/a |
+| Clause-split + single-intent | — | — | — | — | — | — | n/a |
+| Qwen zero-shot (joint prompt) | — | — | — | — | — | — | — |
+| **Model A** | — | — | — | — | — | — | n/a |
 
-Separate tables: oracle diagnostics; breakdown by mention order, style and similarity bucket; reorder control. Pilot D2/D3 is labeled "pilot, one seed, not a test of the hypothesis".
+| Attribute tagging (oracle: gold intents) | Decoded status acc. (N) | Decoded polarity acc. (N) | Decoded timing acc. (N) | 4-state macro-F1 | Contrast-pair acc. | Probe robustness | Invalid % |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Majority | — | — | — | — | — | — | n/a |
+| Cue-word rules | — | — | — | — | — | — | n/a |
+| Qwen zero-shot (tagging prompt) | — | — | — | — | — | — | — |
+| **Model B main (≈1,000-message pilot)** | — | — | — | — | — | — | n/a |
+
+| End-to-end | Tuple micro-F1 | Exact tuple-set acc. | Invalid % |
+| --- | --- | --- | --- |
+| Clause-split + cue-word rules | — | — | n/a |
+| Qwen zero-shot (joint prompt) | — | — | — |
+| **Model A → Model B main** | — | — | n/a |
+
+All three tables above are computed on the **standard** dev-evaluation messages only (count per `docs/sizes.md`; base 100, incl. 10 k = 0 messages). Contrast pairs and cue-swap probes are robustness subsets: the contrast-pair and probe columns use only those records, and they never enter the standard metrics. Optional separate table, only if task 7 is completed: Model B S-small vs CF-small (300 messages each, same configuration, seed 13), labeled "pilot, one seed, not a test of H2". If task 7 is not completed, neither row is shown. Plus the state confusion matrix with support and breakdowns by k, position and style.
 
 ### 5.2 Examples on slides
 
-Real records only: 2 accepted pairs, 2 rejected generations with reasons, 2 successes and 4 failures. Failures are sampled at random within each outcome category with a recorded seed.
+Three worked examples (§1.1) for the task; then real records only: 2 accepted messages, 2 rejected generations with reasons, 2 correct predictions, 4 errors sampled at random within error categories with a recorded seed.
 
 ### 5.3 Two-level error analysis
 
-**Level 1 — observed outcome** (mutually exclusive): historical label · third label · invalid output.
-**Level 2 — suspected contributing causes** (multi-label, hypotheses until a diagnostic supports them):
+**Level 1 — observed outcomes, counted once each:**
+- *Detection* (per gold/predicted intent): missed intent (FN) · spurious intent (FP). A wrong label is **not** a third count; it appears as one FN + one FP, and "confusable label" is a separately reported **subset analysis** of FN/FP pairs within the same message.
+- *Tagging* (per correctly detected intent): wrong status (done ↔ open) · wrong polarity (want ↔ not_want) · wrong timing (now ↔ later), shown as the state confusion matrix specified in §4.4 (4 × 4 with support, plus the INVALID prediction column for Qwen).
+- *Invalid output* (per message).
+
+**Level 2 — suspected contributing causes** (multi-label; hypotheses until a diagnostic supports them):
 
 | Cause | Diagnostic evidence | Impact | Candidate fix |
 | --- | --- | --- | --- |
-| Position bias | Accuracy gap by order; reorder failures | Phrasing-dependent routing | Order balancing |
-| Confusable intents | Confusion matrix, similarity bucket | Nearby wrong queue | Similarity-aware sampling |
-| Indirect request | Review tag | Missed request | Indirect-request styles |
-| Lexical shortcut | Cue-swap probes | Brittle routing | Diversified generation |
-| Truncation | Active span beyond max_length | Missed request | Longer max_length |
-| Generator artefact | Gap between generated and human-written | Overstated gains | Held-out styles, challenge set |
-| Source label noise | Reviewer vs source label | Unfair penalty | Exclude source |
-| Role ambiguity | Reviewer disagreement | Unclear gold | Reject / tighten rules |
+| Cue shortcut ("last week" → DONE) | Cue-swap probe failures; held-out cue gap | Wrong state when wording varies | CF training; cue rebalancing |
+| Position bias | Accuracy by mention position | Phrasing-dependent tagging | Balanced positions |
+| Confusable intents | Confusion between close BANKING77 labels | Wrong service | Report per-label; similarity-aware sampling |
+| Implicit negation / deferral | Review tags | DECLINED or LATER read as NOW | More varied cues |
+| Too many intents (k = 3) | Accuracy by k | Missed intents | More k = 3 data; threshold tuning |
+| Truncation | Span beyond max_length | Missed intent | Longer max_length |
+| Generator artefact | Generated vs human-written gap | Overstated scores | Held-out styles, human-written test |
+| Source label noise / annotation ambiguity | Reviewer disagreement | Unclear gold | Exclude or tighten rules |
 
-The table reports counts with two denominators, labeled on the slide: Level-1 outcome shares over **all** predictions on the frozen dev set; Level-2 cause frequencies over **erroneous** predictions only (causes may overlap, so they do not sum to 100%). We do not claim a model "detected both topics" from a top-1 prediction.
+Denominators are labeled on the slide: FN over gold intents, FP over predicted intents, tagging errors over correctly detected intents, invalid over messages; Level-2 frequencies over errors only (causes may overlap). Which states are easy or hard is answered only from measured results. The main slide shows 2–3 informative cases; the full taxonomy goes to backup.
 
 ---
 
@@ -248,46 +347,48 @@ The table reports counts with two denominators, labeled on the slide: Level-1 ou
 
 | # | Task | Scope | Owner | Due | Output | Depends on | Risk | Fallback |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Design lock | Prompts v1, annotation guide, generation config, references verified, feedback log | Both | 12-07 | `prompts/`, `docs/annotation_guide.md`, `docs/references.md`, `docs/feedback_log.md` | — | Late decisions | Freeze v1, log later changes |
-| 2 | Split + leakage audit | Stratified split, manifests, data-quality checks | Shai | 12-08 | `data/manifests/*`, overlap report | — | Near-dups | Drop sources |
-| 3 | Review timing | Time a 20-message batch | Both | 12-07 | Workload estimate | 1 | Slow review | Cut dev set to 70 pairs |
-| 4 | Dev eval set + controls | 100 Role-Swap pairs + 50 reorder controls + cue probes from dev sources; double blind review; κ; freeze + hash | Both | 12-09 | `data/dev_eval/` frozen | 1, 2, 3 | Low acceptance | Simplify styles; report actual N |
-| 5 | Pilot D2/D3 training arms | 100 train-source pairs → 200 msgs per arm; 60-msg audit per arm | Liza | 12-09 | `data/pilot/D2,D3` + audit | 1, 2 | Generator quality | Fewer styles |
-| 8a | Length + quality EDA | Token-length percentiles (sources, dev pairs, pilot arms), % > 128, missing/malformed/duplicate checks → **lock max_length** | Liza | 12-09 | `notebooks/eda_length.ipynb`, locked `configs/distilbert.yaml` | 2, 4, 5 | Time | Default 128 if > 99% fit, else 256 |
-| 6 | D0 + end-to-end baselines | D0 training with locked config, Qwen, extract-then-classify, cue-word + D0; oracle diagnostics (all on frozen dev set) | Shai | 12-10 | `results/interim/*.json` | 2, 4, 8a | GPU time | Colab/Kaggle; extract-then-classify moved to final |
-| 7 | Pilot D2 vs D3 training | Same locked config as D0, seed 13 | Shai | 12-11 | `results/interim/pilot_*.json` | 5, 6 | Compute/time | Drop the pilot and say so; cue-word + D0 and Qwen zero-shot remain the measured initial alternatives to D0 |
-| 8b | Decision EDA | Position, rejection-by-style, reviewer disagreement/label noise, label distributions/co-occurrence, "jacket" probe | Liza | 12-10 | `notebooks/eda.ipynb`, figures | 4, 5 | Time | Priority: position, rejections |
-| 9 | Error analysis | Two-level taxonomy, frequencies, successes and failures; preliminary analysis as each run completes | Liza | 12-11 | Error tables + examples | 6 (7 if done) | Few errors | Separate stress subset |
-| 10 | Evidence freeze + deck | Slides §7, rehearsal | Both | 12-12 / 12-13 | `slides/midterm/` | 6, 8a, 8b, 9 | Late results | Show what is measured; no placeholders on slides |
-| 11 | Role-Swap test | 300 target pairs from test sources, blind double review + pair validation, freeze + SHA-256 | Both | 12-17 | Frozen test | 1, 4 (rules) | Review time (≈20 h) | Freeze smaller N, report |
-| 12 | Full D1–D3 generation + QA | 2,000 each; 120-msg audit per arm; matching report | Shai | 12-20 | `data/aug/` | 5, 11 | Quality | Template-assisted rewrite |
-| 13 | Challenge set | 40 human-written pairs, cross-review | Liza | 12-20 | `data/challenge/` | 2 | Time | Smaller N |
-| 14a | Matched training runs | D0–D3 × 3 seeds; dev-only checks after each seed | Shai | 12-24 | Checkpoints, configs | 12 | Compute | Fewer epochs, keep 3 seeds |
-| L | **Experiment lock** | Freeze all model configs, prompts, seeds, checkpoints and baseline configs; commit + tag `exp-lock`; after this no development decision may change | Both | 12-24 | Git tag, `docs/test_access_log.md` entry | 11, 13, 14a | Late changes | Changes after lock are reported as post-hoc |
-| 14b | Final test scoring of D0–D3 | Clean test, Role-Swap test, challenge set; preliminary statistics as each completes | Shai | 12-27 | Predictions | L | Compute | — |
-| 15 | Final baselines on tests | Qwen2.5-1.5B, Qwen3-4B, extract-then-classify, cue-word + D0, oracle diagnostics | Liza | 12-27 | Predictions | L | Compute | Drop larger Qwen |
-| 16 | Statistics + error analysis | Bootstrap, seed SD, success rule, errors | Both | 01-03 | Results + CI | 14b, 15 | Inconclusive | Report as negative/inconclusive |
+| 1 | **Provisional** design | Draft label schema + annotation guide, prompt v1, generation config, candidate cue pools, references verified, feedback log; update README/WORK_PLAN/TASKS to the current plan version (v4.9) | Both | 12-06 | Drafts of `docs/annotation_guide.md`, `prompts/`, `docs/references.md`, `docs/feedback_log.md` | — | Late decisions | Log later changes |
+| 2 | Source partitioning + leakage audit | Stratified train/dev split; dev split into tuning and evaluation halves; test-source assignment to generated, human-written and probe families; manifests; data-quality checks | Shai | 12-07 | `data/manifests/*` | — | Near-dups | Drop sources |
+| 3 | Cue reservation + timing batch + size decision | Reserve held-out cues using train/tuning originals only (§3.3); generate the 20-message batch from train/tuning sources **logging every attempt, acceptance and rejection** (provisional acceptance rate for the size budget), annotated independently by both reviewers: measures time and preliminary disagreement, which is used to finalize the annotation conventions; fix dev and test sizes (contingency / base / stretch) according to the budget rule in §3.4 and record the selected sizes and subgroup targets in `docs/sizes.md` before any scoring | Both | 12-07 | Reserved-cue list, workload estimate, `docs/sizes.md` | 1, 2 | Slow review | Apply the size budget rule in §3.4 |
+| 1b | **Design lock** | Finalize annotation conventions from the timing-batch disagreements; lock prompt, generation config and cue pools | Both | 12-08 | Locked `docs/annotation_guide.md`, `prompts/generate_v1.txt`, `configs/generation.yaml` | 1, 3 | Unresolved ambiguity | Reject ambiguous patterns explicitly |
+| 4 | Dev tuning + evaluation sets | Using the dev halves from task 2 and the sizes in `docs/sizes.md`. Tuning set: 60 messages, one reviewer. Evaluation set (base: 100 messages + 25 contrast pairs + 20 probes); blind double review; pair/probe validation; κ; held-out-cue scan; freeze + hash | Both | 12-09 | `data/dev_tune/`, `data/dev_eval/` frozen | 1b, 2, 3 | Low acceptance | Simplify styles; report actual N |
+| 5 | Main pilot training data | ≈ 1,000 standard messages (k = 0–3, incl. hard negatives) from train sources; held-out-cue scan; 60-message audit | Liza | 12-09 | `data/pilot/main` + audit | 1b, 2 | Generator quality | 500 messages |
+| 8a | Length + quality EDA | Length percentiles on pilot and dev-tuning data, quality table → lock max_length | Liza | 12-09 | `notebooks/eda_length.ipynb`, `configs/*.yaml` | 2, 4, 5 | Time | 256 if > 1% exceed 128 |
+| 6a | Baselines | Single-intent DistilBERT, clause-split, cue-word rules, majority, Qwen zero-shot on the frozen dev set | Shai | 12-10 | `results/interim/baselines.json` | 2, 4, 8a | GPU time | Colab/Kaggle |
+| 6b | Model A + Model B main | Train both with locked config; evaluate detection, oracle tagging and end-to-end A → B on the frozen dev set | Shai | 12-10 (Model A by 12-11 at the latest) | `results/interim/models.json` | 4, 5, 8a | Compute | Both models are mandatory. If Model A misses 12-11, the deck shows clause-split as a clearly labeled **interim fallback detector** and Model A is delivered by 12-16 (milestone 6c) |
+| 7 | Matched pilot S-small vs CF-small (optional) | Generate 150 k ≥ 1 specs → 300 + 300 messages (disjoint train sources); audit 30 groups per arm; train both with seed 13 | Liza (data) / Shai (training) | 12-11 | `data/pilot/S_small`, `CF_small`, `results/interim/pilot_cf.json` | 1b, 2, 6b | Time | Drop both rows and say so; never at the expense of Models A and B |
+| 6c | Complete Model A if deferred (fallback only) | Train Model A with the locked config; frozen-dev detection metrics and end-to-end A → B results | Shai | 12-16 | Trained detector, `results/interim/model_a.json` | 5, 8a | Compute | Colab/Kaggle GPU |
+| 8b | Decision EDA | Cue–state and intent–state association, rejections, disagreement, distributions, co-occurrence (decisions from training/tuning data; dev-evaluation statistics descriptive only) | Liza | 12-10 | `notebooks/eda.ipynb`, figures | 4, 5 | Time | Priority: cues, rejections |
+| 9 | Error analysis | Two-level taxonomy, state confusion, easy vs hard states; started as each run finishes | Liza | 12-11 | Error tables + examples | 6a, 6b | Few errors | Stress subset |
+| 10 | Evidence freeze + deck | Slides §7, rehearsal | Both | 12-12 / 12-13 | `slides/midterm/` | 6a, 6b, 8a, 8b, 9 | Late results | Show only measured results |
+| 11 | Generated test set | Sizes and subgroup counts from `docs/sizes.md` (base: 300 messages + 100 contrast pairs + 50 probes) from test sources; blind double review; pair/probe validation; held-out-cue and style checks; freeze + SHA-256 | Both | 12-18 | Frozen test | 1b, 2, 3 | Review ≈ 43 h (§3.4) | Sizes fixed in advance; shortfall reported as actual N |
+| 12 | Full S and CF arms + Model A negatives | 1,500 specs → 3,000 messages each; 300 zero-intent messages for Model A (150 generic, 150 banking hard negatives); 60-group audit per arm and 30-message audit of the negatives; held-out-cue scan; matching report | Shai | 12-20 | `data/train/S`, `data/train/CF`, `data/train/A_negatives`, `reports/audit_S.md`, `reports/audit_CF.md`, `reports/audit_A_negatives.md`, `reports/matching.md` | 5, 11 | Quality | Template-assisted rewrite |
+| 13 | Human-written test | 40 messages (20 per author); author labels + blind annotation by the other member; adjudication | Liza | 12-20 | `data/human_test/` | 1b, 2 | Time | Smaller N |
+| 14a | Training runs | Model A × 3 seeds; Model B (S, CF) × 3 seeds; dev-only checks | Shai | 12-24 | Checkpoints, configs | 12 | Compute | Fewer epochs, keep 3 seeds |
+| L | **Experiment lock** | Freeze configs, prompts, thresholds, seeds, checkpoints, baseline configs; git tag `exp-lock` | Both | 12-24 | Tag + log entry | 11, 13, 14a | Late changes | Post-lock changes reported as post-hoc |
+| 14b | Final test scoring | Clean BANKING77 test: **intent detection only** (Model A and detection baselines). Generated and human-written tests: detection, oracle tagging and end-to-end. Tagging is scored only on state-annotated pools | Shai + Liza | 12-27 | Predictions | L | Compute | Drop Qwen3-4B if added |
+| 16 | Statistics + error analysis | RQ1 tables, RQ2 bootstrap, seed SD, error analysis | Both | 01-03 | Results + CI | 14b | Inconclusive RQ2 | Report as negative/inconclusive |
 | 17 | **Final presentation and repository submission** | Deck, README, code, configs, manifests, licences, clean-environment run | Both | 01-07 deck / 01-17 repo | Final deck, reproducible repo | 16 | Env issues | Pinned requirements, single run script |
 
-Execution order for the interim: 1 → 3 → 2 → {4, 5} → 8a → 6 → {7, 8b} → 9 → 10.
-Cut order if the schedule slips: Qwen3-4B → RoBERTa repeat → D2b ablation → Qwen LoRA. Never cut: frozen tests, experiment lock, matched D3–D2 comparison, reproducibility. **Protected interim minimum (dependency-complete):** tasks 1, 2, 3, 4, 8a, 6 (D0 + cue-word + D0 at least), 8b, 9, 10.
+Interim execution order: 1 → 2 → 3 → 1b → {4, 5} → 8a → {6a, 6b} → {7, 8b} → 9 → 10.
+Cut order if time slips: matched pilot (task 7) → Qwen baselines → 4-way single-head ablation. Never cut: frozen tests, experiment lock, the two fine-tuned models (Model A and Model B, as the lecturer requested), the end-to-end evaluation, the final S vs CF comparison, reproducibility. **Protected interim minimum (dependency-complete):** tasks 1, 2, 3, 1b, 4, 5, 8a, 6a (single-intent, clause-split, cue-word, majority), 6b, 8b, 9, 10.
 
 ---
 
 ## 7. Interim deck outline (13 slides + backup)
 
 1. Title + research objective
-2. Use case, formal task, one example
-3. Research question, hypothesis, success criteria
-4. Feedback and changes since the proposal (implemented vs designed)
+2. Why mixed intents: the one-intent assumption, three worked examples (incl. a zero-intent case)
+3. Task: attribute hierarchy diagram (status → polarity → timing → 4 states), RQ1, RQ2, H2
+4. Lecturer feedback → what we changed (F1–F8 grouped)
 5. Related work: 4 papers (full table in backup)
 6. How the literature shaped the design
-7. Controlled experimental design: D0–D3
-8. Data, splits, generation and review pipeline with real counts
-9. EDA: four findings → four decisions
-10. Role-Swap example (real reviewed pair) + metrics
-11. Baselines and initial results (end-to-end table; oracle in backup)
-12. Error analysis: frequencies, successes and failures
+7. Two-model pipeline (main) + one compact S vs CF example
+8. Data, splits, generation and review pipeline with real message and instance counts
+9. EDA: four findings → four decisions (incl. cue–state heatmap)
+10. Intent detection results (by k, zero-intent false positives)
+11. Attribute tagging (oracle) + end-to-end A → B results: which states are easy and which are hard
+12. Error analysis with real examples
 13. Completion plan, risks and fallbacks
 Backup: full literature table, generation spec, annotation guide, oracle diagnostics, breakdowns.
 
@@ -295,50 +396,54 @@ Backup: full literature table, generation spec, annotation guide, oracle diagnos
 
 | Guide checklist item | Section |
 | --- | --- |
-| Project refined, changes explained | §1 |
+| Project refined, changes explained | §1.2–1.3 |
 | ≥3 papers in comparison table | §2.1 |
-| Dataset with sizes, labels, splits | §3.1 |
-| EDA interpreted | §3.5 |
+| Dataset with sizes, labels, splits | §3.1, §3.5 |
+| EDA interpreted | §3.6 |
 | Credible baseline evaluated | §4.3, §5.1 |
 | Clean tables and graphs | §5.1 |
 | Errors grouped by cause | §5.3 |
-| Fine-tuned model planned/under way | §4.1–4.2 |
-| Concrete examples | §5.2 |
+| Fine-tuned model planned/under way | §4.2 (Models A and B) |
+| Concrete examples | §1.1, §5.2 |
 | Completion plan with owners and dates | §6 |
 
 ## 9. Likely questions (short answers)
 
 | Question | Answer |
 | --- | --- |
-| What is novel? | The active-vs-historical task, the controlled Role-Swap benchmark and the matched augmentation test — not DistilBERT. |
-| Why not ordinary multi-intent? | Detecting all intents does not tell which one needs action now. |
-| Could the model learn "already"/"now"? | Held-out styles, cue probes, reorder controls and human-written pairs test that. |
-| How are synthetic labels verified? | Blind double review with κ, rejection log and audits with intervals. |
-| What exactly differs between D2 and D3? | §4.1 table; the remaining active-label difference is measured and reported. |
-| What if D3 ≤ D2 or Qwen beats DistilBERT? | We report it; the benchmark remains a contribution. |
+| Is this not just "yesterday vs today"? | No: three attribute dimensions, 0–3 intents, held-out cue phrases and misleading-cue probes test exactly that shortcut. |
+| Why two models? | Detection and tagging fail differently; separating them shows where errors come from (lecturer's suggestion). |
+| Why not 10 attributes? | Three dimensions cover the main decisions a router needs and keep annotation reliable. |
+| How are synthetic labels verified? | Blind double review with κ, pair validation, rejection logs, audits with intervals. |
+| What exactly differs between S and CF? | §4.1; the residual state-distribution difference is measured and reported. |
+| What if CF ≤ S or Qwen beats DistilBERT? | We report it; RQ1 results and the dataset remain contributions. |
 
-## 10. Response to reviewer bot (v1 → v2)
+## 10. Revision history
 
-| Must-fix item | Where addressed |
-| --- | --- |
-| Explicit research question | §1.1 |
-| Formal D0–D3 definition and controlled differences | §4.1 |
-| Pilot D3 execution milestone | §6 tasks 5, 7 (matched pilot D2/D3) |
-| Pilot training vs dev evaluation separation | §3.1, §3.2 |
-| Generation prompts, parameters, filtering | §3.3 |
-| Annotation and disagreement resolution | §3.4 |
-| Oracle diagnostics vs end-to-end baselines | §4.3 |
-| Consistency metrics and three-seed aggregation | §4.4 |
-| Missing-value analysis and feedback tracking | §3.5, §1.2 |
-| Revised schedule and dependencies | §6 |
-| Also: core-paper count, qualified novelty, full references, use-case evidence | §0, §2.1–2.2, §1.1 |
+| Version | Basis | Result |
+| --- | --- | --- |
+| v1 | Proposal + literature review | Reviewer bot: not approved (10 must-fix items) |
+| v2 | Fixed the 10 items | Reviewer bot: not approved (R1–R4) |
+| v3 | Fixed R1–R4 + 9 non-blocking items | Reviewer bot: approved |
+| v4 | Lecturer feedback F1–F8: broadened to mixed-intent detection + per-intent status tagging, two models; all v1–v3 safeguards carried over (C6) | Reviewer bot: direction approved; not approved pending R1–R6 |
+| v4.1 | Fixes R1–R6 and the non-blocking items (below) | Reviewer bot: approved, with 4 localized corrections |
+| v4.2 | Fixes the 4 corrections: label-preserving cue-swap example + probe group exemption (§3.3); audit units and 30-group pilot audits (§3.4, §6 task 7); final Model A counts 2,700 + 150 + 150 (§4.1); task 6c row (§6) | Reviewer bot: approved; 12 minor items N1–N12 |
+| v4.3 | N1 probe originals reused (§3.1, §3.4) · N2 official-test overlap documented (§3.1) · N3 incidental-mention rule (§3.3) · N4 decoded vs head metrics (§4.4, §5.1) · N5 separate dev tuning set (§3.1, §3.2, §4.2, §4.3) · N6 subgroup targets (§3.1) · N7 probe scoring (§4.4) · N8 negatives in task 12 · N9 valid matched group (§3.4) · N10 clean test detection-only (§6 task 14b) · N11 estimated instances (§4.1) · N12 orphan header removed | Reviewer bot: approved; 12 minor items M1–M12 |
+| v4.4 | M1 tuning uses tuning-half clean dev only (§3.1) · M2 development-data policy + EDA decisions from train/tuning only (§3.2, §3.6, tasks 8a/8b) · M3 probe originals k ≥ 1, zero-intent robustness at detection level (§3.1) · M4 reserved cues absent from original utterances (§3.3) · M5 human-written test review exception (§3.1, task 13) · M6 zero-intent FP vs failure rate, invalid columns (§4.4, §5.1) · M7 percentages and counts (§3.1) · M8 negatives audit threshold (§3.4) · M9 RQ2 wording (§1.1) · M10 examples marked abbreviated (§1.1) · M11 version references (§1.3, task 1) · M12 task 12 outputs | Reviewer bot: approved; 8 minor items P1–P8 |
+| v4.5 | P1 double-reviewed timing batch from train/tuning sources drives annotation rules (§3.4, §3.6, task 3) · P2 reserved-cue selection on train/tuning originals only (§3.3) · P3 invalid outputs in zero-intent failure rate, not FP rate (§4.4) · P4 INVALID column in state confusion (§4.4) · P5 review exceptions cross-referenced (§3.4) · P6 example wording (§1.1) · P7 cue-word detector input (§4.3) · P8 standard metrics vs robustness subsets (§5.1) | Reviewer bot: approved; 6 minor items Q1–Q6 |
+| v4.6 | Q1 source partitioning before cue reservation and timing batch (§6 tasks 2, 3) · Q2 provisional design (task 1) → design lock after timing batch (task 1b); tasks 4, 5, 7, 11 depend on 1b · Q3 size budget rule (§3.4) · Q4 single-review acceptance for tuning (§3.4) · Q5 "dev-tuning results" (§4.1) · Q6 confusion-matrix reference (§5.3) | Reviewer bot: approved; 6 minor items T1–T6 |
+| v4.7 | T1 acceptance rate logged in the timing batch (task 3) · T2 contingency sizes and deferral order (§3.4) · T3 task 13 depends on 1b · T4 evaluation vs training validation distinguished (§3.3) · T5 gold-parent loss masks (§4.2) · T6 intent-specific majority with global fallback (§4.3) | Reviewer bot: approved; 3 minor items U1–U3 |
+| v4.8 | U1 `docs/sizes.md` authoritative; proportional subgroup targets (§3.1, §5.1, tasks 4, 11) · U2 annotation vs compute reductions separated (§3.4) · U3 task 8b decisions apply to subsequent generation (§3.6) | Reviewer bot: approved; 1 minor wording item V1 |
+| v4.9 | V1 task 3 size wording (contingency / base / stretch) and fallback column | **Reviewer bot: fully approved — no remaining issues, including minor ones** |
 
-### Second round (v2 → v3)
+**v4 → v4.1 mapping**
 
 | Item | Where addressed |
 | --- | --- |
-| R1 — remove circular D0 filter and evaluation selection bias; quoted-request exception | §3.3 (semantic validity = human only; D0 top-5 diagnostic after acceptance; check (c) exception) |
-| R2 — group-aware duplicate scope; matched-group replacement | §3.3 (duplicate scope, retry/replacement) |
-| R3 — historical-category annotation and pair-level validation; workload incl. controls | §3.4 |
-| R4 — length EDA before D0 config lock; experiment-lock milestone before any test scoring; dependency-complete protected minimum; task-7 fallback keeps a measured alternative | §3.2, §4.2, §6 (tasks 8a, L, 14b, 15) |
-| Non-blocking: stable SHA-256 seeds, per-arm QA threshold, D2 active-label balancing, cue-word no-clause rule, invalid outputs in change/reorder metrics, conditional bootstrap wording, "≥ D0 − 2 pp", error-frequency denominators, licences | §3.3, §3.4, §4.1, §4.3, §4.4, §1.1, §5.3 |
+| R1 — zero-intent vs CF contradiction; message vs instance counts | §3.3 (zero-intent row), §4.1 (training units, k ≥ 1 specs, equal instance counts) |
+| R2 — annotation conventions, transitions, hard negatives, N/A masking | §1.1 (hierarchy + conventions table), §3.3 (zero-intent hard negatives, contrast transitions) |
+| R3 — main pilot vs matched S-small/CF-small | §3.1, §4.1, §5.1, §6 tasks 5 and 7 (separate audits) |
+| R4 — cue-word alignment, Qwen oracle prompt, hierarchical metrics, invalid scoring, exact tuple-set, top-3 cap, RQ2 in oracle setting | §4.2, §4.3, §4.4, §5.1 |
+| R5 — held-out cue enforcement, probe validation, cue–state and intent–state correlations | §3.3, §3.4, §3.6 |
+| R6 — workload, base/stretch sizes, two-model priority and Model A fallback | §3.1, §3.4, §6 (tasks 3, 6b, 11, cut order) |
+| Non-blocking: Model A imbalance, matched-group audit unit, independent contrast sources, reconciled k distribution, FN/FP vs confusable subset, end-to-end on slide 11, no naturalness claim, DST/revision literature | §4.1, §3.4, §3.1, §4.4, §5.3, §7, §2.1, §2.2 |
