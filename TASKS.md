@@ -1,6 +1,6 @@
 # QuotedScope - Dated Tasks
 
-Updated 2026-12-05 for plan v4.9. Dates are internal targets in Asia/Jerusalem. Full scope, outputs, risks and fallbacks for every task: [MIDTERM_PLAN.md §6](MIDTERM_PLAN.md#6-completion-plan). Owners are proposed; the team confirms them.
+Updated 2026-12-05 for plan v4.13. Dates are internal targets in Asia/Jerusalem. Full scope, outputs, risks and fallbacks for every task: [MIDTERM_PLAN.md §6](MIDTERM_PLAN.md#6-completion-plan). Owners are proposed; the team confirms them.
 
 **Interim presentation: 2026-12-13 · Final deck: 2027-01-07 · Repository ready: 2027-01-17.**
 
@@ -8,7 +8,7 @@ Updated 2026-12-05 for plan v4.9. Dates are internal targets in Asia/Jerusalem. 
 | --- | --- | --- | --- | --- |
 | 1 — Provisional design (annotation guide, prompt, configs, cue pools, references, feedback log, docs update) | Both | 12-06 | — | ✅ done 12-05 |
 | 2 — Source partitioning + leakage audit | Shai | 12-07 | — | ⏳ |
-| 3 — Cue reservation + 20-message timing batch + size decision (`docs/sizes.md`) | Both | 12-07 | 1, 2 | ⏳ |
+| 3 — OpenRouter smoke test + cue reservation + 20-message timing batch + size decision (`docs/sizes.md`) | Both | 12-07 | 1, 2 | ⏳ |
 | 1b — Design lock | Both | 12-08 | 1, 3 | ⏳ |
 | 4 — Dev tuning + evaluation sets (frozen) | Both | 12-09 | 1b, 2, 3 | ⏳ |
 | 5 — Main pilot training data | Liza | 12-09 | 1b, 2 | ⏳ |
@@ -35,6 +35,7 @@ Cut order if time slips: task 7 → Qwen baselines → 4-way single-head ablatio
 
 - [docs/annotation_guide.md](docs/annotation_guide.md) — provisional rules and open questions for task 1b
 - [prompts/generate_v1.txt](prompts/generate_v1.txt), [configs/generation.yaml](configs/generation.yaml), [configs/cue_pools.yaml](configs/cue_pools.yaml) — provisional
-- [docs/references.md](docs/references.md) — 21 references checked; 1 not yet located (Zamula & Loskutov 2026)
+- [docs/references.md](docs/references.md) — 21 references checked; 2 venues still to confirm (Mannekote, PRESTO)
 - [docs/feedback_log.md](docs/feedback_log.md) — lecturer feedback F1–F8 and reviewer-bot rounds
-- README, WORK_PLAN and TASKS updated to v4.9
+- README, WORK_PLAN and TASKS updated to the current plan version
+- Follow-up (2026-12-05): references re-checked (Zamula & Loskutov verified from the PDF); compute decision recorded (OpenRouter for generation, RTX 4080 for everything else); per-attempt seeds and a spec-match check added to the generation config

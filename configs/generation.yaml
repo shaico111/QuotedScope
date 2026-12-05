@@ -1,19 +1,55 @@
 # QuotedScope generation config — PROVISIONAL (task 1); locked in task 1b.
 # Mirrors MIDTERM_PLAN.md §3.3. Sizes are NOT set here: see docs/sizes.md (task 3).
+# Compute decision (2026-12-05): generation runs through the OpenRouter API; all training and
+# local inference (DistilBERT, Qwen2.5-1.5B) run on the team's RTX 4080 (16 GB) desktop.
 
 generator:
-  model: meta-llama/Llama-3.1-8B-Instruct
-  revision: TBD            # HF commit hash, recorded per record
+  backend: openrouter
+  endpoint: https://openrouter.ai/api/v1/chat/completions
+  api_key_env: OPENROUTER_API_KEY        # read from the environment / .env (git-ignored); never committed
+  model: meta-llama/llama-3.1-8b-instruct
+  precision: bf16                        # same weights family as the HF checkpoint, served unquantized
+  provider:                              # OpenRouter provider-routing object, sent with every request
+    order: ["coreweave/bf16"]            # the only endpoint listed with bf16 + seed support (checked 2026-12-05)
+    only: ["coreweave"]
+    quantizations: ["bf16"]
+    allow_fallbacks: false               # never silently switch provider or precision
+    require_parameters: true             # reject providers that would ignore seed / response_format
   temperature: 0.8
   top_p: 0.95
-  max_new_tokens: 220
-  seed: sha256(record_id)[:8]   # first 8 bytes as an integer
+  max_tokens: 400                        # raised from 220: 120 words + JSON + spans can exceed 220; truncation is a rejection
+  response_format: json_schema           # structured output (supported by the pinned endpoint)
   prompt: prompts/generate_v1.txt
-  max_attempts_per_spec: 3     # afterwards the whole matched group is regenerated or replaced
+  seed: int.from_bytes(sha256(f"{record_id}:{attempt}").digest()[:4], "big") & 0x7FFFFFFF   # new reproducible 31-bit seed per attempt; logged
+  max_attempts_per_spec: 3               # afterwards the whole matched group is regenerated or replaced
+  budget:
+    cap_usd: 10                          # also set as the credit limit of a dedicated API key in the OpenRouter dashboard
+    pre_request_check: cumulative_logged_cost + max_cost_of_next_request <= cap   # retries and rejections included
+    review_at_fraction: 0.8              # stop and review at 80%
+  data_collection: deny                  # request if the pinned endpoint still serves it (checked in the smoke test)
+  failure_policy:
+    temporary: retry_same_endpoint_with_backoff
+    permanent_or_budget: stop; regenerate affected pools entirely with fallback_local; never mix generators within S/CF, a contrast pair or a test pool
+  notes: >
+    OpenRouter documents that seeded sampling should repeat results but that determinism is not
+    guaranteed for some models. The provider does not expose a weights revision hash, so each record
+    stores the model slug, the provider actually used, the OpenRouter generation id and the date.
+    All raw responses are saved, so the dataset itself (not regeneration) is the reproducible artifact.
+
+fallback_local:                          # used only if the smoke test fails or the API becomes permanently unavailable
+  model: meta-llama/Llama-3.1-8B-Instruct
+  revision: TBD                          # HF commit hash
+  tokenizer_revision: TBD
+  quantization: {backend: bitsandbytes, load_in_8bit: true}
+  temperature: 0.8
+  top_p: 0.95
+  max_new_tokens: 400
+  seed_rule: same as generator.seed
+  json_validation: local jsonschema check after generation (same schema)
 
 dataset:
   source: PolyAI/banking77
-  revision: TBD
+  revision: TBD                          # HF dataset commit hash, recorded in task 2
   split_seed: 13
   train_dev_split: {train: 0.9, dev: 0.1, stratify: label}
   dev_halves: {tuning: 0.5, evaluation: 0.5, stratify: label}
@@ -29,15 +65,21 @@ spec_sampling:
   length_bins: {short: [20, 60], long: [61, 120]}
   cue_pools: configs/cue_pools.yaml
 
-automatic_checks:
+automatic_checks:                        # all model-free; any failure = rejection with a logged reason
   - json_schema
+  - not_truncated                        # finish_reason != "length"
+  - provider_and_precision_match         # response metadata shows the pinned provider
+  - spec_match                           # returned (label, state) pairs == requested pairs exactly: same set, no extras, no missing
   - word_count_in_range
   - evidence_spans_verbatim_and_non_overlapping
-  - reserved_cue_scan        # train/dev records only
+  - reserved_cue_scan                    # train/dev records only
   - duplicate_check:
       method: char_5gram_jaccard
       threshold: 0.8
       exempt_within_group: [contrast_pair, probe_and_original, S_CF_skeleton]
       no_exemption_across_pools: true
 
-logging_fields: [record_id, group_id, source_ids, spec, prompt_id, model_revision, output, spans, checks, decision, rejection_reason]
+logging_fields: [record_id, group_id, attempt, seed_sent, source_ids, spec, prompt_id, request_params, raw_response, finish_reason, input_tokens, output_tokens, cost_usd, timestamp, checks, decision, rejection_reason]
+provenance_fields:
+  api: [model_slug, endpoint, provider_used, generation_id]
+  local: [hf_model_revision, tokenizer_revision, quantization_config, library_versions]
