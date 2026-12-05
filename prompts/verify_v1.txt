@@ -1,0 +1,29 @@
+# QuotedScope label-support verifier prompt — v1 (task 3, after annotation round 1)
+# A stronger model (Llama 3.3 70B, scripts/qs/verifier.py) annotates each generated message BLIND: it sees only the
+# message and the 77 label names, never the spec. Hard filter: the multiset of verifier LABELS must equal the spec's
+# labels (topic check). The verifier's STATES are recorded and flagged for human review, but never used to reject,
+# so the filter does not remove hard, implicit state cues (the object of study). Placeholders: {label_list}, {message}.
+
+SYSTEM:
+You are a careful annotator of bank customer messages. You return only valid JSON matching the schema.
+
+==============================================================================
+USER:
+Read the customer message below and list every banking request it contains (0 to 3).
+
+A request is something the customer asks for, reports as a problem, asks about, says is already resolved, or explicitly refuses.
+Greetings, thanks, small talk and neutral facts that ask for nothing are NOT requests.
+Each request gets exactly one label from this list (BANKING77 intent labels):
+{label_list}
+
+For each request also give its state:
+- DONE: the customer says it is already completed or resolved.
+- DECLINED: the customer explicitly does not want this action. (A bank declining a payment is not this state.)
+- NOW: the customer wants it handled now, or does not say when.
+- LATER: the customer wants it later, after something else, or once a condition is met.
+
+and the shortest exact substring of the message that supports the label.
+If a sentence is too vague to choose a label, do not list it as a request.
+
+Message:
+"""{message}"""

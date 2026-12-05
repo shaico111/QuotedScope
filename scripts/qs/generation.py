@@ -27,6 +27,7 @@ import yaml
 
 from scripts.qs.openrouter import BudgetError, chat, ledger_spent
 from scripts.qs.schema import write_jsonl
+from scripts.qs.verifier import Verifier, label_supported, state_flags
 
 ROOT = Path(__file__).resolve().parents[2]
 STATES = ["DONE", "DECLINED", "NOW", "LATER"]
@@ -78,7 +79,8 @@ PLACEHOLDER = "[ORIGINAL MESSAGE PLACEHOLDER]"
 PROMPT_ID = "generate_v1"
 CHECK_NAMES = ["api_ok", "not_truncated", "provider_pinned", "json_schema", "spec_match", "word_count",
                "spans_verbatim", "reserved_cue_absent", "not_duplicate", "text_changed", "cue_introduced",
-               "now_implicit", "label_paraphrased", "declined_final", "no_filler"]
+               "now_implicit", "label_paraphrased", "declined_final", "no_filler",
+               "label_supported"]   # label_supported: blind 70B verifier (scripts/qs/verifier.py), run last
 
 
 # ---------------------------------------------------------------- cue explicitness / paraphrase (task 3 round 1)
@@ -117,7 +119,7 @@ def intent_line(n: int, x: dict, record_id: str, now_implicit: bool, cues: dict)
         sugg = cue_suggestions(x["state"], record_id, n, cues["allowed"], cues["pools"])
         line += f'({STATE_MEANING[x["state"]]}) — cue suggestions: {" / ".join(sugg)}'
     if x.get("paraphrase") and len(label_words(x["label"])) >= 2:
-        line += f' — describe it in the customer\'s own words; do not use all of these words together: {", ".join(label_words(x["label"]))}'
+        line += f' — describe the specific situation in the customer\'s own words, clearly enough that a bank agent knows exactly which topic it is; do not use all of these words together: {", ".join(label_words(x["label"]))}'
     return line
 
 
@@ -513,6 +515,7 @@ class PoolRun:
         self.pool, self.out, self.seed = pool, out_dir, seed
         self.prompts, self.cues, self.names, self.nameset = prompts, cues, names, set(names)
         self.sampler, self.rng = sampler, rng
+        self.verifier = Verifier(names)
         self.fmt = {"type": "json_schema",
                     "json_schema": {"name": "quotedscope_message", "strict": True, "schema": build_schema(names)}}
         self.records: list[dict] = []
@@ -545,6 +548,14 @@ class PoolRun:
             elif c.get("cue") is None:
                 checks.pop("cue_introduced", None)
             reason = next((n for n in CHECK_NAMES if n in checks and not checks[n]), None)
+            verdict = None
+            if reason is None:                                  # verifier only after every model-free check passed
+                verdict = self.verifier(obj["message"], record_id=rid, attempt=attempt, purpose=self.pool)
+                self.run_cost += verdict["cost_usd"]
+                checks["label_supported"] = label_supported([e[0] for e in c["expected"]], verdict)
+                if not checks["label_supported"]:
+                    reason = "label_supported"
+                obj["_verifier"] = verdict
             self.run_cost += res.cost_usd
             self._log_attempt({
                 "record_id": rid, "group_id": group_id, "pool": self.pool, "role": spec_row["role"], "mode": mode,
@@ -553,7 +564,7 @@ class PoolRun:
                 "finish_reason": res.finish_reason, "provider": res.provider, "generation_id": res.generation_id,
                 "input_tokens": res.input_tokens, "output_tokens": res.output_tokens, "cost_usd": res.cost_usd,
                 "checks": checks, "decision": "reject" if reason else "accept", "rejection_reason": reason,
-                "error": res.error, "timestamp": now_iso()})
+                "error": res.error, "verifier": verdict, "timestamp": now_iso()})
             print(f"{rid} [{mode}] attempt {attempt}: {'reject ' + reason if reason else 'accept'} "
                   f"(run ${self.run_cost:.5f}, ledger ${ledger_spent():.5f})", flush=True)
             if not reason:
@@ -567,6 +578,10 @@ class PoolRun:
                "group_id": group_id, "role": role, "changed_label": changed_label,
                "mode": mode, "k": k, "style": style, "tone": tone,
                "evidence_spans": [i["evidence_span"] for i in obj["intents"]], **(extra or {})}
+        if obj.get("_verifier"):
+            v = obj["_verifier"]
+            rec["verifier_intents"] = [{"label": x["label"], "state": x["state"]} for x in v["intents"]]
+            rec["state_flags"] = state_flags([(i["label"], i["state"]) for i in obj["intents"]], v)
         self.records.append(rec)
         self.grams[rec["record_id"]] = ngrams(rec["message"])
         return rec

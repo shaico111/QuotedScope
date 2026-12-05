@@ -89,17 +89,22 @@ class Result:
 
 def chat(messages: list[dict], *, record_id: str, attempt: int, purpose: str,
          response_format: dict | None = None, seed: int | None = None,
-         extra_provider: dict | None = None, **params) -> Result:
-    """One chat completion with all project guarantees. `seed` overrides seed_for() (repeatability tests only)."""
+         extra_provider: dict | None = None, model: str | None = None, provider: dict | None = None,
+         price: dict | None = None, **params) -> Result:
+    """One chat completion with all project guarantees. `seed` overrides seed_for() (repeatability tests only).
+    `model` / `provider` / `price` replace the generator defaults (used by the label-support verifier, qs/verifier.py);
+    the budget cap and the ledger are shared."""
     s = seed_for(record_id, attempt) if seed is None else seed
-    body = {"model": MODEL, "messages": messages, "seed": s, **DEFAULTS, **params,
-            "provider": {**PROVIDER, **(extra_provider or {})}, "usage": {"include": True}}
+    model = model or MODEL
+    price = price or PRICE_PER_TOKEN
+    body = {"model": model, "messages": messages, "seed": s, **DEFAULTS, **params,
+            "provider": provider or {**PROVIDER, **(extra_provider or {})}, "usage": {"include": True}}
     if response_format is not None:
         body["response_format"] = response_format
 
     # pre-request budget check (prompt length estimated as chars/3, a generous upper bound)
     est_prompt = sum(len(m["content"]) for m in messages) / 3
-    max_next = est_prompt * PRICE_PER_TOKEN["prompt"] + body["max_tokens"] * PRICE_PER_TOKEN["completion"]
+    max_next = est_prompt * price["prompt"] + body["max_tokens"] * price["completion"]
     spent = ledger_spent()
     if spent + max_next > BUDGET_CAP_USD:
         raise BudgetError(f"budget cap ${BUDGET_CAP_USD} would be exceeded (spent ${spent:.4f})")
@@ -142,7 +147,7 @@ def chat(messages: list[dict], *, record_id: str, attempt: int, purpose: str,
     _append_ledger({
         "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "purpose": purpose, "record_id": record_id, "attempt": attempt, "seed_sent": s,
-        "model": MODEL, "provider_requested": body["provider"], "provider_used": res.provider,
+        "model": model, "provider_requested": body["provider"], "provider_used": res.provider,
         "generation_id": res.generation_id, "finish_reason": res.finish_reason,
         "input_tokens": res.input_tokens, "output_tokens": res.output_tokens,
         "cost_usd": res.cost_usd, "ok": res.ok, "error": res.error,

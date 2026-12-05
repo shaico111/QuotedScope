@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.qs.openrouter import BudgetError, chat  # noqa: E402
 from scripts.task2_partition import label_names  # noqa: E402
+from scripts.qs.verifier import Verifier, label_supported, state_flags  # noqa: E402
 from scripts.qs.generation import (IMMEDIACY_RE, no_filler, add_style_flags, declined_final,  # noqa: E402
                                    intent_line, label_named)
 
@@ -39,6 +40,15 @@ ROUNDS = {1: ("task3_timing_batch", "annotation", 3013, "t3"), 2: ("task3_timing
 OUT = ROOT / "data" / "generated" / "task3_timing_batch"
 ANNOT = ROOT / "reports" / "task3" / "annotation"
 SPEC_SEED, PREFIX, ROUND = 3013, "t3", 1
+# --generator 70b: EXPERIMENT (task 3, round 2) - same specs and prompt, generator Llama 3.3 70B on DeepInfra fp8.
+GENERATORS = {"8b": {"kw": {}, "provider_substr": "coreweave", "suffix": ""},
+              "70b": {"kw": {"model": "meta-llama/llama-3.3-70b-instruct",
+                             "provider": {"order": ["deepinfra"], "only": ["deepinfra"], "quantizations": ["fp8"],
+                                          "allow_fallbacks": False, "require_parameters": True,
+                                          "data_collection": "deny"},
+                             "price": {"prompt": 0.10e-6, "completion": 0.32e-6}},
+                      "provider_substr": "deepinfra", "suffix": "_70b"}}
+GEN = GENERATORS["8b"]
 STATES = ["DONE", "DECLINED", "NOW", "LATER"]
 K_COMPOSITION = [0, 0] + [1] * 6 + [2] * 7 + [3] * 5
 STYLES = ["phone-call turn", "chat message", "short email"]   # training styles only
@@ -75,7 +85,7 @@ def cue_suggestions(state: str, record_id: str, n: int, allowed: list[str], forc
     return pick
 CHECK_NAMES = ["api_ok", "not_truncated", "provider_pinned", "json_schema", "spec_match", "word_count",
                "spans_verbatim", "reserved_cue_absent", "not_duplicate", "now_implicit", "label_paraphrased",
-               "declined_final", "no_filler"]
+               "declined_final", "no_filler", "label_supported"]   # label_supported: round >= 2, run last
 
 
 # ---------------------------------------------------------------- inputs
@@ -272,7 +282,7 @@ def run_checks(res, spec: dict, names: set[str], reserved: list[str], accepted_m
     checks = dict.fromkeys(CHECK_NAMES, False)
     checks["api_ok"] = bool(res.ok and res.content)
     checks["not_truncated"] = checks["api_ok"] and res.finish_reason != "length"
-    checks["provider_pinned"] = "coreweave" in (res.provider or "").lower()
+    checks["provider_pinned"] = GEN["provider_substr"] in (res.provider or "").lower()
     obj = parse_output(res.content, names) if checks["api_ok"] else None
     checks["json_schema"] = obj is not None
     if obj:
@@ -304,6 +314,7 @@ def generate(specs, system, template, allowed, reserved, schema, names) -> dict:
     fmt = {"type": "json_schema", "json_schema": {"name": "quotedscope_message", "strict": True, "schema": schema}}
     all_specs, attempts, accepted, replacements, stopped, failed = list(specs), [], [], 0, None, []
     nameset = set(names)
+    verifier = Verifier(names) if ROUND >= 2 else None
     att_file = open(OUT / "attempts.jsonl", "w", encoding="utf-8", newline="\n")
     try:
         for base in specs:
@@ -312,14 +323,21 @@ def generate(specs, system, template, allowed, reserved, schema, names) -> dict:
                 messages = render_messages(spec, system, template, allowed, reserved)
                 for attempt in range(1, MAX_ATTEMPTS + 1):
                     try:
-                        res = chat(messages, record_id=spec["record_id"], attempt=attempt,
+                        res = chat(messages, record_id=spec["record_id"], attempt=attempt, **GEN["kw"],
                                    purpose=f"task3_timing_batch_r{ROUND}", response_format=fmt)
                     except BudgetError as e:
                         stopped = str(e)
                         raise
                     checks, obj = run_checks(res, spec, nameset, reserved, [a["message"] for a in accepted])
+                    checks["label_supported"] = True
                     reason = next((c for c in CHECK_NAMES if not checks[c]), None)
-                    row = {"record_id": spec["record_id"], "attempt": attempt, "seed": res.seed,
+                    verdict = None
+                    if reason is None and verifier is not None:
+                        verdict = verifier(obj["message"], record_id=spec["record_id"], attempt=attempt,
+                                           purpose=f"task3_r{ROUND}")
+                        checks["label_supported"] = label_supported([x["label"] for x in spec["intents"]], verdict)
+                        reason = None if checks["label_supported"] else "label_supported"
+                    row = {"verifier": verdict, "record_id": spec["record_id"], "attempt": attempt, "seed": res.seed,
                            "prompt_id": "generate_v1", "mode": "GENERATE" if spec["k"] else "GENERATE_ZERO", "messages": messages,
                            "content": res.content, "finish_reason": res.finish_reason, "provider": res.provider,
                            "generation_id": res.generation_id, "input_tokens": res.input_tokens,
@@ -331,7 +349,10 @@ def generate(specs, system, template, allowed, reserved, schema, names) -> dict:
                     print(f"{spec['record_id']} attempt {attempt}: {row['decision']} {reason or ''} (${res.cost_usd:.5f})")
                     if not reason:
                         accepted.append({"record_id": spec["record_id"], "spec": spec,
-                                         "message": obj["message"], "intents": obj["intents"]})
+                                         "message": obj["message"], "intents": obj["intents"],
+                                         "verifier_intents": verdict["intents"] if verdict else None,
+                                         "state_flags": state_flags([(x["label"], x["state"]) for x in spec["intents"]],
+                                                                    verdict) if verdict else []})
                         done = True
                         break
                 if done:
@@ -463,13 +484,17 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="build specs and print the first prompt; no API calls")
     ap.add_argument("--round", type=int, default=1, choices=sorted(ROUNDS),
                     help="1 = original batch; 2 = implicit-NOW / paraphrase batch after annotation round 1")
+    ap.add_argument("--generator", default="8b", choices=sorted(GENERATORS),
+                    help="8b = plan generator; 70b = experiment (outputs get a _70b suffix)")
     args = ap.parse_args()
-    global OUT, ANNOT, SPEC_SEED, PREFIX, ROUND
+    global OUT, ANNOT, SPEC_SEED, PREFIX, ROUND, GEN
     out_name, annot_name, SPEC_SEED, PREFIX = ROUNDS[args.round]
+    GEN = GENERATORS[args.generator]
+    out_name, annot_name = out_name + GEN["suffix"], annot_name + GEN["suffix"]
     OUT, ANNOT, ROUND = ROOT / "data" / "generated" / out_name, ROOT / "reports" / "task3" / annot_name, args.round
     global MAX_ATTEMPTS
     if ROUND >= 2:
-        MAX_ATTEMPTS = 5      # round 2: stricter checks give ~15-25% acceptance per attempt (runs 1-4)
+        MAX_ATTEMPTS = 8      # round 2: stricter checks + verifier; ~15-25% per attempt before the verifier (runs 1-4)
 
     names = label_names(ROOT / "data" / "raw" / "README.md")
     by_label = load_sources(names)

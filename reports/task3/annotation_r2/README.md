@@ -16,3 +16,5 @@ You each annotate the same customer messages, in a different order, **independen
 - `iN_description` and `iN_evidence_span` are free text (shortest supporting span).
 - Write `minutes_spent` for every message (time from first reading to finished annotation).
 - When done, save the CSV and tell Claude.
+
+> **SUPERSEDED (2026-12-05): generated before the label-support verifier existed. Do not annotate these sheets; a new batch will replace them.**

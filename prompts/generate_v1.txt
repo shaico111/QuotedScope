@@ -57,6 +57,7 @@ Rules:
 - Signal each state with at most one cue phrase, chosen from the suggestions in that request's line.
 - Never use these phrases: {forbidden_cues}
 - Mention each listed request exactly once.
+- The message must be at least {min_words} words long: add concrete, relevant detail (what happened, when, which card or app) rather than vague wording.
 
 ==============================================================================
 USER — MODE: GENERATE_ZERO

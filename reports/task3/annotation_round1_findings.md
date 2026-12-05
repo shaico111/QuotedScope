@@ -68,3 +68,35 @@ stronger model via OpenRouter receives only the message and the 77 labels, annot
 accepted only if its (label, state) pairs match the spec. Expected cost is under $1 for all pools. This changes the
 generation specification (plan §3.3), so it goes into the task-1b design lock and its reviewer-bot round, together
 with the round-1 changes above.
+
+## Update — label-support verifier added (approved by the team, 2026-12-05)
+
+Implemented in `scripts/qs/verifier.py` with `prompts/verify_v1.txt`:
+- **Model:** Llama 3.3 70B via OpenRouter, pinned to DeepInfra fp8, temperature 0.
+- **Input:** the message and the 77 label names only, never the spec.
+- **Hard filter:** the verifier's set of labels must equal the spec's. States are only flagged, never filtered.
+
+It runs last, after every model-free check, in both `generate_pool.py` and `task3_timing_batch.py --round 2`.
+
+**Validation on the 34 existing timing-batch messages ($0.003):**
+- It rejected every message whose topic Claude or both annotators had disputed: the SWIFT transfer, the off-topic virtual card, the unpaid bill, "top up with contactless".
+- On the messages both annotators finished, it chose the same labels both of them chose, including the three cases where both disagreed with the generator (`card_arrival`, `pending_cash_withdrawal`, `card_not_working`).
+- Results: `data/generated/verifier_validation.json` (local).
+
+**Generation with the verifier (same 20 round-2 specs):**
+
+| Generator | Attempts | Accepted | Main rejections | Notes |
+| --- | --- | --- | --- | --- |
+| Llama 3.1 8B (plan), run 6 | 176 | 11 / 20 | spec match 53, implicit NOW 30, paraphrase 27, verifier 20 | skewed: 9 of 26 intents DECLINED, 2 LATER |
+| Llama 3.1 8B, run 7 (+ "be specific", minimum-length rule) | 192 | 9 / 20 | spec match 48, word count 39, implicit NOW 26, paraphrase 21, verifier 16 | |
+| Llama 3.3 70B (experiment), run 1 | 217 | 4 / 20 | word count 126 (all too short), verifier 75 | never mislabels its own text (0 spec-match failures); over-paraphrases until the topic is gone ("my digital payment method") |
+| Llama 3.3 70B, run 2 (+ the two rules) | 56 (cut off) | 0 | verifier 42 | |
+
+**What this shows:**
+- The verifier finds real topic drift.
+- An exact match on BANKING77's 77 fine-grained labels is stricter than our own annotators. Most rejections fall inside near-duplicate label families: `virtual_card_not_working` / `card_not_working` / `getting_virtual_card`, and `declined_transfer` / `transfer_not_received_by_recipient` / `pending_transfer`. The same families appear in `docs/annotation_guide.md` §8, where we agreed to expect disagreement.
+- A few obscure labels (`verify_top_up`) fail on almost every attempt.
+
+Decision pending with the team: how the verifier treats confusable families, and which generator to use.
+
+**The round-2 sheets in `annotation_r2/` (committed earlier) were generated without the verifier and are superseded. Do not annotate them.**
