@@ -226,3 +226,6 @@ claude.md
 
 # QuotedScope raw data (downloaded at a pinned revision)
 data/raw/
+
+# model checkpoints and local caches
+models/

@@ -1,0 +1,90 @@
+{
+  "model": "single_intent_distilbert",
+  "config": {
+    "checkpoint": "distilbert/distilbert-base-uncased",
+    "max_length": 128,
+    "batch_size": 32,
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_epochs": 5,
+    "patience": 1,
+    "seed": 13
+  },
+  "device": "NVIDIA GeForce RTX 4080",
+  "train_size": 9005,
+  "train_texts_truncated": 0,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 3.0522,
+      "dev_tune": {
+        "n": 519,
+        "accuracy": 0.8208,
+        "macro_f1": 0.7788,
+        "labels_present": 77
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6875,
+      "dev_tune": {
+        "n": 519,
+        "accuracy": 0.9056,
+        "macro_f1": 0.8944,
+        "labels_present": 77
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.274,
+      "dev_tune": {
+        "n": 519,
+        "accuracy": 0.9383,
+        "macro_f1": 0.9357,
+        "labels_present": 77
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1501,
+      "dev_tune": {
+        "n": 519,
+        "accuracy": 0.9441,
+        "macro_f1": 0.9419,
+        "labels_present": 77
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0969,
+      "dev_tune": {
+        "n": 519,
+        "accuracy": 0.948,
+        "macro_f1": 0.9463,
+        "labels_present": 77
+      }
+    }
+  ],
+  "selected_epoch": 5,
+  "dev_tune": {
+    "n": 519,
+    "accuracy": 0.948,
+    "macro_f1": 0.9463,
+    "labels_present": 77
+  },
+  "dev_eval_clean": {
+    "n": 479,
+    "accuracy": 0.9123,
+    "macro_f1": 0.9092,
+    "labels_present": 77
+  },
+  "test": "not evaluated (test-access policy: only after the experiment lock)",
+  "runtime_s": 57.1,
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  },
+  "git_commit": "6a7ba2a0a151f5ca17a5a6c1b7ad4452bdef1eb9",
+  "run_utc": "2026-12-05T15:58:00Z"
+}
