@@ -1,4 +1,4 @@
-# QuotedScope — Midterm Report Plan (v4.16)
+# QuotedScope — Midterm Report Plan (v4.17)
 
 **Mixed-Intent Detection with Per-Intent Status Tagging for Banking Support Messages**
 HIT LLM course · Authors: Liza and Shai · Plan date: 2026-12-05 · Evidence freeze: 2026-12-12 · Interim presentation: 2026-12-13
@@ -76,8 +76,8 @@ This plan maps each section of the course [midterm presentation guide](https://w
 
 - **Pipeline.** Model A (intent detector): DistilBERT with 77 sigmoid outputs → set of present intents. Model B (attribute tagger): DistilBERT cross-encoder on `[intent name] [SEP] message` with three heads (status, polarity, timing), masked by the hierarchy above. End-to-end: Model B runs on every intent predicted by Model A.
 - **RQ1 (descriptive, main evaluation).** How accurately can a two-stage fine-tuned pipeline detect 0–3 BANKING77 intents in a longer message and tag each one's status, polarity and timing; which attributes and states are easy and which are hard; and how do errors depend on the number of intents?
-- **RQ2 (controlled experiment).** Does training Model B on **counterfactual** examples (the same message skeleton with one intent's state changed) improve state tagging on contrast pairs and cue-swap probes, compared with an equally sized **standard** training set built from the same skeletons, without materially degrading standard-test state macro-F1 (tolerance: 2 percentage points)? This tests whether the model learns the attribute and not surface cues such as "last week" — the lecturer's main concern.
-- **Hypothesis H2 (not a result).** Mean over 3 seeds: CF − S ≥ 5 pp in contrast-pair accuracy with a paired-bootstrap 95% CI lower bound > 0, and CF's state macro-F1 on the standard test ≥ S's minus 2 pp.
+- **RQ2 (controlled experiment).** Does training Model B on **counterfactual** examples (the same message skeleton with one intent's state changed) improve state tagging on contrast pairs and cue-swap probes, compared with an equally sized **standard** training set built from the same skeletons, and how does it change state macro-F1 on the standard test? This tests whether the model learns the attribute and not surface cues such as "last week" — the lecturer's main concern.
+- **Hypothesis H2 (directional, not a result).** CF training **increases** contrast-pair accuracy compared with S (CF − S > 0, mean over 3 seeds). We set **no minimum effect size**: there is no prior evidence for one, so the size of the effect is something we measure, not something we predict. The result is reported as the estimated difference with its paired-bootstrap 95% CI: an interval entirely above 0 supports H2, one entirely below 0 contradicts it, and one that includes 0 is inconclusive. The change in standard-test state macro-F1 (CF − S) is reported the same way, as an estimate with its 95% CI and **no pre-set tolerance**, and interpreted alongside the contrast-pair result (e.g. a gain on contrast pairs bought with a clear loss on the standard test is reported as a trade-off).
 - **Contribution.** (1) A controlled, human-validated mixed-intent banking dataset derived from BANKING77 with per-intent state labels, contrast pairs and cue-swap probes. (2) A two-stage fine-tuned pipeline with a per-attribute difficulty analysis. (3) A matched test of counterfactual training for attribute tagging.
 - **Not in scope.** Multi-turn dialogue, slot filling, relations between intents ("either X or Y", "do X and Y together"), deployment, RAG/agents, UI, larger architectures.
 
@@ -107,7 +107,7 @@ Source: lecturer's spoken feedback at the proposal presentation (class recording
 | C5 | Role-aware vs composite augmentation (D3 vs D2) generalized to counterfactual vs standard training data for Model B (RQ2) | Kaushik et al. (2020), Joshi & He (2022) | Designed |
 | C6 | Kept from v1–v3: source-disjoint splits, blind double review, human-only semantic validity, group-aware duplicate checks, test-access policy, experiment lock, 3 seeds, paired bootstrap | Reviewer-approved safeguards | Carried over |
 | C7 | Dropped: 77-way single-label D0–D3 comparison, D1 paraphrase arm, RoBERTa repeat, Qwen LoRA | Superseded by C1–C5; time budget | Decided |
-| C8 | README, WORK_PLAN and TASKS are updated to the current plan version (v4.16) | Consistency | Task 1 in §6 |
+| C8 | README, WORK_PLAN and TASKS are updated to the current plan version (v4.17) | Consistency | Task 1 in §6 |
 
 ---
 
@@ -298,7 +298,7 @@ Both Qwen prompts are chosen on the dev tuning set; greedy decoding; output pars
 
 **Invalid outputs** (Qwen; reported in their own column). Detection: an invalid output is scored as an empty prediction for set F1 (every gold intent becomes a false negative) and as **incorrect** for exact-set accuracy and k-accuracy, even when the gold set is empty. On k = 0 messages an invalid output counts toward the **zero-intent failure rate** but **not** toward the zero-intent FP rate (it predicts no intent). Tagging: an invalid state is wrong for every decoded attribute and for the decoded state; the state confusion matrix gets an extra **INVALID** prediction column (counts per gold state). End-to-end: invalid = no tuples, and the exact tuple-set is incorrect. Every table shows N per cell.
 
-**RQ2** is measured in the **oracle tagging setting** (identical gold intents given to S and CF), which isolates attribute training from detection errors; end-to-end comparisons use the same frozen Model A for both taggers. Contrast pairs are built from distinct test sources, so pairs are independent resampling units. For each seed s, Δ_s = contrast-pair accuracy(CF_s) − (S_s) on the same pairs; report mean Δ and seed SD. Paired bootstrap, 10,000 resamples of contrast pairs; in each resample compute the mean over seeds of Δ_s; 2.5/97.5 percentiles give the 95% CI, **conditional on the three selected seeds**.
+**RQ2** is measured in the **oracle tagging setting** (identical gold intents given to S and CF), which isolates attribute training from detection errors; end-to-end comparisons use the same frozen Model A for both taggers. Contrast pairs are built from distinct test sources, so pairs are independent resampling units. For each seed s, Δ_s = contrast-pair accuracy(CF_s) − (S_s) on the same pairs; report mean Δ and seed SD. Paired bootstrap, 10,000 resamples of contrast pairs; in each resample compute the mean over seeds of Δ_s; 2.5/97.5 percentiles give the 95% CI, **conditional on the three selected seeds**. The standard-test change in state macro-F1 (CF − S) gets its CI the same way, resampling standard test **messages** (the unit there, since that set has no pairs) with both arms aligned on each sample. No minimum effect size or tolerance is pre-set (H2, §1.1).
 
 ---
 
@@ -360,7 +360,7 @@ Denominators are labeled on the slide: FN over gold intents, FP over predicted i
 
 | # | Task | Scope | Owner | Due | Output | Depends on | Risk | Fallback |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **Provisional** design | Draft label schema + annotation guide, prompt v1, generation config, candidate cue pools, references verified, feedback log; update README/WORK_PLAN/TASKS to the current plan version (v4.16) | Both | 12-06 | Drafts of `docs/annotation_guide.md`, `prompts/`, `docs/references.md`, `docs/feedback_log.md` | — | Late decisions | Log later changes |
+| 1 | **Provisional** design | Draft label schema + annotation guide, prompt v1, generation config, candidate cue pools, references verified, feedback log; update README/WORK_PLAN/TASKS to the current plan version (v4.17) | Both | 12-06 | Drafts of `docs/annotation_guide.md`, `prompts/`, `docs/references.md`, `docs/feedback_log.md` | — | Late decisions | Log later changes |
 | 2 | Source partitioning + leakage audit | Stratified train/dev split; dev split into tuning and evaluation halves; test-source assignment to generated, human-written and probe families; manifests; data-quality checks | Shai | 12-07 | `data/manifests/*` | — | Near-dups | Drop sources |
 | 3 | API smoke test + cue reservation + timing batch + size decision | 20-request OpenRouter smoke test (provider pin, bf16, seed, structured output, cost forecast) and local 8-bit fallback benchmark; reserve held-out cues using train/tuning originals only (§3.3); generate the 20-message batch from train/tuning sources **logging every attempt, acceptance and rejection** (provisional acceptance rate for the size budget), annotated independently by both reviewers: measures time and preliminary disagreement, which is used to finalize the annotation conventions; then finalize backend and dev/test sizes (contingency / base / stretch) **jointly** under the annotation budget (§3.4) and the API budget (§3.3), and record the selected backend, sizes and subgroup targets in `docs/sizes.md` before any scoring | Both | 12-07 | `reports/smoke_test.md` + raw endpoint metadata JSON, local-fallback benchmark, selected backend config, reserved-cue list, workload estimate, `docs/sizes.md` | 1, 2 | Slow review | Apply the size budget rule in §3.4 |
 | 1b | **Design lock** | Finalize annotation conventions from the timing-batch disagreements; lock prompt, generation config and cue pools; complete and log the structured literature search (§2.2) — if incomplete, the conservative novelty wording stays | Both | 12-08 | Locked `docs/annotation_guide.md`, `prompts/generate_v1.txt`, `configs/generation.yaml`; search log in `docs/references.md` | 1, 3 | Unresolved ambiguity | Reject ambiguous patterns explicitly |
@@ -430,6 +430,7 @@ Backup: full literature table, generation spec, annotation guide, oracle diagnos
 | How are synthetic labels verified? | Blind double review with κ, pair validation, rejection logs, audits with intervals. |
 | What exactly differs between S and CF? | §4.1; the residual state-distribution difference is measured and reported. |
 | What if CF ≤ S or Qwen beats DistilBERT? | We report it; RQ1 results and the dataset remain contributions. |
+| How big an improvement do you expect? | We predict a direction, not a size: there is no prior evidence for a specific number, so we measure the difference and report it with a 95% confidence interval. |
 
 ## 10. Revision history
 
@@ -455,6 +456,7 @@ Backup: full literature table, generation spec, annotation guide, oracle diagnos
 | v4.14 | Team peer review (no change to the experimental design): GENERATE / CONTRAST_EDIT / PROBE_EDIT prompt modes (§3.3); "open = not completed" and DECLINED = the customer's refusal, incl. `declined_*` labels (§1.1); tasks 9–10 usable with the clause-split → Model B interim pipeline; metric support and label coverage (§4.4); conservative novelty wording until the search log exists (§2.2); one measured example on slide 2 (§7); Llama 3.1 licence compliance (§3.3); references updated to published versions | Reviewer bot: approved; 6 minor items Z1–Z6 |
 | v4.15 | Z1 REWORD_EDIT mode for the S arm · Z2 cue-present check for probes (§3.3) · Z3 fallback pipeline in task 6b, results template and slides 10–11 · Z4 evidence-size wording (§4.4) · Z5 literature search log in task 1b · Z6 licence-compliance release check in task 17 and licence copy (§3.3) | Reviewer bot: approved; 2 minor items AA1–AA2 |
 | v4.16 | AA1 edit modes reject unchanged text; PROBE_EDIT cue must be absent from the original and present in the edit (§3.3) · AA2 task 6b depends on 6a for fallback scoring | **Reviewer bot: fully approved — no remaining issues, including minor ones** |
+| v4.17 | Lecturer feedback on the success criterion: the fixed "≥ 5 pp" target and the "2 pp" tolerance are removed. H2 is directional (CF − S > 0); both the contrast-pair difference and the standard-test change are reported as estimates with paired-bootstrap 95% CIs (§1.1, §4.4, §9) | **Reviewer bot: fully approved — no remaining issues, including minor ones** |
 
 **v4 → v4.1 mapping**
 

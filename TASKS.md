@@ -1,6 +1,6 @@
 # QuotedScope - Dated Tasks
 
-Updated 2026-12-05 for plan v4.16. Dates are internal targets in Asia/Jerusalem. Full scope, outputs, risks and fallbacks for every task: [MIDTERM_PLAN.md §6](MIDTERM_PLAN.md#6-completion-plan). Owners are proposed; the team confirms them.
+Updated 2026-12-05 for plan v4.17. Dates are internal targets in Asia/Jerusalem. Full scope, outputs, risks and fallbacks for every task: [MIDTERM_PLAN.md §6](MIDTERM_PLAN.md#6-completion-plan). Owners are proposed; the team confirms them.
 
 **Interim presentation: 2026-12-13 · Final deck: 2027-01-07 · Repository ready: 2027-01-17.**
 

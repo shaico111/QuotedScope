@@ -15,6 +15,7 @@
 | F5 | Not every message has two intents: none, one or three in different states | k ∈ {0, 1, 2, 3} | Plan §3.3 |
 | F6 | Generate longer, natural texts from BANKING77, like a turn in a phone call | 20–120-word turns in phone, chat and email styles | Plan §3.3 |
 | F7 | One model detects which intents are present; a separate model tags each aspect | Model A (detector) + Model B (tagger) | Plan §4.2 |
+| F9 | (on the success-criterion slide) A pre-set "≥ 5 pp" gain is not relevant: we expect a change but do not know its size | H2 made directional; effect sizes reported as estimates with 95% CIs; the 2 pp tolerance also removed | Plan §1.1, §4.4 (v4.17) |
 | F8 | Report how well the intents were found, where the status was wrong, and which statuses were easy or hard; show 2–3 examples, not 20 and not only one | Metrics, two-level error analysis, three worked examples | Plan §4.4, §5 |
 
 ## 2. Course reviewer bot (pre-submission reviews of the plan)
@@ -31,6 +32,7 @@
 | v4.13 | Fully approved | No remaining issues |
 | v4.14–v4.15 | Approved with minor items | Second peer review applied: Z1–Z6, AA1–AA2 |
 | v4.16 | Fully approved | No remaining issues |
+| v4.17 | Fully approved | Directional H2 after lecturer feedback F9; no remaining issues |
 
 The bot's approval is a pre-submission check, not an official instructor decision.
 
