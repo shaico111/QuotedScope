@@ -40,18 +40,85 @@ LENGTH_BY_K = {0: (15, 50), 1: (20, 60), 2: (35, 90), 3: (50, 120)}   # words, a
 ZERO_KINDS = {"generic": "generic — greetings, thanks, small talk, or a remark unrelated to banking",
               "hard_negative": "hard_negative — mention a banking product or service only in passing, "
                                "as a neutral fact, with no request"}
-STATE_MEANING = {"DONE": "already resolved — say so",
-                 "DECLINED": "the customer explicitly does NOT want this",
+STATE_MEANING = {"DONE": "already resolved — say so in your own words",
+                 "DECLINED": "a firm refusal: the customer does NOT want this at all (not 'for now' or 'not yet')",
                  "NOW": "the customer wants this handled now",
                  "LATER": "the customer wants this later, after something else or once a condition is met"}
 STATE_POOLS = {"DONE": ["completion", "temporal_shared"], "DECLINED": ["negation"],
                "NOW": ["immediacy", "temporal_shared"], "LATER": ["deferral"]}
+# Task 3 annotation round 1 (2026-12-05): NOW was almost always marked with an urgency phrase and labels were often
+# named with their own words, which makes the task too easy. Each spec now draws (deterministically from its id):
+#   now_implicit  - all NOW requests in the message are plain requests with NO timing/urgency words (checked)
+#   paraphrase    - per intent: the label's own words must not all appear in the message (checked)
+P_NOW_IMPLICIT = 0.6
+P_PARAPHRASE = 0.7
+IMMEDIACY_RE = re.compile(r"\b(right away|right now|as soon as possible|asap|immediately|urgent(ly)?|urgency|now|today|"
+                          r"straight away|quickly|at once|promptly|without delay|soonest|this instant)\b", re.I)
+NOW_IMPLICIT_MEANING = ("a plain request or problem report; say NOTHING about when — no 'now', 'today', 'right away', "
+                        "'as soon as possible', 'urgent', 'quickly' or similar")
+TEMPORARY_RE = re.compile(r"\b(for now|(just |not )?yet|at this time|at the moment|right now|for the time being|"
+                          r"for the moment|currently)\b", re.I)      # a DECLINED span with these reads as LATER
+FILLER_RE = re.compile(r"\bhope you('re| are)\b|\bsalary\b|\bpayday\b|\bpay ?check\b|\bnext pay\b", re.I)  # task-3 round 2 clichés
+ANNOUNCE_RE = re.compile(r"\b(a few|a couple of|several) (things|matters|questions|issues)\b", re.I)  # only wrong for k <= 1
+
+
+def no_filler(msg: str, k: int) -> bool:
+    return FILLER_RE.search(msg) is None and (k >= 2 or ANNOUNCE_RE.search(msg) is None)
+
+
+def declined_final(intents: list[dict]) -> bool:
+    return not any(x["state"] == "DECLINED" and TEMPORARY_RE.search(x["evidence_span"]) for x in intents)
+
+
+LABEL_STOP = {"my", "a", "an", "the", "of", "by", "to", "or", "for", "in", "on", "is", "not", "up", "i", "can", "do",
+              "how", "why", "what", "if", "me", "you"}
 DONE_PROBE_CUES = ["today", "right away", "as soon as possible"]    # immediacy cues for DONE probes
 MAX_ATTEMPTS = 3
 PLACEHOLDER = "[ORIGINAL MESSAGE PLACEHOLDER]"
 PROMPT_ID = "generate_v1"
 CHECK_NAMES = ["api_ok", "not_truncated", "provider_pinned", "json_schema", "spec_match", "word_count",
-               "spans_verbatim", "reserved_cue_absent", "not_duplicate", "text_changed", "cue_introduced"]
+               "spans_verbatim", "reserved_cue_absent", "not_duplicate", "text_changed", "cue_introduced",
+               "now_implicit", "label_paraphrased", "declined_final", "no_filler"]
+
+
+# ---------------------------------------------------------------- cue explicitness / paraphrase (task 3 round 1)
+def _unit(key: str) -> float:
+    import hashlib
+    return int.from_bytes(hashlib.sha256(key.encode()).digest()[:4], "big") / 2 ** 32
+
+
+def add_style_flags(spec: dict) -> dict:
+    """Deterministic per record id: spec['now_implicit'] and intent['paraphrase'] (see P_NOW_IMPLICIT / P_PARAPHRASE)."""
+    spec["now_implicit"] = any(x["state"] == "NOW" for x in spec["intents"]) and \
+        _unit(f'{spec["record_id"]}:now') < P_NOW_IMPLICIT
+    for n, x in enumerate(spec["intents"], 1):
+        x["paraphrase"] = _unit(f'{spec["record_id"]}:{n}:para') < P_PARAPHRASE
+    return spec
+
+
+def label_words(label: str) -> list[str]:
+    return [t for t in re.findall(r"[a-z]+", label.lower()) if t not in LABEL_STOP]
+
+
+def label_named(label: str, text: str) -> bool:
+    """True if every content word of a multi-word label appears in the text (prefix match tolerates inflection)."""
+    words = label_words(label)
+    if len(words) < 2:
+        return False
+    return all(re.search(r"\b" + re.escape(w[:max(4, len(w) - 2)]), text, re.I) for w in words)
+
+
+def intent_line(n: int, x: dict, record_id: str, now_implicit: bool, cues: dict) -> str:
+    """One GENERATE request line (shared by generate_pool and the task-3 timing batch)."""
+    line = f'{n}. {x["label"]} — topic example: "{x["source_text"]}" — state: {x["state"]} '
+    if x["state"] == "NOW" and now_implicit:
+        line += f"({NOW_IMPLICIT_MEANING})"
+    else:
+        sugg = cue_suggestions(x["state"], record_id, n, cues["allowed"], cues["pools"])
+        line += f'({STATE_MEANING[x["state"]]}) — cue suggestions: {" / ".join(sugg)}'
+    if x.get("paraphrase") and len(label_words(x["label"])) >= 2:
+        line += f' — describe it in the customer\'s own words; do not use all of these words together: {", ".join(label_words(x["label"]))}'
+    return line
 
 
 # ---------------------------------------------------------------- config / inputs
@@ -179,9 +246,9 @@ class Sampler:
 def _spec(record_id: str, group_id, role: str, intents: list[dict], style: str, tone: str, zero_kind=None) -> dict:
     k = len(intents)
     lo, hi = LENGTH_BY_K[k]
-    return {"record_id": record_id, "group_id": group_id, "role": role, "mode": "GENERATE" if k else "GENERATE_ZERO",
-            "k": k, "intents": intents, "style": style, "tone": tone, "min_words": lo, "max_words": hi,
-            "zero_kind": zero_kind, "replaces": None}
+    return add_style_flags({"record_id": record_id, "group_id": group_id, "role": role,
+                            "mode": "GENERATE" if k else "GENERATE_ZERO", "k": k, "intents": intents, "style": style,
+                            "tone": tone, "min_words": lo, "max_words": hi, "zero_kind": zero_kind, "replaces": None})
 
 
 def build_standard_specs(pool: str, n: int, sampler: Sampler, rng) -> list[dict]:
@@ -203,7 +270,8 @@ def build_standard_specs(pool: str, n: int, sampler: Sampler, rng) -> list[dict]
 
 def _pair_spec(pool: str, n: int, a: dict, target_idx: int, new_state: str, suffix: str = "") -> dict:
     gid = f"{pool}-c{n:04d}{suffix}"
-    a = {**a, "record_id": f"{pool}-c{n:04d}a{suffix}", "group_id": gid, "role": "contrast_a"}
+    a = add_style_flags({**a, "record_id": f"{pool}-c{n:04d}a{suffix}", "group_id": gid, "role": "contrast_a",
+                         "intents": [dict(x) for x in a["intents"]]})
     t = a["intents"][target_idx]
     edit = {"record_id": f"{pool}-c{n:04d}b{suffix}", "group_id": gid, "role": "contrast_b", "mode": "CONTRAST_EDIT",
             "target_idx": target_idx, "target_label": t["label"], "old_state": t["state"], "new_state": new_state}
@@ -321,11 +389,8 @@ def _msgs(prompts: dict, user: str) -> list[dict]:
 
 def render_generate(spec: dict, prompts: dict, cues: dict) -> list[dict]:
     if spec["k"]:
-        lines = []
-        for n, x in enumerate(spec["intents"], 1):
-            sugg = cue_suggestions(x["state"], spec["record_id"], n, cues["allowed"], cues["pools"])
-            lines.append(f'{n}. {x["label"]} — topic example: "{x["source_text"]}" — state: {x["state"]} '
-                         f'({STATE_MEANING[x["state"]]}) — cue suggestions: {" / ".join(sugg)}')
+        lines = [intent_line(n, x, spec["record_id"], spec.get("now_implicit", False), cues)
+                 for n, x in enumerate(spec["intents"], 1)]
     else:
         lines = ["(none)"]
     fills = {"style": spec["style"], "tone": spec["tone"], "min_words": str(spec["min_words"]),
@@ -422,6 +487,12 @@ def run_checks(res, c: dict, names: set[str], records: list[dict], grams: dict) 
             checks["text_changed"] = norm_text(msg) != norm_text(c["original"])
         if c.get("cue") is not None:
             checks["cue_introduced"] = (not _cue_present(c["original"], c["cue"])) and _cue_present(msg, c["cue"])
+        checks["declined_final"] = declined_final(obj["intents"])
+        checks["no_filler"] = no_filler(msg, len(c["expected"]))
+        if c.get("now_implicit"):
+            checks["now_implicit"] = IMMEDIACY_RE.search(msg) is None
+        if c.get("paraphrase"):
+            checks["label_paraphrased"] = not any(label_named(l, msg) for l in c["paraphrase"])
     elif c.get("original") is not None:
         checks["text_changed"] = False
         if c.get("cue") is not None:
@@ -503,7 +574,8 @@ class PoolRun:
     def _standard_check(self, spec: dict) -> dict:
         return {"expected": [(x["label"], x["state"]) for x in spec["intents"]], "min_words": spec["min_words"],
                 "max_words": spec["max_words"], "reserved": self.cues["reserved"], "exempt": set(),
-                "original": None, "cue": None}
+                "original": None, "cue": None, "now_implicit": spec.get("now_implicit", False),
+                "paraphrase": [x["label"] for x in spec["intents"] if x.get("paraphrase")]}
 
     # ---- items
     def run_standard(self, spec: dict) -> bool:

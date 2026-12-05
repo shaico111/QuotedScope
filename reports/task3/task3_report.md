@@ -13,7 +13,14 @@ Date: 2026-12-05. Plan: MIDTERM_PLAN.md §3.3, §3.4, §6 task 3.
 
 Total API spend for task 3 (all runs, incl. the smoke test): **$0.043** for 276 calls (`data/api_ledger.jsonl`).
 
-## Waiting for the team
+## Update — annotation round 1 stopped, round 2 generated (2026-12-05)
+
+The team stopped round 1 partway: labels were too obvious and NOW was nearly always marked with an urgency phrase.
+Findings, generator changes and the round-2 batch (`annotation_r2/`, 15 messages) are in
+[annotation_round1_findings.md](annotation_round1_findings.md). The recommendation is to add a model-based
+label-support check before any more human annotation. How to confirm the label types: `docs/label_types_review.md`.
+
+## Waiting for the team (original list)
 
 1. **Shai and Liza annotate independently** (`annotation/annotation_shai.csv`, `annotation/annotation_liza.csv`; instructions in `annotation/README.md`). Do not open `data/generated/` before both are done: it contains the intended labels and is kept out of git until then.
 2. **Confirm the draft label-type table** `configs/label_types.yaml` (see finding 3) — especially the lines marked `# check`.

@@ -30,10 +30,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.qs.openrouter import BudgetError, chat  # noqa: E402
 from scripts.task2_partition import label_names  # noqa: E402
+from scripts.qs.generation import (IMMEDIACY_RE, no_filler, add_style_flags, declined_final,  # noqa: E402
+                                   intent_line, label_named)
 
+# round 1: the original batch (t3-*). Round 2 (after annotation round 1): implicit NOW and label paraphrase
+# (scripts/qs/generation.py add_style_flags), new specs, new ids (t3b-*), separate folders.
+ROUNDS = {1: ("task3_timing_batch", "annotation", 3013, "t3"), 2: ("task3_timing_batch_r2", "annotation_r2", 3014, "t3b")}
 OUT = ROOT / "data" / "generated" / "task3_timing_batch"
 ANNOT = ROOT / "reports" / "task3" / "annotation"
-SPEC_SEED = 3013
+SPEC_SEED, PREFIX, ROUND = 3013, "t3", 1
 STATES = ["DONE", "DECLINED", "NOW", "LATER"]
 K_COMPOSITION = [0, 0] + [1] * 6 + [2] * 7 + [3] * 5
 STYLES = ["phone-call turn", "chat message", "short email"]   # training styles only
@@ -46,8 +51,9 @@ EXTRA_LINES = {
     "sequential": "Express the LATER request as something to do after the earlier request (e.g. 'first ..., then ...')",
     "last_week": "Mention 'last week' for the NOW request, but make clear it is still unresolved.",
 }
-MAX_ATTEMPTS, MAX_REPLACEMENTS = 3, 10
+MAX_ATTEMPTS, MAX_REPLACEMENTS = 3, 10          # round 2 uses 4 attempts (see main)
 MIN_FOR_ANNOTATION = 18                # timing batch: enough messages to time annotation and measure disagreement
+MIN_FOR_ANNOTATION_R2 = 15            # round 2: stricter checks; 16/20 accepted in run 3 (failures mostly k = 3)
 MAX_REPLACEMENTS_PER_SPEC = 1          # after that, the spec is recorded as failed and the run moves on
 STATE_MEANING = {"DONE": "already resolved — say so",
                  "DECLINED": "the customer explicitly does NOT want this",
@@ -68,7 +74,8 @@ def cue_suggestions(state: str, record_id: str, n: int, allowed: list[str], forc
         pick = ["last week"] + [p for p in pick if p != "last week"][:2]
     return pick
 CHECK_NAMES = ["api_ok", "not_truncated", "provider_pinned", "json_schema", "spec_match", "word_count",
-               "spans_verbatim", "reserved_cue_absent", "not_duplicate"]
+               "spans_verbatim", "reserved_cue_absent", "not_duplicate", "now_implicit", "label_paraphrased",
+               "declined_final", "no_filler"]
 
 
 # ---------------------------------------------------------------- inputs
@@ -109,7 +116,7 @@ def balanced_states(total: int, forced: list[str], rng) -> list[str]:
 def build_specs(by_label: dict[str, list[dict]], rng) -> list[dict]:
     """20 deterministic specs with the required coverage forced by construction."""
     k_list = [int(k) for k in rng.permutation(K_COMPOSITION)]
-    specs = [{"record_id": f"t3-{i + 1:03d}", "k": k, "slots": [None] * k, "flags": {}} for i, k in enumerate(k_list)]
+    specs = [{"record_id": f"{PREFIX}-{i + 1:03d}", "k": k, "slots": [None] * k, "flags": {}} for i, k in enumerate(k_list)]
     multi = [s for s in specs if s["k"] >= 2]
     c_spec = multi[int(rng.integers(len(multi)))]                       # c: NOW then LATER
     rest = [s for s in specs if s["k"] >= 1 and s is not c_spec]
@@ -153,6 +160,11 @@ def build_specs(by_label: dict[str, list[dict]], rng) -> list[dict]:
         s["min_words"], s["max_words"] = LENGTH_BY_K[s["k"]]
     zero = [s for s in specs if s["k"] == 0]
     zero[0]["zero_kind"], zero[1]["zero_kind"] = "generic", "hard_negative"
+    for s in specs:
+        if ROUND >= 2:
+            add_style_flags(s)
+        else:
+            s["now_implicit"] = False
     return specs
 
 
@@ -181,8 +193,13 @@ def render_messages(spec: dict, system: str, template: str, allowed: list[str], 
     if spec["k"]:
         lines = []
         for n, x in enumerate(spec["intents"], 1):
-            sugg = cue_suggestions(x["state"], spec["record_id"], n, allowed,
-                                   force_last_week=bool(spec["flags"].get("last_week")) and x["state"] == "NOW")
+            force = bool(spec["flags"].get("last_week")) and x["state"] == "NOW"
+            if ROUND >= 2 and not (force and not spec["now_implicit"]):
+                lines.append(intent_line(n, x, spec["record_id"], spec["now_implicit"],
+                                         {"allowed": allowed, "pools": yaml.safe_load(
+                                             (ROOT / "configs" / "cue_pools.yaml").read_text(encoding="utf-8"))}))
+                continue
+            sugg = cue_suggestions(x["state"], spec["record_id"], n, allowed, force_last_week=force)
             lines.append(f'{n}. {x["label"]} — topic example: "{x["source_text"]}" — state: {x["state"]} '
                          f'({STATE_MEANING[x["state"]]}) — cue suggestions: {" / ".join(sugg)}')
     else:
@@ -268,6 +285,10 @@ def run_checks(res, spec: dict, names: set[str], reserved: list[str], accepted_m
         checks["reserved_cue_absent"] = not any(re.search(rf"(?<!\w){re.escape(p)}(?!\w)", msg, re.I) for p in banned)
         grams = ngrams(msg)
         checks["not_duplicate"] = all(jaccard(grams, ngrams(m)) < 0.8 for m in accepted_msgs)
+        checks["now_implicit"] = not spec.get("now_implicit") or IMMEDIACY_RE.search(msg) is None
+        checks["label_paraphrased"] = not any(label_named(x["label"], msg) for x in spec["intents"] if x.get("paraphrase"))
+        checks["declined_final"] = ROUND < 2 or declined_final(obj["intents"])
+        checks["no_filler"] = ROUND < 2 or no_filler(msg, spec["k"])
     return checks, obj
 
 
@@ -292,7 +313,7 @@ def generate(specs, system, template, allowed, reserved, schema, names) -> dict:
                 for attempt in range(1, MAX_ATTEMPTS + 1):
                     try:
                         res = chat(messages, record_id=spec["record_id"], attempt=attempt,
-                                   purpose="task3_timing_batch", response_format=fmt)
+                                   purpose=f"task3_timing_batch_r{ROUND}", response_format=fmt)
                     except BudgetError as e:
                         stopped = str(e)
                         raise
@@ -320,7 +341,7 @@ def generate(specs, system, template, allowed, reserved, schema, names) -> dict:
                     print(f"{base['record_id']}: FAILED after replacement; moving on")
                     break
                 replacements += 1
-                spec = {**base, "record_id": f"t3-{100 + replacements}", "replaces": base["record_id"]}
+                spec = {**base, "record_id": f"{PREFIX}-{100 + replacements}", "replaces": base["record_id"]}
                 all_specs.append(spec)
     except (BudgetError, RuntimeError) as e:
         stopped = stopped or str(e)
@@ -409,7 +430,7 @@ def write_annotation_package(accepted: list[dict]) -> None:
 
 README = """# Task 3 - blind annotation of the timing batch
 
-You each annotate the same customer messages (19 in run 5), in a different order, **independently and blind**.
+You each annotate the same customer messages, in a different order, **independently and blind**.
 
 - Annotate on your own. Do **not** discuss the messages and do **not** open `data/generated/` until both of you are done
   (it contains the intended labels).
@@ -440,7 +461,15 @@ def print_table(specs: list[dict]) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="build specs and print the first prompt; no API calls")
+    ap.add_argument("--round", type=int, default=1, choices=sorted(ROUNDS),
+                    help="1 = original batch; 2 = implicit-NOW / paraphrase batch after annotation round 1")
     args = ap.parse_args()
+    global OUT, ANNOT, SPEC_SEED, PREFIX, ROUND
+    out_name, annot_name, SPEC_SEED, PREFIX = ROUNDS[args.round]
+    OUT, ANNOT, ROUND = ROOT / "data" / "generated" / out_name, ROOT / "reports" / "task3" / annot_name, args.round
+    global MAX_ATTEMPTS
+    if ROUND >= 2:
+        MAX_ATTEMPTS = 5      # round 2: stricter checks give ~15-25% acceptance per attempt (runs 1-4)
 
     names = label_names(ROOT / "data" / "raw" / "README.md")
     by_label = load_sources(names)
@@ -464,7 +493,7 @@ def main() -> None:
     write_jsonl(OUT / "accepted.jsonl", state["accepted"])
     summary = summarize(state)
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    if len(state["accepted"]) >= MIN_FOR_ANNOTATION:
+    if len(state["accepted"]) >= (MIN_FOR_ANNOTATION_R2 if ROUND >= 2 else MIN_FOR_ANNOTATION):
         write_annotation_package(state["accepted"])
     else:
         print(f"WARNING: fewer than {MIN_FOR_ANNOTATION} accepted messages; annotation package not written")

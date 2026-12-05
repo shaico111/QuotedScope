@@ -38,12 +38,12 @@ negation:                 # DECLINED
 deferral:                 # LATER
   - next week
   - after that
-  - once my salary comes in
+  # - once my salary comes in    # removed after task-3 round 2: the generator overused salary (6 of 16 messages)
   - later on
   - when I'm back from my trip
   - at some point next month
   - after you've sorted the first thing
-  - not urgent, whenever
+  # - not urgent, whenever    # removed after task-3 annotation round 1: annotators split NOW vs LATER on it
 
 immediacy:                # NOW
   - right away

@@ -36,7 +36,7 @@ Length: {min_words}-{max_words} words
 The message contains exactly {k_words} banking request(s) — no more — in this order, each with the given state:
 {intent_list}
 # one line per intent, e.g.:
-# 1. change_pin — topic example: "{source_utterance}" — state: NOW (the customer wants this handled now) — cue suggestions: right away / can you help me
+# 1. change_pin — topic example: "{source_utterance}" — state: NOW (a plain request or problem report; say NOTHING about when ...) — describe it in the customer's own words; do not use all of these words together: change, pin
 # 2. activate_my_card — topic example: "{source_utterance}" — state: DONE (already resolved; say so) — cue suggestions: already / got it working
 
 Rules:
@@ -44,6 +44,15 @@ Rules:
   Do not announce several things ("a few things", "also", "additionally") unless several requests are listed.
   If you need more words to reach the length, add neutral detail (a greeting, context about your day, thanks), never another request.
 - Express each request with the meaning of its state exactly as described in its line (e.g. a DONE request is described as already resolved).
+- Keep each request on exactly its labelled topic; do not drift to a related but different problem.
+- Describe each request the way a real customer would, in your own words, not with the bank's category name.
+  If a request line lists words to avoid, do not use all of them together.
+- A DONE request is only reported as finished; never ask the bank to check, confirm or do anything about it.
+- A NOW request that says "say NOTHING about when" is a plain request or problem report: no word about time or urgency
+  anywhere in the message (no "now", "today", "right away", "as soon as possible", "urgent", "quickly").
+- Do not open with "I hope you're doing well" and do not announce "a few things" or "a couple of matters".
+- Do not mention salary, payday or a pay cheque.
+- A DECLINED request is a firm refusal; never soften it with "for now", "yet" or "at this time" (that would be LATER).
 - Do not copy the example wording; paraphrase it naturally. The example only shows the topic; its tone or tense may not match the state.
 - Signal each state with at most one cue phrase, chosen from the suggestions in that request's line.
 - Never use these phrases: {forbidden_cues}
