@@ -1,6 +1,6 @@
 # QuotedScope generation prompt — v1 (PROVISIONAL, task 1; locked in task 1b)
-# Four modes share one system message and one output schema.
-#   GENERATE       — write a new message from a spec (standard messages, S/CF shared first versions, zero-intent messages)
+# Four modes share one system message and one output schema (GENERATE has a separate GENERATE_ZERO template for k = 0).
+#   GENERATE       — write a new message from a spec (standard messages, S/CF shared first versions); k = 0 uses GENERATE_ZERO
 #   REWORD_EDIT    — reword an existing message; identical intents and states (S second versions)
 #   CONTRAST_EDIT  — change exactly ONE intent's state in an existing message (contrast pairs, CF second versions)
 #   PROBE_EDIT     — add a misleading cue while ALL labels stay the same (cue-swap probes); the cue must appear verbatim
@@ -33,18 +33,38 @@ Style: {style}            # training: phone-call turn | chat message | short ema
 Tone: {tone}              # neutral | polite | frustrated
 Length: {min_words}-{max_words} words
 
-The message must mention exactly these banking requests, in this order, each with the given state:
+The message contains exactly {k_words} banking request(s) — no more — in this order, each with the given state:
 {intent_list}
 # one line per intent, e.g.:
-# 1. change_pin — example customer wording: "{source_utterance}" — state: NOW
-# 2. activate_my_card — example customer wording: "{source_utterance}" — state: DONE
+# 1. change_pin — topic example: "{source_utterance}" — state: NOW (the customer wants this handled now) — cue suggestions: right away / can you help me
+# 2. activate_my_card — topic example: "{source_utterance}" — state: DONE (already resolved; say so) — cue suggestions: already / got it working
 
 Rules:
-- Do not mention any other banking request.
-- Do not copy the example wording; paraphrase it naturally.
-- Use only cue phrases from this list to signal states, where you need one: {allowed_cues}
+- The message must contain ONLY the {k_words} request(s) listed above: no other banking topic, complaint, question or refusal.
+  Do not announce several things ("a few things", "also", "additionally") unless several requests are listed.
+  If you need more words to reach the length, add neutral detail (a greeting, context about your day, thanks), never another request.
+- Express each request with the meaning of its state exactly as described in its line (e.g. a DONE request is described as already resolved).
+- Do not copy the example wording; paraphrase it naturally. The example only shows the topic; its tone or tense may not match the state.
+- Signal each state with at most one cue phrase, chosen from the suggestions in that request's line.
 - Never use these phrases: {forbidden_cues}
-- If the request list is empty, write a message with NO banking request: {zero_intent_kind}   # generic small talk | banking hard negative (banking words mentioned only in passing)
+- Mention each listed request exactly once.
+
+==============================================================================
+USER — MODE: GENERATE_ZERO
+# GENERATE for k = 0 (zero-intent messages). A separate, plain template: the request-oriented
+# GENERATE template made the generator invent requests (task 3, run 2).
+Write ONE short message that a bank customer sends to the bank's support team, but which contains NO request at all:
+the customer does not ask for anything, does not report a problem, does not say anything was done for them, and does not refuse anything.
+
+Style: {style}
+Tone: {tone}
+Length: {min_words}-{max_words} words
+Kind: {zero_intent_kind}
+# generic: greetings, thanks, small talk, or a remark unrelated to banking
+# hard_negative: mention a banking product or service only in passing, as a neutral fact
+#   (e.g. "I've had my debit card with you for years and I'm happy with it"), with no request
+
+Return the message and an EMPTY intents list.
 
 ==============================================================================
 USER — MODE: REWORD_EDIT

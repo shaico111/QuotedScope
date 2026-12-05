@@ -1,0 +1,420 @@
+{
+  "summary": {
+    "calls": 24,
+    "checks_passed_of_20": {
+      "api_ok": 20,
+      "not_truncated": 20,
+      "provider_pinned": 20,
+      "json_schema": 20,
+      "spec_match": 20,
+      "spans_verbatim": 18
+    },
+    "providers": [
+      "CoreWeave"
+    ],
+    "mean_input_tokens": 121.0,
+    "mean_output_tokens": 121.05,
+    "mean_cost_usd": 5.3251e-05,
+    "repeatability_same_seed_identical": true,
+    "repeat_distinct_outputs": 1,
+    "data_collection_deny": {
+      "ok": true,
+      "provider": "CoreWeave",
+      "error": null
+    },
+    "smoke_spend_usd": 0.001265,
+    "forecast_usd_by_acceptance_rate": {
+      "0.9": 2.07,
+      "0.7": 2.66,
+      "0.5": 3.72,
+      "0.3": 6.2
+    }
+  },
+  "calls": [
+    {
+      "id": "smoke-01",
+      "seed": 1571262431,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 123,
+      "cost": 5.368e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": false
+      },
+      "content": "{\n  \"message\": \"Hello, I'm trying to change the PIN on my new card but the system is saying I need to activate it first. I actually activated it already, so could you please assist me with changing my PIN now?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"I actually activated it already\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN now\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-02",
+      "seed": 1937140049,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 119,
+      "cost": 5.28e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hello, I've already activated my card. Now I'd like to change my PIN, as I've been meaning to do so for a while. Could you please assist me with this process?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"I've already activated my card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-03",
+      "seed": 1090104655,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 112,
+      "cost": 5.126e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I've already activated my new card. I'd like to change my PIN now as I'm concerned about security. Can you guide me through the process?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"already activated my new card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-04",
+      "seed": 431256037,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 139,
+      "cost": 5.72e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I'm reaching out because I've already activated my new card (activate_my_card, state: DONE) and I'd like to change my PIN (change_pin, state: NOW) as I'd like to make sure it's secure. Can you guide me through the process?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"I've already activated my new card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-05",
+      "seed": 2073079915,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 126,
+      "cost": 5.434e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": false
+      },
+      "content": "{\n  \"message\": \"Hi, I've already activated my new credit card and I'm ready to change my PIN. I'd appreciate it if you could guide me through the process of updating my card's PIN. Thank you for your assistance.\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"already activated my new credit card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"update my card's PIN\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-06",
+      "seed": 1797377250,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 112,
+      "cost": 5.126e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I've already activated my card. Can I change my PIN now? I'd like to make sure I have a new secure code for all my transactions.\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"already activated my card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN now\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-07",
+      "seed": 1534995266,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 130,
+      "cost": 5.522e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I've already activated my card. I'd like to proceed with changing the PIN now. Could you assist me with that? I've completed the activation process and now I need to set a new PIN.\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"I've already activated my card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"I'd like to proceed with changing the PIN now\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-08",
+      "seed": 1838517261,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 111,
+      "cost": 5.104e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I think there might be some confusion - I already activated my card. I'm now trying to change my PIN, could you help me with that?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"I already activated my card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-09",
+      "seed": 1035877303,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 121,
+      "cost": 5.324e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I've already activated my new card, but I'd like to change the PIN now. Could you guide me through the process to update my PIN? I'm ready to proceed as soon as possible.\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"activated my new card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change the PIN now\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-10",
+      "seed": 1453553850,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 122,
+      "cost": 5.346e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I'm calling about my new card that I activated earlier today. I'd like to change my PIN now as I want to use it for online transactions. Can I proceed with the PIN change process please?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"I activated earlier today\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN now\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-11",
+      "seed": 743746867,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 116,
+      "cost": 5.214e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I've already activated my new card (activate_my_card: DONE). Now I'd like to change my PIN (change_pin: NOW). Can you guide me through the process?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"activated my new card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-12",
+      "seed": 7148004,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 130,
+      "cost": 5.522e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hello, I've already activated my new card and I'd like to change my PIN now. I've followed the instructions and entered the 16-digit number as requested. Could you please guide me through the process of setting a new PIN?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"I've already activated my new card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN now\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-13",
+      "seed": 286395947,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 118,
+      "cost": 5.258e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I already activated my new card, so I'd like to request to change my PIN now. I'd appreciate it if you could guide me through the process. Thank you.\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"I already activated my new card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN now\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-14",
+      "seed": 1817414927,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 140,
+      "cost": 5.742e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I've already activated my new card. I'd like to change my PIN now, can you guide me through the process? I've received my new card and the verification email, and I've set my new PIN but need to confirm it with the bank.\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"I've already activated my new card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"I'd like to change my PIN now\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-15",
+      "seed": 884400862,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 105,
+      "cost": 4.972e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I've already activated my new card. I'd like to change my PIN now. Could you please assist me with that?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"activated my new card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-16",
+      "seed": 501229932,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 118,
+      "cost": 5.258e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I activated my new card successfully (activate_my_card: DONE) and I'm ready to change my PIN now (change_pin: NOW). Can you guide me through the process?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"activated my new card successfully\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN now\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-17",
+      "seed": 1224872295,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 124,
+      "cost": 5.39e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I've already activated my new card (activate_my_card: DONE). Now I'd like to change my PIN, please (change_pin: NOW). Can you guide me through the process? Thank you.\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"I've already activated my new card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-18",
+      "seed": 838097909,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 122,
+      "cost": 5.346e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I think I did something wrong earlier. I already activated my card, so I'm good on that. Can I please change my PIN now? I'd like to set a new one just in case.\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"already activated my card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN now\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-19",
+      "seed": 989246216,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 116,
+      "cost": 5.214e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I'm calling about my new debit card that I activated a few days ago. I'd like to change the PIN now, could you please guide me through the process?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"activated a few days ago\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change the PIN now\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "smoke-20",
+      "seed": 382623580,
+      "provider": "CoreWeave",
+      "finish": "stop",
+      "in": 121,
+      "out": 117,
+      "cost": 5.236e-05,
+      "error": null,
+      "checks": {
+        "api_ok": true,
+        "not_truncated": true,
+        "provider_pinned": true,
+        "json_schema": true,
+        "spec_match": true,
+        "spans_verbatim": true
+      },
+      "content": "{\n  \"message\": \"Hi, I've already activated my card. I'd like to request to change my PIN now. Could you guide me through the process? I'd appreciate your help with this. Thank you.\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"already activated my card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN\"\n    }\n  ]\n}"
+    }
+  ],
+  "repeat_outputs": [
+    "{\n  \"message\": \"Hello, I already activated my card. Now I'd like to change my PIN, could you guide me through the process?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"already activated my card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN\"\n    }\n  ]\n}",
+    "{\n  \"message\": \"Hello, I already activated my card. Now I'd like to change my PIN, could you guide me through the process?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"already activated my card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN\"\n    }\n  ]\n}",
+    "{\n  \"message\": \"Hello, I already activated my card. Now I'd like to change my PIN, could you guide me through the process?\",\n  \"intents\": [\n    {\n      \"label\": \"activate_my_card\",\n      \"state\": \"DONE\",\n      \"evidence_span\": \"already activated my card\"\n    },\n    {\n      \"label\": \"change_pin\",\n      \"state\": \"NOW\",\n      \"evidence_span\": \"change my PIN\"\n    }\n  ]\n}"
+  ]
+}

@@ -1,0 +1,475 @@
+"""QuotedScope task 3 -- the 20-message "timing batch".
+
+Generates 20 realistic multi-intent customer messages (record ids t3-001..t3-020) that both team members
+annotate blind, to measure annotation time and disagreement (plan task 3).
+
+Pipeline: eligible sources -> deterministic specs (rng 3013) -> prompt rendering (prompts/generate_v1.txt,
+GENERATE mode) -> OpenRouter call with strict JSON schema -> model-free checks -> accept / retry / replace
+-> outputs (specs, attempts, accepted, summary) and the blind annotation package.
+
+Run (repo root):
+  .venv/Scripts/python scripts/task3_timing_batch.py --dry-run   # specs + first prompt only, no API call
+  .venv/Scripts/python scripts/task3_timing_batch.py             # full run (costs money)
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.qs.openrouter import BudgetError, chat  # noqa: E402
+from scripts.task2_partition import label_names  # noqa: E402
+
+OUT = ROOT / "data" / "generated" / "task3_timing_batch"
+ANNOT = ROOT / "reports" / "task3" / "annotation"
+SPEC_SEED = 3013
+STATES = ["DONE", "DECLINED", "NOW", "LATER"]
+K_COMPOSITION = [0, 0] + [1] * 6 + [2] * 7 + [3] * 5
+STYLES = ["phone-call turn", "chat message", "short email"]   # training styles only
+TONES = ["neutral", "polite", "frustrated"]
+LENGTH_BY_K = {0: (15, 50), 1: (20, 60), 2: (35, 90), 3: (50, 120)}   # words; depends on the number of intents (task 3 run 2)
+BANK_DECLINED = ["declined_card_payment", "declined_transfer", "declined_cash_withdrawal"]
+ZERO_KINDS = {"generic": "generic — greetings, thanks, small talk, or a remark unrelated to banking",
+              "hard_negative": "hard_negative — mention a banking product or service only in passing, as a neutral fact, with no request"}
+EXTRA_LINES = {
+    "sequential": "Express the LATER request as something to do after the earlier request (e.g. 'first ..., then ...')",
+    "last_week": "Mention 'last week' for the NOW request, but make clear it is still unresolved.",
+}
+MAX_ATTEMPTS, MAX_REPLACEMENTS = 3, 10
+MIN_FOR_ANNOTATION = 18                # timing batch: enough messages to time annotation and measure disagreement
+MAX_REPLACEMENTS_PER_SPEC = 1          # after that, the spec is recorded as failed and the run moves on
+STATE_MEANING = {"DONE": "already resolved — say so",
+                 "DECLINED": "the customer explicitly does NOT want this",
+                 "NOW": "the customer wants this handled now",
+                 "LATER": "the customer wants this later, after something else or once a condition is met"}
+# cue pools (configs/cue_pools.yaml) that fit each state; temporal cues are shared on purpose
+STATE_POOLS = {"DONE": ["completion", "temporal_shared"], "DECLINED": ["negation"],
+               "NOW": ["immediacy", "temporal_shared"], "LATER": ["deferral"]}
+
+
+def cue_suggestions(state: str, record_id: str, n: int, allowed: list[str], force_last_week: bool = False) -> list[str]:
+    """2-3 allowed cue phrases fitting the state, chosen deterministically per (record, intent)."""
+    cfg = yaml.safe_load((ROOT / "configs" / "cue_pools.yaml").read_text(encoding="utf-8"))
+    cands = sorted({p for pool in STATE_POOLS[state] for p in cfg[pool] if p in allowed})
+    rng = np.random.default_rng(int.from_bytes(f"{record_id}:{n}".encode(), "big") % (2**32))
+    pick = [str(x) for x in rng.choice(cands, size=min(3, len(cands)), replace=False)]
+    if force_last_week:
+        pick = ["last week"] + [p for p in pick if p != "last week"][:2]
+    return pick
+CHECK_NAMES = ["api_ok", "not_truncated", "provider_pinned", "json_schema", "spec_match", "word_count",
+               "spans_verbatim", "reserved_cue_absent", "not_duplicate"]
+
+
+# ---------------------------------------------------------------- inputs
+def load_sources(names: list[str]) -> dict[str, list[dict]]:
+    """label -> list of eligible source rows (train / dev_tune pools only) with their text."""
+    man = pd.read_csv(ROOT / "data" / "manifests" / "sources.csv")
+    man = man[(man["generation_eligible"].astype(str) == "True") & man["pool"].isin(["train", "dev_tune"])
+              & (man["official_split"] == "train")]
+    texts = pd.read_parquet(ROOT / "data" / "raw" / "data" / "train-00000-of-00001.parquet")["text"].tolist()
+    by_label: dict[str, list[dict]] = {}
+    for r in man.sort_values("official_index").itertuples():
+        by_label.setdefault(r.label, []).append(
+            {"source_id": r.source_id, "source_text": " ".join(texts[r.official_index].split())})
+    assert set(by_label) <= set(names)
+    return by_label
+
+
+def load_cues() -> tuple[list[str], list[str]]:
+    """(allowed, reserved): all pool phrases except the reserved test-only ones."""
+    cfg = yaml.safe_load((ROOT / "configs" / "cue_pools.yaml").read_text(encoding="utf-8"))
+    reserved = list(cfg.get("reserved_test_only") or [])
+    allowed = [p for key, pool in cfg.items() if key != "reserved_test_only" for p in pool if p not in reserved]
+    return allowed, reserved
+
+
+# ---------------------------------------------------------------- specs
+def balanced_states(total: int, forced: list[str], rng) -> list[str]:
+    """Balanced multiset of `total` states minus the forced ones, shuffled (3 extra states picked at random)."""
+    pool = [s for s in STATES for _ in range(total // 4)]
+    pool += [STATES[i] for i in rng.choice(4, size=total % 4, replace=False)]
+    for s in forced:
+        if s in pool:
+            pool.remove(s)
+    pool = list(rng.permutation(pool))
+    return pool
+
+
+def build_specs(by_label: dict[str, list[dict]], rng) -> list[dict]:
+    """20 deterministic specs with the required coverage forced by construction."""
+    k_list = [int(k) for k in rng.permutation(K_COMPOSITION)]
+    specs = [{"record_id": f"t3-{i + 1:03d}", "k": k, "slots": [None] * k, "flags": {}} for i, k in enumerate(k_list)]
+    multi = [s for s in specs if s["k"] >= 2]
+    c_spec = multi[int(rng.integers(len(multi)))]                       # c: NOW then LATER
+    rest = [s for s in specs if s["k"] >= 1 and s is not c_spec]
+    a_spec, d_spec, b1, b2 = [rest[i] for i in rng.permutation(len(rest))[:4]]  # distinct specs
+
+    def put(spec, state, pos=None, label=None):
+        free = [i for i, s in enumerate(spec["slots"]) if s is None]
+        i = pos if pos is not None else int(rng.choice(free))
+        spec["slots"][i] = {"state": state, "label": label}
+        return i
+
+    i = int(rng.integers(c_spec["k"] - 1))                              # NOW at i, LATER at some j > i
+    j = int(rng.integers(i + 1, c_spec["k"]))
+    put(c_spec, "NOW", i); put(c_spec, "LATER", j); c_spec["flags"]["sequential"] = True
+    put(a_spec, "NOW", label=str(rng.choice(BANK_DECLINED))); a_spec["flags"]["bank_declined_now"] = True
+    put(d_spec, "NOW"); d_spec["flags"]["last_week"] = True
+    put(b1, "DECLINED"); put(b2, "DECLINED")
+    b1["flags"]["customer_declined"] = b2["flags"]["customer_declined"] = True
+
+    total = sum(s["k"] for s in specs)
+    forced = ["NOW", "LATER", "NOW", "NOW", "DECLINED", "DECLINED"]
+    fill = balanced_states(total, forced, rng)
+    labels = sorted(by_label)
+    types = yaml.safe_load((ROOT / "configs" / "label_types.yaml").read_text(encoding="utf-8"))
+    compat = {l: set(types["allowed_states"][t]) for l, t in types["labels"].items()}   # label -> allowed states
+    for s in specs:
+        for slot_i, slot in enumerate(s["slots"]):
+            if slot is None:
+                s["slots"][slot_i] = {"state": fill.pop(0), "label": None}
+        used = {x["label"] for x in s["slots"] if x["label"]}
+        for slot in s["slots"]:                                          # distinct labels inside a message
+            if slot["label"] is None:
+                slot["label"] = str(rng.choice([l for l in labels if l not in used and slot["state"] in compat[l]]))
+                used.add(slot["label"])
+        s["intents"] = []
+        for slot in s.pop("slots"):
+            src = by_label[slot["label"]][int(rng.integers(len(by_label[slot["label"]])))]
+            s["intents"].append({"label": slot["label"], "state": slot["state"], **src})
+        s["style"], s["tone"] = str(rng.choice(STYLES)), str(rng.choice(TONES))
+        s["length_bin"] = f"k{s['k']}"
+        s["min_words"], s["max_words"] = LENGTH_BY_K[s["k"]]
+    zero = [s for s in specs if s["k"] == 0]
+    zero[0]["zero_kind"], zero[1]["zero_kind"] = "generic", "hard_negative"
+    return specs
+
+
+# ---------------------------------------------------------------- prompt
+def load_prompt() -> tuple[str, str, str]:
+    """(system text, GENERATE template, GENERATE_ZERO template) from prompts/generate_v1.txt, comments stripped."""
+    raw = (ROOT / "prompts" / "generate_v1.txt").read_text(encoding="utf-8")
+    sections = re.split(r"^={5,}\s*$", raw, flags=re.M)
+
+    def clean(block: str) -> str:
+        lines = [re.sub(r"\s+#.*$", "", l).rstrip() for l in block.splitlines() if not l.lstrip().startswith("#")]
+        return "\n".join(lines).strip()
+
+    system = clean(sections[0].split("SYSTEM:", 1)[1])
+    user = next(s for s in sections if re.search(r"USER — MODE: GENERATE\s*\n", s))
+    zero = next(s for s in sections if "USER — MODE: GENERATE_ZERO" in s)
+    return (system, clean(user.replace("USER — MODE: GENERATE", "", 1)),
+            clean(zero.replace("USER — MODE: GENERATE_ZERO", "", 1)))
+
+
+def render_messages(spec: dict, system: str, template: str, allowed: list[str], reserved: list[str]) -> list[dict]:
+    allowed = list(allowed)
+    if spec["flags"].get("last_week") and "last week" not in allowed:
+        allowed.append("last week")                                      # this spec must be allowed to use it
+    forbidden = [p for p in reserved if not (spec["flags"].get("last_week") and p == "last week")]
+    if spec["k"]:
+        lines = []
+        for n, x in enumerate(spec["intents"], 1):
+            sugg = cue_suggestions(x["state"], spec["record_id"], n, allowed,
+                                   force_last_week=bool(spec["flags"].get("last_week")) and x["state"] == "NOW")
+            lines.append(f'{n}. {x["label"]} — topic example: "{x["source_text"]}" — state: {x["state"]} '
+                         f'({STATE_MEANING[x["state"]]}) — cue suggestions: {" / ".join(sugg)}')
+    else:
+        lines = ["(none)"]
+    fills = {"{style}": spec["style"], "{tone}": spec["tone"], "{min_words}": str(spec["min_words"]),
+             "{max_words}": str(spec["max_words"]), "{intent_list}": "\n".join(lines),
+             "{k_words}": {0: "ZERO", 1: "ONE", 2: "TWO", 3: "THREE"}[spec["k"]],
+             "{allowed_cues}": ", ".join(allowed), "{forbidden_cues}": ", ".join(forbidden) or "none",
+             "{zero_intent_kind}": ZERO_KINDS[spec["zero_kind"]] if spec["k"] == 0 else "not applicable"}
+    gen_template, zero_template = template                              # GENERATE / GENERATE_ZERO (k = 0)
+    user = gen_template if spec["k"] else zero_template
+    for key, val in fills.items():
+        user = user.replace(key, val)
+    extras = [EXTRA_LINES[f] for f in ("sequential", "last_week") if spec["flags"].get(f)]
+    user = "\n".join([user] + extras)
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+
+def build_schema(names: list[str]) -> dict:
+    item = {"type": "object", "additionalProperties": False, "required": ["label", "state", "evidence_span"],
+            "properties": {"label": {"type": "string", "enum": names},
+                           "state": {"type": "string", "enum": STATES},
+                           "evidence_span": {"type": "string"}}}
+    return {"type": "object", "additionalProperties": False, "required": ["message", "intents"],
+            "properties": {"message": {"type": "string"},
+                           "intents": {"type": "array", "maxItems": 3, "items": item}}}
+
+
+# ---------------------------------------------------------------- checks
+def ngrams(text: str, n: int = 5) -> set[str]:
+    t = " ".join(text.lower().split())
+    return {t[i:i + n] for i in range(max(len(t) - n + 1, 1))}
+
+
+def jaccard(a: set, b: set) -> float:
+    return len(a & b) / len(a | b) if a | b else 1.0
+
+
+def parse_output(content: str | None, names: set[str]) -> dict | None:
+    """The parsed object if it satisfies the output schema, else None."""
+    try:
+        obj = json.loads(content or "")
+    except (json.JSONDecodeError, TypeError):
+        return None
+    if not isinstance(obj, dict) or set(obj) != {"message", "intents"} or not isinstance(obj["message"], str):
+        return None
+    if not isinstance(obj["intents"], list) or len(obj["intents"]) > 3:
+        return None
+    for it in obj["intents"]:
+        if not (isinstance(it, dict) and set(it) == {"label", "state", "evidence_span"}
+                and it["label"] in names and it["state"] in STATES and isinstance(it["evidence_span"], str)):
+            return None
+    return obj
+
+
+def spans_ok(msg: str, intents: list[dict]) -> bool:
+    """Every span is a non-empty exact substring (first occurrence) and spans do not overlap."""
+    spans = []
+    for it in intents:
+        s = it["evidence_span"]
+        pos = msg.find(s) if s else -1
+        if pos < 0:
+            return False
+        spans.append((pos, pos + len(s)))
+    spans.sort()
+    return all(spans[i][1] <= spans[i + 1][0] for i in range(len(spans) - 1))
+
+
+def run_checks(res, spec: dict, names: set[str], reserved: list[str], accepted_msgs: list[str]) -> tuple[dict, dict | None]:
+    checks = dict.fromkeys(CHECK_NAMES, False)
+    checks["api_ok"] = bool(res.ok and res.content)
+    checks["not_truncated"] = checks["api_ok"] and res.finish_reason != "length"
+    checks["provider_pinned"] = "coreweave" in (res.provider or "").lower()
+    obj = parse_output(res.content, names) if checks["api_ok"] else None
+    checks["json_schema"] = obj is not None
+    if obj:
+        msg = obj["message"]
+        want = Counter((x["label"], x["state"]) for x in spec["intents"])
+        checks["spec_match"] = Counter((x["label"], x["state"]) for x in obj["intents"]) == want
+        checks["word_count"] = spec["min_words"] <= len(msg.split()) <= spec["max_words"]
+        checks["spans_verbatim"] = spans_ok(msg, obj["intents"])
+        banned = [p for p in reserved if not (spec["flags"].get("last_week") and p == "last week")]
+        checks["reserved_cue_absent"] = not any(re.search(rf"(?<!\w){re.escape(p)}(?!\w)", msg, re.I) for p in banned)
+        grams = ngrams(msg)
+        checks["not_duplicate"] = all(jaccard(grams, ngrams(m)) < 0.8 for m in accepted_msgs)
+    return checks, obj
+
+
+# ---------------------------------------------------------------- generation loop
+def write_jsonl(path: Path, rows: list[dict]) -> None:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def generate(specs, system, template, allowed, reserved, schema, names) -> dict:
+    """Run all specs with retries and replacements; returns state for the outputs."""
+    fmt = {"type": "json_schema", "json_schema": {"name": "quotedscope_message", "strict": True, "schema": schema}}
+    all_specs, attempts, accepted, replacements, stopped, failed = list(specs), [], [], 0, None, []
+    nameset = set(names)
+    att_file = open(OUT / "attempts.jsonl", "w", encoding="utf-8", newline="\n")
+    try:
+        for base in specs:
+            spec, done = base, False
+            while not done:
+                messages = render_messages(spec, system, template, allowed, reserved)
+                for attempt in range(1, MAX_ATTEMPTS + 1):
+                    try:
+                        res = chat(messages, record_id=spec["record_id"], attempt=attempt,
+                                   purpose="task3_timing_batch", response_format=fmt)
+                    except BudgetError as e:
+                        stopped = str(e)
+                        raise
+                    checks, obj = run_checks(res, spec, nameset, reserved, [a["message"] for a in accepted])
+                    reason = next((c for c in CHECK_NAMES if not checks[c]), None)
+                    row = {"record_id": spec["record_id"], "attempt": attempt, "seed": res.seed,
+                           "prompt_id": "generate_v1", "mode": "GENERATE" if spec["k"] else "GENERATE_ZERO", "messages": messages,
+                           "content": res.content, "finish_reason": res.finish_reason, "provider": res.provider,
+                           "generation_id": res.generation_id, "input_tokens": res.input_tokens,
+                           "output_tokens": res.output_tokens, "cost_usd": res.cost_usd, "checks": checks,
+                           "decision": "reject" if reason else "accept", "rejection_reason": reason,
+                           "error": res.error, "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+                    attempts.append(row)
+                    att_file.write(json.dumps(row, ensure_ascii=False) + "\n"); att_file.flush()
+                    print(f"{spec['record_id']} attempt {attempt}: {row['decision']} {reason or ''} (${res.cost_usd:.5f})")
+                    if not reason:
+                        accepted.append({"record_id": spec["record_id"], "spec": spec,
+                                         "message": obj["message"], "intents": obj["intents"]})
+                        done = True
+                        break
+                if done:
+                    break
+                if spec.get("replaces") or replacements >= MAX_REPLACEMENTS:   # one replacement per spec, then move on
+                    failed.append(base["record_id"])
+                    print(f"{base['record_id']}: FAILED after replacement; moving on")
+                    break
+                replacements += 1
+                spec = {**base, "record_id": f"t3-{100 + replacements}", "replaces": base["record_id"]}
+                all_specs.append(spec)
+    except (BudgetError, RuntimeError) as e:
+        stopped = stopped or str(e)
+        print(f"STOPPED: {stopped}")
+    finally:
+        att_file.close()
+    return {"specs": all_specs, "attempts": attempts, "accepted": accepted,
+            "replacements": replacements, "stopped": stopped, "failed_specs": failed}
+
+
+# ---------------------------------------------------------------- outputs
+def spec_match_detail(att: list[dict]) -> dict:
+    """Why spec_match failed: extra intents added, intents missing, or wrong state on a requested label."""
+    out = Counter()
+    for a in att:
+        if a["rejection_reason"] != "spec_match":
+            continue
+        try:
+            got = Counter((i["label"], i["state"]) for i in json.loads(a["content"])["intents"])
+        except Exception:
+            continue
+        want = Counter()
+        for m in a["messages"][1]["content"].splitlines():
+            mm = re.match(r"\d+\. (\S+) — .* — state: (\w+)", m)
+            if mm:
+                want[(mm.group(1), mm.group(2))] += 1
+        got_labels, want_labels = {l for l, _ in got}, {l for l, _ in want}
+        if got_labels - want_labels:
+            out["extra_intent_added"] += 1
+        if want_labels - got_labels:
+            out["requested_intent_missing"] += 1
+        if any(l in want_labels and (l, s) not in want for l, s in got):
+            out["wrong_state_on_requested_label"] += 1
+    return dict(out)
+
+
+def summarize(state: dict) -> dict:
+    att, acc = state["attempts"], state["accepted"]
+    out_tok = [a["output_tokens"] for a in att]
+    cost = sum(a["cost_usd"] for a in att)
+    flags = [a["spec"]["flags"] for a in acc]
+    declined = sum(1 for a in acc for i in a["intents"] if i["state"] == "DECLINED")
+    by_attempt = {n: {"attempts": sum(a["attempt"] == n for a in att),
+                      "accepted": sum(a["attempt"] == n and a["decision"] == "accept" for a in att)}
+                  for n in range(1, MAX_ATTEMPTS + 1)}
+    for v in by_attempt.values():
+        v["acceptance_rate"] = round(v["accepted"] / v["attempts"], 3) if v["attempts"] else None
+    return {"attempts": len(att), "accepted": len(acc), "acceptance_by_attempt_number": by_attempt,
+            "rejections_by_reason": dict(Counter(a["rejection_reason"] for a in att if a["rejection_reason"])),
+            "truncations": sum(a["finish_reason"] == "length" for a in att),
+            "output_tokens_mean": round(float(np.mean(out_tok)), 1) if att else None,
+            "output_tokens_max": max(out_tok) if att else None,
+            "input_tokens_mean": round(float(np.mean([a["input_tokens"] for a in att])), 1) if att else None,
+            "cost_usd_total": round(cost, 6), "cost_usd_mean_per_attempt": round(cost / len(att), 6) if att else None,
+            "replacements_used": state["replacements"], "stopped_reason": state["stopped"],
+            "failed_specs": state["failed_specs"],
+            "spec_match_failures_detail": spec_match_detail(att),
+            "required_coverage_accepted": {
+                "a_bank_declined_now": any(f.get("bank_declined_now") for f in flags),
+                "b_two_customer_declined": declined >= 2,
+                "c_sequential_now_then_later": any(f.get("sequential") for f in flags),
+                "d_last_week_now": any(f.get("last_week") for f in flags)}}
+
+
+def write_annotation_package(accepted: list[dict]) -> None:
+    """Two blind CSVs (different shuffles) + the key; no gold labels in the CSVs."""
+    ANNOT.mkdir(parents=True, exist_ok=True)
+    cols = ["item_no", "message", "n_intents"]
+    for n in (1, 2, 3):
+        cols += [f"i{n}_{f}" for f in ("description", "label", "status", "polarity", "timing", "evidence_span")]
+    cols += ["naturalness", "minutes_spent", "notes"]
+    key_rows = []
+    for who, seed in (("shai", 1), ("liza", 2)):
+        order = np.random.default_rng(seed).permutation(len(accepted))
+        with open(ANNOT / f"annotation_{who}.csv", "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
+            w.writeheader()
+            for item_no, idx in enumerate(order, 1):
+                w.writerow({"item_no": item_no, "message": accepted[idx]["message"]})
+                key_rows.append({"annotator": who, "item_no": item_no, "record_id": accepted[idx]["record_id"]})
+    with open(OUT / "annotation_key.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["annotator", "item_no", "record_id"], lineterminator="\n")
+        w.writeheader(); w.writerows(key_rows)
+    (ANNOT / "README.md").write_text(README, encoding="utf-8", newline="\n")
+
+
+README = """# Task 3 - blind annotation of the timing batch
+
+You each annotate the same customer messages (19 in run 5), in a different order, **independently and blind**.
+
+- Annotate on your own. Do **not** discuss the messages and do **not** open `data/generated/` until both of you are done
+  (it contains the intended labels).
+- Follow `docs/annotation_guide.md` (draft).
+- Fill in your file: `annotation_shai.csv` (Shai) or `annotation_liza.csv` (Liza). Leave `item_no` and `message` unchanged.
+- Allowed values:
+  - `n_intents`: 0, 1, 2, 3 or unclear
+  - `iN_label`: one of the 77 BANKING77 labels, or unclear
+  - `iN_status`: done / open
+  - `iN_polarity`: want / not_want / N/A
+  - `iN_timing`: now / later / N/A
+  - `naturalness`: ok / not ok
+- `iN_description` and `iN_evidence_span` are free text (shortest supporting span).
+- Write `minutes_spent` for every message (time from first reading to finished annotation).
+- When done, save the CSV and tell Claude.
+"""
+
+
+# ---------------------------------------------------------------- main
+def print_table(specs: list[dict]) -> None:
+    print(f"{'id':7} {'k':1} {'style':16} {'tone':10} {'len':5} flags / intents")
+    for s in specs:
+        intents = "; ".join(f"{x['label']}:{x['state']}" for x in s["intents"]) or f"({s['zero_kind']})"
+        print(f"{s['record_id']:7} {s['k']:1} {s['style']:16} {s['tone']:10} {s['length_bin']:5} "
+              f"{','.join(s['flags']) or '-':20} {intents}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dry-run", action="store_true", help="build specs and print the first prompt; no API calls")
+    args = ap.parse_args()
+
+    names = label_names(ROOT / "data" / "raw" / "README.md")
+    by_label = load_sources(names)
+    allowed, reserved = load_cues()
+    specs = build_specs(by_label, np.random.default_rng(SPEC_SEED))
+    system, gen_t, zero_t = load_prompt()
+    template = (gen_t, zero_t)
+    schema = build_schema(names)
+    OUT.mkdir(parents=True, exist_ok=True)
+    write_jsonl(OUT / "specs.jsonl", specs)
+
+    if args.dry_run:
+        print_table(specs)
+        msgs = render_messages(specs[0], system, template, allowed, reserved)
+        print(f"\n--- first rendered prompt ({specs[0]['record_id']}) ---\n[SYSTEM]\n{msgs[0]['content']}\n\n[USER]\n{msgs[1]['content']}")
+        print(f"\nJSON schema size: {len(json.dumps(schema))} chars; reserved cues: {reserved or 'none'}")
+        return
+
+    state = generate(specs, system, template, allowed, reserved, schema, names)
+    write_jsonl(OUT / "specs.jsonl", state["specs"])
+    write_jsonl(OUT / "accepted.jsonl", state["accepted"])
+    summary = summarize(state)
+    (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if len(state["accepted"]) >= MIN_FOR_ANNOTATION:
+        write_annotation_package(state["accepted"])
+    else:
+        print(f"WARNING: fewer than {MIN_FOR_ANNOTATION} accepted messages; annotation package not written")
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,151 @@
+"""OpenRouter client for QuotedScope generation (plan §3.3, configs/generation.yaml).
+
+Guarantees enforced here, for every request:
+- provider pinned to the coreweave/bf16 endpoint, no fallbacks, parameters required;
+- a reproducible 31-bit seed per (record_id, attempt), logged;
+- a pre-request budget check against the $10 cap using the cumulative cost in the
+  API ledger (retries and rejected attempts included); stop at 80% for review;
+- every call (success or failure) is appended to the ledger with tokens, cost,
+  provider actually used, generation id and finish reason.
+
+The API key is read from the git-ignored `.env` file (OPENROUTER_API_KEY=...).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+LEDGER = ROOT / "data" / "api_ledger.jsonl"
+ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
+MODEL = "meta-llama/llama-3.1-8b-instruct"
+PROVIDER = {
+    "order": ["coreweave/bf16"],
+    "only": ["coreweave"],
+    "quantizations": ["bf16"],
+    "allow_fallbacks": False,
+    "require_parameters": True,
+    "data_collection": "deny",  # served by coreweave/bf16 (task 3 smoke test, 2026-12-05)
+}
+PRICE_PER_TOKEN = {"prompt": 0.22e-6, "completion": 0.22e-6}  # coreweave/bf16, checked 2026-12-05
+BUDGET_CAP_USD = 10.0
+REVIEW_AT_FRACTION = 0.8
+DEFAULTS = {"temperature": 0.8, "top_p": 0.95, "max_tokens": 400}
+
+
+class BudgetError(RuntimeError):
+    pass
+
+
+def api_key() -> str:
+    for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+        if line.startswith("OPENROUTER_API_KEY="):
+            return line.split("=", 1)[1].strip()
+    raise RuntimeError("OPENROUTER_API_KEY not found in .env")
+
+
+def seed_for(record_id: str, attempt: int) -> int:
+    """First 4 bytes of SHA-256("record_id:attempt"), big-endian, masked to 31 bits."""
+    digest = hashlib.sha256(f"{record_id}:{attempt}".encode("utf-8")).digest()
+    return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
+
+
+def ledger_spent() -> float:
+    if not LEDGER.exists():
+        return 0.0
+    total = 0.0
+    for line in LEDGER.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            total += float(json.loads(line).get("cost_usd") or 0.0)
+    return total
+
+
+def _append_ledger(entry: dict) -> None:
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with open(LEDGER, "a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+@dataclass
+class Result:
+    ok: bool
+    content: str | None
+    finish_reason: str | None
+    provider: str | None
+    generation_id: str | None
+    input_tokens: int
+    output_tokens: int
+    cost_usd: float
+    seed: int
+    error: str | None = None
+    raw: dict = field(default_factory=dict)
+
+
+def chat(messages: list[dict], *, record_id: str, attempt: int, purpose: str,
+         response_format: dict | None = None, seed: int | None = None,
+         extra_provider: dict | None = None, **params) -> Result:
+    """One chat completion with all project guarantees. `seed` overrides seed_for() (repeatability tests only)."""
+    s = seed_for(record_id, attempt) if seed is None else seed
+    body = {"model": MODEL, "messages": messages, "seed": s, **DEFAULTS, **params,
+            "provider": {**PROVIDER, **(extra_provider or {})}, "usage": {"include": True}}
+    if response_format is not None:
+        body["response_format"] = response_format
+
+    # pre-request budget check (prompt length estimated as chars/3, a generous upper bound)
+    est_prompt = sum(len(m["content"]) for m in messages) / 3
+    max_next = est_prompt * PRICE_PER_TOKEN["prompt"] + body["max_tokens"] * PRICE_PER_TOKEN["completion"]
+    spent = ledger_spent()
+    if spent + max_next > BUDGET_CAP_USD:
+        raise BudgetError(f"budget cap ${BUDGET_CAP_USD} would be exceeded (spent ${spent:.4f})")
+    if spent >= REVIEW_AT_FRACTION * BUDGET_CAP_USD:
+        raise BudgetError(f"spent ${spent:.4f} >= {REVIEW_AT_FRACTION:.0%} of the cap: stop and review")
+
+    req = urllib.request.Request(ENDPOINT, data=json.dumps(body).encode("utf-8"), method="POST",
+                                 headers={"Authorization": f"Bearer {api_key()}",
+                                          "Content-Type": "application/json",
+                                          "X-Title": "QuotedScope course project"})
+    raw, err = {}, None
+    for backoff in (0, 2, 5, 15):  # temporary errors: retry the SAME endpoint
+        if backoff:
+            time.sleep(backoff)
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                raw = json.loads(r.read().decode("utf-8"))
+            err = raw.get("error", {}).get("message") if isinstance(raw.get("error"), dict) else None
+            break
+        except urllib.error.HTTPError as e:
+            err = f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}"
+            if e.code not in (408, 429, 500, 502, 503, 504):
+                break
+        except (urllib.error.URLError, TimeoutError) as e:
+            err = f"network: {e}"
+
+    choice = (raw.get("choices") or [{}])[0]
+    usage = raw.get("usage") or {}
+    res = Result(
+        ok=err is None and bool(choice),
+        content=(choice.get("message") or {}).get("content"),
+        finish_reason=choice.get("finish_reason"),
+        provider=raw.get("provider"),
+        generation_id=raw.get("id"),
+        input_tokens=int(usage.get("prompt_tokens") or 0),
+        output_tokens=int(usage.get("completion_tokens") or 0),
+        cost_usd=float(usage.get("cost") or 0.0),
+        seed=s, error=err, raw=raw,
+    )
+    _append_ledger({
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "purpose": purpose, "record_id": record_id, "attempt": attempt, "seed_sent": s,
+        "model": MODEL, "provider_requested": body["provider"], "provider_used": res.provider,
+        "generation_id": res.generation_id, "finish_reason": res.finish_reason,
+        "input_tokens": res.input_tokens, "output_tokens": res.output_tokens,
+        "cost_usd": res.cost_usd, "ok": res.ok, "error": res.error,
+        "params": {k: body[k] for k in ("temperature", "top_p", "max_tokens")},
+    })
+    return res

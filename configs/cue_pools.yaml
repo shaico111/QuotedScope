@@ -53,4 +53,14 @@ immediacy:                # NOW
   - I need to
   - still haven't
 
-reserved_test_only: []    # filled in task 3
+reserved_test_only:
+  - back in March
+  - earlier this month
+  - over the weekend
+  - all taken care of
+  - sorted it out
+  - went through fine
+  - I'm not looking to
+  - not interested in
+  - next week
+  - when I'm back from my trip

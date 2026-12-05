@@ -1,0 +1,98 @@
+# QuotedScope label types and state compatibility — DRAFT (task 3), to be confirmed by both team members in task 1b.
+#
+# Why: task 3 run 2 showed that drawing states uniformly for every BANKING77 label creates incoherent
+# specs (e.g. transaction_charged_twice → DECLINED: "I don't want to be charged twice"?). Most labels are
+# problem reports or information questions, for which "the customer declines the action" has no meaning.
+#
+# Rule: a state is drawn for an intent only from the states allowed for its label type.
+#   action   — the customer asks the bank (or themselves) to DO something      → DONE, DECLINED, NOW, LATER
+#   problem  — the customer reports something that went wrong                  → DONE (resolved), NOW, LATER
+#   info     — the customer asks for information                                 → DONE (already found out), NOW, LATER
+# Borderline labels are marked "# check".
+
+allowed_states:
+  action: [DONE, DECLINED, NOW, LATER]
+  problem: [DONE, NOW, LATER]
+  info: [DONE, NOW, LATER]
+
+labels:
+  # ---- action (25)
+  activate_my_card: action
+  apple_pay_or_google_pay: action
+  automatic_top_up: action
+  cancel_transfer: action
+  card_about_to_expire: action          # check: usually "send me a new card"
+  card_linking: action
+  change_pin: action
+  edit_personal_details: action
+  exchange_via_app: action
+  get_disposable_virtual_card: action
+  get_physical_card: action
+  getting_spare_card: action
+  getting_virtual_card: action
+  order_physical_card: action
+  request_refund: action
+  terminate_account: action
+  top_up_by_cash_or_cheque: action      # check: often phrased as a question
+  topping_up_by_card: action            # check: often phrased as a question
+  transfer_into_account: action
+  verify_my_identity: action
+  verify_source_of_funds: action
+  verify_top_up: action
+  receiving_money: action               # check: "how do I receive money" could be info
+  lost_or_stolen_phone: action          # check: usually "block my account / phone app"
+  compromised_card: action              # check: usually "block / replace my card"
+  # ---- problem (38)
+  balance_not_updated_after_bank_transfer: problem
+  balance_not_updated_after_cheque_or_cash_deposit: problem
+  beneficiary_not_allowed: problem
+  card_arrival: problem
+  card_not_working: problem
+  card_payment_fee_charged: problem
+  card_payment_not_recognised: problem
+  card_payment_wrong_exchange_rate: problem
+  card_swallowed: problem
+  cash_withdrawal_charge: problem
+  cash_withdrawal_not_recognised: problem
+  contactless_not_working: problem
+  declined_card_payment: problem
+  declined_cash_withdrawal: problem
+  declined_transfer: problem
+  direct_debit_payment_not_recognised: problem
+  extra_charge_on_statement: problem
+  failed_transfer: problem
+  lost_or_stolen_card: problem
+  passcode_forgotten: problem
+  pending_card_payment: problem
+  pending_cash_withdrawal: problem
+  pending_top_up: problem
+  pending_transfer: problem
+  pin_blocked: problem
+  Refund_not_showing_up: problem
+  reverted_card_payment?: problem
+  top_up_by_bank_transfer_charge: problem
+  top_up_by_card_charge: problem
+  top_up_failed: problem
+  top_up_reverted: problem
+  transaction_charged_twice: problem
+  transfer_fee_charged: problem
+  transfer_not_received_by_recipient: problem
+  unable_to_verify_identity: problem
+  virtual_card_not_working: problem
+  wrong_amount_of_cash_received: problem
+  wrong_exchange_rate_for_cash_withdrawal: problem
+  # ---- info (14)
+  age_limit: info
+  atm_support: info
+  card_acceptance: info
+  card_delivery_estimate: info
+  country_support: info
+  disposable_card_limits: info
+  exchange_charge: info
+  exchange_rate: info
+  fiat_currency_support: info
+  supported_cards_and_currencies: info
+  top_up_limits: info
+  transfer_timing: info
+  visa_or_mastercard: info
+  why_verify_identity: info
