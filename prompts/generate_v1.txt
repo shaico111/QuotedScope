@@ -74,11 +74,11 @@ Labels: {original_labels}
 
 Rewrite the message in different words so that:
 - every request keeps exactly the same label and state;
-- no request is added or removed, and the mention order stays the same;
+- the message still contains exactly {k_words} banking request(s) — no request is added or removed, and the mention order stays the same;
 - the result stays natural, in the same style and tone, within {min_words}-{max_words} words.
-Use only cue phrases from this list where you need one: {allowed_cues}
+Do not add new cue phrases beyond what is needed to keep each state clear.
 Never use these phrases: {forbidden_cues}
-Return the reworded message and the unchanged label list.
+Return the reworded message and the unchanged label list (exactly {k_words} item(s)).
 
 ==============================================================================
 USER — MODE: CONTRAST_EDIT
@@ -89,12 +89,12 @@ Labels: {original_labels}          # e.g. [change_pin: NOW, activate_my_card: DO
 Edit the message so that:
 - {target_label} changes from {old_state} to {new_state};
 - every other request keeps exactly the same label and state;
-- no request is added or removed, and the mention order stays the same;
-- as much of the original wording as possible is kept; change only what is needed;
+- the edited message still contains exactly {k_words} banking request(s) — no request is added or removed, and the mention order stays the same;
+- as much of the original wording as possible is kept; change only the words about {target_label};
 - the result stays natural and within {min_words}-{max_words} words.
-Use only cue phrases from this list where you need one: {allowed_cues}
+Signal the new state with at most one cue phrase, chosen from the suggestions below. Do not add other cue phrases.
 Never use these phrases: {forbidden_cues}
-Return the edited message and the full, updated label list.
+Return the edited message and the full, updated label list (exactly {k_words} item(s)).
 
 ==============================================================================
 USER — MODE: PROBE_EDIT
