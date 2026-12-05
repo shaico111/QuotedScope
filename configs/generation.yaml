@@ -19,7 +19,7 @@ generator:
   top_p: 0.95
   max_tokens: 400                        # raised from 220: 120 words + JSON + spans can exceed 220; truncation is a rejection
   response_format: json_schema           # structured output (supported by the pinned endpoint)
-  prompt: prompts/generate_v1.txt
+  prompt: prompts/generate_v1.txt          # modes: GENERATE, REWORD_EDIT, CONTRAST_EDIT, PROBE_EDIT
   seed: int.from_bytes(sha256(f"{record_id}:{attempt}").digest()[:4], "big") & 0x7FFFFFFF   # new reproducible 31-bit seed per attempt; logged
   max_attempts_per_spec: 3               # afterwards the whole matched group is regenerated or replaced
   budget:
@@ -70,6 +70,8 @@ automatic_checks:                        # all model-free; any failure = rejecti
   - not_truncated                        # finish_reason != "length"
   - provider_and_precision_match         # response metadata shows the pinned provider
   - spec_match                           # returned (label, state) pairs == requested pairs exactly: same set, no extras, no missing
+  - cue_introduced                       # PROBE_EDIT only: cue absent from the original, present verbatim in the edit
+  - text_changed                         # all edit modes: normalized edited text differs from the original
   - word_count_in_range
   - evidence_spans_verbatim_and_non_overlapping
   - reserved_cue_scan                    # train/dev records only

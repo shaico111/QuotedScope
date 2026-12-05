@@ -1,6 +1,6 @@
 # QuotedScope - Dated Tasks
 
-Updated 2026-12-05 for plan v4.13. Dates are internal targets in Asia/Jerusalem. Full scope, outputs, risks and fallbacks for every task: [MIDTERM_PLAN.md §6](MIDTERM_PLAN.md#6-completion-plan). Owners are proposed; the team confirms them.
+Updated 2026-12-05 for plan v4.16. Dates are internal targets in Asia/Jerusalem. Full scope, outputs, risks and fallbacks for every task: [MIDTERM_PLAN.md §6](MIDTERM_PLAN.md#6-completion-plan). Owners are proposed; the team confirms them.
 
 **Interim presentation: 2026-12-13 · Final deck: 2027-01-07 · Repository ready: 2027-01-17.**
 
@@ -35,7 +35,7 @@ Cut order if time slips: task 7 → Qwen baselines → 4-way single-head ablatio
 
 - [docs/annotation_guide.md](docs/annotation_guide.md) — provisional rules and open questions for task 1b
 - [prompts/generate_v1.txt](prompts/generate_v1.txt), [configs/generation.yaml](configs/generation.yaml), [configs/cue_pools.yaml](configs/cue_pools.yaml) — provisional
-- [docs/references.md](docs/references.md) — 21 references checked; 2 venues still to confirm (Mannekote, PRESTO)
+- [docs/references.md](docs/references.md) — 21 references checked and verified
 - [docs/feedback_log.md](docs/feedback_log.md) — lecturer feedback F1–F8 and reviewer-bot rounds
 - README, WORK_PLAN and TASKS updated to the current plan version
 - Follow-up (2026-12-05): references re-checked (Zamula & Loskutov verified from the PDF); compute decision recorded (OpenRouter for generation, RTX 4080 for everything else); per-attempt seeds and a spec-match check added to the generation config

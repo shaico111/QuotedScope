@@ -20,8 +20,8 @@ Annotate **blind**: during step 1 you see only the message, never the intended l
 
 | Dimension | Values | Applies when |
 | --- | --- | --- |
-| Status | `done` · `open` | always |
-| Polarity | `want` · `not_want` | status = open |
+| Status | `done` (completed / resolved) · `open` (**not completed**) | always |
+| Polarity | `want` · `not_want` (**the customer** explicitly declines the action) | status = open |
 | Timing | `now` · `later` | status = open and polarity = want |
 
 Mark non-applicable attributes as **N/A** (not empty). The four valid combinations are the **states**:
@@ -43,8 +43,9 @@ Mark non-applicable attributes as **N/A** (not empty). The four valid combinatio
    - "I don't need help activating it anymore, I activated it." → DONE
 4. **A past time reference alone is not completion.**
    - "I asked for a replacement last week and still haven't received it." → NOW
-5. **Explicitly not wanted?** → **DECLINED**. "Open" here means "not completed"; a declined action is open because it was never done.
+5. **Explicitly not wanted by the customer?** → **DECLINED**. "Open" means "not completed"; a declined action is open because it was never done. DECLINED is always the **customer's** decision.
    - "I'm not looking to close my account." → DECLINED (`terminate_account`)
+   - **Watch out:** BANKING77 has labels where the **bank** declined something (`declined_card_payment`, `declined_transfer`, `declined_cash_withdrawal`). That word is part of the intent label, not the state. "My card payment was declined. Can you help?" → `declined_card_payment` → **NOW** (the customer wants help now).
 6. **Deferred?** Explicit ("next week"), sequential ("first X, then Y": Y is LATER) or conditional ("once my salary comes in") → **LATER**.
 7. **Otherwise → NOW** (timing defaults to now).
 8. **Still two plausible states or two plausible labels after applying the rules?** Mark *unclear*. The message is rejected as **ambiguous** and logged.
@@ -70,7 +71,12 @@ A failing pair or probe is rejected as a whole.
 
 If the two annotators disagree, both look at the intended labels together, decide accept or reject, and log the reason. Compute agreement (intent-set match, Cohen's κ per dimension) **before** adjudication.
 
-## 7. Open questions for task 1b (to resolve from the timing batch)
+## 7. Items the 20-message timing batch must include
+
+- At least one `declined_*` label in the NOW state (e.g. "My card payment was declined. Can you help?") to test the bank-vs-customer "declined" rule.
+- At least one DECLINED intent, one LATER via "first X, then Y", and one "last week" + still-open (NOW) case.
+
+## 8. Open questions for task 1b (to resolve from the timing batch)
 
 - Is "I'd like to look into X" a want-now request or an incidental mention?
 - How should "I might need X later" (hedged) be handled: LATER, or ambiguous and rejected?

@@ -2,7 +2,7 @@
 
 Undergraduate HIT course project on large language models for natural language processing. Authors: Liza and Shai.
 
-Repository: [shaico111/QuotedScope](https://github.com/shaico111/QuotedScope). Updated 2026-12-05 for plan v4.13. The detailed and reviewed plan is [MIDTERM_PLAN.md](MIDTERM_PLAN.md); dated tasks are in [TASKS.md](TASKS.md).
+Repository: [shaico111/QuotedScope](https://github.com/shaico111/QuotedScope). Updated 2026-12-05 for plan v4.16. The detailed and reviewed plan is [MIDTERM_PLAN.md](MIDTERM_PLAN.md); dated tasks are in [TASKS.md](TASKS.md).
 
 ## 1. Project summary
 
@@ -15,7 +15,7 @@ QuotedScope detects 0–3 BANKING77 intents in a natural customer message and ta
 | 2026-11 | Proposal | Single-intent design: choose the active one of two requests (Role-Swap benchmark, D0–D3 augmentation) |
 | Proposal presentation | Lecturer feedback | Broaden to mixed intents with per-intent attributes; two models; avoid a "last week" detector ([feedback log](docs/feedback_log.md)) |
 | 2026-12-05 | Midterm plan v4.9 | Reframed design; all earlier methodological safeguards kept; approved by the course reviewer bot with no remaining issues |
-| 2026-12-05 | Plan v4.10–v4.13 | Compute: Llama 3.1 8B generation through OpenRouter (pinned bf16 provider, ≤ $10); all training and local inference on an RTX 4080 desktop |
+| 2026-12-05 | Plan v4.10–v4.16 | Compute: Llama 3.1 8B generation through OpenRouter (pinned bf16 provider, ≤ $10); all training and local inference on an RTX 4080 desktop |
 
 ## 3. Course milestones and requirements
 
@@ -50,5 +50,4 @@ QuotedScope detects 0–3 BANKING77 intents in a natural customer message and ta
 
 - Confirm presentation slots and the submission cutoff.
 - Confirm that two fine-tuned DistilBERT models meet the course's model requirement.
-- Confirm the published venues of Mannekote et al. and PRESTO ([references](docs/references.md)).
 - Create an OpenRouter account with a $10 credit cap and accept the Llama 3.1 licence terms before task 3.

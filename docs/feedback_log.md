@@ -29,6 +29,8 @@
 | v4.9 | Fully approved | No remaining issues |
 | v4.10–v4.12 | Approved with minor items | OpenRouter compute change: W1–W8, X1–X4, Y1 |
 | v4.13 | Fully approved | No remaining issues |
+| v4.14–v4.15 | Approved with minor items | Second peer review applied: Z1–Z6, AA1–AA2 |
+| v4.16 | Fully approved | No remaining issues |
 
 The bot's approval is a pre-submission check, not an official instructor decision.
 
@@ -39,14 +41,26 @@ Each point was checked before acting on it.
 | Point | Checked | Action |
 | --- | --- | --- |
 | Zamula & Loskutov (2026) exists; 96% / 0.676 / 0.78 are correct | ✅ verified from the publisher PDF; also found that the LLM and encoder were insensitive to quotes | Restored in the plan with that nuance |
-| Mannekote et al.: COLING 2025, five authors | ⚠️ arXiv version (2024, six authors) verified; COLING version not confirmed | Cite the arXiv version until confirmed |
+| Mannekote et al.: COLING 2025, five authors | ✅ confirmed later from the published PDF | Cite COLING 2025 |
 | Gardner et al.: Findings of EMNLP 2020 | ✅ ACL Anthology | Updated |
-| PRESTO: EMNLP 2023 | ⚠️ not confirmed | Cite arXiv 2023 until confirmed |
+| PRESTO: EMNLP 2023 | ✅ confirmed later from the published PDF | Cite EMNLP 2023 |
 | Qwen2.5-1.5B-Instruct is Apache-2.0 | ✅ HF model card | Updated |
 | Retries reuse the same seed | ✅ real issue | Seed now derived from record_id + attempt; attempt logged |
 | Returned labels not checked against the spec | ✅ real issue | Added a spec-match check |
 | README tense; WORK_PLAN review wording | ✅ | Fixed |
 | Literature .docx on main but not on midterm | ✅ | main merged into midterm |
+
+## 3b. Second peer review (Liza, via ChatGPT, 2026-12-05)
+
+| Point | Assessment | Action |
+| --- | --- | --- |
+| Prompt builds messages only from scratch; contrast pairs and probes need edit instructions | ✅ valid: without edit modes, a "pair" could differ in more than one state | GENERATE / CONTRAST_EDIT / PROBE_EDIT modes in the prompt and plan §3.3 |
+| "DECLINED" is ambiguous with BANKING77's `declined_*` labels; "open = still relevant" conflicts with "not completed" | ✅ valid and important | Rule and example added to the guide and plan §1.1; timing batch must include such a case |
+| Tasks 9–10 depend on Model A even though a clause-split fallback exists | ✅ valid | Tasks 9–10 accept either pipeline; slides name the pipeline used |
+| Report metric support (≈ 175 instances, labels present, zero-intent counts) | ✅ valid | Plan §4.4 "Evidence size" |
+| Novelty wording should match the (not yet logged) search | ✅ valid | Conservative wording until the search log exists (task 1b) |
+| Show one measured example on slide 2 | ✅ reasonable | Plan §7, slide 2 |
+| Mannekote COLING 2025, PRESTO EMNLP 2023, Zamula pp. 140–148 | ✅ confirmed from the published PDFs | References updated to published versions |
 
 ## 4. Compute decision (2026-12-05)
 

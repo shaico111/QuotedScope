@@ -1,28 +1,43 @@
 # QuotedScope generation prompt — v1 (PROVISIONAL, task 1; locked in task 1b)
-# Placeholders in {braces} are filled from one generation spec (configs/generation.yaml).
-# The generator must return JSON only.
+# Four modes share one system message and one output schema.
+#   GENERATE       — write a new message from a spec (standard messages, S/CF shared first versions, zero-intent messages)
+#   REWORD_EDIT    — reword an existing message; identical intents and states (S second versions)
+#   CONTRAST_EDIT  — change exactly ONE intent's state in an existing message (contrast pairs, CF second versions)
+#   PROBE_EDIT     — add a misleading cue while ALL labels stay the same (cue-swap probes); the cue must appear verbatim
+# Placeholders in {braces} are filled from the spec (configs/generation.yaml). The generator returns JSON only.
+# After generation, the spec-match check compares the returned (label, state) pairs with the expected pairs for
+# the mode; reviewers then verify that the wording actually supports the labels.
 
 SYSTEM:
-You write realistic messages from bank customers to a bank's support team. You follow the specification exactly and return only valid JSON.
+You write realistic messages from bank customers to a bank's support team. You follow the instructions exactly and return only valid JSON matching the schema.
 
-USER:
+State meanings (used in every mode):
+- DONE: the customer says this is already completed or resolved.
+- DECLINED: the CUSTOMER explicitly does not want this action. (A bank declining a payment, transfer or withdrawal is NOT this state; it is part of the request itself, e.g. "My card payment was declined, can you help?" is declined_card_payment with state NOW.)
+- NOW: the customer wants this now (or does not say when).
+- LATER: the customer wants this later, after something else, or once a condition is met.
+
+Output schema (all modes):
+{
+  "message": "<the customer message>",
+  "intents": [
+    {"label": "<BANKING77 label>", "state": "<DONE|DECLINED|NOW|LATER>", "evidence_span": "<exact substring of message>"}
+  ]
+}
+
+==============================================================================
+USER — MODE: GENERATE
 Write ONE customer message with these properties.
 
-Style: {style}            # phone-call turn | chat message | short email (training); held-out styles are used for test only
+Style: {style}            # training: phone-call turn | chat message | short email; held-out styles are test-only
 Tone: {tone}              # neutral | polite | frustrated
 Length: {min_words}-{max_words} words
 
 The message must mention exactly these banking requests, in this order, each with the given state:
 {intent_list}
 # one line per intent, e.g.:
-# 1. change_pin — example customer wording: "{source_utterance}" — state: NOW (the customer wants this done now)
-# 2. activate_my_card — example customer wording: "{source_utterance}" — state: DONE (already completed and resolved)
-
-State meanings:
-- DONE: the customer says this is already completed or resolved.
-- DECLINED: the customer explicitly does NOT want this.
-- NOW: the customer wants this now (or does not say when).
-- LATER: the customer wants this later, after something else, or once a condition is met.
+# 1. change_pin — example customer wording: "{source_utterance}" — state: NOW
+# 2. activate_my_card — example customer wording: "{source_utterance}" — state: DONE
 
 Rules:
 - Do not mention any other banking request.
@@ -31,10 +46,46 @@ Rules:
 - Never use these phrases: {forbidden_cues}
 - If the request list is empty, write a message with NO banking request: {zero_intent_kind}   # generic small talk | banking hard negative (banking words mentioned only in passing)
 
-Return JSON:
-{
-  "message": "<the customer message>",
-  "intents": [
-    {"label": "<BANKING77 label>", "state": "<DONE|DECLINED|NOW|LATER>", "evidence_span": "<exact substring of message>"}
-  ]
-}
+==============================================================================
+USER — MODE: REWORD_EDIT
+Here is an existing customer message and its labels:
+Message: "{original_message}"
+Labels: {original_labels}
+
+Rewrite the message in different words so that:
+- every request keeps exactly the same label and state;
+- no request is added or removed, and the mention order stays the same;
+- the result stays natural, in the same style and tone, within {min_words}-{max_words} words.
+Use only cue phrases from this list where you need one: {allowed_cues}
+Never use these phrases: {forbidden_cues}
+Return the reworded message and the unchanged label list.
+
+==============================================================================
+USER — MODE: CONTRAST_EDIT
+Here is an existing customer message and its labels:
+Message: "{original_message}"
+Labels: {original_labels}          # e.g. [change_pin: NOW, activate_my_card: DONE]
+
+Edit the message so that:
+- {target_label} changes from {old_state} to {new_state};
+- every other request keeps exactly the same label and state;
+- no request is added or removed, and the mention order stays the same;
+- as much of the original wording as possible is kept; change only what is needed;
+- the result stays natural and within {min_words}-{max_words} words.
+Use only cue phrases from this list where you need one: {allowed_cues}
+Never use these phrases: {forbidden_cues}
+Return the edited message and the full, updated label list.
+
+==============================================================================
+USER — MODE: PROBE_EDIT
+Here is an existing customer message and its labels:
+Message: "{original_message}"
+Labels: {original_labels}
+
+Insert the exact phrase "{misleading_cue}" (verbatim) naturally into the message so that:
+- EVERY request keeps exactly the same label and state (the meaning must not change);
+- no request is added or removed, and the mention order stays the same;
+- the rest of the wording changes as little as possible.
+Example of the intended effect: "I requested a replacement card and still haven't received it." (NOW) →
+"I requested a replacement card last week and still haven't received it." (still NOW).
+Return the edited message and the unchanged label list.
