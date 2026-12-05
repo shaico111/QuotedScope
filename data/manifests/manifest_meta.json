@@ -1,0 +1,151 @@
+{
+  "dataset": "PolyAI/banking77",
+  "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+  "file_sha256": {
+    "train": "8dc89b87a188509c42cce5a086e8f7c1ff4a225bdd9ae3f23e6cdfa5806e363a",
+    "test": "1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341"
+  },
+  "seed": 13,
+  "dev_share": 0.1,
+  "tune_share": 0.5,
+  "near_dup": {
+    "method": "char 5-gram Jaccard on NFKC-lowercased, whitespace-collapsed text",
+    "threshold": 0.8
+  },
+  "test_family_shares": {
+    "standard": 0.45,
+    "contrast": 0.25,
+    "human": 0.1,
+    "reserve": 0.2
+  },
+  "quality": {
+    "rows": 13083,
+    "null_text": 0,
+    "empty_or_whitespace": 0,
+    "control_characters": 0,
+    "non_ascii": 61,
+    "label_out_of_range": 0,
+    "missing_label": 0
+  },
+  "counts": {
+    "pools": {
+      "train": 9005,
+      "dev_tune": 519,
+      "dev_eval": 479,
+      "test": 3080
+    },
+    "test_families": {
+      "standard": 1325,
+      "contrast": 740,
+      "human": 306,
+      "reserve": 601
+    },
+    "generation_eligible_by_pool": {
+      "train": 8991,
+      "dev_tune": 519,
+      "dev_eval": 478,
+      "test": 2972
+    },
+    "exclusions": {
+      "eligible": 12960,
+      "test_near_dup_of_train_or_dev": 97,
+      "near_dup_label_disagreement": 21,
+      "repeated_copy_in_pool": 5
+    },
+    "exact_duplicate_pairs": 12,
+    "near_duplicate_pairs": 250,
+    "cross_pool_pairs": [
+      {
+        "pool_i": "dev_eval",
+        "pool_j": "test",
+        "type": "near",
+        "n": 6
+      },
+      {
+        "pool_i": "dev_tune",
+        "pool_j": "test",
+        "type": "exact",
+        "n": 1
+      },
+      {
+        "pool_i": "dev_tune",
+        "pool_j": "test",
+        "type": "near",
+        "n": 4
+      },
+      {
+        "pool_i": "train",
+        "pool_j": "test",
+        "type": "exact",
+        "n": 6
+      },
+      {
+        "pool_i": "train",
+        "pool_j": "test",
+        "type": "near",
+        "n": 96
+      }
+    ],
+    "pairs_with_different_labels": 11,
+    "label_conflict_utterances": 0,
+    "shorter_than_5_chars": 0,
+    "labels_per_pool_min_max": {
+      "train": [
+        32,
+        168
+      ],
+      "dev_tune": [
+        2,
+        10
+      ],
+      "dev_eval": [
+        1,
+        9
+      ],
+      "test": [
+        40,
+        40
+      ]
+    },
+    "labels_missing_per_pool": {
+      "train": 0,
+      "dev_tune": 0,
+      "dev_eval": 0,
+      "test": 0
+    }
+  },
+  "length_words": {
+    "dev_eval": {
+      "mean": 11.55,
+      "median": 9.0,
+      "p95": 30.0,
+      "max": 53
+    },
+    "dev_tune": {
+      "mean": 11.41,
+      "median": 10.0,
+      "p95": 26.1,
+      "max": 79
+    },
+    "test": {
+      "mean": 10.95,
+      "median": 9.0,
+      "p95": 24.0,
+      "max": 69
+    },
+    "train": {
+      "mean": 12.0,
+      "median": 10.0,
+      "p95": 30.0,
+      "max": 78
+    }
+  },
+  "manifest_sha256": {
+    "sources.csv": "eb789d72a1645e4c6b59509f7f7a88bba61ab96fd46e472108b49c859924cb55",
+    "overlap_report.csv": "da8767f08be7c8ffb2f3ed0f017f2bd7ddb3db455813c640de093fd95df24d37",
+    "label_distribution.csv": "4dee1dc6e56f4ea28bf878687dc2835c187254392ac116186c45d999deef0455"
+  },
+  "script": "scripts/task2_partition.py",
+  "git_commit_at_run": "a107726ee77f67276ea9b33a0d4c577e1e85f1f1",
+  "run_utc": "2026-12-05T14:26:11Z"
+}

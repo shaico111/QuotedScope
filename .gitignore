@@ -223,3 +223,6 @@ claude.md
 
 # Office lock files
 ~$*
+
+# QuotedScope raw data (downloaded at a pinned revision)
+data/raw/

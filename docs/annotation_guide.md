@@ -76,7 +76,18 @@ If the two annotators disagree, both look at the intended labels together, decid
 - At least one `declined_*` label in the NOW state (e.g. "My card payment was declined. Can you help?") to test the bank-vs-customer "declined" rule.
 - At least one DECLINED intent, one LATER via "first X, then Y", and one "last week" + still-open (NOW) case.
 
-## 8. Open questions for task 1b (to resolve from the timing batch)
+## 8. Confusable BANKING77 labels found in task 2
+
+Near-identical utterances carry different official labels in these pairs ([task 2 report](../reports/task2_partition.md)). Annotators should expect disagreement here and decide with the rules in §3; such sources are already excluded from seeding generation.
+
+- `why_verify_identity` vs `verify_my_identity`
+- `pending_transfer` vs `failed_transfer` vs `balance_not_updated_after_bank_transfer` vs `transfer_not_received_by_recipient`
+- `exchange_via_app` vs `fiat_currency_support`
+- `card_payment_not_recognised` vs `direct_debit_payment_not_recognised`
+- `declined_card_payment` vs `reverted_card_payment?` (the `?` is part of the official label name)
+- `lost_or_stolen_card` vs `lost_or_stolen_phone` ("Someone stole my cards!" is labelled `lost_or_stolen_phone` in the test split — likely a label error)
+
+## 9. Open questions for task 1b (to resolve from the timing batch)
 
 - Is "I'd like to look into X" a want-now request or an incidental mention?
 - How should "I might need X later" (hedged) be handled: LATER, or ambiguous and rejected?

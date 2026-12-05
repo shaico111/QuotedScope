@@ -7,7 +7,7 @@ Updated 2026-12-05 for plan v4.16. Dates are internal targets in Asia/Jerusalem.
 | Task | Owner | Due | Depends on | Status |
 | --- | --- | --- | --- | --- |
 | 1 — Provisional design (annotation guide, prompt, configs, cue pools, references, feedback log, docs update) | Both | 12-06 | — | ✅ done 12-05 |
-| 2 — Source partitioning + leakage audit | Shai | 12-07 | — | ⏳ |
+| 2 — Source partitioning + leakage audit | Shai | 12-07 | — | ✅ done 12-05 ([report](reports/task2_partition.md)) |
 | 3 — OpenRouter smoke test + cue reservation + 20-message timing batch + size decision (`docs/sizes.md`) | Both | 12-07 | 1, 2 | ⏳ |
 | 1b — Design lock | Both | 12-08 | 1, 3 | ⏳ |
 | 4 — Dev tuning + evaluation sets (frozen) | Both | 12-09 | 1b, 2, 3 | ⏳ |
@@ -30,6 +30,13 @@ Updated 2026-12-05 for plan v4.16. Dates are internal targets in Asia/Jerusalem.
 | 17 — Final presentation and repository submission | Both | 01-07 / 01-17 | 16 | 🔜 |
 
 Cut order if time slips: task 7 → Qwen baselines → 4-way single-head ablation. Never cut: frozen tests, experiment lock, Models A and B, end-to-end evaluation, the final S vs CF comparison, reproducibility.
+
+## Task 2 outputs (2026-12-05)
+
+- [scripts/task2_partition.py](scripts/task2_partition.py) — deterministic split and leakage audit (BANKING77 revision `1846984…`, seed 13); run with `.venv/Scripts/python scripts/task2_partition.py`
+- [data/manifests/](data/manifests/) — `sources.csv` (pool, test family and generation eligibility per utterance), `overlap_report.csv`, `label_distribution.csv`, `manifest_meta.json`
+- [reports/task2_partition.md](reports/task2_partition.md) — results: train 9,005 · dev_tune 519 · dev_eval 479 · test 3,080 (unchanged); no duplicate crosses train/dev; 97 test utterances that near-duplicate train/dev are kept in the clean test but excluded from generation; 21 near-identical utterances with conflicting labels excluded from generation
+- [requirements.txt](requirements.txt) — pinned dependencies (install into `.venv`)
 
 ## Task 1 outputs (2026-12-05)
 

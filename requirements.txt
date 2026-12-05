@@ -1,0 +1,8 @@
+# QuotedScope — Python dependencies (task 2: data partitioning and leakage audit)
+# Later tasks add torch/transformers; versions are pinned when first installed.
+numpy==2.1.3
+pandas==2.2.3
+pyarrow==18.1.0
+scipy==1.14.1
+scikit-learn==1.5.2
+huggingface_hub==0.26.5

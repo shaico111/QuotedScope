@@ -50,9 +50,14 @@ Intent detection (micro/macro-F1, exact set, zero-intent errors), attribute tagg
 | [docs/references.md](docs/references.md) | References with verification status |
 | [docs/feedback_log.md](docs/feedback_log.md) | Lecturer and reviewer feedback and our responses |
 | [prompts/](prompts/), [configs/](configs/) | Generation prompt and configuration (provisional) |
+| [scripts/](scripts/) | Pipeline scripts (task 2: `task2_partition.py`) |
+| [data/manifests/](data/manifests/) | Source partition and leakage manifests (BANKING77 referenced by row id; raw data downloaded to the git-ignored `data/raw/`) |
+| [reports/](reports/) | Generated reports (task 2: [partition and leakage audit](reports/task2_partition.md)) |
 | [slides/proposal/](slides/proposal/) | Proposal presentation (original single-intent design) |
 | [docs/QuotedScope Literature.docx](<docs/QuotedScope Literature.docx>) | Literature review (Word) |
 
 ## Status
 
-Task 1 (provisional design) is complete. Data generation, training and results are pending. See [TASKS.md](TASKS.md).
+Tasks 1 (provisional design) and 2 (source partitioning and leakage audit) are complete. Data generation, training and results are pending. See [TASKS.md](TASKS.md).
+
+Setup: `python -m venv .venv` then `.venv/Scripts/python -m pip install -r requirements.txt` (Windows paths; use `.venv/bin/python` on Linux/macOS). An OpenRouter key goes in a git-ignored `.env` as `OPENROUTER_API_KEY=...`.
