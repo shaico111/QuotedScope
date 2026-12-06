@@ -100,3 +100,25 @@ It runs last, after every model-free check, in both `generate_pool.py` and `task
 Decision pending with the team: how the verifier treats confusable families, and which generator to use.
 
 **The round-2 sheets in `annotation_r2/` (committed earlier) were generated without the verifier and are superseded. Do not annotate them.**
+
+## Round-2 batch, final (2026-12-06): ready for annotation
+
+Generator Llama 3.1 8B, with every check including the verifier and its label families; replacements redraw labels;
+two spec sets (40 specs). Results:
+- 467 attempts, $0.12;
+- 28 specs accepted (70%);
+- the first 20 accepted messages form the blind package in `annotation_r2/`.
+
+Composition: k = 0/1/2/3: 2/7/8/3; states DONE 8, DECLINED 9, NOW 9, LATER 6. This batch was generated before the
+label-first sampler, so DECLINED is over-represented; that is acceptable for measuring time and agreement.
+
+Claude's read of the 20, before annotation:
+- About 15 are clean, including several implicit-NOW requests and refusals that name their action.
+- About 5 are weak: a DONE request that still asks for a check; a contradictory virtual-card message; two
+  refusals softened by "right now" / "today", which the firm-DECLINED check missed because the words were outside
+  the evidence span; and one vague transfer message.
+- Three of the five carry automatic flags (family match or verifier state disagreement). The flags are kept in
+  `data/generated/` and are not shown to annotators.
+
+After annotation: compare the flags with the annotators' disagreements, to see whether flags predict human
+rejections.
