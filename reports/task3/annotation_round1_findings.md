@@ -122,3 +122,30 @@ Claude's read of the 20, before annotation:
 
 After annotation: compare the flags with the annotators' disagreements, to see whether flags predict human
 rejections.
+
+## Claude's pre-annotation review of round 2 (2026-12-06, at the team's request)
+
+The team found incoherent messages in the 20-message package ("my card was declined" + "the store confirmed the
+transaction went through"; thanking the bank for helping a neighbor). From now on Claude reads every message itself
+before it reaches the annotators.
+
+Result for all 28 accepted messages: **8 kept, 20 rejected**. The package in `annotation_r2/` now holds the 8.
+
+| Rejection reason | Count |
+| --- | --- |
+| Self-contradiction | 5 |
+| Not something a real customer would send (all 5 zero-request messages, plus padding) | 5 |
+| Incoherent story or nonsense request | 6 |
+| Implausible content | 1 |
+| Refusal softened ("at this time", "just yet", "right now"), so it reads as LATER | 3 |
+
+Per-message reasons: `data/generated/task3_timing_batch_r2/claude_review.json` (local, blind until annotation ends).
+
+**Conclusion.** The automatic pipeline (model-free checks + label verifier) let through mostly unusable text: only
+29% of the accepted messages survive a careful read, and no zero-request message does. A coherence judge (Llama 3.3
+70B, `prompts/judge_v1.txt`) caught only the grossest 4 and disagreed with the annotators' naturalness ratings on
+round 1. Likely causes:
+- Llama 3.1 8B under many simultaneous constraints pads and contorts; the minimum-length rule made padding worse.
+- The zero-request prompt asks for content no customer sends.
+
+Next step proposed to the team: a small blind generator comparison, rated by the annotators.
