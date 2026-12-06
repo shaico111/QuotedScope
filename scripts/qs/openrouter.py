@@ -13,6 +13,7 @@ The API key is read from the git-ignored `.env` file (OPENROUTER_API_KEY=...).
 from __future__ import annotations
 
 import hashlib
+import threading
 import json
 import time
 import urllib.error
@@ -56,7 +57,11 @@ def seed_for(record_id: str, attempt: int) -> int:
     return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
 
 
-def ledger_spent() -> float:
+_LEDGER_LOCK = threading.Lock()
+_SPENT_CACHE: list[float] = []      # [total] once read; then updated in memory on every append (thread-safe)
+
+
+def _ledger_spent_from_disk() -> float:
     if not LEDGER.exists():
         return 0.0
     total = 0.0
@@ -66,10 +71,21 @@ def ledger_spent() -> float:
     return total
 
 
+def ledger_spent() -> float:
+    """Cumulative logged cost: read from disk once per process, then kept in memory (the ledger is append-only)."""
+    with _LEDGER_LOCK:
+        if not _SPENT_CACHE:
+            _SPENT_CACHE.append(_ledger_spent_from_disk())
+        return _SPENT_CACHE[0]
+
+
 def _append_ledger(entry: dict) -> None:
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
-    with open(LEDGER, "a", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    with _LEDGER_LOCK:                  # one writer at a time (generation runs use worker threads)
+        with open(LEDGER, "a", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        if _SPENT_CACHE:
+            _SPENT_CACHE[0] += float(entry.get("cost_usd") or 0.0)
 
 
 @dataclass
