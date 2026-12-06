@@ -161,6 +161,12 @@ def eligibility(records, status=None):
 
 if __name__ == "__main__":
     if sys.argv[-1] == "bounds":
-        print(json.dumps(eligibility(recovery.load(OUT / "records_final.jsonl"))))
+        records = recovery.load(OUT / "records_final.jsonl")
+        reviewed = OUT / "manual_qa_flags.json"
+        bounds = {"unreviewed_upper_bound": eligibility(records)}
+        if reviewed.exists():
+            bounds["upper_bound_after_manual_preflight"] = eligibility(
+                records, json.loads(reviewed.read_text(encoding="utf-8")))
+        print(json.dumps(bounds))
     else:
         generate()
