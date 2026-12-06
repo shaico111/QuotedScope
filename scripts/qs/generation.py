@@ -110,6 +110,15 @@ def label_named(label: str, text: str) -> bool:
     return all(re.search(r"\b" + re.escape(w[:max(4, len(w) - 2)]), text, re.I) for w in words)
 
 
+def load_refusable_actions() -> dict[str, str]:
+    """label -> the action a DECLINED customer refuses (configs/refusable_actions.yaml; team review 2026-12-06)."""
+    path = ROOT / "configs" / "refusable_actions.yaml"
+    return dict(yaml.safe_load(path.read_text(encoding="utf-8"))["actions"]) if path.exists() else {}
+
+
+REFUSABLE = load_refusable_actions()
+
+
 def intent_line(n: int, x: dict, record_id: str, now_implicit: bool, cues: dict) -> str:
     """One GENERATE request line (shared by generate_pool and the task-3 timing batch)."""
     line = f'{n}. {x["label"]} — topic example: "{x["source_text"]}" — state: {x["state"]} '
@@ -117,7 +126,10 @@ def intent_line(n: int, x: dict, record_id: str, now_implicit: bool, cues: dict)
         line += f"({NOW_IMPLICIT_MEANING})"
     else:
         sugg = cue_suggestions(x["state"], record_id, n, cues["allowed"], cues["pools"])
-        line += f'({STATE_MEANING[x["state"]]}) — cue suggestions: {" / ".join(sugg)}'
+        meaning = STATE_MEANING[x["state"]]
+        if x["state"] == "DECLINED" and x["label"] in REFUSABLE:
+            meaning = f'the customer firmly refuses exactly this action: {REFUSABLE[x["label"]]}'
+        line += f'({meaning}) — cue suggestions: {" / ".join(sugg)}'
     if x.get("paraphrase") and len(label_words(x["label"])) >= 2:
         line += f' — describe the specific situation in the customer\'s own words, clearly enough that a bank agent knows exactly which topic it is; do not use all of these words together: {", ".join(label_words(x["label"]))}'
     return line

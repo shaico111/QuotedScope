@@ -51,3 +51,20 @@ If you two disagree on a label, keep both opinions in the comment. We decide tog
 Also worth a look: `card_arrival` (problem) vs `card_delivery_estimate` (info). In round 1, both annotators chose
 `card_arrival` where the generator meant `card_delivery_estimate`. That is a label-confusion issue for the annotation
 guide, not a type issue, but it is the same kind of decision.
+
+## Step 2 (2026-12-06): refusable actions — `configs/refusable_actions.yaml`
+
+Liza's question: one label can carry questions, problem reports and requests. *Which* action does a refusal refer to?
+Answer: each `action` label now names exactly one **refusable action**, pre-filled by Claude from the data.
+- **Evidence:** request patterns mined from that label's BANKING77 train and dev-tuning utterances; the share in request form and the top verb phrases are shown under each line.
+- **How the generator uses it:** a DECLINED request is written as "the customer firmly refuses exactly this action: <phrase>". So the refusal cannot drift to a different action.
+- **"Not yet":** "not yet" about that action is LATER, by the firm-DECLINED rule.
+
+Review it the same way as the types:
+1. Correct a phrase if it is not what customers of that label ask the bank to do.
+2. Delete a line to remove DECLINED for that label.
+3. Sign it off with your initials and the date.
+
+The list at the bottom, `candidates_not_enabled`, has problem labels where customers often ask for one specific action (dispute, freeze, unblock). They stay `problem` per Liza's review. Enable one only as a team decision.
+
+**On Liza's first risk (the state learned from the label name):** the main result is measured on contrast pairs, where the label is the same in both versions and only the state differs. A label-name shortcut therefore scores at chance there. On the standard test it could help, so EDA adds a **label-only baseline**, which predicts the state from the label alone, and reports it next to the majority baseline.

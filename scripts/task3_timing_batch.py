@@ -65,6 +65,10 @@ MAX_ATTEMPTS, MAX_REPLACEMENTS = 3, 10          # round 2 uses 4 attempts (see m
 MIN_FOR_ANNOTATION = 18                # timing batch: enough messages to time annotation and measure disagreement
 MIN_FOR_ANNOTATION_R2 = 15            # round 2: stricter checks; 16/20 accepted in run 3 (failures mostly k = 3)
 MAX_REPLACEMENTS_PER_SPEC = 1          # after that, the spec is recorded as failed and the run moves on
+MAX_REPLACEMENTS_PER_SPEC_R2 = 2       # round 2: replacements redraw labels (hard labels such as verify_top_up failed
+                                       # on every attempt when the replacement kept them)
+ANNOTATE_MAX_R2 = 20                   # round 2: annotation package size cap
+BY_LABEL: dict = {}                    # set in main(); used by redraw_labels
 STATE_MEANING = {"DONE": "already resolved — say so",
                  "DECLINED": "the customer explicitly does NOT want this",
                  "NOW": "the customer wants this handled now",
@@ -123,10 +127,10 @@ def balanced_states(total: int, forced: list[str], rng) -> list[str]:
     return pool
 
 
-def build_specs(by_label: dict[str, list[dict]], rng) -> list[dict]:
+def build_specs(by_label: dict[str, list[dict]], rng, offset: int = 0) -> list[dict]:
     """20 deterministic specs with the required coverage forced by construction."""
     k_list = [int(k) for k in rng.permutation(K_COMPOSITION)]
-    specs = [{"record_id": f"{PREFIX}-{i + 1:03d}", "k": k, "slots": [None] * k, "flags": {}} for i, k in enumerate(k_list)]
+    specs = [{"record_id": f"{PREFIX}-{offset + i + 1:03d}", "k": k, "slots": [None] * k, "flags": {}} for i, k in enumerate(k_list)]
     multi = [s for s in specs if s["k"] >= 2]
     c_spec = multi[int(rng.integers(len(multi)))]                       # c: NOW then LATER
     rest = [s for s in specs if s["k"] >= 1 and s is not c_spec]
@@ -226,6 +230,26 @@ def render_messages(spec: dict, system: str, template: str, allowed: list[str], 
     extras = [EXTRA_LINES[f] for f in ("sequential", "last_week") if spec["flags"].get(f)]
     user = "\n".join([user] + extras)
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+
+def redraw_labels(spec: dict, rng) -> dict:
+    """Round-2 replacement: keep k, states, flags, style, tone and length; draw new compatible, distinct labels and
+    sources (a label forced by the bank_declined_now flag is kept)."""
+    types = yaml.safe_load((ROOT / "configs" / "label_types.yaml").read_text(encoding="utf-8"))
+    compat = {l: set(types["allowed_states"][t]) for l, t in types["labels"].items()}
+    keep = {x["label"] for x in spec["intents"]
+            if spec["flags"].get("bank_declined_now") and x["label"] in BANK_DECLINED}
+    old = {x["label"] for x in spec["intents"]}
+    used, intents = set(keep), []
+    for x in spec["intents"]:
+        lab = x["label"]
+        if lab not in keep:
+            cands = [l for l in sorted(BY_LABEL) if l not in used and l not in old and x["state"] in compat.get(l, set())]
+            lab = str(rng.choice(cands))
+        used.add(lab)
+        src = BY_LABEL[lab][int(rng.integers(len(BY_LABEL[lab])))]
+        intents.append({"label": lab, "state": x["state"], **src})
+    return add_style_flags({**spec, "intents": intents})
 
 
 def build_schema(names: list[str]) -> dict:
@@ -357,12 +381,16 @@ def generate(specs, system, template, allowed, reserved, schema, names) -> dict:
                         break
                 if done:
                     break
-                if spec.get("replaces") or replacements >= MAX_REPLACEMENTS:   # one replacement per spec, then move on
+                used = sum(1 for x in all_specs if x.get("replaces") == base["record_id"])
+                per_spec = MAX_REPLACEMENTS_PER_SPEC if ROUND < 2 else MAX_REPLACEMENTS_PER_SPEC_R2
+                if used >= per_spec or replacements >= MAX_REPLACEMENTS:   # replacements per spec used up: move on
                     failed.append(base["record_id"])
                     print(f"{base['record_id']}: FAILED after replacement; moving on")
                     break
                 replacements += 1
                 spec = {**base, "record_id": f"{PREFIX}-{100 + replacements}", "replaces": base["record_id"]}
+                if ROUND >= 2:                       # round 2: same states, style and tone; new labels and sources
+                    spec = redraw_labels(spec, np.random.default_rng(SPEC_SEED + replacements))
                 all_specs.append(spec)
     except (BudgetError, RuntimeError) as e:
         stopped = stopped or str(e)
@@ -498,8 +526,13 @@ def main() -> None:
 
     names = label_names(ROOT / "data" / "raw" / "README.md")
     by_label = load_sources(names)
+    BY_LABEL.update(by_label)
     allowed, reserved = load_cues()
     specs = build_specs(by_label, np.random.default_rng(SPEC_SEED))
+    if ROUND >= 2:     # round 2: ~55% of specs survive the stricter checks + verifier, so draw a second set of 20
+        specs += build_specs(by_label, np.random.default_rng(SPEC_SEED + 1000), offset=200)
+        global MAX_REPLACEMENTS
+        MAX_REPLACEMENTS = 40
     system, gen_t, zero_t = load_prompt()
     template = (gen_t, zero_t)
     schema = build_schema(names)
@@ -519,7 +552,8 @@ def main() -> None:
     summary = summarize(state)
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if len(state["accepted"]) >= (MIN_FOR_ANNOTATION_R2 if ROUND >= 2 else MIN_FOR_ANNOTATION):
-        write_annotation_package(state["accepted"])
+        # round 2: annotate at most ANNOTATE_MAX_R2 messages, first set first (spec order, as generated)
+        write_annotation_package(state["accepted"][:ANNOTATE_MAX_R2] if ROUND >= 2 else state["accepted"])
     else:
         print(f"WARNING: fewer than {MIN_FOR_ANNOTATION} accepted messages; annotation package not written")
     print(json.dumps(summary, indent=2))

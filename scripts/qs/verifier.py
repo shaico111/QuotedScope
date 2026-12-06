@@ -74,13 +74,53 @@ class Verifier:
                 "provider": res.provider, "error": res.error, "prompt_id": PROMPT_ID, "model": VERIFIER_MODEL}
 
 
+def load_families() -> dict[str, set[str]]:
+    """label -> set of labels confusable with it (configs/label_families.yaml; the team decided on 2026-12-06 that
+    a same-family match passes with a flag)."""
+    import yaml
+    fams = yaml.safe_load((ROOT / "configs" / "label_families.yaml").read_text(encoding="utf-8"))["families"]
+    out: dict[str, set[str]] = {}
+    for members in fams.values():
+        for m in members:
+            out.setdefault(m, set()).update(set(members) - {m})
+    return out
+
+
+FAMILIES = load_families()
+
+
+def match_labels(expected_labels: list[str], verdict: dict) -> dict[str, str] | None:
+    """One-to-one pairing spec label -> verifier label (same label first, else same family), covering ALL distinct
+    verifier labels; None if impossible. Spec labels are distinct inside a message; the verifier sometimes lists one
+    request twice (e.g. once per sentence), so its labels are compared as a set."""
+    from itertools import permutations
+    if not verdict["ok"]:
+        return None
+    ver = sorted({x["label"] for x in verdict["intents"]})
+    exp = list(dict.fromkeys(expected_labels))
+    if len(ver) != len(exp):
+        return None
+    best = None
+    for perm in permutations(ver):
+        if all(v == e or v in FAMILIES.get(e, ()) for e, v in zip(exp, perm)):
+            pairing = dict(zip(exp, perm))
+            exact = sum(e == v for e, v in pairing.items())
+            if best is None or exact > best[0]:
+                best = (exact, pairing)
+    return best[1] if best else None
+
+
 def label_supported(expected_labels: list[str], verdict: dict) -> bool:
-    """Hard filter: verifier call succeeded and its SET of labels equals the spec's (spec labels are distinct inside a
-    message; the verifier sometimes lists one request twice, e.g. once per sentence)."""
-    return verdict["ok"] and {x["label"] for x in verdict["intents"]} == set(expected_labels)
+    """Hard filter: every spec label pairs one-to-one with a verifier label, exactly or within a family."""
+    return match_labels(expected_labels, verdict) is not None
 
 
 def state_flags(expected: list[tuple[str, str]], verdict: dict) -> list[str]:
-    """Human-review flags: labels whose verifier state differs from the spec (never used to reject)."""
+    """Human-review flags (never used to reject): family matches (gold label to confirm) and labels whose verifier
+    state differs from the spec."""
+    pairing = match_labels([l for l, _ in expected], verdict) or {}
     vs = {x["label"]: x["state"] for x in verdict["intents"]}
-    return [f"{l}: spec {s} / verifier {vs[l]}" for l, s in expected if l in vs and vs[l] != s]
+    flags = [f"family_match: spec {l} / verifier {v}" for l, v in pairing.items() if v != l]
+    flags += [f"state: {l}: spec {s} / verifier {vs[pairing[l]]}"
+              for l, s in expected if l in pairing and vs.get(pairing[l]) not in (None, s)]
+    return flags

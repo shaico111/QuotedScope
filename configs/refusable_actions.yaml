@@ -1,0 +1,71 @@
+# QuotedScope refusable actions — DRAFT pre-filled by Claude (2026-12-06) for Liza and Shai to review.
+#
+# Why (Liza's question, 2026-12-06): BANKING77 labels are topics, not speech acts. One label mixes questions, problem
+# reports and requests, so 'DECLINED' only makes sense if we say WHICH action the customer refuses. For every label
+# typed `action` in configs/label_types.yaml (Liza's review), this file names that action. The generator prompt
+# then says 'DECLINED — the customer firmly refuses: <action>', so the refusal cannot drift to another action, and
+# 'not yet' about that action is LATER, not DECLINED. Problem/info labels have no refusable action (no DECLINED).
+#
+# Evidence: mined from the BANKING77 train + dev-tuning utterances of each label (request patterns such as
+# 'I want to / please / can you / how do I + verb + object'): share of utterances in request form, top verb phrases.
+# How to review: correct a phrase if it is not what customers of that label ask the bank to do; delete the line to
+# remove DECLINED for that label; then write '# Reviewed by <initials>, <date>' below.
+
+actions:
+  activate_my_card: "activate the card"
+    # request-form 46% of 151; top: "activate card" 17, "activate" 10, "activate new" 7
+  apple_pay_or_google_pay: "set up or top up through Apple Pay / Google Pay"
+    # request-form 46% of 120; top: "use apple" 7, "use google" 4, "top" 4
+  automatic_top_up: "turn on automatic top-ups"
+    # request-form 45% of 121; top: "auto top" 8, "add money" 6, "set auto" 5
+  cancel_transfer: "cancel the transfer"
+    # request-form 63% of 149; top: "cancel transfer" 17, "cancel transaction" 12, "cancel" 7
+  card_about_to_expire: "send a replacement card before the current one expires"
+    # request-form 47% of 123; top: "order new" 18, "get new" 14, "replace card" 4
+  card_linking: "link the card to the account"
+    # request-form 75% of 132; top: "reactivate card" 11, "link new" 9, "add card" 6
+  change_pin: "change the PIN"
+    # request-form 66% of 116; top: "change pin" 40, "go to" 4, "change card" 3
+  edit_personal_details: "change personal details (name, address)"
+    # request-form 61% of 115; top: "change name" 11, "change address" 8, "edit personal" 6
+  exchange_via_app: "exchange money into another currency in the app"
+    # request-form 63% of 112; top: "exchange currencies" 11, "change currency" 5, "use app" 5
+  get_disposable_virtual_card: "create a disposable virtual card"
+    # request-form 51% of 92; top: "get disposable" 6, "use disposable" 5, "tell how" 4
+  get_physical_card: "send the physical card and its PIN"
+    # request-form 29% of 101; top: "find pin" 4, "get card" 2, "find" 2
+  getting_spare_card: "order an additional card"
+    # request-form 44% of 123; top: "get another" 6, "get few" 3, "order another" 3
+  getting_virtual_card: "order a virtual card"
+    # request-form 43% of 93; top: "get one" 8, "get virtual" 5, "order virtual" 3
+  order_physical_card: "order a physical card"
+    # request-form 40% of 114; top: "order card" 9, "get physical" 5, "get card" 3
+  request_refund: "refund a purchase"
+    # request-form 59% of 161; top: "get refund" 16, "cancel purchase" 7, "do" 4
+  terminate_account: "close the account"
+    # request-form 68% of 103; top: "delete account" 26, "close account" 16, "terminate account" 6
+  top_up_by_cash_or_cheque: "top up the account with cash or a cheque"
+    # request-form 58% of 109; top: "top with" 6, "use check" 5, "use cheque" 5
+  topping_up_by_card: "top up the account by card"
+    # request-form 29% of 98; top: "transfer money" 5, "top by" 4, "transfer funds" 2
+  transfer_into_account: "transfer money into the account"
+    # request-form 72% of 108; top: "transfer money" 23, "move money" 5, "add money" 4
+  verify_my_identity: "verify the customer's identity"
+    # request-form 44% of 99; top: "verify identity" 12, "do" 3, "tell what" 3
+  verify_source_of_funds: "verify the source of the customer's funds"
+    # request-form 59% of 108; top: "know where" 10, "see where" 6, "see source" 5
+  verify_top_up: "verify the card used for top-ups"
+    # request-form 37% of 120; top: "verify top" 17, "find top" 5, "find verification" 3
+
+# Problem labels where customers often ask for a specific action. They stay `problem` (no DECLINED) per Liza's review;
+# listed only so the team can decide consciously. To allow DECLINED for one, retype it `action` in label_types.yaml
+# and move its line above.
+candidates_not_enabled:
+  card_payment_not_recognised: "freeze the card"   # problem; request-form 12% of 160; top: "freeze card" 4, "get money" 3, "find what" 2
+  cash_withdrawal_not_recognised: "freeze the card"   # problem; request-form 22% of 152; top: "help" 10, "please help" 4, "freeze card" 3
+  compromised_card: "block or replace the card"   # problem; request-form 23% of 82; top: "stop fraud" 2, "freeze card" 2, "cancel card" 2
+  direct_debit_payment_not_recognised: "dispute the direct debit"   # problem; request-form 28% of 173; top: "dispute direct" 8, "still dispute" 4, "get money" 3
+  lost_or_stolen_card: "block or replace the card"   # problem; request-form 36% of 78; top: "help" 5, "order new" 2, "report card" 2
+  passcode_forgotten: "reset the passcode"   # problem; request-form 27% of 100; top: "reset passcode" 8, "help" 3, "reset" 2
+  pin_blocked: "unblock the PIN"   # problem; request-form 46% of 110; top: "unblock pin" 9, "help" 5, "unblock" 4
+  transaction_charged_twice: "refund the duplicate charge"   # problem; request-form 23% of 167; top: "please remove" 8, "get money" 4, "take second" 2
