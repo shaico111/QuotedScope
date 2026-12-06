@@ -1,6 +1,11 @@
-# Task 3 — Smoke Test, Cue Reservation and Timing Batch (status: waiting for annotation)
+# Task 3 — Smoke Test, Cue Reservation and Timing Batch
 
 Date: 2026-12-05. Plan: MIDTERM_PLAN.md §3.3, §3.4, §6 task 3.
+
+**Current status, 2026-12-06.** The curated annotation round is stopped. A single stronger candidate was tested
+on the frozen assignments and also failed. No new annotation is pending. Production is paused. See the
+[generator eligibility closeout](stronger_candidate_closeout.md), [local fallback benchmark](local_fallback.md)
+and [size and cost planning](../../docs/sizes.md). The sections below retain the original smoke-test history.
 
 ## Done
 
@@ -20,7 +25,7 @@ Findings, generator changes and the round-2 batch (`annotation_r2/`, 15 messages
 [annotation_round1_findings.md](annotation_round1_findings.md). The recommendation is to add a model-based
 label-support check before any more human annotation. How to confirm the label types: `docs/label_types_review.md`.
 
-## Waiting for the team (original list)
+## Historical handoff checklist (superseded)
 
 1. **Shai and Liza annotate independently** (`annotation/annotation_shai.csv`, `annotation/annotation_liza.csv`; instructions in `annotation/README.md`). Do not open `data/generated/` before both are done: it contains the intended labels and is kept out of git until then.
 2. **Confirm the draft label-type table** `configs/label_types.yaml` (see finding 3) — especially the lines marked `# check`.

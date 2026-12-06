@@ -1,6 +1,6 @@
 # QuotedScope - Dated Tasks
 
-Updated 2026-12-05 for plan v4.17. Dates are internal targets in Asia/Jerusalem. Full scope, outputs, risks and fallbacks for every task: [MIDTERM_PLAN.md §6](MIDTERM_PLAN.md#6-completion-plan). Owners are proposed; the team confirms them.
+Updated 2026-12-06 for the Task 3 closeout. Dates are internal targets in Asia/Jerusalem. Full scope, outputs, risks and fallbacks for every task are in [MIDTERM_PLAN.md §6](MIDTERM_PLAN.md#6-completion-plan). Owners are proposed and the team confirms them.
 
 **Interim presentation: 2026-12-13 · Final deck: 2027-01-07 · Repository ready: 2027-01-17.**
 
@@ -8,7 +8,7 @@ Updated 2026-12-05 for plan v4.17. Dates are internal targets in Asia/Jerusalem.
 | --- | --- | --- | --- | --- |
 | 1 — Provisional design (annotation guide, prompt, configs, cue pools, references, feedback log, docs update) | Both | 12-06 | — | ✅ done 12-05 |
 | 2 — Source partitioning + leakage audit | Shai | 12-07 | — | ✅ done 12-05 ([report](reports/task2_partition.md)) |
-| 3 — OpenRouter smoke test + cue reservation + 20-message timing batch + size decision (`docs/sizes.md`) | Both | 12-07 | 1, 2 | 🔄 generation done; **waiting for blind annotation** ([report](reports/task3/task3_report.md)) |
+| 3 — API smoke test, cue reservation, generator feasibility and size decision | Both | 12-07 | 1, 2 | Eligibility resolved negative. Annotation stopped. Fallback benchmark and size lock blocked. [Closeout](reports/task3/stronger_candidate_closeout.md) · [Sizes](docs/sizes.md) |
 | 1b — Design lock | Both | 12-08 | 1, 3 | ⏳ |
 | 4 — Dev tuning + evaluation sets (frozen) | Both | 12-09 | 1b, 2, 3 | ⏳ |
 | 5 — Main pilot training data | Liza | 12-09 | 1b, 2 | ⏳ |

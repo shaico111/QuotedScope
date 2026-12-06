@@ -5,6 +5,8 @@ HIT LLM course · Authors: Liza and Shai · Plan date: 2026-12-05 · Evidence fr
 
 This plan maps each section of the course [midterm presentation guide](https://www.apartsin.com/teaching/guides/midterm-presentation.html) to the evidence QuotedScope will show, the artifact that produces it, its owner and its date. Every number in the deck must come from a committed script and a logged run; empty cells are placeholders, not estimates.
 
+**Task 3 update (2026-12-06).** No tested generator qualifies under the frozen pilot criteria. Production and pilot annotation are paused, and no dataset size has been locked. The hypotheses, partitions and final design below remain the research plan. The proposed interim scope change is awaiting team and instructor approval. [Eligibility closeout](reports/task3/stronger_candidate_closeout.md) · [Size planning](docs/sizes.md)
+
 > **Status legend:** ✅ done · 🔄 in progress · ⏳ planned before the interim · 🔜 after the interim
 > **v4 change:** the project is reframed according to the lecturer's feedback on the proposal presentation (§1.2). v1–v3 (single active-vs-historical intent) were reviewed by the course reviewer bot; v4 keeps their methodological safeguards and applies them to the broader task.
 

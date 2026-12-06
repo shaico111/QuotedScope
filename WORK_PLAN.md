@@ -16,6 +16,7 @@ QuotedScope detects 0–3 BANKING77 intents in a natural customer message and ta
 | Proposal presentation | Lecturer feedback | Broaden to mixed intents with per-intent attributes; two models; avoid a "last week" detector ([feedback log](docs/feedback_log.md)) |
 | 2026-12-05 | Midterm plan v4.9 | Reframed design; all earlier methodological safeguards kept; approved by the course reviewer bot with no remaining issues |
 | 2026-12-05 | Plan v4.10–v4.17 | Compute: Llama 3.1 8B generation through OpenRouter (pinned bf16 provider, ≤ $10); all training and local inference on an RTX 4080 desktop |
+| 2026-12-06 | Task 3 closeout | One stronger candidate failed the frozen probe and group-validity gates. Annotation and production are paused. The proposed interim scope needs team and instructor approval. [Closeout](reports/task3/stronger_candidate_closeout.md) |
 
 ## 3. Course milestones and requirements
 

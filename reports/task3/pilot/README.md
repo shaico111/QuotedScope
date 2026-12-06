@@ -1,5 +1,7 @@
 # Eligibility pilot — blind annotation (Shai and Liza)
 
+**Historical.** Annotation has stopped and these sheets are superseded. See the [Task 3 eligibility closeout](../stronger_candidate_closeout.md).
+
 You each annotate ALL messages in your sheet, independently, seeing only the message. Messages are shuffled, in a
 different order for each of you. Annotate each message on its own.
 
