@@ -1,5 +1,10 @@
 # Eligibility pilot — run report (deterministic stage; human validation pending)
 
+> **Recovery applied (2026-12-06).** The two defects described below were corrected, every stored attempt was replayed
+> offline, and only the genuinely missing units were generated. See **Corrected results** at the end. The sections up
+> to there are the ORIGINAL run, kept unchanged except for the arithmetic correction (70B attempted 23 distinct units,
+> not 24).
+
 Run 2026-12-06 with `scripts/pilot_eligibility.py run` (frozen config: [FROZEN.md](FROZEN.md)). No labels appear here;
 the assignments stay local until both blind annotations are frozen.
 
@@ -21,7 +26,7 @@ the assignments stay local until both blind annotations are frozen.
 | REWORD_EDIT | 6 | 5 / 5 / 5 | 6 / 6 / 6 |
 | CONTRAST_EDIT | 6 | 5 / 5 / 7 | 6 / 6 / 6 |
 | PROBE_EDIT | 6 | 5 / 5 / 5 | 6 / 5 / 8 |
-| **Total** | **26** | **24 / 22 / 29** | **26 / 25 / 31** |
+| **Total** | **26** | **23 / 22 / 29** (corrected; first version said 24) | **26 / 25 / 31** |
 | Share of calls passing every deterministic check | | 76% | 81% |
 
 Rejection reasons per call:
@@ -68,3 +73,80 @@ that would penalise 70B for a check defect.
 
 Semantic validity, topic errors, and S/CF/probe group validity are decided by the blind human annotation and
 adjudication (plan §3.4). Verifier diagnostics are stored locally and are analysed only after adjudication.
+
+
+---
+
+## Corrected results (after the approved recovery)
+
+**What changed in the pipeline.** Both defect fixes are in `scripts/qs/gen_v2.py`, with 5 new regression tests in
+`tests/test_gen_v2.py` (22/22 pass):
+1. **Duplicate check:** every member of a matched group (the base and all its edits) is exempt from its siblings.
+   Unrelated groups are still checked.
+2. **Controlled cue:** it must be in the **sentence** that contains its intent's evidence span.
+3. **Probe cue (reviewed as the team asked):** the same minimal-span problem applied, so it is now also checked at
+   sentence level, and it must still be absent from the original. This is a textual proxy only. When intents share a
+   sentence, attachment is decided by human pair validation; a regression test documents this limit.
+
+The prompt and its fingerprint, the frozen assignments, targets, transitions, cue options, seed policy, generator
+configurations and eligibility thresholds are unchanged.
+
+**Offline replay (no API calls).** `scripts/pilot_recovery.py replay` re-applied the corrected checks to all
+60 stored attempts of both generators:
+- original attempt order was kept, the first valid attempt per unit was selected, and the duplicate history was
+  rebuilt per generator;
+- an edit was usable only if it was generated from the exact base message selected by the replay;
+- original files are untouched: the replay log is `replay.json` and the records are `records_replay.jsonl`, both
+  local.
+
+| Unit | Original | After replay | Cause |
+| --- | --- | --- | --- |
+| 70B pa-01 base | failed (3 × controlled cue) | accepted, attempt 1 | defect 2 |
+| 70B pa-03 base | accepted, attempt 2 (attempt 1 rejected: controlled cue) | **accepted, attempt 1** | defect 2 (affected a unit that eventually succeeded) |
+| 70B pa-03 reword / contrast / probe | accepted (generated from the attempt-2 base) | **unusable**: generated from a different base version | consequence of the line above |
+| 70B pa-05 contrast | accepted, attempt 3 (attempts 1–2: duplicate of its own reword) | accepted, attempt 1 | defect 1 |
+| GPT-4.1-mini pa-05 probe | failed (3 × duplicate of its own contrast) | accepted, attempt 1 | defect 1 |
+| All other units | — | unchanged | — |
+
+After replay: 70B 20 of 26 units available, GPT-4.1-mini 26 of 26.
+
+**Recovery generation (paid).** The only units that could not be recovered from stored outputs were the 6 edits of
+the two 70B bases recovered by the replay: pa-01 ×3 (never attempted) and pa-03 ×3 (to be regenerated from the
+selected base). They ran under the frozen assignment, the same seed policy, the normal budget of 3 attempts and no
+extra attempts. Result: **6 of 6 produced in 7 calls** (one contrast attempt was rejected for a genuine label
+mismatch), costing $0.00058. GPT-4.1-mini needed no recovery calls.
+
+**Corrected deterministic results.**
+
+| | Llama 3.3 70B | GPT-4.1-mini |
+| --- | --- | --- |
+| Final messages / planned units | **26 / 26** | **26 / 26** |
+| From original attempts / from recovery generation | 20 / 6 | 26 / 0 |
+| Calls up to and including each selected attempt | 28 | 29 |
+| Units still missing or deterministically invalid | 0 | 0 |
+| Matched-group integrity (each edit built from its selected base) | verified | verified |
+
+**Cumulative actual cost (ledger, all pilot-related calls).**
+
+| Component | Cost |
+| --- | --- |
+| Original run (generation + verifier) | $0.02598 |
+| Recovery generation, 7 calls | $0.00058 |
+| Verifier diagnostics for the 10 new or changed records | $0.00093 |
+| **Cumulative pilot total, against the single $0.08 ceiling** | **$0.02749** (124 calls) |
+
+**How the spending protection works, and what it does not guarantee.**
+- **Pre-call check:** before every call, the script adds the cumulative pilot spend (starting from the original
+  run's $0.02598) to an *estimated* worst case for that call:
+  - prompt characters ÷ 3 as the token count (usually above the true count for English, but not guaranteed);
+  - plus `max_tokens` × the completion price.
+- **Stop rule:** if the sum would exceed $0.08, the script stops. The actual costs are taken from each response.
+- **Internal retries:** the HTTP client retries the same request after temporary errors (408, 429, 5xx). OpenRouter
+  bills completed generations, so failed tries are normally free, but the script cannot verify this itself.
+- **Hard backstop:** the credit limit on the dedicated OpenRouter key.
+
+**Status.**
+- Deterministic acceptance does not establish semantic validity.
+- Both blind annotation sheets (52 messages each, different orders, no generator, mode, assignment or pair
+  information) are in this folder.
+- No generator is selected before both annotations are frozen and adjudicated.

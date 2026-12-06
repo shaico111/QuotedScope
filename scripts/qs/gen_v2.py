@@ -256,7 +256,9 @@ def run_checks_v2(res, obj: dict | None, ctx: dict) -> dict:
     banned = [p for p in ctx["reserved"] if p != ctx.get("allow_reserved")]
     c["reserved_cue_absent"] = not any(cue_in(msg, p) for p in banned)       # every train/dev mode
     g = ngrams(msg)
-    c["not_duplicate"] = all(jaccard(g, v) < 0.8 for rid, v in ctx["grams"].items() if rid not in ctx["exempt"])
+    grp = ctx.get("group_prefix")          # every member of the same matched group (base + all its edits) is exempt
+    c["not_duplicate"] = all(jaccard(g, v) < 0.8 for rid, v in ctx["grams"].items()
+                             if rid not in ctx["exempt"] and not (grp and rid.startswith(grp)))
     span_of = {x["label"]: x["evidence_span"] for x in its}
     if mode.startswith("GENERATE_ZERO"):
         if ctx.get("zero_kind") == "hard_negative":
@@ -269,7 +271,9 @@ def run_checks_v2(res, obj: dict | None, ctx: dict) -> dict:
                                             span_of.get(x["label"], ""), re.I) for x in exp if x["state"] == "DECLINED")
     if mode == "GENERATE":
         c["label_paraphrased"] = not any(label_named(x["label"], msg) for x in exp if x.get("paraphrase"))
-        c["controlled_cue_present"] = all(cue_in(span_of.get(x["label"], ""), x["controlled_cue"])
+        # sentence-level (pilot fix 2026-12-06): the prompt asks for the SHORTEST evidence span, so a cue used naturally
+        # for the matter can sit just outside it; the cue must be in the sentence that contains the intent's span.
+        c["controlled_cue_present"] = all(cue_in(sentence_of(msg, span_of.get(x["label"], "")), x["controlled_cue"])
                                           for x in exp if x.get("controlled_cue"))
         return c
     orig, oits, tl = ctx["original"], ctx["original_intents"], ctx["target_label"]
@@ -280,8 +284,23 @@ def run_checks_v2(res, obj: dict | None, ctx: dict) -> dict:
         c["target_span_updated"] = bool(span_of.get(tl)) and span_of[tl] != old_t and span_of[tl] in msg
     if mode == "PROBE_EDIT":
         cue = ctx["probe_cue"]
-        c["cue_introduced"] = (not cue_in(orig, cue)) and cue_in(span_of.get(tl, ""), cue)
+        # The cue must be NEW (absent from the original) and placed in the sentence that contains the target's span
+        # (same minimal-span issue as the controlled cue). Sentence level cannot prove the cue attaches to the target
+        # when several intents share the sentence: human pair validation decides attachment and label preservation.
+        c["cue_introduced"] = (not cue_in(orig, cue)) and cue_in(sentence_of(msg, span_of.get(tl, "")), cue)
     return c
+
+
+def sentence_of(msg: str, span: str) -> str:
+    """The sentence(s) of `msg` that contain `span` (boundaries: . ! ? or newline). Empty if the span is missing."""
+    if not span or span not in msg:
+        return ""
+    start = msg.find(span)
+    end = start + len(span)
+    left = max(msg.rfind(ch, 0, start) for ch in ".!?\n") + 1
+    rights = [i for i in (msg.find(ch, end) for ch in ".!?\n") if i >= 0]
+    right = (min(rights) + 1) if rights else len(msg)
+    return msg[left:right]
 
 
 CHECK_ORDER = ["api_ok", "not_truncated", "provider_pinned", "json_schema", "spec_match", "word_count",

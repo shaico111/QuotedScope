@@ -388,9 +388,8 @@ def summarize(records, failures, stopped, spent) -> dict:
 # ---------------------------------------------------------------- package
 README = """# Eligibility pilot — blind annotation (Shai and Liza)
 
-You each annotate ALL messages in your sheet, independently, seeing only the message. The sheets contain messages from
-two generators and several generation modes, shuffled (a different order for each of you); nothing tells you which
-generator, mode or intended labels a message has, and some messages are related to each other.
+You each annotate ALL messages in your sheet, independently, seeing only the message. Messages are shuffled, in a
+different order for each of you. Annotate each message on its own.
 
 1. Fill every field as in the earlier annotation rounds (`docs/annotation_guide.md`): number of intents (0-3 or
    unclear); per intent: description, BANKING77 label (or unclear), status, polarity, timing, evidence span;
@@ -403,7 +402,8 @@ generator, mode or intended labels a message has, and some messages are related 
 
 
 def package() -> None:
-    records = [json.loads(l) for l in open(OUT / "records.jsonl", encoding="utf-8")]
+    src = OUT / "records_final.jsonl" if (OUT / "records_final.jsonl").exists() else OUT / "records.jsonl"
+    records = [json.loads(l) for l in open(src, encoding="utf-8")]     # final = after the approved recovery
     cols = ["item_no", "message", "n_intents"]
     for n in (1, 2, 3):
         cols += [f"i{n}_{f}" for f in ("description", "label", "status", "polarity", "timing", "evidence_span")]

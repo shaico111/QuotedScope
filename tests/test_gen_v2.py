@@ -219,6 +219,67 @@ def test_duplicates_are_per_generator():
     assert c_other["not_duplicate"] and not c_same["not_duplicate"]
 
 
+# ---------------------------------------------------------------- pilot defects (2026-12-06) and probe-cue review
+def test_duplicates_exempt_whole_matched_group_only():
+    base = "I'd like to know why there's an extra pound on my statement, thanks."
+    sib = "I'd like to know why there's an extra pound on my statement please, thanks."
+    grams = {"pilot:gpt41mini:pa-05:base": g1.ngrams(base), "pilot:gpt41mini:pa-05:contrast": g1.ngrams(sib),
+             "pilot:gpt41mini:pa-06:base": g1.ngrams("Completely different message about a lost card abroad.")}
+    obj = {"message": base.replace("thanks", "cheers"), "intents": [I("extra_charge_on_statement", "NOW", "extra pound")]}
+    c = g2.run_checks_v2(OK, obj, ctx("PROBE_EDIT", [E("extra_charge_on_statement", "NOW")], grams=grams,
+                                      group_prefix="pilot:gpt41mini:pa-05:", original="x", target_label="extra_charge_on_statement",
+                                      original_intents=[I("extra_charge_on_statement", "NOW", "x")], probe_cue="zzz"))
+    assert c["not_duplicate"], "siblings of the same matched group must be exempt"
+    c = g2.run_checks_v2(OK, obj, ctx("GENERATE", [E("extra_charge_on_statement", "NOW")], grams=grams,
+                                      group_prefix="pilot:gpt41mini:pa-09:"))
+    assert not c["not_duplicate"], "an unrelated group must still be checked"
+
+
+def test_controlled_cue_sentence_level_with_minimal_span():
+    msg = "I'm calling about the extra charge on my statement, I noticed it last week and I'd like to know what it's for."
+    obj = {"message": msg, "intents": [I("extra_charge_on_statement", "NOW", "I'd like to know what it's for")]}
+    c = g2.run_checks_v2(OK, obj, ctx("GENERATE", [E("extra_charge_on_statement", "NOW", cue="last week")]))
+    assert c["controlled_cue_present"], "the pilot's 70B case must pass at sentence level"
+    msg2 = "It happened last week. I'd like to know what the extra charge is."
+    obj2 = {"message": msg2, "intents": [I("extra_charge_on_statement", "NOW", "I'd like to know what the extra charge is")]}
+    c = g2.run_checks_v2(OK, obj2, ctx("GENERATE", [E("extra_charge_on_statement", "NOW", cue="last week")]))
+    assert not c["controlled_cue_present"], "a cue in a different sentence must still fail"
+
+
+def test_probe_cue_sentence_level_not_weakened():
+    orig = "My PIN is blocked. The card I ordered arrived."
+    oits = [I("pin_blocked", "NOW", "My PIN is blocked"), I("card_arrival", "DONE", "The card I ordered arrived")]
+    exp = [E("pin_blocked", "NOW"), E("card_arrival", "DONE")]
+    good = {"message": "My PIN is blocked since last week. The card I ordered arrived.",
+            "intents": [I("pin_blocked", "NOW", "My PIN is blocked"), I("card_arrival", "DONE", "The card I ordered arrived")]}
+    kw = dict(original=orig, original_intents=oits, target_label="pin_blocked", probe_cue="last week")
+    assert g2.run_checks_v2(OK, good, ctx("PROBE_EDIT", exp, **kw))["cue_introduced"], "minimal span, cue in sentence"
+    wrong = {"message": "My PIN is blocked. The card I ordered arrived last week.",
+             "intents": [I("pin_blocked", "NOW", "My PIN is blocked"), I("card_arrival", "DONE", "The card I ordered arrived")]}
+    assert not g2.run_checks_v2(OK, wrong, ctx("PROBE_EDIT", exp, **kw))["cue_introduced"], "cue on another intent's sentence"
+    pre = dict(kw, original="My PIN is blocked since last week. The card I ordered arrived.")
+    assert not g2.run_checks_v2(OK, good, ctx("PROBE_EDIT", exp, **pre))["cue_introduced"], "cue already present"
+
+
+def test_probe_shared_sentence_is_only_a_textual_proxy():
+    """Documented limitation: when two intents share a sentence, sentence-level matching cannot tell which intent the
+    cue belongs to; this passes textually and is left to human pair validation (plan §3.4)."""
+    orig = "My PIN is blocked and the card I ordered arrived."
+    oits = [I("pin_blocked", "NOW", "My PIN is blocked"), I("card_arrival", "DONE", "the card I ordered arrived")]
+    msg = "My PIN is blocked and the card I ordered arrived last week."
+    obj = {"message": msg, "intents": [I("pin_blocked", "NOW", "My PIN is blocked"),
+                                       I("card_arrival", "DONE", "the card I ordered arrived")]}
+    c = g2.run_checks_v2(OK, obj, ctx("PROBE_EDIT", [E("pin_blocked", "NOW"), E("card_arrival", "DONE")],
+                                      original=orig, original_intents=oits, target_label="pin_blocked", probe_cue="last week"))
+    assert c["cue_introduced"]
+
+
+def test_sentence_of():
+    m = "Hi. I lost my card yesterday! Can you help?"
+    assert g2.sentence_of(m, "lost my card") == " I lost my card yesterday!"
+    assert g2.sentence_of(m, "not there") == ""
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     failed = 0
