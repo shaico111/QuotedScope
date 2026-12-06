@@ -213,6 +213,20 @@ def balanced_states(total: int, rng) -> list[str]:
     return [str(x) for x in rng.permutation(pool)]
 
 
+# Label-first sampling (team decision 2026-12-06, option B). Drawing states first at 25% each made 86% of
+# action-label intents DECLINED (only action labels allow it), i.e. the label name alone predicted the state.
+# Now each slot gets a label type first (ACTION_SHARE of slots are action labels), then the least-used label of that
+# type, then that label's least-used allowed state, so states are balanced WITHIN every label.
+# Expected shares: DECLINED = 0.4 x 1/4 = 10%; DONE / NOW / LATER = 30% each.
+ACTION_SHARE = 0.40
+
+
+def action_flags(total: int, rng) -> list[bool]:
+    """`total` slot flags, exactly round(ACTION_SHARE x total) of them True (action label), shuffled."""
+    n = int(round(ACTION_SHARE * total))
+    return [bool(x) for x in rng.permutation([True] * n + [False] * (total - n))]
+
+
 def balanced_cycle(n: int, options: list[str], rng) -> list[str]:
     """n items drawn uniformly: whole shuffled rounds of `options` (balanced), the last round partial."""
     out: list[str] = []
@@ -229,11 +243,33 @@ class Sampler:
         self.names = sorted(l for l in by_label if l in compat)
         self.label_use: Counter = Counter()
         self.source_use: Counter = Counter()
+        self.state_use: Counter = Counter()          # (label, state) -> uses; balances states within each label
 
     def _least_used(self, items: list, use: Counter):
         m = min(use[i] for i in items)
         cands = [i for i in items if use[i] == m]
         return cands[int(self.rng.integers(len(cands)))]
+
+    def _source(self, lab: str) -> dict:
+        srcs = self.by_label[lab]
+        sid = self._least_used([s["source_id"] for s in srcs], self.source_use)
+        self.source_use[sid] += 1
+        return next(s for s in srcs if s["source_id"] == sid)
+
+    def intents_label_first(self, flags: list[bool]) -> list[dict]:
+        """One intent per slot flag (True = action label): label of that type first, then its least-used state."""
+        chosen, out = [], []
+        for is_action in flags:
+            cands = [l for l in self.names if ("DECLINED" in self.compat[l]) == is_action and l not in chosen]
+            lab = self._least_used(cands, self.label_use)
+            self.label_use[lab] += 1
+            chosen.append(lab)
+            allowed = [st for st in STATES if st in self.compat[lab]]
+            m = min(self.state_use[(lab, st)] for st in allowed)
+            st = str(self.rng.choice([x for x in allowed if self.state_use[(lab, x)] == m]))
+            self.state_use[(lab, st)] += 1
+            out.append({"label": lab, "state": st, **self._source(lab)})
+        return out
 
     def intents(self, states: list[str], extra: dict[int, set] | None = None) -> list[dict]:
         """One intent per state: {'label','state','source_id','source_text'}. `extra[i]` = further states label i must allow."""
@@ -268,17 +304,17 @@ def _spec(record_id: str, group_id, role: str, intents: list[dict], style: str, 
 def build_standard_specs(pool: str, n: int, sampler: Sampler, rng) -> list[dict]:
     counts = largest_remainder(n, K_SHARES)
     ks = [int(k) for k in rng.permutation([k for k, c in counts.items() for _ in range(c)])]
-    states = balanced_states(sum(ks), rng)
+    flags = action_flags(sum(ks), rng)
     styles, tones = balanced_cycle(n, STYLES, rng), balanced_cycle(n, TONES, rng)
     specs, pos, zero_i = [], 0, 0
     for i, k in enumerate(ks):
-        st = states[pos:pos + k]
+        fl = flags[pos:pos + k]
         pos += k
         zk = None
         if k == 0:
             zk = ["generic", "hard_negative"][zero_i % 2]
             zero_i += 1
-        specs.append(_spec(f"{pool}-s{i + 1:04d}", None, "standard", sampler.intents(st), styles[i], tones[i], zk))
+        specs.append(_spec(f"{pool}-s{i + 1:04d}", None, "standard", sampler.intents_label_first(fl), styles[i], tones[i], zk))
     return specs
 
 
@@ -296,12 +332,12 @@ def build_pair_specs(pool: str, n: int, sampler: Sampler, rng) -> list[dict]:
     shares = {k: K_SHARES[k] for k in (1, 2, 3)}
     counts = largest_remainder(n, shares)
     ks = [int(k) for k in rng.permutation([k for k, c in counts.items() for _ in range(c)])]
-    states = balanced_states(sum(ks), rng)
+    flags = action_flags(sum(ks), rng)
     styles, tones = balanced_cycle(n, STYLES, rng), balanced_cycle(n, TONES, rng)
     trans: Counter = Counter()
     out, pos = [], 0
     for i, k in enumerate(ks):
-        a = _spec("x", "x", "contrast_a", sampler.intents(states[pos:pos + k]), styles[i], tones[i])
+        a = _spec("x", "x", "contrast_a", sampler.intents_label_first(flags[pos:pos + k]), styles[i], tones[i])
         pos += k
         ti = int(rng.integers(k))
         old, lab = a["intents"][ti]["state"], a["intents"][ti]["label"]
