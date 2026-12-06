@@ -233,6 +233,7 @@ data/generated/pilot_final_audit/
 data/generated/pilot_final/
 data/generated/pilot_stronger/
 data/generated/pilot_stronger_complete/
+data/generated/local_fallback_benchmark/
 
 # model checkpoints and local caches
 models/
