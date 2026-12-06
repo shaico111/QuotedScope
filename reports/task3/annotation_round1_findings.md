@@ -182,3 +182,5 @@ than the task-3 estimate ($2.1), because the stricter checks and the verifier mu
   into the design-lock reviewer round.
 
 Claude's verdicts: `data/generated/task3_compare*/claude_review.json` (local).
+
+> **Reanalysis (2026-12-06):** the acceptance and keep rates above are not an unbiased comparison (self-verified 70B, state-dependent verifier errors, replacement specs, non-blind single reviewer). See [generator_comparison_reanalysis.md](generator_comparison_reanalysis.md).

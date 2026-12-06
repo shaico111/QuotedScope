@@ -12,3 +12,5 @@ For each message, write one value in `natural`:
 These messages are deliberately **not** pre-filtered by Claude, because this sheet compares the generators. Claude's
 own verdicts are stored separately (`data/generated/`, local) and are compared with yours afterwards to check that
 Claude's pre-review matches your judgment. When you are done, commit your file and tell Claude.
+
+> **Note (2026-12-06):** this sheet measures naturalness only, on already-filtered messages, so it does not decide the generator. Filling it in is optional; it calibrates Claude's judgment. See `../generator_comparison_reanalysis.md` §5.
