@@ -180,3 +180,5 @@ Estimated cost below $0.40. Nothing is run until the team agrees.
 **The `compare/` rating sheet:** it measures naturalness only, on filtered messages (point 4 of the review). It can
 still be filled in as a calibration of Claude's naturalness judgment, but it does not decide the generator. E4
 replaces it for the decision.
+
+> **Next (2026-12-06):** revised minimal experiment proposal, pending team approval: [generator_experiment_proposal_v2.md](generator_experiment_proposal_v2.md).
