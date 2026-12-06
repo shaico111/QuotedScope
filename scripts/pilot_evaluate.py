@@ -22,10 +22,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.qs.schema import decode_state  # noqa: E402
+from scripts.qs.schema import STATE_TO_ATTRS  # noqa: E402
 
 OUT = ROOT / "data" / "generated" / "pilot"
 REP = ROOT / "reports" / "task3" / "pilot"
+ANNOTATION_DIR = REP
 LEDGER = ROOT / "data" / "api_ledger.jsonl"
 CAP_USD = 10.0
 FULL_UNITS = 6580
@@ -47,6 +48,21 @@ def read_jsonl(p: Path) -> list[dict]:
 def read_csv(p: Path, enc: str = "utf-8-sig") -> list[dict]:
     with open(p, encoding=enc, newline="") as f:
         return list(csv.DictReader(f))
+
+
+def read_annotation_sheet(path: Path) -> list[dict]:
+    if path.suffix.lower() == ".csv":
+        return read_csv(path)
+    from openpyxl import load_workbook
+
+    book = load_workbook(path, read_only=True, data_only=True)
+    try:
+        rows = book["Annotation"].values
+        columns = next(rows)
+        return [{name: str(value) if value is not None else "" for name, value in zip(columns, row)}
+                for row in rows if any(value is not None for value in row)]
+    finally:
+        book.close()
 
 
 def write_csv(p: Path, cols: list[str], rows: list[dict]) -> None:
@@ -96,6 +112,13 @@ def norm_attr(v: str | None) -> str:
     return "N/A" if v in ("", "n/a", "na") else v
 
 
+def read_state(status: str, polarity: str, timing: str) -> str:
+    """Decode a reviewer's actual answers using the four valid attribute combinations."""
+    return next((state for state, attrs in STATE_TO_ATTRS.items()
+                 if (attrs["status"], attrs["polarity"] or "N/A", attrs["timing"] or "N/A")
+                 == (status, polarity, timing)), "?")
+
+
 def parse_row(row: dict) -> dict:
     """Sheet row -> {n, intents:[{label,status,polarity,timing,state}], naturalness, minutes}."""
     intents = []
@@ -104,15 +127,15 @@ def parse_row(row: dict) -> dict:
         if not label:
             continue
         st, po, ti = (norm_attr(row.get(f"i{i}_{f}")) for f in ("status", "polarity", "timing"))
-        state = decode_state(st, None if po == "N/A" else po, None if ti == "N/A" else ti) \
-            if st in ("done", "open") else "?"
+        state = read_state(st, po, ti)
         intents.append({"label": label, "status": st, "polarity": po, "timing": ti, "state": state})
     try:
         minutes = float((row.get("minutes_spent") or "").replace(",", "."))
     except ValueError:
         minutes = None
+    naturalness = (row.get("naturalness") or "").strip().lower().removeprefix("borderline / ")
     return {"n": (row.get("n_intents") or "").strip().lower(), "intents": intents,
-            "naturalness": (row.get("naturalness") or "").strip().lower(), "minutes": minutes}
+            "naturalness": naturalness, "minutes": minutes}
 
 
 def missing_rows(rows: list[dict]) -> list[str]:
@@ -124,9 +147,16 @@ def missing_rows(rows: list[dict]) -> list[str]:
 def load_annotations(sheets: dict[str, Path], key_path: Path) -> dict[str, dict[str, dict]]:
     """{annotator: {record_id: parsed}}; refuses incomplete sheets."""
     key = {(k["annotator"], str(k["item_no"])): k["record_id"] for k in read_csv(key_path)}
+    final_records = key_path.with_name("records_final.jsonl")
+    expected_text = {r["record_id"]: r["message"] for r in read_jsonl(final_records)} if final_records.exists() else {}
     out, bad = {}, []
     for who, p in sheets.items():
-        rows = read_csv(p)
+        rows = read_annotation_sheet(p)
+        ids = [str(r["item_no"]).strip() for r in rows]
+        if len(ids) != len(set(ids)) or set(ids) != {item for annotator, item in key if annotator == who}:
+            raise SystemExit(f"{who}: sheet row numbers do not match the blind key.")
+        if expected_text and any(row["message"] != expected_text[key[who, item]] for item, row in zip(ids, rows)):
+            raise SystemExit(f"{who}: message text or workbook assignment does not match the blind key.")
         miss = missing_rows(rows)
         bad += [f"{who} {m}" for m in miss]
         out[who] = {key[(who, str(r["item_no"]).strip())]: parse_row(r) for r in rows}
@@ -154,7 +184,8 @@ def annotation_text(a: dict) -> str:
 
 
 def agrees(a: dict, rec: dict) -> bool:
-    return a["n"] != "unclear" and sorted((i["label"], i["state"]) for i in a["intents"]) == sorted(pairs(rec))
+    expected = pairs(rec)
+    return a["n"] == str(len(expected)) and sorted((i["label"], i["state"]) for i in a["intents"]) == sorted(expected)
 
 
 def changes(base: dict, second: dict) -> list[tuple[str, str, str]]:
@@ -173,7 +204,7 @@ def relation_text(kind: str, base: dict, second: dict, target: str | None = None
             ch = changes(base, second)
         return "; ".join(f"{l}: {o} -> {n}" for l, o, n in ch) + ", all other intents unchanged"
     return f"cue '{second.get('probe_cue')}' added to {target or second.get('target_label') or '?'}; " \
-           "all labels and states unchanged"
+           "all labels and states unchanged; cue remains misleading about the target state"
 
 
 def build_validation(msgs: list[dict], groups: list[tuple[str, dict, dict]], ann: dict, seed: int = 21,
@@ -266,9 +297,14 @@ def agreement_md(r: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+def current_annotations() -> dict:
+    extension = ".csv" if ANNOTATION_DIR == REP or OUT.name == "pilot_final" else ".xlsx"
+    return load_annotations({who: ANNOTATION_DIR / f"annotation_{who}{extension}" for who in ("shai", "liza")},
+                            OUT / "annotation_key.csv")
+
+
 def cmd_agreement() -> None:
-    ann = load_annotations({"shai": REP / "annotation_shai.csv", "liza": REP / "annotation_liza.csv"},
-                           OUT / "annotation_key.csv")
+    ann = current_annotations()
     r = agreement(ann)
     write_json(OUT / "agreement.json", r)
     (REP / "agreement.md").write_text(agreement_md(r), encoding="utf-8", newline="\n")
@@ -296,8 +332,8 @@ columns JOINTLY (one answer per row):
 `topic_error` definitions: **missing** = an intended intent is absent from the message; **extra** = an intent is present
 that was not intended; **wrong** = a wrong label is expressed instead of the intended one; **unsupported** = the text
 does not clearly support the intended label. Group relations: S = all states unchanged; CF = exactly the stated intent
-changes to the stated state and all others are unchanged; probe = the cue was added to the target and all labels and
-states are unchanged.
+changes to the stated state and all others are unchanged; probe = the cue was added to the target, the cue remains
+misleading about that target's state, and all labels and states are unchanged.
 
 Timing: record total elapsed minutes AND the number of people present for the pair validation and for the adjudication
 in `validation_timing.csv` (two pre-filled step rows).
@@ -309,8 +345,7 @@ When done, run `.venv/Scripts/python scripts/pilot_evaluate.py eligibility`.
 def cmd_validation_sheet() -> None:
     if not (OUT / "agreement.json").exists():
         raise SystemExit("Run `agreement` first (agreement.json missing): labels may be revealed only after it.")
-    ann = load_annotations({"shai": REP / "annotation_shai.csv", "liza": REP / "annotation_liza.csv"},
-                           OUT / "annotation_key.csv")
+    ann = current_annotations()
     recs = read_jsonl(OUT / "records_final.jsonl")
     by = {r["record_id"]: r for r in recs}
     kmap = {"REWORD_EDIT": "S", "CONTRAST_EDIT": "CF", "PROBE_EDIT": "probe"}
@@ -404,10 +439,16 @@ def ledger_spend() -> float:
 
 def gen_costs() -> dict[str, float]:
     c = defaultdict(float)
-    for p in (OUT / "attempts.jsonl", OUT / "attempts_recovery.jsonl"):
+    original = OUT.with_name("pilot")
+    paths = [original / "attempts.jsonl", original / "attempts_recovery.jsonl"]
+    if OUT != original:
+        paths.append(OUT.with_name("pilot_v2_1") / "attempts.jsonl")
+    if OUT.name == "pilot_final":
+        paths.append(OUT / "repair_attempts.jsonl")
+    for p in paths:
         if p.exists():
             for a in read_jsonl(p):
-                c[a["generator"]] += a.get("cost_usd") or 0
+                c[a.get("generator") or a["record_id"].split(":")[1]] += a.get("cost_usd") or 0
     return dict(c)
 
 
@@ -457,17 +498,26 @@ def cmd_eligibility() -> None:
     key = json.loads((OUT / "validation_key.json").read_text(encoding="utf-8"))
     msg, grp = parse_validation(read_csv(REP / "validation_sheet.csv"), key)
     recs = read_jsonl(OUT / "records_final.jsonl")
-    summary = json.loads((OUT / "summary.json").read_text(encoding="utf-8"))
+    summary = json.loads((OUT.with_name("pilot") / "summary.json").read_text(encoding="utf-8"))
     costs, spent = gen_costs(), ledger_spend()
     remaining = CAP_USD - spent
     res = {"thresholds": THRESHOLDS, "ledger_spend_usd": round(spent, 4), "remaining_to_cap_usd": round(remaining, 4),
            "generators": {}}
+    semantic_edits = {r["record_id"] for r in recs if r.get("final_editorial_edit")}
     for g in GENERATORS:
         R = [r for r in recs if r["generator"] == g]
         ids = {r["record_id"] for r in R}
-        m = generator_metrics(R, {k: v for k, v in msg.items() if k in ids}, [x for x in grp if x["base"] in ids])
+        messages = {k: v for k, v in msg.items() if k in ids}
+        groups = [x for x in grp if x["base"] in ids]
+        m = generator_metrics(R, messages, groups)
         m["checks"] = check_eligibility(m)
         m["eligible"] = m["checks"]["eligible"]
+        if OUT.name == "pilot_final":
+            unassisted = {rid: ({**verdict, "valid": False} if rid in semantic_edits else verdict)
+                          for rid, verdict in messages.items()}
+            sensitivity = generator_metrics(R, unassisted, groups)
+            m["without_editorial_credit"] = check_eligibility(sensitivity)
+            m["eligible"] = m["eligible"] and m["without_editorial_credit"]["eligible"]
         m["generation_cost_usd"] = round(costs.get(g, 0), 5)
         m["summary_reported_gen_cost_usd_original_run"] = summary["per_generator"][g]["gen_cost_usd"]
         m["cost_per_valid_triple_usd"] = round(m["generation_cost_usd"] / m["triples_valid"], 5) if m["triples_valid"] else "inf"
@@ -506,6 +556,9 @@ def eligibility_md(res: dict) -> str:
     row("Valid probe groups (of 6)", lambda m: f"{m['probes_valid']}/6 {mark(m['checks']['probes'])}")
     row("All groups valid (of 18)", lambda m: f"{m['groups_valid']}/{m['groups_total']} {mark(m['checks']['all_groups'])}")
     row("**Eligible**", lambda m: "**yes**" if m["eligible"] else "**no**")
+    if any("without_editorial_credit" in m for m in G.values()):
+        row("Meets the same criteria without credit for manual semantic repairs",
+            lambda m: mark(m["without_editorial_credit"]["eligible"]))
     row("Generation cost incl. rejected + recovery, excl. verifier (USD)", lambda m: f"{m['generation_cost_usd']:.4f}")
     row("Cost per valid triple (USD)", lambda m: str(m["cost_per_valid_triple_usd"]))
     row("Projected full generation cost (USD, rough)", lambda m: f"{m['projected_full_generation_cost_usd']} "
@@ -541,5 +594,22 @@ def eligibility_md(res: dict) -> str:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["agreement", "validation-sheet", "eligibility"])
+    variants = ap.add_mutually_exclusive_group()
+    variants.add_argument("--revision", action="store_true", help="Evaluate the archived v2.1 pilot")
+    variants.add_argument("--final-pilot", action="store_true", help="Evaluate the frozen final blind pilot")
+    args = ap.parse_args()
+    if args.revision or args.final_pilot:
+        revision_name = "pilot_final" if args.final_pilot else "pilot_v2_1"
+        OUT = OUT.with_name(revision_name)
+        if args.final_pilot:
+            from scripts.pilot_final import verify_frozen_protocol
+            if (ROOT / "outputs" / "quoted_scope_pilot_final" / "STOPPED.md").exists():
+                raise SystemExit("The curated pilot is stopped for generator selection.")
+            verify_frozen_protocol()
+        screening = OUT / "screening_result.json"
+        if not screening.exists() or not json.loads(screening.read_text(encoding="utf-8"))["engineering_gate_passed"]:
+            raise SystemExit("The selected pilot’s engineering screen is pending or below its threshold.")
+        ANNOTATION_DIR = ROOT / "outputs" / f"quoted_scope_{revision_name}"
+        REP = OUT
     {"agreement": cmd_agreement, "validation-sheet": cmd_validation_sheet,
-     "eligibility": cmd_eligibility}[ap.parse_args().cmd]()
+     "eligibility": cmd_eligibility}[args.cmd]()

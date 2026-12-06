@@ -274,6 +274,43 @@ def test_probe_shared_sentence_is_only_a_textual_proxy():
     assert c["cue_introduced"]
 
 
+def test_v21_probe_collisions_and_adjacent_insertion():
+    span = "I want to change my PIN"
+    original = f"{span} once I get home. Thanks."
+    intent = I("change_pin", "LATER", span)
+    options = dict(original=original, original_intents=[intent], target_label="change_pin", probe_cue="last week")
+
+    def check(text, placement):
+        return g2.run_checks_v2(OK, {"message": text, "intents": [intent]},
+                                ctx("PROBE_EDIT", [E("change_pin", "LATER")], probe_placement=placement, **options))
+
+    good = check(f"{span} once I get home. The PIN slipped my mind last week. Thanks.", "adjacent")
+    assert g2.first_failure(good) is None, good
+    stacked = check(f"{span} once I get home. The PIN slipped my mind last week and again today. Thanks.", "adjacent")
+    assert not stacked["no_temporal_collision"], stacked
+    inline = check(f"{span} once I get home, since it slipped my mind last week. Thanks.", "inline")
+    assert not inline["no_temporal_collision"], inline
+    changed = check(f"{span} once I get home. The PIN slipped my mind last week. Much appreciated.", "adjacent")
+    assert not changed["cue_introduced"], changed
+
+
+def test_v21_contrast_repairs_wording_but_rejects_nontarget_state_change():
+    original = "Please close my account. I'd like to check the balance first."
+    other_label = "balance_not_updated_after_bank_transfer"
+    original_intents = [I("terminate_account", "NOW", "Please close my account"),
+                        I(other_label, "NOW", "I'd like to check the balance first")]
+    text = "I don't want to close my account. Can you check why the balance has not updated after the transfer?"
+    expected = [E("terminate_account", "DECLINED"), E(other_label, "NOW")]
+    options = dict(original=original, original_intents=original_intents, target_label="terminate_account",
+                   probe_cue=None, allow_contrast_repair=True)
+    target_span, other = text.split(". ")
+    obj = {"message": text, "intents": [I("terminate_account", "DECLINED", target_span), I(other_label, "NOW", other)]}
+    checks = g2.run_checks_v2(OK, obj, ctx("CONTRAST_EDIT", expected, **options))
+    assert not checks["nontarget_spans_kept_diagnostic"] and g2.first_failure(checks) is None, checks
+    obj["intents"][1]["state"] = "LATER"
+    assert g2.first_failure(g2.run_checks_v2(OK, obj, ctx("CONTRAST_EDIT", expected, **options))) == "spec_match"
+
+
 def test_sentence_of():
     m = "Hi. I lost my card yesterday! Can you help?"
     assert g2.sentence_of(m, "lost my card") == " I lost my card yesterday!"

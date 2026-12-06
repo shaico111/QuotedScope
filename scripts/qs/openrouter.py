@@ -113,7 +113,8 @@ def chat(messages: list[dict], *, record_id: str, attempt: int, purpose: str,
     s = seed_for(record_id, attempt) if seed is None else seed
     model = model or MODEL
     price = price or PRICE_PER_TOKEN
-    body = {"model": model, "messages": messages, "seed": s, **DEFAULTS, **params,
+    decoding = {key: value for key, value in {**DEFAULTS, **params}.items() if value is not None}
+    body = {"model": model, "messages": messages, "seed": s, **decoding,
             "provider": provider or {**PROVIDER, **(extra_provider or {})}, "usage": {"include": True}}
     if response_format is not None:
         body["response_format"] = response_format
@@ -167,6 +168,6 @@ def chat(messages: list[dict], *, record_id: str, attempt: int, purpose: str,
         "generation_id": res.generation_id, "finish_reason": res.finish_reason,
         "input_tokens": res.input_tokens, "output_tokens": res.output_tokens,
         "cost_usd": res.cost_usd, "ok": res.ok, "error": res.error,
-        "params": {k: body[k] for k in ("temperature", "top_p", "max_tokens")},
+        "params": decoding,
     })
     return res

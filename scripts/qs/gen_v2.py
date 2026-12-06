@@ -28,21 +28,24 @@ from pathlib import Path
 
 from scripts.qs.generation import (LENGTH_BY_K, REFUSABLE, ZERO_EXAMPLES, GEN_EXAMPLES, _unit, label_named,
                                    label_words, load_label_types, ngrams, jaccard, norm_text)
+from scripts.qs.probe_timing import has_time_anchor
 
 ROOT = Path(__file__).resolve().parents[2]
 PROMPT_PATH = ROOT / "prompts" / "generate_v2.txt"
+SCREENING_PROMPT_PATH = ROOT / "prompts" / "generate_v2_1.txt"
 PROMPT_ID = "generate_v2"
+SCREENING_PROMPT_ID = "generate_v2.1"
 STATES = ["DONE", "DECLINED", "NOW", "LATER"]
 P_NOW_IMPLICIT = 0.6
 P_PARAPHRASE = 0.5
 
 # ---------------------------------------------------------------- prompt
-def prompt_sha256() -> str:
-    return hashlib.sha256(PROMPT_PATH.read_bytes()).hexdigest()
+def prompt_sha256(path: Path = PROMPT_PATH) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_prompts_v2() -> dict:
-    raw = PROMPT_PATH.read_text(encoding="utf-8")
+def load_prompts_v2(path: Path = PROMPT_PATH) -> dict:
+    raw = path.read_text(encoding="utf-8")
     sections = re.split(r"^={5,}\s*$", raw, flags=re.M)
     clean = lambda b: "\n".join(l.rstrip() for l in b.splitlines() if not l.lstrip().startswith("#")).strip()  # noqa: E731
     out = {"system": clean(sections[0].split("SYSTEM:", 1)[1])}
@@ -51,7 +54,7 @@ def load_prompts_v2() -> dict:
         if m:
             out[m.group(1)] = clean(sec[m.end():])
     for mode in ("GENERATE", "GENERATE_ZERO_GENERIC", "GENERATE_ZERO_HARD", "REWORD_EDIT", "CONTRAST_EDIT", "PROBE_EDIT"):
-        assert mode in out, f"mode {mode} missing from {PROMPT_PATH.name}"
+        assert mode in out, f"mode {mode} missing from {path.name}"
     return out
 
 
@@ -154,6 +157,8 @@ def render_edit(mode: str, a: dict, base_msg: str, base_intents: list[dict], pro
     elif mode == "PROBE_EDIT":
         fills = {"original_message": base_msg, "original_labels": labels_text(base_intents),
                  "target_label": t["label"], "misleading_cue": t["probe_cue_used"]}
+    if mode == "PROBE_EDIT" and "{probe_placement}" in prompts[mode]:
+        fills["probe_placement"] = t["probe_placement"]
     user = _fill(prompts[mode], fills)
     return [{"role": "system", "content": prompts["system"]}, {"role": "user", "content": user}]
 
@@ -278,7 +283,11 @@ def run_checks_v2(res, obj: dict | None, ctx: dict) -> dict:
         return c
     orig, oits, tl = ctx["original"], ctx["original_intents"], ctx["target_label"]
     c["text_changed"] = norm_text(msg) != norm_text(orig)
-    c["nontarget_spans_kept"] = all(x["evidence_span"] in msg for x in oits if x["label"] != tl)
+    spans_kept = all(x["evidence_span"] in msg for x in oits if x["label"] != tl)
+    if mode == "CONTRAST_EDIT" and ctx.get("allow_contrast_repair"):
+        c["nontarget_spans_kept_diagnostic"] = spans_kept
+    else:
+        c["nontarget_spans_kept"] = spans_kept
     old_t = next(x["evidence_span"] for x in oits if x["label"] == tl)
     if mode in ("REWORD_EDIT", "CONTRAST_EDIT"):
         c["target_span_updated"] = bool(span_of.get(tl)) and span_of[tl] != old_t and span_of[tl] in msg
@@ -287,7 +296,17 @@ def run_checks_v2(res, obj: dict | None, ctx: dict) -> dict:
         # The cue must be NEW (absent from the original) and placed in the sentence that contains the target's span
         # (same minimal-span issue as the controlled cue). Sentence level cannot prove the cue attaches to the target
         # when several intents share the sentence: human pair validation decides attachment and label preservation.
-        c["cue_introduced"] = (not cue_in(orig, cue)) and cue_in(sentence_of(msg, span_of.get(tl, "")), cue)
+        cue_sentence = sentence_of(msg, span_of.get(tl, ""))
+        placement = ctx.get("probe_placement")
+        if placement == "adjacent":
+            cue_sentence = adjacent_insertion(orig, old_t, msg)
+        c["cue_introduced"] = (not cue_in(orig, cue)) and cue_in(cue_sentence, cue)
+        if placement:
+            cue_re = re.compile(rf"(?<!\w){re.escape(cue)}(?!\w)", re.I)
+            cue_matches = list(cue_re.finditer(msg))
+            original_clear = placement == "adjacent" or not has_time_anchor(sentence_of(orig, old_t))
+            c["no_temporal_collision"] = (bool(cue_sentence) and len(cue_matches) == 1 and original_clear
+                                          and not has_time_anchor(cue_re.sub(" ", cue_sentence)))
     return c
 
 
@@ -303,10 +322,28 @@ def sentence_of(msg: str, span: str) -> str:
     return msg[left:right]
 
 
+def adjacent_insertion(original: str, old_span: str, edited: str) -> str:
+    """Return the one added sentence if it touches the original target sentence and the rest is intact."""
+    target = sentence_of(original, old_span)
+    if not target or original.count(target) != 1:
+        return ""
+    start = original.index(target)
+    for cut in (start, start + len(target)):
+        prefix, suffix = original[:cut].rstrip(), original[cut:].lstrip()
+        end = len(edited) - len(suffix)
+        if edited.startswith(prefix) and edited.endswith(suffix) and end > len(prefix):
+            added = edited[len(prefix):end]
+            boundary_ok = (not prefix or added[0].isspace()) and (not suffix or added[-1].isspace())
+            added = added.strip()
+            if boundary_ok and re.fullmatch(r"[^.!?\n]+[.!?]", added):
+                return added
+    return ""
+
+
 CHECK_ORDER = ["api_ok", "not_truncated", "provider_pinned", "json_schema", "spec_match", "word_count",
                "spans_verbatim", "reserved_cue_absent", "not_duplicate", "banking_mention", "now_implicit",
                "declined_final", "label_paraphrased", "controlled_cue_present", "text_changed",
-               "nontarget_spans_kept", "target_span_updated", "cue_introduced"]
+               "nontarget_spans_kept", "target_span_updated", "cue_introduced", "no_temporal_collision"]
 
 
 def first_failure(checks: dict) -> str | None:

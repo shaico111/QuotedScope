@@ -25,9 +25,9 @@ mappings, no quoted messages. Claude's per-message analysis is local (git-ignore
 | Llama 3.3 70B (26) | 14 | 5 | 7 |
 | GPT-4.1-mini (26) | 16 | 4 | 6 |
 
-**Inherited or introduced.** In 10 of the 14 flagged edits, the base message was screened as **natural**: the edit
-operation itself introduced the defect. Only one matched group shows inheritance (an unnatural base whose reword and
-probe were also flagged).
+**Flagged-edit denominator.** The table contains 18 non-natural edits across the three edit modes, including 6
+borderline and 12 unnatural. Contrast and probe edits account for 16 of those 18. The earlier 10-of-14 inheritance
+count has no reproducible denominator in the retained screening aggregates and is withdrawn.
 
 **Conclusion.** The problems originate mainly in **PROBE_EDIT and CONTRAST_EDIT**, that is, in how the edits are
 specified and checked, not in GENERATE or REWORD_EDIT, and not in one generator. The two generators fail in the same
@@ -95,14 +95,9 @@ the verification step below checks.
 - **Specs:** the production specs are re-frozen. Only probe targets and terminal-action specs change; label and state
   distributions are re-verified.
 
-**Verification before production (minimal, no comparison).**
-- Re-run only the **12 contrast and 12 probe edits** of the pilot from their existing bases, under v2.1, for both
-  generators, at ≈ $0.01.
-- One natural base, the incompatible pa-03 spec, is replaced by a redraw under F3.
-- Then Shai's same quick screening of those 24 new messages.
-
-If at least 10 of 12 contrast edits and at least 10 of 12 probe edits come out natural, proceed to the formal blind
-annotation of the 52-message pilot set, with the 24 new edits replacing the old ones.
+**Verification before production.** See the [v2.1 revision record](../pilot_v2_1/REVISION.md) for the implemented scope,
+probe-placement audit and blind review instructions. The old wording “one natural base” was an error. The feasibility
+issue applies to the assignment itself, so the redraw replaces both generators' bases and all of their dependent edits.
 
 **Generator choice.** Nothing in the screening separates the two generators. Under the frozen rule the choice
 remains the cheaper eligible one after formal annotation and adjudication.

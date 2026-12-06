@@ -216,6 +216,17 @@ def test_agreement_and_validation_rows():
             assert "incomplete" in str(e)
 
 
+def test_annotation_comparison_requires_supported_state_and_matching_count():
+    row = {"n_intents": "1", "i1_label": "change_pin", "i1_status": "open", "i1_polarity": "want"}
+    expected = {"expected": [{"label": "change_pin", "state": "NOW"}]}
+    incomplete = pe.parse_row(row)
+    assert incomplete["intents"][0]["state"] == "?"
+    assert not pe.agrees(incomplete, expected)
+    completed = {**row, "i1_timing": "now"}
+    assert pe.agrees(pe.parse_row(completed), expected)
+    assert not pe.agrees(pe.parse_row({**completed, "n_intents": "2"}), expected)
+
+
 def test_group_relation_text():
     base = {"expected": [{"label": "a", "state": "NOW"}, {"label": "b", "state": "DONE"}]}
     cf = {"expected": [{"label": "a", "state": "DONE"}, {"label": "b", "state": "DONE"}]}

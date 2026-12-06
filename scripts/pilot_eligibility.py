@@ -401,13 +401,17 @@ different order for each of you. Annotate each message on its own.
 """
 
 
-def package() -> None:
-    src = OUT / "records_final.jsonl" if (OUT / "records_final.jsonl").exists() else OUT / "records.jsonl"
-    records = [json.loads(l) for l in open(src, encoding="utf-8")]     # final = after the approved recovery
+def annotation_columns() -> list[str]:
     cols = ["item_no", "message", "n_intents"]
     for n in (1, 2, 3):
         cols += [f"i{n}_{f}" for f in ("description", "label", "status", "polarity", "timing", "evidence_span")]
-    cols += ["naturalness", "minutes_spent", "notes"]
+    return cols + ["naturalness", "minutes_spent", "notes"]
+
+
+def package() -> None:
+    src = OUT / "records_final.jsonl" if (OUT / "records_final.jsonl").exists() else OUT / "records.jsonl"
+    records = [json.loads(l) for l in open(src, encoding="utf-8")]     # final = after the approved recovery
+    cols = annotation_columns()
     key = []
     for who, seed in (("shai", 11), ("liza", 12)):
         order = np.random.default_rng(seed).permutation(len(records))
