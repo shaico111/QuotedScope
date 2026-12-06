@@ -21,13 +21,13 @@ labels:
   apple_pay_or_google_pay: action
   automatic_top_up: action
   cancel_transfer: action
-  card_about_to_expire: action  # Liza: Use DECLINED only for an explicit refusal to renew or replace the expiring card.
+  card_about_to_expire: action  # Borderline (Liza; discuss with Shai): keep action provisionally. DECLINED makes sense for an explicit refusal of renewal or replacement; expiry alone is not an action.
   card_linking: action
   change_pin: action
   edit_personal_details: action
   exchange_via_app: action
   get_disposable_virtual_card: action
-  get_physical_card: action  # Review note: 94 of 95 generation-eligible train examples mention PIN. Compare with order_physical_card before generating refusals.
+  get_physical_card: action  # Borderline (Liza; discuss with Shai): propose info. PIN appears in 94/95 eligible train examples; some report a missing PIN. Distinguish from order_physical_card.
   getting_spare_card: action
   getting_virtual_card: action
   order_physical_card: action
