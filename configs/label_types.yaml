@@ -8,7 +8,7 @@
 #   action   — the customer asks the bank (or themselves) to DO something      → DONE, DECLINED, NOW, LATER
 #   problem  — the customer reports something that went wrong                  → DONE (resolved), NOW, LATER
 #   info     — the customer asks for information                                 → DONE (already found out), NOW, LATER
-# Borderline labels are marked "# check".
+# Reviewed by Liza (lizaafo), 2026-12-06: six previously flagged labels. Team confirmation pending.
 
 allowed_states:
   action: [DONE, DECLINED, NOW, LATER]
@@ -16,33 +16,30 @@ allowed_states:
   info: [DONE, NOW, LATER]
 
 labels:
-  # ---- action (25)
+  # ---- action (22)
   activate_my_card: action
   apple_pay_or_google_pay: action
   automatic_top_up: action
   cancel_transfer: action
-  card_about_to_expire: action          # check: usually "send me a new card"
+  card_about_to_expire: action  # Liza: Use DECLINED only for an explicit refusal to renew or replace the expiring card.
   card_linking: action
   change_pin: action
   edit_personal_details: action
   exchange_via_app: action
   get_disposable_virtual_card: action
-  get_physical_card: action
+  get_physical_card: action  # Review note: 94 of 95 generation-eligible train examples mention PIN. Compare with order_physical_card before generating refusals.
   getting_spare_card: action
   getting_virtual_card: action
   order_physical_card: action
   request_refund: action
   terminate_account: action
-  top_up_by_cash_or_cheque: action      # check: often phrased as a question
-  topping_up_by_card: action            # check: often phrased as a question
+  top_up_by_cash_or_cheque: action  # Liza: The customer can explicitly decide against topping up by cash or cheque.
+  topping_up_by_card: action  # Liza: The customer can withdraw a request to top up by card.
   transfer_into_account: action
   verify_my_identity: action
   verify_source_of_funds: action
   verify_top_up: action
-  receiving_money: action               # check: "how do I receive money" could be info
-  lost_or_stolen_phone: action          # check: usually "block my account / phone app"
-  compromised_card: action              # check: usually "block / replace my card"
-  # ---- problem (38)
+  # ---- problem (40)
   balance_not_updated_after_bank_transfer: problem
   balance_not_updated_after_cheque_or_cash_deposit: problem
   beneficiary_not_allowed: problem
@@ -54,6 +51,7 @@ labels:
   card_swallowed: problem
   cash_withdrawal_charge: problem
   cash_withdrawal_not_recognised: problem
+  compromised_card: problem  # Liza: The customer reports suspected misuse. Refusing to freeze the card concerns the response to that incident.
   contactless_not_working: problem
   declined_card_payment: problem
   declined_cash_withdrawal: problem
@@ -62,6 +60,7 @@ labels:
   extra_charge_on_statement: problem
   failed_transfer: problem
   lost_or_stolen_card: problem
+  lost_or_stolen_phone: problem  # Liza: The customer reports a missing phone. Disabling the app is a separate action.
   passcode_forgotten: problem
   pending_card_payment: problem
   pending_cash_withdrawal: problem
@@ -81,7 +80,7 @@ labels:
   virtual_card_not_working: problem
   wrong_amount_of_cash_received: problem
   wrong_exchange_rate_for_cash_withdrawal: problem
-  # ---- info (14)
+  # ---- info (15)
   age_limit: info
   atm_support: info
   card_acceptance: info
@@ -91,6 +90,7 @@ labels:
   exchange_charge: info
   exchange_rate: info
   fiat_currency_support: info
+  receiving_money: info  # Liza: Typical requests ask how incoming payments work or which currencies can be received.
   supported_cards_and_currencies: info
   top_up_limits: info
   transfer_timing: info
