@@ -224,16 +224,11 @@ claude.md
 # Office lock files
 ~$*
 
-# QuotedScope raw data (downloaded at a pinned revision)
+# QuotedScope local data and archives may contain blind keys and raw generator metadata.
 data/raw/
-data/generated/pilot/
-data/generated/pilot_v2_1/
-data/generated/chat_dry_run/
-data/generated/pilot_final_audit/
-data/generated/pilot_final/
-data/generated/pilot_stronger/
-data/generated/pilot_stronger_complete/
-data/generated/local_fallback_benchmark/
+data/generated/
+/exports/
+/reports.zip
 
 # model checkpoints and local caches
 models/

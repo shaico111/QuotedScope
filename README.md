@@ -46,6 +46,7 @@ Intent detection (micro/macro-F1, exact set, zero-intent errors), attribute tagg
 | --- | --- |
 | [MIDTERM_PLAN.md](MIDTERM_PLAN.md) | Full midterm plan, reviewed by the course reviewer bot |
 | [TASKS.md](TASKS.md), [WORK_PLAN.md](WORK_PLAN.md) | Dated tasks and course milestones |
+| [docs/HANDOFF.md](docs/HANDOFF.md) | Current status, proposed experiment and approval needed to resume |
 | [docs/annotation_guide.md](docs/annotation_guide.md) | Labeling rules (provisional until task 1b) |
 | [docs/references.md](docs/references.md) | References with verification status |
 | [docs/feedback_log.md](docs/feedback_log.md) | Lecturer and reviewer feedback and our responses |
