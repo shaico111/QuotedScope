@@ -8,7 +8,7 @@
 #   action   — the customer asks the bank (or themselves) to DO something      → DONE, DECLINED, NOW, LATER
 #   problem  — the customer reports something that went wrong                  → DONE (resolved), NOW, LATER
 #   info     — the customer asks for information                                 → DONE (already found out), NOW, LATER
-# Reviewed by Liza (lizaafo), 2026-12-06: six previously flagged labels. Team confirmation pending.
+# Reviewed by Liza (lizaafo), 2026-12-06: all 77 labels. Team confirmation pending.
 
 allowed_states:
   action: [DONE, DECLINED, NOW, LATER]
@@ -18,7 +18,7 @@ allowed_states:
 labels:
   # ---- action (22)
   activate_my_card: action
-  apple_pay_or_google_pay: action
+  apple_pay_or_google_pay: action  # Liza: For DECLINED, identify the operation the customer refuses, such as topping up via the wallet. A failed top-up is a different scenario.
   automatic_top_up: action
   cancel_transfer: action
   card_about_to_expire: action  # Borderline (Liza; discuss with Shai): keep action provisionally. DECLINED makes sense for an explicit refusal of renewal or replacement; expiry alone is not an action.
@@ -37,9 +37,9 @@ labels:
   topping_up_by_card: action  # Liza: The customer can withdraw a request to top up by card.
   transfer_into_account: action
   verify_my_identity: action
-  verify_source_of_funds: action
-  verify_top_up: action
-  # ---- problem (40)
+  verify_source_of_funds: action  # Borderline (Liza): DECLINED applies to an explicit refusal of verification. Asking where a payment came from is informational.
+  verify_top_up: action  # Liza: DECLINED requires an explicit refusal to verify. Asking why verification is needed or where to find a code does not express refusal.
+  # ---- problem (38)
   balance_not_updated_after_bank_transfer: problem
   balance_not_updated_after_cheque_or_cash_deposit: problem
   beneficiary_not_allowed: problem
@@ -69,8 +69,6 @@ labels:
   pin_blocked: problem
   Refund_not_showing_up: problem
   reverted_card_payment?: problem
-  top_up_by_bank_transfer_charge: problem
-  top_up_by_card_charge: problem
   top_up_failed: problem
   top_up_reverted: problem
   transaction_charged_twice: problem
@@ -80,7 +78,7 @@ labels:
   virtual_card_not_working: problem
   wrong_amount_of_cash_received: problem
   wrong_exchange_rate_for_cash_withdrawal: problem
-  # ---- info (15)
+  # ---- info (17)
   age_limit: info
   atm_support: info
   card_acceptance: info
@@ -92,6 +90,8 @@ labels:
   fiat_currency_support: info
   receiving_money: info  # Liza: Typical requests ask how incoming payments work or which currencies can be received.
   supported_cards_and_currencies: info
+  top_up_by_bank_transfer_charge: info  # Liza: Fee inquiries are informational. A complaint about a fee already charged is a problem scenario.
+  top_up_by_card_charge: info  # Liza: Fee inquiries are informational. A complaint about a fee already charged is a problem scenario.
   top_up_limits: info
   transfer_timing: info
   visa_or_mastercard: info
