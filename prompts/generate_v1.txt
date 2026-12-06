@@ -31,7 +31,10 @@ Write ONE customer message with these properties.
 
 Style: {style}            # training: phone-call turn | chat message | short email; held-out styles are test-only
 Tone: {tone}              # neutral | polite | frustrated
-Length: {min_words}-{max_words} words
+Length: roughly {min_words}-{max_words} words (a guide only; shorter is fine, never pad)
+
+Two examples of the kind of message wanted. They show tone and realism only: do NOT reuse their topics, details or wording.
+{examples}
 
 The message contains exactly {k_words} banking request(s) — no more — in this order, each with the given state:
 {intent_list}
@@ -42,11 +45,13 @@ The message contains exactly {k_words} banking request(s) — no more — in thi
 Rules:
 - The message must contain ONLY the {k_words} request(s) listed above: no other banking topic, complaint, question or refusal.
   Do not announce several things ("a few things", "also", "additionally") unless several requests are listed.
-  If you need more words to reach the length, add neutral detail (a greeting, context about your day, thanks), never another request.
+- Write it as ONE real customer in ONE consistent situation. No sentence may contradict another (e.g. a payment cannot be
+  both refused and successful; a resolved issue is not raised again). Every detail must fit the situation.
+- Do not pad. No invented filler (what you had for lunch, your phone model, your day). A greeting and thanks are enough.
 - Express each request with the meaning of its state exactly as described in its line (e.g. a DONE request is described as already resolved).
 - Keep each request on exactly its labelled topic; do not drift to a related but different problem.
 - Describe each request the way a real customer would, in your own words, not with the bank's category name.
-  If a request line lists words to avoid, do not use all of them together.
+  If a request line lists the label's words, do not use them as one phrase (e.g. not "cash withdrawal declined").
 - A DONE request is only reported as finished; never ask the bank to check, confirm or do anything about it.
 - A NOW request that says "say NOTHING about when" is a plain request or problem report: no word about time or urgency
   anywhere in the message (no "now", "today", "right away", "as soon as possible", "urgent", "quickly").
@@ -57,22 +62,25 @@ Rules:
 - Signal each state with at most one cue phrase, chosen from the suggestions in that request's line.
 - Never use these phrases: {forbidden_cues}
 - Mention each listed request exactly once.
-- The message must be at least {min_words} words long: add concrete, relevant detail (what happened, when, which card or app) rather than vague wording.
 
 ==============================================================================
 USER — MODE: GENERATE_ZERO
 # GENERATE for k = 0 (zero-intent messages). A separate, plain template: the request-oriented
 # GENERATE template made the generator invent requests (task 3, run 2).
-Write ONE short message that a bank customer sends to the bank's support team, but which contains NO request at all:
+Write ONE short message (or call turn) from a bank customer to the bank's support team that contains NO banking request:
 the customer does not ask for anything, does not report a problem, does not say anything was done for them, and does not refuse anything.
+It must still be something a real customer says in this situation:
+{zero_intent_kind}
 
 Style: {style}
 Tone: {tone}
-Length: {min_words}-{max_words} words
-Kind: {zero_intent_kind}
-# generic: greetings, thanks, small talk, or a remark unrelated to banking
-# hard_negative: mention a banking product or service only in passing, as a neutral fact
-#   (e.g. "I've had my debit card with you for years and I'm happy with it"), with no request
+Length: roughly {min_words}-{max_words} words (a guide only; never pad)
+
+Examples of realistic turns with no request (do not copy them):
+{examples}
+
+Never write a message whose only purpose would be odd for a real customer (thanking the bank for helping someone else,
+reminding yourself of something, small talk about the weather or the season).
 
 Return the message and an EMPTY intents list.
 

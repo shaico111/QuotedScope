@@ -37,7 +37,7 @@ DEFAULT_SEED = {"dev_tune": 1101, "dev_eval": 1102, "pilot_main": 1103}
 K_SHARES = {0: 0.10, 1: 0.30, 2: 0.35, 3: 0.25}
 STYLES = ["phone-call turn", "chat message", "short email"]        # training styles only
 TONES = ["neutral", "polite", "frustrated"]
-LENGTH_BY_K = {0: (15, 50), 1: (20, 60), 2: (35, 90), 3: (50, 120)}   # words, as in the task-3 script
+LENGTH_BY_K = {0: (6, 40), 1: (12, 60), 2: (25, 90), 3: (35, 120)}   # words; a GUIDE in the prompt (minimums lowered after the round-2 review: they caused padding)
 ZERO_KINDS = {"generic": "generic — greetings, thanks, small talk, or a remark unrelated to banking",
               "hard_negative": "hard_negative — mention a banking product or service only in passing, "
                                "as a neutral fact, with no request"}
@@ -52,7 +52,7 @@ STATE_POOLS = {"DONE": ["completion", "temporal_shared"], "DECLINED": ["negation
 #   now_implicit  - all NOW requests in the message are plain requests with NO timing/urgency words (checked)
 #   paraphrase    - per intent: the label's own words must not all appear in the message (checked)
 P_NOW_IMPLICIT = 0.6
-P_PARAPHRASE = 0.7
+P_PARAPHRASE = 0.5      # lowered from 0.7 together with the softer phrase-level check (round-2 review)
 IMMEDIACY_RE = re.compile(r"\b(right away|right now|as soon as possible|asap|immediately|urgent(ly)?|urgency|now|today|"
                           r"straight away|quickly|at once|promptly|without delay|soonest|this instant)\b", re.I)
 NOW_IMPLICIT_MEANING = ("a plain request or problem report; say NOTHING about when — no 'now', 'today', 'right away', "
@@ -103,11 +103,50 @@ def label_words(label: str) -> list[str]:
 
 
 def label_named(label: str, text: str) -> bool:
-    """True if every content word of a multi-word label appears in the text (prefix match tolerates inflection)."""
+    """True if the label's content words appear as ONE PHRASE, in order, with at most one other word between
+    neighbours (prefix match tolerates inflection): 'declined cash withdrawal' matches declined_cash_withdrawal,
+    'my cash withdrawal was declined' does not. Softened after the round-2 review: requiring every word to be absent
+    anywhere pushed the generator into vague wording ("my digital payment method")."""
     words = label_words(label)
     if len(words) < 2:
         return False
-    return all(re.search(r"\b" + re.escape(w[:max(4, len(w) - 2)]), text, re.I) for w in words)
+    gap = r"\W+(?:\w+\W+)?"
+    pat = r"\b" + gap.join(re.escape(w[:max(4, len(w) - 2)]) + r"\w*" for w in words) + r"\b"
+    return re.search(pat, text, re.I) is not None
+
+
+# ---------------------------------------------------------------- examples and zero-request situations (round-2 review)
+def _example_blocks() -> list[str]:
+    raw = (ROOT / "prompts" / "examples_v1.txt").read_text(encoding="utf-8")
+    blocks = [b.strip() for b in re.split(r"^---\s*$", raw, flags=re.M)[1:]]
+    return [b for b in blocks if b and not b.startswith("#")]
+
+
+_EX = _example_blocks()
+GEN_EXAMPLES = _EX[:5] + _EX[9:]        # request-bearing examples
+ZERO_EXAMPLES = _EX[5:9]                # no-request turns
+ZERO_SITUATIONS = {
+    "generic": ["the customer opens a phone call and has not yet said why they are calling "
+                "(e.g. still looking for their card or account details)",
+                "the customer closes the conversation after their issue was handled; nothing else is needed",
+                "the customer acknowledges a message, email or letter from the bank, without asking anything"],
+    "hard_negative": ["the customer mentions a banking product or service they use, only as background, "
+                      "with no request and no problem",
+                      "the customer gives the agent some background about themselves and their account before any "
+                      "request (the request itself is NOT part of this turn)"]}
+
+
+def pick_examples(record_id: str, zero: bool) -> str:
+    """Two distinct style examples, chosen deterministically from the record id."""
+    pool = ZERO_EXAMPLES if zero else GEN_EXAMPLES
+    i = int(_unit(f"{record_id}:ex") * len(pool))
+    j = (i + 1 + int(_unit(f"{record_id}:ex2") * (len(pool) - 1))) % len(pool)
+    return "\n".join(f'- "{pool[x]}"' for x in (i, j))
+
+
+def zero_situation(record_id: str, kind: str) -> str:
+    opts = ZERO_SITUATIONS[kind]
+    return opts[int(_unit(f"{record_id}:zero") * len(opts))]
 
 
 def load_refusable_actions() -> dict[str, str]:
@@ -131,7 +170,7 @@ def intent_line(n: int, x: dict, record_id: str, now_implicit: bool, cues: dict)
             meaning = f'the customer firmly refuses exactly this action: {REFUSABLE[x["label"]]}'
         line += f'({meaning}) — cue suggestions: {" / ".join(sugg)}'
     if x.get("paraphrase") and len(label_words(x["label"])) >= 2:
-        line += f' — describe the specific situation in the customer\'s own words, clearly enough that a bank agent knows exactly which topic it is; do not use all of these words together: {", ".join(label_words(x["label"]))}'
+        line += f' — describe the specific situation in the customer\'s own words, clearly enough that a bank agent knows exactly which topic it is; do not write "{" ".join(label_words(x["label"]))}" as one phrase'
     return line
 
 
@@ -447,7 +486,8 @@ def render_generate(spec: dict, prompts: dict, cues: dict) -> list[dict]:
              "max_words": str(spec["max_words"]), "intent_list": "\n".join(lines),
              "k_words": {0: "ZERO", 1: "ONE", 2: "TWO", 3: "THREE"}[spec["k"]],
              "allowed_cues": ", ".join(cues["allowed"]), "forbidden_cues": ", ".join(cues["reserved"]) or "none",
-             "zero_intent_kind": ZERO_KINDS[spec["zero_kind"]] if spec["k"] == 0 else "not applicable"}
+             "zero_intent_kind": zero_situation(spec["record_id"], spec["zero_kind"]) if spec["k"] == 0 else "not applicable",
+             "examples": pick_examples(spec["record_id"], spec["k"] == 0)}
     return _msgs(prompts, _fill(prompts[spec["mode"]], fills))
 
 

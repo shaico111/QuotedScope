@@ -32,11 +32,15 @@ from scripts.qs.openrouter import BudgetError, chat  # noqa: E402
 from scripts.task2_partition import label_names  # noqa: E402
 from scripts.qs.verifier import Verifier, label_supported, state_flags  # noqa: E402
 from scripts.qs.generation import (IMMEDIACY_RE, no_filler, add_style_flags, declined_final,  # noqa: E402
-                                   intent_line, label_named)
+                                   intent_line, label_named, pick_examples, zero_situation, LENGTH_BY_K)
 
 # round 1: the original batch (t3-*). Round 2 (after annotation round 1): implicit NOW and label paraphrase
 # (scripts/qs/generation.py add_style_flags), new specs, new ids (t3b-*), separate folders.
-ROUNDS = {1: ("task3_timing_batch", "annotation", 3013, "t3"), 2: ("task3_timing_batch_r2", "annotation_r2", 3014, "t3b")}
+ROUNDS = {1: ("task3_timing_batch", "annotation", 3013, "t3"), 2: ("task3_timing_batch_r2", "annotation_r2", 3014, "t3b"),
+          # round 3: generator comparison after Claude's review of round 2 (prompt fixes for every generator;
+          # one set of 20 specs per generator; no automatic annotation package - Claude reviews, then builds one
+          # blind rating sheet across generators)
+          3: ("task3_compare", "compare", 3015, "t3c")}
 OUT = ROOT / "data" / "generated" / "task3_timing_batch"
 ANNOT = ROOT / "reports" / "task3" / "annotation"
 SPEC_SEED, PREFIX, ROUND = 3013, "t3", 1
@@ -47,13 +51,19 @@ GENERATORS = {"8b": {"kw": {}, "provider_substr": "coreweave", "suffix": ""},
                                           "allow_fallbacks": False, "require_parameters": True,
                                           "data_collection": "deny"},
                              "price": {"prompt": 0.10e-6, "completion": 0.32e-6}},
-                      "provider_substr": "deepinfra", "suffix": "_70b"}}
+                      "provider_substr": "deepinfra", "suffix": "_70b"},
+              "gpt41mini": {"kw": {"model": "openai/gpt-4.1-mini",
+                                   "provider": {"order": ["openai"], "only": ["openai"], "allow_fallbacks": False,
+                                                "require_parameters": True, "data_collection": "deny"},
+                                   "price": {"prompt": 0.40e-6, "completion": 1.60e-6}},
+                            "provider_substr": "openai", "suffix": "_gpt41mini"}}
 GEN = GENERATORS["8b"]
 STATES = ["DONE", "DECLINED", "NOW", "LATER"]
 K_COMPOSITION = [0, 0] + [1] * 6 + [2] * 7 + [3] * 5
 STYLES = ["phone-call turn", "chat message", "short email"]   # training styles only
 TONES = ["neutral", "polite", "frustrated"]
-LENGTH_BY_K = {0: (15, 50), 1: (20, 60), 2: (35, 90), 3: (50, 120)}   # words; depends on the number of intents (task 3 run 2)
+LENGTH_BY_K_R1 = {0: (15, 50), 1: (20, 60), 2: (35, 90), 3: (50, 120)}   # round 1 (kept for the record); rounds >= 2 use
+                                                                      # the shared, lowered LENGTH_BY_K (scripts/qs/generation.py)
 BANK_DECLINED = ["declined_card_payment", "declined_transfer", "declined_cash_withdrawal"]
 ZERO_KINDS = {"generic": "generic — greetings, thanks, small talk, or a remark unrelated to banking",
               "hard_negative": "hard_negative — mention a banking product or service only in passing, as a neutral fact, with no request"}
@@ -222,7 +232,9 @@ def render_messages(spec: dict, system: str, template: str, allowed: list[str], 
              "{max_words}": str(spec["max_words"]), "{intent_list}": "\n".join(lines),
              "{k_words}": {0: "ZERO", 1: "ONE", 2: "TWO", 3: "THREE"}[spec["k"]],
              "{allowed_cues}": ", ".join(allowed), "{forbidden_cues}": ", ".join(forbidden) or "none",
-             "{zero_intent_kind}": ZERO_KINDS[spec["zero_kind"]] if spec["k"] == 0 else "not applicable"}
+             "{zero_intent_kind}": (zero_situation(spec["record_id"], spec["zero_kind"]) if ROUND >= 2 else
+                                    ZERO_KINDS[spec["zero_kind"]]) if spec["k"] == 0 else "not applicable",
+             "{examples}": pick_examples(spec["record_id"], spec["k"] == 0)}
     gen_template, zero_template = template                              # GENERATE / GENERATE_ZERO (k = 0)
     user = gen_template if spec["k"] else zero_template
     for key, val in fills.items():
@@ -529,7 +541,7 @@ def main() -> None:
     BY_LABEL.update(by_label)
     allowed, reserved = load_cues()
     specs = build_specs(by_label, np.random.default_rng(SPEC_SEED))
-    if ROUND >= 2:     # round 2: ~55% of specs survive the stricter checks + verifier, so draw a second set of 20
+    if ROUND == 2:     # round 2: ~55% of specs survive the stricter checks + verifier, so draw a second set of 20
         specs += build_specs(by_label, np.random.default_rng(SPEC_SEED + 1000), offset=200)
         global MAX_REPLACEMENTS
         MAX_REPLACEMENTS = 40
@@ -551,7 +563,9 @@ def main() -> None:
     write_jsonl(OUT / "accepted.jsonl", state["accepted"])
     summary = summarize(state)
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    if len(state["accepted"]) >= (MIN_FOR_ANNOTATION_R2 if ROUND >= 2 else MIN_FOR_ANNOTATION):
+    if ROUND == 3:
+        print("round 3 (generator comparison): no annotation package; Claude reviews the outputs first")
+    elif len(state["accepted"]) >= (MIN_FOR_ANNOTATION_R2 if ROUND >= 2 else MIN_FOR_ANNOTATION):
         # round 2: annotate at most ANNOTATE_MAX_R2 messages, first set first (spec order, as generated)
         write_annotation_package(state["accepted"][:ANNOTATE_MAX_R2] if ROUND >= 2 else state["accepted"])
     else:

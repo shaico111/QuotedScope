@@ -1,0 +1,24 @@
+# QuotedScope few-shot style examples — v1 (task 3, after Claude's review of round 2, 2026-12-06)
+# Hand-written by Claude (not generated, not from the annotation batches). Two are shown per GENERATE prompt,
+# chosen deterministically from the record id, as STYLE examples only: the generator is told not to reuse their
+# topics or wording. One example per block; blocks are separated by lines of "---". No reserved test-only cue appears.
+---
+Hi, my card got stuck in the machine outside the train station this morning and it never came back out. What do I do?
+---
+Hello. I moved last month, so the address on my profile is wrong. Could you change it to 14 Elm Road, Leeds? The card PIN reset I asked about on Monday is sorted, by the way, I did it in the app.
+---
+I sent £200 to my brother on Tuesday and he says nothing has arrived. Once he's checked with his own bank tonight, could someone help me trace it? Also I don't want the extra card you offered, one is enough for me.
+---
+Good afternoon. A payment of £34.99 to a streaming service shows on my statement and I never signed up for it. Can you tell me where it came from?
+---
+Hi there, quick one: I tried paying for groceries and the card was refused twice, even though I've got plenty of money in the account.
+---
+Hi, I'm ringing about my account, just give me a second to find my card.
+---
+No, that's everything for today. Thanks for sorting it out so quickly.
+---
+Thanks for the email about the new app design, I've had a look and it's easier to use.
+---
+I've banked with you since university and I mostly use the app for everything these days.
+---
+Please don't close my old savings account, I've decided to keep it. The new debit card turned up yesterday and it's working fine.
