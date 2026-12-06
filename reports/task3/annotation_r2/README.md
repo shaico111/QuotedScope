@@ -18,3 +18,5 @@ You each annotate the same customer messages, in a different order, **independen
 - When done, save the CSV and tell Claude.
 
 **Pre-review (2026-12-06):** Claude read all 28 accepted messages before this package was made and kept only the 8 it would accept itself (coherent, realistic, labels clearly supported). Reasons for the 20 rejected: `reports/task3/annotation_round1_findings.md`.
+
+> **SUPERSEDED (2026-12-06):** do not annotate. The eligibility pilot (`../pilot/`) replaces the remaining timing-batch annotation.

@@ -14,3 +14,5 @@ own verdicts are stored separately (`data/generated/`, local) and are compared w
 Claude's pre-review matches your judgment. When you are done, commit your file and tell Claude.
 
 > **Note (2026-12-06):** this sheet measures naturalness only, on already-filtered messages, so it does not decide the generator. Filling it in is optional; it calibrates Claude's judgment. See `../generator_comparison_reanalysis.md` §5.
+
+> **SUPERSEDED (2026-12-06):** not needed; the eligibility pilot replaced this rating.
