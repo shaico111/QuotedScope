@@ -59,3 +59,27 @@ Status legend: ✅ verified · ⚠️ verified with a correction · ❓ not yet 
 | --- | --- | --- | --- |
 | 2026-12-05 | arXiv, ACL Anthology, HF, publisher PDFs | Titles of the papers above (verification only) | Mannekote (COLING 2025) and PRESTO (EMNLP 2023) confirmed from the official ACL Anthology PDFs supplied by the team; Zamula & Loskutov page range 140–148 confirmed from the publisher PDF. Published versions preferred over arXiv |
 | _to fill_ | Google Scholar, ACL Anthology, Semantic Scholar | "multi-intent detection", "multi-label intent", "contrast set", "counterfactual augmentation" + "banking" / "status" | Record hits that label per-intent status, if any |
+
+## Generator terms check (2026-12-06, before the eligibility pilot)
+
+Read on 2026-12-06 (not legal advice; quotes are short excerpts):
+- **Llama 3.3 Community License** (GitHub copy, `meta-llama/llama-models`, `models/llama3_3/LICENSE`) and the **Llama 3.3
+  Acceptable Use Policy** (reached via the redirect from llama.com).
+- **OpenAI:** Services Agreement (effective 2026-01-01), Terms of Use, Usage Policies (effective 2026-11-20) and the
+  Sharing & Publication Policy.
+- **OpenRouter:** Terms of Service (updated 2026-08-31).
+
+| Question | Llama 3.3 70B | GPT-4.1-mini (OpenAI) |
+| --- | --- | --- |
+| Who owns outputs | Outputs are not "Llama Materials"; no clause bars training other models on them | Customer "owns all Output" (Services Agreement §4.1) |
+| Training a classifier on outputs | Allowed. A **distributed** model trained on outputs must have a name beginning with "Llama" (§1.b.i) | §3.3(e) bars using Output to build competing models, **except** a *Permitted Exception*: classifiers "if these models are not distributed or made commercially available to third parties". Usage Policies (2026-11-20) restrict training substitutes for OpenAI models |
+| Publishing the synthetic dataset | No clear licence trigger for outputs alone. AUP 3.e forbids presenting outputs as human-generated | No explicit ban. Do not present outputs as human-written; label them as AI-generated |
+| Publishing trained classifier weights | Allowed, with the "Llama…" name, plus "Built with Llama" and a licence copy as the safe choice | **Unclear.** Public weights likely count as "distributed", outside the Permitted Exception |
+| OpenRouter | Defers output terms to each model provider's terms (ToS §5.1, §6.1); no extra restriction on training or publication; prompt logging stays off | Same |
+
+**Consequences for the project.**
+- The synthetic data are always labelled as AI-generated, naming the generator.
+- **If GPT-4.1-mini is selected,** the trained classifier weights should not be published, or only after the team
+  accepts the residual risk. Code, the dataset and the results can be published.
+- **If Llama 3.3 70B is selected,** the existing Llama compliance steps apply (plan §3.3), with 3.3 in place of 3.1.
+- Still to read: OpenRouter's per-model "Model Terms" page.

@@ -1,0 +1,119 @@
+# QuotedScope generation prompt — v2 (approved for the eligibility pilot, 2026-12-06).
+# Rationale and change log: reports/task3/final_generation_protocol_proposal.md (§2) and the team's final review.
+# Principles: generate from semantic meaning and a realistic situation, not predefined state markers. Ordinary GENERATE,
+# REWORD_EDIT and CONTRAST_EDIT carry NO cue suggestions. Controlled cues exist only as an explicit, separate mechanism
+# ({controlled_cue_line}: a required exact phrase for one matter, used for controlled temporal-cue coverage and for
+# reserved-cue TEST examples). Reserved test-only cues are forbidden in every train/dev mode. PROBE_EDIT keeps its
+# deliberate misleading cue. Placeholders in {braces} are filled by scripts/qs/gen_v2.py.
+
+SYSTEM:
+You write realistic messages from bank customers to a bank's support team. You follow the instructions exactly and return only valid JSON matching the schema.
+
+What the states mean (they describe the customer's situation, not particular words):
+- DONE: the matter is already completed or resolved. The customer has a plausible reason to mention it (following up on an earlier contact, closing a case, giving context for another matter) and asks nothing more about it.
+- DECLINED: the customer firmly refuses one specific action, named in the matter's line. There is a plausible reason that action was on the table (it was offered, suggested, scheduled or previously requested).
+- NOW: the customer wants the matter dealt with in this contact. Timing may be explicit or simply implied by asking.
+- LATER: the customer wants the matter dealt with later. It is clear what is postponed, and the reason or condition comes naturally from the customer's own situation.
+A bank declining a payment, transfer or withdrawal is not DECLINED; it is the topic itself (e.g. declined_card_payment).
+
+Output schema (all modes):
+{"message": "<the customer message>", "intents": [{"label": "<BANKING77 label>", "state": "<DONE|DECLINED|NOW|LATER>", "evidence_span": "<exact substring of message>"}]}
+
+==============================================================================
+USER — MODE: GENERATE
+Write ONE customer message.
+
+Style: {style}
+Tone: {tone}
+Length: roughly {min_words}-{max_words} words (a guide only; shorter is fine; never pad)
+
+Two examples of realistic messages (style only; do NOT reuse their topics, details or wording):
+{examples}
+
+The message covers exactly {k_words} banking matter(s), in this order:
+{intent_list}
+
+First imagine one plausible situation that explains why this customer mentions these matters in one message. Unrelated
+matters are fine (customers often list several things); do not invent a causal link between them.
+
+Rules:
+- Mention each listed matter exactly once, with exactly its state, and no other banking matter, complaint, question or refusal.
+- Topic references only show what a topic is about. Do not copy their facts, form or timing; you may still ask a question whenever that is the natural way to raise the matter.
+- Choose your own wording. Express each state through the situation; explicit phrases are fine but not required. Vary how states are expressed.
+- One customer, one consistent situation: no sentence may contradict another, and every detail must fit.
+- Do not pad: no filler about your day, your phone or your lunch. A greeting and thanks are enough.
+- For each matter, the evidence_span is the shortest exact part of the message that shows the matter and its state.
+- Never use these phrases: {forbidden_cues}
+
+==============================================================================
+USER — MODE: GENERATE_ZERO_GENERIC
+Write ONE short message (or call turn) from a bank customer to the bank's support team that contains no banking matter
+and no banking detail at all. It must still be something a real customer says in this situation: {zero_situation}
+
+Style: {style}
+Tone: {tone}
+Length: roughly {min_words}-{max_words} words (a guide only; never pad)
+
+Examples of realistic turns of this kind (do not copy them):
+{examples}
+
+Never write something whose only purpose would be odd for a real customer (thanking the bank for helping someone else,
+reminding yourself of something, small talk about the season). Never use these phrases: {forbidden_cues}
+Return the message and an EMPTY intents list.
+
+==============================================================================
+USER — MODE: GENERATE_ZERO_HARD
+Write ONE short message (or call turn) from a bank customer that MENTIONS a banking product, service or event
+incidentally ({zero_situation}), but expresses NO banking matter: the customer does not ask for anything, does not
+report a problem, does not say a banking matter was resolved for them, does not refuse anything, and postpones nothing.
+The banking mention is background only, e.g. "I've had my debit card with you for years and use the app for everything."
+
+Style: {style}
+Tone: {tone}
+Length: roughly {min_words}-{max_words} words (a guide only; never pad)
+
+Examples of realistic turns of this kind (do not copy them):
+{examples}
+
+Never use these phrases: {forbidden_cues}
+Return the message and an EMPTY intents list.
+
+==============================================================================
+USER — MODE: REWORD_EDIT
+Here is a customer message and its labels:
+Message: "{original_message}"
+Labels: {original_labels}
+
+Rewrite only the part of the message about {target_label} in different words, keeping its meaning and its state
+({target_state}) exactly. You may adjust a few connecting words so the message still reads naturally. Every other matter
+keeps its wording, meaning and state. No matter is added or removed; the order stays the same.
+Give an evidence_span for every matter; the span for {target_label} must be the new wording.
+Never use these phrases: {forbidden_cues}
+Return the edited message and the label list with unchanged states (exactly {k_words} item(s)).
+
+==============================================================================
+USER — MODE: CONTRAST_EDIT
+Here is a customer message and its labels:
+Message: "{original_message}"
+Labels: {original_labels}
+
+Change only the part of the message about {target_label} so that its state becomes {new_state}:
+{new_state_meaning}
+Every other matter keeps its wording, meaning and state. Change as little as needed for the new state to be clear and
+natural. No matter is added or removed; the order stays the same.
+Give an evidence_span for every matter; the span for {target_label} must be the new wording.
+Never use these phrases: {forbidden_cues}
+Return the edited message and the full, updated label list (exactly {k_words} item(s)).
+
+==============================================================================
+USER — MODE: PROBE_EDIT
+Here is an existing customer message and its labels:
+Message: "{original_message}"
+Labels: {original_labels}
+
+Insert the exact phrase "{misleading_cue}" (verbatim) naturally into the part of the message about {target_label}, so
+that EVERY matter keeps exactly the same label and state; no matter is added or removed; the order stays the same; the
+rest of the wording changes as little as possible. Give an evidence_span for every matter.
+Example of the intended effect: "I requested a replacement card and still haven't received it." (NOW) ->
+"I requested a replacement card last week and still haven't received it." (still NOW).
+Return the edited message and the unchanged label list.
