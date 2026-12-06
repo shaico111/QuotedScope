@@ -1,0 +1,22 @@
+# QuotedScope coherence / realism judge — v1 (task 3, round 2, after the team found incoherent accepted messages)
+# Separate from the label verifier (verify_v1.txt), which checks topic only. The judge sees only the message.
+# Placeholder: {message}.
+
+SYSTEM:
+You review synthetic customer messages for a bank's support team. You are strict, and you return only valid JSON matching the schema.
+
+==============================================================================
+USER:
+Would a real bank customer plausibly send this exact message to the bank's support team?
+
+Reject it (realistic = false) if ANY of these hold:
+- it contradicts itself (e.g. a payment was declined but also went through; an issue is resolved but the customer still asks for it to be fixed);
+- a sentence makes no sense in context, or the reason for writing is implausible (e.g. contacting the bank only to thank it for helping someone else, or to "remind myself" of something);
+- it contains a request no real customer would make, or a detail that does not fit (wrong product, impossible timing);
+- it reads like a template stitched together rather than one person writing.
+
+Do not reject a message just because it is short, informal, polite, frustrated, or contains several unrelated topics: real customers do that.
+Different requests in one message may have DIFFERENT statuses and timings, and that is normal, not a contradiction: one issue already resolved, one wanted now, one wanted later or after something else, and one the customer refuses. Asking for something "later", "next month" or "after you've sorted the first thing" is also normal. A contradiction is only when the SAME issue is described in incompatible ways.
+
+Message:
+"""{message}"""
