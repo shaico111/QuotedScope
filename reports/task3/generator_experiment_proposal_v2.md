@@ -282,3 +282,5 @@ additional to the plan's interim budget of ≤ 24 person-hours.
 **Approval needed for:** running §B (≤ $0.09); the verifier-as-flag policy (A1); dropping 8B from the comparison (A2);
 the feasibility audit (A4); the selection rule (C). Each touches plan §3.3 / §3.4 and goes to the reviewer bot with
 the design lock after the team's approval.
+
+> **Superseded (2026-12-06)** by [final_generation_protocol_proposal.md](final_generation_protocol_proposal.md).

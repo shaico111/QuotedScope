@@ -1,0 +1,100 @@
+# QuotedScope generation prompt — v2 DRAFT (proposal only; NOT used by any code until the team approves).
+# Changes from v1, each with a reason, are listed in reports/task3/final_generation_protocol_proposal.md, section 2.
+# Principles: generate from semantic meaning and a realistic situation, not from predefined state markers; no stock cue
+# suggestions in GENERATE / CONTRAST_EDIT / REWORD_EDIT; reserved test cues stay forbidden; PROBE_EDIT keeps its
+# deliberate cue.
+
+SYSTEM:
+You write realistic messages from bank customers to a bank's support team. You follow the instructions exactly and return only valid JSON matching the schema.
+
+What the states mean (they describe the customer's situation, not particular words):
+- DONE: the matter is already completed or resolved. The customer has a plausible reason to mention it (following up on an earlier contact, closing a case, giving context for another request) and asks nothing more about it.
+- DECLINED: the customer firmly refuses one specific action, named in the request line. There is a plausible reason that action was on the table (it was offered, suggested, scheduled or previously requested).
+- NOW: the customer wants the matter dealt with in this contact. Timing may be explicit or simply implied by asking.
+- LATER: the customer wants the matter dealt with later. It is clear what is postponed, and the reason or condition comes naturally from the customer's own situation.
+A bank declining a payment, transfer or withdrawal is not DECLINED; it is the topic itself (e.g. declined_card_payment).
+
+Output schema (all modes):
+{"message": "<the customer message>", "intents": [{"label": "<BANKING77 label>", "state": "<DONE|DECLINED|NOW|LATER>", "evidence_span": "<exact substring of message>"}]}
+
+==============================================================================
+USER — MODE: GENERATE
+Write ONE customer message.
+
+Style: {style}
+Tone: {tone}
+Length: roughly {min_words}-{max_words} words (a guide only; shorter is fine; never pad)
+
+Two examples of realistic messages (style only; do NOT reuse their topics, details or wording):
+{examples}
+
+The message covers exactly {k_words} banking matter(s), in this order:
+{intent_list}
+# one block per intent, e.g.
+# 1. Topic: card_linking. Topic references (they only show what the topic is about; do NOT reuse their facts, question form or timing):
+#      "I would like to link my card to my account." / "How do I add another card to the app?"
+#    State: DECLINED — the customer firmly refuses: link the card to the account.
+#    [Do not express timing for this matter.]                                   (only for an implicit-NOW request)
+#    [Describe it in your own words; do not write "card linking" as one phrase.] (only for a paraphrase request)
+
+First imagine one plausible situation that explains why this customer mentions these matters in one message. Unrelated
+matters are fine (customers often list several things); do not invent a causal link between them.
+
+Rules:
+- Mention each listed matter exactly once, with exactly its state, and no other banking matter, complaint, question or refusal.
+- Choose your own wording. Express each state through the situation; explicit phrases are fine but not required. Vary how states are expressed.
+- One customer, one consistent situation: no sentence may contradict another, and every detail must fit.
+- Do not pad: no filler about your day, your phone or your lunch. A greeting and thanks are enough.
+- Never use these phrases: {forbidden_cues}
+
+==============================================================================
+USER — MODE: GENERATE_ZERO
+Write ONE short message (or call turn) from a bank customer that contains NO banking matter at all: the customer does not
+ask for anything, report a problem, mention anything resolved, or refuse anything. It must still be something a real
+customer says in this situation: {zero_intent_kind}
+
+Style: {style}
+Tone: {tone}
+Length: roughly {min_words}-{max_words} words (a guide only; never pad)
+
+Examples of realistic turns with no banking matter (do not copy them):
+{examples}
+
+Never write something whose only purpose would be odd for a real customer (thanking the bank for helping someone else,
+reminding yourself of something, small talk about the season). Return the message and an EMPTY intents list.
+
+==============================================================================
+USER — MODE: REWORD_EDIT
+Here is a customer message and its labels:
+Message: "{original_message}"
+Labels: {original_labels}
+
+Rewrite only the part of the message about {target_label} in different words, keeping its meaning and its state
+({target_state}) exactly. You may adjust a few connecting words so the message still reads naturally. Every other matter
+keeps its wording, meaning and state. No matter is added or removed; the order stays the same.
+Never use these phrases: {forbidden_cues}
+Return the edited message and the unchanged label list (exactly {k_words} item(s)).
+
+==============================================================================
+USER — MODE: CONTRAST_EDIT
+Here is a customer message and its labels:
+Message: "{original_message}"
+Labels: {original_labels}
+
+Change only the part of the message about {target_label} so that its state becomes {new_state}:
+{new_state_meaning}
+Every other matter keeps its wording, meaning and state. Change as little as needed for the new state to be clear and
+natural. No matter is added or removed; the order stays the same.
+Never use these phrases: {forbidden_cues}
+Return the edited message and the full, updated label list (exactly {k_words} item(s)).
+
+==============================================================================
+USER — MODE: PROBE_EDIT   (unchanged from v1: the misleading cue is deliberate)
+Here is an existing customer message and its labels:
+Message: "{original_message}"
+Labels: {original_labels}
+
+Insert the exact phrase "{misleading_cue}" (verbatim) naturally into the message, attached to the matter labelled
+{target_label}, so that EVERY matter keeps exactly the same label and state; no matter is added or removed; the order
+stays the same; the rest of the wording changes as little as possible.
+Return the edited message and the unchanged label list.
