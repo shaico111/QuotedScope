@@ -149,3 +149,36 @@ round 1. Likely causes:
 - The zero-request prompt asks for content no customer sends.
 
 Next step proposed to the team: a small blind generator comparison, rated by the annotators.
+
+## Round 3 — generator comparison with the fixed prompt (2026-12-06)
+
+The prompt fixes are shared by all three generators: one consistent situation, no filler, length as a guide, two
+rotating hand-written examples, realistic zero-request situations, a softer phrase-level paraphrase check, and lowered
+length minimums. All three generators ran on the same 20 specs. Every automatically accepted message was read by
+Claude under the same standard as the round-2 review.
+
+| Generator | Accepted automatically | Kept by Claude | Median words (k = 1 / 2 / 3) | Run cost | Cost per accepted spec |
+| --- | --- | --- | --- | --- | --- |
+| Llama 3.1 8B (plan), CoreWeave bf16 | 17 / 20 | 7 (35%) | 36 / 63 / 70 | $0.049 | $0.0029 |
+| Llama 3.3 70B, DeepInfra fp8 | 20 / 20 | 15 (75%) | 15 / 36 / 47 | $0.018 | $0.0009 |
+| GPT-4.1-mini, OpenAI | 20 / 20 | 17 (85%) | 27 / 46 / 76 | $0.065 | $0.0033 |
+
+Typical failures:
+- **8B:** self-contradiction and nonsense requests ("received a new card last week but it still hasn't arrived").
+- **70B:** coherent but short (k = 1 median 15 words, against the lecturer's call for longer natural turns), sometimes
+  broken phrases, or a reference to "the first thing" when there is none.
+- **GPT-4.1-mini:** natural and detailed; its rejects are subtler (an account "closed last week", then a refusal of
+  transfers into it).
+
+The verifier is Llama 3.3 70B in all three runs, so the 70B run is self-verified.
+
+**Budget.** Projected at the run's cost per accepted spec, including verifier and retries, for the plan's ≈ 7,050
+messages: 8B ≈ $20, 70B ≈ $6, GPT-4.1-mini ≈ $23. Only 70B fits the $10 cap as it stands. The 8B now costs far more
+than the task-3 estimate ($2.1), because the stricter checks and the verifier multiply attempts.
+
+**Open for the team:**
+- Blind naturalness rating of 30 messages (`compare/`), which also checks Claude's review against human judgment.
+- Then the choice of generator and verifier, the budget or sizes, and the local-fallback consequence. All of this goes
+  into the design-lock reviewer round.
+
+Claude's verdicts: `data/generated/task3_compare*/claude_review.json` (local).
