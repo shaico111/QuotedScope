@@ -31,4 +31,4 @@ For the final 20, 33 exact topic labels were planned across independent cases, w
 
 ## Reproducibility boundaries
 
-[Source audit](SOURCE_AUDIT.md) documents the pinned inputs and historical replay scope. The text sheets, protocol and historical screening prompts are included here. Live reruns would require an authorized provider account, frozen assignments, compatible structured output and independent review. The original provider request logs and mapping keys are controlled separately so they cannot contaminate the blind sheets.
+[Source audit](SOURCE_AUDIT.md) documents the pinned inputs and historical replay scope. The text sheets, protocol and historical screening prompts are included here. Live reruns would require an authorized provider account, frozen assignments, compatible structured output and independent review. The [generation code and provider logs](STEP3_REPRODUCIBILITY.md) preserve the actual submitted JSON and the saved responses. Freeze the independent human worksheets before opening the provider archive. The worksheet row map remains separate.

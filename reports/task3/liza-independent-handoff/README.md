@@ -5,6 +5,7 @@ This folder records the independent implementation checks, source audit and synt
 | Start here | Contents |
 |---|---|
 | [Method and runs](METHOD_AND_RUNS.md) | Experimental decisions, phase-by-phase generation and cost |
+| [Generation code and provider logs](STEP3_REPRODUCIBILITY.md) | Historical Python, complete saved API evidence, and offline verification |
 | [Audit summary](AUDIT_SUMMARY.md) | What failed, what changed and how much review was completed |
 | [Prompt variants](PROMPT_VARIANTS.md) | Submitted text and labeled templates for generation, edits and review |
 | [Next-attempt review](NEXT_ATTEMPT_REVIEW.md) and [generation prompt](NEXT_ATTEMPT_GENERATION_PROMPT.md) | Final-20 findings, revised coverage and the standalone writing instructions |
