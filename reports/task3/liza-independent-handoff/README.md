@@ -7,6 +7,7 @@ This folder records the independent implementation checks, source audit and synt
 | [Method and runs](METHOD_AND_RUNS.md) | Experimental decisions, phase-by-phase generation and cost |
 | [Audit summary](AUDIT_SUMMARY.md) | What failed, what changed and how much review was completed |
 | [Prompt variants](PROMPT_VARIANTS.md) | Submitted text and labeled templates for generation, edits and review |
+| [Next-attempt review](NEXT_ATTEMPT_REVIEW.md) and [generation prompt](NEXT_ATTEMPT_GENERATION_PROMPT.md) | Final-20 findings, revised coverage and the standalone writing instructions |
 | [AI conversations](AI_CONVERSATIONS.md) | Public transcripts and summaries from completed diagnostic rounds |
 | [Version comparison](VERSION_COMPARISON.md) | Which parts of Shai's and Liza's workflows to combine |
 | [Step verification](STEP_VERIFICATION.md) | Contract revisions, source-audit fixes, and integration checks for Steps 1–3 |
