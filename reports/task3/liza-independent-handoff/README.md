@@ -9,6 +9,8 @@ This folder records the independent implementation checks, source audit and synt
 | [Prompt variants](PROMPT_VARIANTS.md) | Submitted text and labeled templates for generation, edits and review |
 | [AI conversations](AI_CONVERSATIONS.md) | Public transcripts and summaries from completed diagnostic rounds |
 | [Version comparison](VERSION_COMPARISON.md) | Which parts of Shai's and Liza's workflows to combine |
+| [Step verification](STEP_VERIFICATION.md) | Contract revisions, source-audit fixes, and integration checks for Steps 1–3 |
+| [Pre-screen manual trials](PRE_SCREEN_MANUAL_TRIALS.md) | Early ChatGPT and Mistral prompt and edit diagnostics |
 | [Research](RESEARCH.md) | Literature, search record and the resulting design decisions |
 | [Source audit](SOURCE_AUDIT.md) | Dataset provenance, train reference checks, split restrictions and verification |
 | [Protocol](protocol/) | Annotation, generation and response-format contracts |
