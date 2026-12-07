@@ -6,6 +6,9 @@ This folder records the independent implementation checks, source audit and synt
 |---|---|
 | [Method and runs](METHOD_AND_RUNS.md) | Experimental decisions, phase-by-phase generation and cost |
 | [Audit summary](AUDIT_SUMMARY.md) | What failed, what changed and how much review was completed |
+| [Prompt variants](PROMPT_VARIANTS.md) | Submitted text and labeled templates for generation, edits and review |
+| [AI conversations](AI_CONVERSATIONS.md) | Public transcripts and summaries from completed diagnostic rounds |
+| [Version comparison](VERSION_COMPARISON.md) | Which parts of Shai's and Liza's workflows to combine |
 | [Research](RESEARCH.md) | Literature, search record and the resulting design decisions |
 | [Source audit](SOURCE_AUDIT.md) | Dataset provenance, train reference checks, split restrictions and verification |
 | [Protocol](protocol/) | Annotation, generation and response-format contracts |
