@@ -19,7 +19,7 @@ Our material: [MIDTERM_REPORT_DRAFT.md](MIDTERM_REPORT_DRAFT.md) (v2), the noteb
 | 6 | Results in clean **tables and graphs**; per-class or per-group | ✅ (Dec 10) | Score chart (fig9), per-topic table and chart (fig8), per-state F1 and results by k |
 | 7 | Errors grouped by cause, with frequency, effect and fix | ✅ partly | Report §5: 4 categories. Inspected successes and failures from dev are pending the annotation freeze. |
 | 8 | A trained or fine-tuned model | ✅ | Model A and Model B are fine-tuned DistilBERT |
-| 9 | Concrete examples of data, model input/output and errors | ⚠️ | Data examples ✅ (train family, k = 3, k = 0, rejections). **Missing:** model input → output examples and real error cases. Allowed from dev only after the freeze. |
+| 9 | Concrete examples of data, model input/output and errors | ⚠️ | Data examples ✅ (train family, k = 3, k = 0, DECLINED, rejections). Model input → output ✅: a logged run of `scripts/infer.py` (report §4) with a real miss. **Still missing:** successes and failures on dev_eval, after the 11 Dec freeze. |
 | 10 | Completion plan with owners and dates; the last item is the final submission | ✅ | Report §6: 12 rows with owner, due date, output, risk and fallback |
 
 **"Show it, don't just claim it"** asks for three figures and a diagram:
@@ -27,9 +27,10 @@ Our material: [MIDTERM_REPORT_DRAFT.md](MIDTERM_REPORT_DRAFT.md) (v2), the noteb
 | Item | Status |
 |---|---|
 | Dataset sample with labels | ✅ text; needs a slide visual |
-| Before/after figure. For us: assignment → generated message → blind read, or base → S → CF | ⚠️ text only |
+| Before/after figure. For us: assignment → generated message → blind read, or base → S → CF | ✅ `visuals/pipeline_generation.png` + report §3.2 family table |
 | Baseline-vs-current score chart | ✅ `results/run1/eda/fig9_scores.png` |
-| Pipeline diagram: input → preprocess → model → post-process → output | ❌ for the midterm. The proposal deck has an old one. |
+| Pipeline diagram: input → preprocess → model → post-process → output | ✅ `visuals/pipeline_inference.png` |
+| RQ2 figure and exact-set-by-k figure (second bot review) | ✅ `results/run1/eda/fig11_rq2.png`, `fig10_exact_by_k.png` |
 
 ## 2. What the other projects do that we could use
 
@@ -66,5 +67,5 @@ Our material: [MIDTERM_REPORT_DRAFT.md](MIDTERM_REPORT_DRAFT.md) (v2), the noteb
 | 3 | ~~Per-topic table and score chart~~ done; notebook 04 rebuilds them after adjudication | guide Part 5, checklist 6 | — | done |
 | 4 | Blind reader vs human agreement | compliRAG | yes | ~30 min |
 | 5 | Model input → output examples; 2–3 successes and failures with likely causes | guide "concrete examples", checklist 9 | yes | ~1 h |
-| 6 | Pipeline diagram and a before/after visual for the slides | guide "show it" | no | in slides |
+| 6 | ~~Pipeline diagram and a before/after visual~~ done (`visuals/`); a logged inference run (`scripts/infer.py`) is in report §4 | guide "show it" | no | done |
 | 7 | Slides, Hebrew script, Q&A sheet | guide | after 1–5 | Dec 12 |
