@@ -1,0 +1,309 @@
+{
+  "model": "model_b_main_distilbert_tagger",
+  "arm": "main",
+  "config": {
+    "checkpoint": "distilbert/distilbert-base-uncased",
+    "max_length": 128,
+    "batch_size": 32,
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_epochs": 15,
+    "patience": 3,
+    "seed": 13,
+    "dropout": 0.1,
+    "holdout_fraction": 0.1
+  },
+  "train_records_files": [
+    "C:\\GitRepos\\QuotedScope\\data\\pipeline\\run1\\datasets\\train_main.jsonl"
+  ],
+  "tune_records_files": [
+    "C:\\GitRepos\\QuotedScope\\data\\pipeline\\run1\\datasets\\dev_tune.jsonl"
+  ],
+  "device": "NVIDIA GeForce RTX 4080",
+  "sizes": {
+    "train_messages": 184,
+    "train_messages_k0": 20,
+    "train_instances": 315,
+    "tune_messages": 35,
+    "tune_instances": 60,
+    "tune_mode": "tune_records"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "steps": 10,
+      "train_loss": 1.8241,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.5,
+        "macro_f1": 0.1667,
+        "f1_by_state": {
+          "DONE": 0.0,
+          "DECLINED": 0.0,
+          "NOW": 0.6667,
+          "LATER": 0.0
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 2,
+      "steps": 20,
+      "train_loss": 1.3679,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.5,
+        "macro_f1": 0.1667,
+        "f1_by_state": {
+          "DONE": 0.0,
+          "DECLINED": 0.0,
+          "NOW": 0.6667,
+          "LATER": 0.0
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 3,
+      "steps": 30,
+      "train_loss": 1.2177,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.5333,
+        "macro_f1": 0.2803,
+        "f1_by_state": {
+          "DONE": 0.0,
+          "DECLINED": 0.0,
+          "NOW": 0.6667,
+          "LATER": 0.4545
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 4,
+      "steps": 40,
+      "train_loss": 1.1025,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.5667,
+        "macro_f1": 0.3885,
+        "f1_by_state": {
+          "DONE": 0.0,
+          "DECLINED": 0.2667,
+          "NOW": 0.6667,
+          "LATER": 0.6207
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 5,
+      "steps": 50,
+      "train_loss": 0.9546,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.5667,
+        "macro_f1": 0.3228,
+        "f1_by_state": {
+          "DONE": 0.0,
+          "DECLINED": 0.0,
+          "NOW": 0.7333,
+          "LATER": 0.5581
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 6,
+      "steps": 60,
+      "train_loss": 0.8275,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.6,
+        "macro_f1": 0.5241,
+        "f1_by_state": {
+          "DONE": 0.5263,
+          "DECLINED": 0.3333,
+          "NOW": 0.6984,
+          "LATER": 0.5385
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 7,
+      "steps": 70,
+      "train_loss": 0.7544,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.6333,
+        "macro_f1": 0.4696,
+        "f1_by_state": {
+          "DONE": 0.4615,
+          "DECLINED": 0.0,
+          "NOW": 0.75,
+          "LATER": 0.6667
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 8,
+      "steps": 80,
+      "train_loss": 0.6376,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.6667,
+        "macro_f1": 0.631,
+        "f1_by_state": {
+          "DONE": 0.5556,
+          "DECLINED": 0.5333,
+          "NOW": 0.7018,
+          "LATER": 0.7333
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 9,
+      "steps": 90,
+      "train_loss": 0.5342,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.7,
+        "macro_f1": 0.6597,
+        "f1_by_state": {
+          "DONE": 0.5882,
+          "DECLINED": 0.5714,
+          "NOW": 0.7458,
+          "LATER": 0.7333
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 10,
+      "steps": 100,
+      "train_loss": 0.4937,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.7333,
+        "macro_f1": 0.7012,
+        "f1_by_state": {
+          "DONE": 0.625,
+          "DECLINED": 0.6667,
+          "NOW": 0.7797,
+          "LATER": 0.7333
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 11,
+      "steps": 110,
+      "train_loss": 0.3848,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.7333,
+        "macro_f1": 0.6991,
+        "f1_by_state": {
+          "DONE": 0.5333,
+          "DECLINED": 0.75,
+          "NOW": 0.7797,
+          "LATER": 0.7333
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 12,
+      "steps": 120,
+      "train_loss": 0.3402,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.7667,
+        "macro_f1": 0.7056,
+        "f1_by_state": {
+          "DONE": 0.4615,
+          "DECLINED": 0.75,
+          "NOW": 0.8254,
+          "LATER": 0.7857
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 13,
+      "steps": 130,
+      "train_loss": 0.3094,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.7333,
+        "macro_f1": 0.6829,
+        "f1_by_state": {
+          "DONE": 0.4615,
+          "DECLINED": 0.75,
+          "NOW": 0.7869,
+          "LATER": 0.7333
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 14,
+      "steps": 140,
+      "train_loss": 0.2432,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.75,
+        "macro_f1": 0.6941,
+        "f1_by_state": {
+          "DONE": 0.4615,
+          "DECLINED": 0.75,
+          "NOW": 0.8065,
+          "LATER": 0.7586
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 15,
+      "steps": 150,
+      "train_loss": 0.1985,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.7833,
+        "macro_f1": 0.7467,
+        "f1_by_state": {
+          "DONE": 0.5714,
+          "DECLINED": 0.8235,
+          "NOW": 0.8333,
+          "LATER": 0.7586
+        },
+        "states_present": 4
+      }
+    }
+  ],
+  "selected_epoch": 15,
+  "tune": {
+    "n": 60,
+    "accuracy": 0.7833,
+    "macro_f1": 0.7467,
+    "f1_by_state": {
+      "DONE": 0.5714,
+      "DECLINED": 0.8235,
+      "NOW": 0.8333,
+      "LATER": 0.7586
+    },
+    "states_present": 4
+  },
+  "runtime_s": 8.8,
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  },
+  "git_commit": "e7114c6e67f7b1b6bd63c08c823ca4f292ae60e8",
+  "run_utc": "2026-12-10T12:17:26Z"
+}

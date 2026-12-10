@@ -232,3 +232,6 @@ data/generated/
 
 # model checkpoints and local caches
 models/
+
+# pipeline runs (private expected labels, raw calls)
+data/pipeline/

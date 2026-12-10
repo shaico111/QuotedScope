@@ -1,6 +1,7 @@
-# QuotedScope — Annotation Guide (PROVISIONAL draft, task 1)
+# QuotedScope — Annotation Guide (v1, 2026-12-10)
 
-> **Status:** provisional. It is finalized in task 1b (12-08) after the double-reviewed 20-message timing batch (task 3). Do not annotate evaluation data with this draft.
+> **Status:** v1, used for the run1 dev_eval blind sheets (`data/pipeline/run1/review/`). It replaces the provisional
+> task-1 draft: the open questions of that draft are resolved in §9, and the label set is the 12-topic midterm scope (§1a).
 
 ## 1. What you annotate
 
@@ -14,7 +15,34 @@ For each customer message you record:
    - the **evidence span**: the shortest part of the message that supports the label and state.
 3. **Naturalness:** would a real customer plausibly write this? (ok / not ok)
 
-Annotate **blind**: during step 1 you see only the message, never the intended labels.
+Annotate **blind**: during step 1 you see only the message, never the intended labels. Do not open
+`data/pipeline/run1/PRIVATE_key.csv` or the run's `datasets/` folder until both sheets are frozen.
+
+## 1a. Midterm scope and sheet columns
+
+The run1 messages use only these 12 topics. Use **`other`** for a request outside them (it counts as an extra intent).
+
+| Type | Labels | States allowed |
+| --- | --- | --- |
+| action | `activate_my_card`, `change_pin`, `cancel_transfer`, `request_refund`, `terminate_account`, `edit_personal_details` | DONE, DECLINED, NOW, LATER |
+| problem | `declined_card_payment`, `transaction_charged_twice`, `wrong_amount_of_cash_received` | DONE, NOW, LATER |
+| info | `exchange_rate`, `top_up_limits`, `country_support` | DONE, NOW, LATER |
+
+The sheet (`dev_eval_annotation_<you>.xlsx`, one row per message) has dropdowns on the coded columns:
+
+| Column | Values |
+| --- | --- |
+| `n_intents` | 0, 1, 2, 3, unclear |
+| `iN_label` | one of the 12 labels, `other`, unclear |
+| `iN_status` | done, open, unclear |
+| `iN_polarity` | want, not_want, N/A, unclear |
+| `iN_timing` | now, later, N/A, unclear |
+| `iN_evidence_span` | copy the shortest supporting words from the message |
+| `naturalness` | ok, not ok |
+| `minutes_spent` | minutes for this row (rough) |
+
+Fill intents in the order they appear in the message; leave unused `i2_`/`i3_` columns empty. Some messages are close
+rewrites of each other: annotate each one on its own text and do not scroll back to compare.
 
 ## 2. Label schema
 
@@ -87,8 +115,17 @@ Near-identical utterances carry different official labels in these pairs ([task 
 - `declined_card_payment` vs `reverted_card_payment?` (the `?` is part of the official label name)
 - `lost_or_stolen_card` vs `lost_or_stolen_phone` ("Someone stole my cards!" is labelled `lost_or_stolen_phone` in the test split — likely a label error)
 
-## 9. Open questions for task 1b (to resolve from the timing batch)
+## 9. Decisions (resolved for v1)
 
-- Is "I'd like to look into X" a want-now request or an incidental mention?
-- How should "I might need X later" (hedged) be handled: LATER, or ambiguous and rejected?
-- Where do the boundaries lie between close BANKING77 labels (e.g. `card_arrival` vs `card_delivery_estimate`)?
+These follow the state definitions the generation pipeline uses (`scripts/qs/pipeline.py`, `STATE_DEF`).
+
+- **"I'd like to look into X" / a current question.** A question asked now, or an unresolved problem described now,
+  is **NOW** even without an explicit "please". A question asked now about a future event is still NOW.
+- **Hedged deferral ("I may want X later", "once I've checked, I'll ask about X").** If the customer raises X as
+  something they want and puts it off to a later time, step or condition → **LATER**. Pure speculation with no wish
+  ("refunds must be annoying") → not an intent.
+- **A date that only says when something happened** ("I moved last month") is not LATER.
+- **"For now".** "Leave X as it is for now" is ambiguous between DECLINED and LATER → *unclear* (§3 rule 8).
+- **Close labels.** Within the 12 topics the risky pair is `declined_card_payment` vs `request_refund`: a declined
+  payment never went through, so "refund it" is a separate `request_refund` intent only if the customer asks for one.
+  Anything outside the 12 topics → `other`.

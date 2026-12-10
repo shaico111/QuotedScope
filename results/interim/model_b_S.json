@@ -1,0 +1,292 @@
+{
+  "model": "model_b_S_distilbert_tagger",
+  "arm": "S",
+  "config": {
+    "checkpoint": "distilbert/distilbert-base-uncased",
+    "max_length": 128,
+    "batch_size": 32,
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_epochs": 15,
+    "patience": 3,
+    "seed": 13,
+    "dropout": 0.1,
+    "holdout_fraction": 0.1
+  },
+  "train_records_files": [
+    "C:\\GitRepos\\QuotedScope\\data\\pipeline\\run1\\datasets\\arm_S.jsonl"
+  ],
+  "tune_records_files": [
+    "C:\\GitRepos\\QuotedScope\\data\\pipeline\\run1\\datasets\\dev_tune.jsonl"
+  ],
+  "device": "NVIDIA GeForce RTX 4080",
+  "sizes": {
+    "train_messages": 270,
+    "train_messages_k0": 0,
+    "train_instances": 552,
+    "tune_messages": 35,
+    "tune_instances": 60,
+    "tune_mode": "tune_records"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "steps": 18,
+      "train_loss": 1.75,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.5,
+        "macro_f1": 0.1667,
+        "f1_by_state": {
+          "DONE": 0.0,
+          "DECLINED": 0.0,
+          "NOW": 0.6667,
+          "LATER": 0.0
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 2,
+      "steps": 36,
+      "train_loss": 1.4275,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.5667,
+        "macro_f1": 0.2953,
+        "f1_by_state": {
+          "DONE": 0.0,
+          "DECLINED": 0.0,
+          "NOW": 0.7368,
+          "LATER": 0.4444
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 3,
+      "steps": 54,
+      "train_loss": 1.1176,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.5333,
+        "macro_f1": 0.2371,
+        "f1_by_state": {
+          "DONE": 0.0,
+          "DECLINED": 0.0,
+          "NOW": 0.6818,
+          "LATER": 0.2667
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 4,
+      "steps": 72,
+      "train_loss": 0.9033,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.6,
+        "macro_f1": 0.3418,
+        "f1_by_state": {
+          "DONE": 0.0,
+          "DECLINED": 0.0,
+          "NOW": 0.7222,
+          "LATER": 0.6452
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 5,
+      "steps": 90,
+      "train_loss": 0.7181,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.65,
+        "macro_f1": 0.5733,
+        "f1_by_state": {
+          "DONE": 0.1818,
+          "DECLINED": 0.7,
+          "NOW": 0.678,
+          "LATER": 0.7333
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 6,
+      "steps": 108,
+      "train_loss": 0.5139,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.7833,
+        "macro_f1": 0.7591,
+        "f1_by_state": {
+          "DONE": 0.7273,
+          "DECLINED": 0.7,
+          "NOW": 0.8214,
+          "LATER": 0.7879
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 7,
+      "steps": 126,
+      "train_loss": 0.3581,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.85,
+        "macro_f1": 0.832,
+        "f1_by_state": {
+          "DONE": 0.7273,
+          "DECLINED": 0.9,
+          "NOW": 0.8621,
+          "LATER": 0.8387
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 8,
+      "steps": 144,
+      "train_loss": 0.2158,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.8667,
+        "macro_f1": 0.8614,
+        "f1_by_state": {
+          "DONE": 0.7692,
+          "DECLINED": 0.9524,
+          "NOW": 0.8571,
+          "LATER": 0.8667
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 9,
+      "steps": 162,
+      "train_loss": 0.1159,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.9167,
+        "macro_f1": 0.9126,
+        "f1_by_state": {
+          "DONE": 0.8571,
+          "DECLINED": 0.9524,
+          "NOW": 0.9123,
+          "LATER": 0.9286
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 10,
+      "steps": 180,
+      "train_loss": 0.0565,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.9,
+        "macro_f1": 0.8862,
+        "f1_by_state": {
+          "DONE": 0.7692,
+          "DECLINED": 0.9524,
+          "NOW": 0.9,
+          "LATER": 0.9231
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 11,
+      "steps": 198,
+      "train_loss": 0.0417,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.9333,
+        "macro_f1": 0.933,
+        "f1_by_state": {
+          "DONE": 0.9231,
+          "DECLINED": 0.9524,
+          "NOW": 0.9333,
+          "LATER": 0.9231
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 12,
+      "steps": 216,
+      "train_loss": 0.0297,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.9333,
+        "macro_f1": 0.933,
+        "f1_by_state": {
+          "DONE": 0.9231,
+          "DECLINED": 0.9524,
+          "NOW": 0.9333,
+          "LATER": 0.9231
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 13,
+      "steps": 234,
+      "train_loss": 0.0258,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.9333,
+        "macro_f1": 0.933,
+        "f1_by_state": {
+          "DONE": 0.9231,
+          "DECLINED": 0.9524,
+          "NOW": 0.9333,
+          "LATER": 0.9231
+        },
+        "states_present": 4
+      }
+    },
+    {
+      "epoch": 14,
+      "steps": 252,
+      "train_loss": 0.0234,
+      "tune": {
+        "n": 60,
+        "accuracy": 0.9333,
+        "macro_f1": 0.933,
+        "f1_by_state": {
+          "DONE": 0.9231,
+          "DECLINED": 0.9524,
+          "NOW": 0.9333,
+          "LATER": 0.9231
+        },
+        "states_present": 4
+      }
+    }
+  ],
+  "selected_epoch": 11,
+  "tune": {
+    "n": 60,
+    "accuracy": 0.9333,
+    "macro_f1": 0.933,
+    "f1_by_state": {
+      "DONE": 0.9231,
+      "DECLINED": 0.9524,
+      "NOW": 0.9333,
+      "LATER": 0.9231
+    },
+    "states_present": 4
+  },
+  "runtime_s": 13.1,
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  },
+  "git_commit": "e7114c6e67f7b1b6bd63c08c823ca4f292ae60e8",
+  "run_utc": "2026-12-10T12:17:59Z"
+}

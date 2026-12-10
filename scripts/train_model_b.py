@@ -143,7 +143,7 @@ def load_model(out_dir: Path, device):
 
 
 def train(args, out_dir: Path, out_res: Path) -> None:
-    CFG.update(max_length=args.max_length, seed=args.seed)
+    CFG.update(max_length=args.max_length, seed=args.seed, max_epochs=args.max_epochs, patience=args.patience)
     if args.max_steps:
         CFG["max_steps_debug"] = args.max_steps
     set_seed(CFG["seed"])
@@ -252,6 +252,8 @@ def main() -> None:
     ap.add_argument("--tune-records", nargs="*", help="tuning records (JSONL); omit to hold out 10%% of training records")
     ap.add_argument("--max-length", type=int, default=CFG["max_length"])
     ap.add_argument("--seed", type=int, default=CFG["seed"])
+    ap.add_argument("--max-epochs", type=int, default=CFG["max_epochs"], help="small corpora need more epochs")
+    ap.add_argument("--patience", type=int, default=CFG["patience"], help="epochs without tuning gain before stopping")
     ap.add_argument("--max-steps", type=int, default=0, help="debug: stop after N optimizer steps")
     ap.add_argument("--predict", help="records JSONL to tag (uses the saved model of --arm)")
     ap.add_argument("--pairs", help="detection predictions JSONL -> end-to-end mode")

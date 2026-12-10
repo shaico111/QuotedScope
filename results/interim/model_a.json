@@ -1,0 +1,154 @@
+{
+  "model": "model_a_multilabel_distilbert",
+  "config": {
+    "checkpoint": "distilbert/distilbert-base-uncased",
+    "max_length": 128,
+    "batch_size": 32,
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_epochs": 5,
+    "patience": 1,
+    "seed": 13,
+    "max_labels_per_message": 3,
+    "generated_weight": 1.0
+  },
+  "tag": "run1",
+  "train_records_files": [
+    "C:\\GitRepos\\QuotedScope\\data\\pipeline\\run1\\datasets\\train_main.jsonl"
+  ],
+  "tune_records_files": [
+    "C:\\GitRepos\\QuotedScope\\data\\pipeline\\run1\\datasets\\dev_tune.jsonl"
+  ],
+  "device": "NVIDIA GeForce RTX 4080",
+  "train_size": {
+    "banking77_singles": 9005,
+    "generated_records": 184,
+    "generated_repeat_factor": 1,
+    "total_examples_per_epoch": 9189
+  },
+  "tune_size": {
+    "banking77_dev_tune_singles": 519,
+    "tune_records": 35,
+    "total": 554
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "steps": 288,
+      "train_loss": 0.225,
+      "tune": {
+        "tau": 0.05,
+        "micro_f1": 0.0,
+        "macro_f1": 0.0,
+        "labels_present": 77,
+        "exact_set_accuracy": 0.0072,
+        "k_accuracy": 0.0072,
+        "n_capped": 0,
+        "n": 554
+      }
+    },
+    {
+      "epoch": 2,
+      "steps": 576,
+      "train_loss": 0.0656,
+      "tune": {
+        "tau": 0.05,
+        "micro_f1": 0.5124,
+        "macro_f1": 0.4441,
+        "labels_present": 77,
+        "exact_set_accuracy": 0.2455,
+        "k_accuracy": 0.3339,
+        "n_capped": 37,
+        "n": 554
+      }
+    },
+    {
+      "epoch": 3,
+      "steps": 864,
+      "train_loss": 0.041,
+      "tune": {
+        "tau": 0.15,
+        "micro_f1": 0.7905,
+        "macro_f1": 0.735,
+        "labels_present": 77,
+        "exact_set_accuracy": 0.6625,
+        "k_accuracy": 0.7256,
+        "n_capped": 0,
+        "n": 554
+      }
+    },
+    {
+      "epoch": 4,
+      "steps": 1152,
+      "train_loss": 0.0245,
+      "tune": {
+        "tau": 0.25,
+        "micro_f1": 0.873,
+        "macro_f1": 0.8286,
+        "labels_present": 77,
+        "exact_set_accuracy": 0.8032,
+        "k_accuracy": 0.8448,
+        "n_capped": 0,
+        "n": 554
+      }
+    },
+    {
+      "epoch": 5,
+      "steps": 1440,
+      "train_loss": 0.0184,
+      "tune": {
+        "tau": 0.2,
+        "micro_f1": 0.8891,
+        "macro_f1": 0.8553,
+        "labels_present": 77,
+        "exact_set_accuracy": 0.8213,
+        "k_accuracy": 0.8664,
+        "n_capped": 0,
+        "n": 554
+      }
+    }
+  ],
+  "selected_epoch": 5,
+  "tau": 0.2,
+  "tune": {
+    "tau": 0.2,
+    "micro_f1": 0.8891,
+    "macro_f1": 0.8553,
+    "labels_present": 77,
+    "exact_set_accuracy": 0.8213,
+    "k_accuracy": 0.8664,
+    "n_capped": 0,
+    "n": 554
+  },
+  "tune_by_k": {
+    "0": {
+      "n": 4,
+      "exact_set_accuracy": 1.0,
+      "k_accuracy": 1.0
+    },
+    "1": {
+      "n": 529,
+      "exact_set_accuracy": 0.8412,
+      "k_accuracy": 0.8809
+    },
+    "2": {
+      "n": 13,
+      "exact_set_accuracy": 0.4615,
+      "k_accuracy": 0.6154
+    },
+    "3": {
+      "n": 8,
+      "exact_set_accuracy": 0.0,
+      "k_accuracy": 0.25
+    }
+  },
+  "test": "not evaluated (test-access policy)",
+  "runtime_s": 53.3,
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  },
+  "git_commit": "e7114c6e67f7b1b6bd63c08c823ca4f292ae60e8",
+  "run_utc": "2026-12-10T12:17:05Z"
+}
