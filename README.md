@@ -154,4 +154,13 @@ Tested with Python 3.12.10 on Windows 11 with an RTX 4080 (CUDA 12.8).
 | [slides/proposal/](slides/proposal/) | proposal presentation (original single-intent design) | superseded |
 | [docs/QuotedScope Literature.docx](<docs/QuotedScope Literature.docx>) | literature review (Word) | reference |
 
-**Still to add before the final submission:** a visual abstract, team contributions, a data card, a licence file for the code, and an inference example.
+**Try one message** (after notebook 04 has trained the models):
+
+```
+python scripts/infer.py --text "I was charged twice yesterday. Please don't change my PIN."
+python scripts/infer.py --examples
+```
+
+It prints Model A's top scores and threshold, the detected intents, Model B's three head probabilities for each intent, the decoded state and the final JSON. The scores are uncalibrated model scores, not probabilities of being correct.
+
+**Still to add before the final submission:** a visual abstract, team contributions, a data card and a licence file for the code.
