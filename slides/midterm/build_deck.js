@@ -93,7 +93,7 @@ s.addText("Shai · Liza   |   LLM course, midterm   |   December 2026", { isText
 ["DONE", "LATER", "NOW", "DECLINED"].forEach((st, i) => pill(s, M + i * 1.45, 1.45, st));
 
 s = slide("One message, several matters, each in its own state", "1 · Task", "Shai", 45,
-  "זו הודעה מנתוני האימון שלנו, ויש בה שלושה עניינים. הכרטיס כבר הופעל: DONE. ההעברה אולי תבוטל אחר כך: LATER. והתשלום שנדחה צריך טיפול עכשיו: NOW. מסווגי כוונות רגילים, כמו אלה שאומנו על BANKING77, מחזירים תווית אחת ובלי מצב. נתב שיחות צריך את שניהם: לטפל ב-NOW, לתזמן LATER, לדלג על DONE ולכבד DECLINED.");
+  "זו הודעה מיוצרת מנתוני האימון שלנו, ויש בה שלושה עניינים. הכרטיס כבר הופעל: DONE. ההעברה אולי תבוטל אחר כך: LATER. והתשלום שנדחה צריך טיפול עכשיו: NOW. מסווגי כוונות רגילים, כמו אלה שאומנו על BANKING77, מחזירים תווית אחת ובלי מצב. נתב שיחות צריך את שניהם: לטפל ב-NOW, לתזמן LATER, לדלג על DONE ולכבד DECLINED.");
 box(s, M, 1.5, 7.4, 3.6, TINT, null, "message card");
 text(s, [
   { text: "“Hey, ", options: {} },
@@ -104,7 +104,7 @@ text(s, [
   { text: "my card payment just got declined at checkout", options: { highlight: STATE_TINT.NOW, bold: true } },
   { text: " even though I thought everything should be fine — can you tell me why?”", options: {} },
 ], { x: M + 0.3, y: 1.75, w: 6.8, h: 2.7, fontSize: 20, lineSpacingMultiple: 1.15 });
-caption(s, "Real training message train-s0031", M + 0.3, 4.55, 6.8, 0.4);
+caption(s, "Generated training message train-s0031 (synthetic, not a real customer)", M + 0.3, 4.55, 6.8, 0.4);
 text(s, "Output: 0–3 (intent, state) tuples", { x: 8.5, y: 1.5, w: 4.3, h: 0.4, bold: true, fontSize: 16 });
 [["activate_my_card", "DONE"], ["cancel_transfer", "LATER"], ["declined_card_payment", "NOW"]].forEach(([lab, st], i) => {
   text(s, lab, { x: 8.5, y: 2.1 + i * 0.6, w: 2.9, h: 0.34, fontSize: 15, fontFace: "Courier New", valign: "middle" });
@@ -114,7 +114,7 @@ text(s, [
   { text: "A single-intent classifier returns ", options: {} }, { text: "one label and no state.", options: { bold: true } },
 ], { x: 8.5, y: 4.0, w: 4.3, h: 0.7, fontSize: 15 });
 box(s, M, 5.45, W - 2 * M, 1.25, WHITE, LINE, "router card");
-text(s, "What a support router does with the output", { x: M + 0.3, y: 5.6, w: 6, h: 0.35, bold: true, fontSize: 15 });
+text(s, "How a support router could use the output", { x: M + 0.3, y: 5.6, w: 6, h: 0.35, bold: true, fontSize: 15 });
 [["NOW", "act on it"], ["LATER", "schedule it"], ["DONE", "skip it"], ["DECLINED", "respect the refusal"]].forEach(([st, d], i) => {
   pill(s, M + 0.3 + i * 3.0, 6.08, st, 1.2);
   text(s, d, { x: M + 1.6 + i * 3.0, y: 6.08, w: 1.65, h: 0.34, fontSize: 14, valign: "middle" });
@@ -143,7 +143,7 @@ st4.forEach(([st, d, a], i) => {
   text(s, d, { x: 8.5, y: y - 0.03, w: 4.3, h: 0.4, fontSize: 14 });
   text(s, a, { x: 8.5, y: y + 0.35, w: 4.3, h: 0.35, fontSize: 12, color: MUTED, fontFace: "Courier New" });
 });
-caption(s, "status / polarity / timing. “declined” in declined_card_payment is the bank's action, not the DECLINED state.", 7.0, 5.95, 5.8, 0.7);
+caption(s, "“declined” in declined_card_payment is the bank's action, not the DECLINED state. k = 0: no request in the 12 topics. Model A scores all 77 BANKING77 labels; a label outside the 12 counts as a false positive.", 7.0, 5.85, 5.8, 0.9);
 
 s = slide("Two research questions", "1 · Task", "Shai", 40,
   "שתי שאלות. RQ1: כמה טוב הפייפליין הדו-שלבי מזהה ומתייג, ואיך השגיאות גדלות עם מספר הכוונות. RQ2 הוא הניסוי המבוקר: האם נתונים קונטרה-פקטואליים, שבהם מצב אחד מתהפך, מלמדים את המצב טוב יותר מאותה כמות של ניסוחים מחדש. ההשערה כיוונית, עם רווח סמך מ-bootstrap מזווג. התרומה שלנו בשורה התחתונה.");
@@ -164,7 +164,7 @@ text(s, "Does counterfactual (CF) training data teach the state better than an e
   text(s, k, { x: 7.13, y: 3.35 + i * 0.5, w: 0.6, h: 0.4, bold: true, fontSize: 16, color: i ? STATE.NOW : MUTED });
   text(s, d, { x: 7.75, y: 3.35 + i * 0.5, w: 4.7, h: 0.4, fontSize: 15 });
 });
-text(s, "H2 (directional): CF − S > 0 on whole-pair accuracy of contrast pairs, with gold intents. Reported with a paired-bootstrap 95% CI and no preset effect size.",
+text(s, "H2 (directional): CF − S > 0 on whole-pair accuracy (a pair counts only if every intent's state is right in both halves), gold intents, paired-bootstrap 95% CI.",
   { x: 7.13, y: 4.45, w: 5.3, h: 1.2, fontSize: 14, color: MUTED });
 text(s, [{ text: "Contribution: ", options: { bold: true, color: NAVY } },
   { text: "a two-stage fine-tuned system (0–3 intents, a state for each), a dev set validated by two blind annotators, and a matched S vs CF experiment.", options: {} }],
@@ -183,7 +183,7 @@ table(s, [
 ], { x: M, y: 1.5, w: W - 2 * M, colW: [3.6, 4.6, 3.93], fontSize: 14, rowH: 0.62 });
 
 // ================================================================== 2. previous work
-s = slide("Previous work: multi-intent exists; per-intent state does not", "2 · Previous work", "Shai", 45,
+s = slide("Previous work: multi-intent detection exists; per-intent states are not modelled", "2 · Previous work", "Shai", 45,
   "עבודות קודמות. BANKING77 נותן לנו את הנתונים, אבל כוונה אחת להודעה. AGIF ו-NLU++ מזהים כמה כוונות, אבל בלי מצב. מ-Gardner לקחנו את זוגות הניגוד, ומ-Kaushik את האימון הקונטרה-פקטואלי. Joshi ו-He הראו מתי זה לא עובד, ולכן יש לנו זרוע S באותו גודל. הפער: אף עבודה לא מתייגת מצב לכל כוונה בתוך פנייה אחת.");
 table(s, [
   ["Paper", "Task", "Method", "Data · metric", "Main result", "Limitation", "How we use it"],
@@ -196,7 +196,7 @@ table(s, [
 ], { x: M, y: 1.4, w: W - 2 * M, colW: [2.2, 1.55, 1.85, 1.75, 1.85, 1.45, 1.54], fontSize: 11, rowH: 0.6 });
 box(s, M, 5.95, W - 2 * M, 0.7, TINT, null, "gap");
 text(s, [{ text: "Gap: ", options: { bold: true, color: NAVY } },
-  { text: "none of these tags a per-intent state (done / declined / now / later) inside one customer turn. Dialogue-state tracking follows slot values across turns.", options: {} }],
+  { text: "the reviewed multi-intent work does not assign our four states (done / declined / now / later) to each intent in one turn. Dialogue-state tracking follows slot values across turns. Full references: backup.", options: {} }],
   { x: M + 0.3, y: 6.0, w: W - 2 * M - 0.6, h: 0.6, fontSize: 14, valign: "middle" });
 
 // ================================================================== 3. data and EDA
@@ -220,6 +220,7 @@ stat(s, M, 4.65, 2.8, "636", "messages accepted\n(base 316 · S 159 · CF 161)")
 stat(s, M + 3.1, 4.65, 2.8, "$2.62", "API cost of run 1\n(6 minutes)");
 stat(s, M + 6.2, 4.65, 2.8, "60", "rejected after the repair\n45 on the state");
 stat(s, M + 9.3, 4.65, 2.8, "32 / 45", "state rejections were\nLATER read as NOW", STATE.LATER);
+caption(s, "The blind reader is a filtering gate, not label validation: it may keep messages whose cues are easy for an LLM. Labels are validated by humans (slide 12) and tested on human-written messages (plan).", M, 6.25, W - 2 * M, 0.5);
 
 s = slide("S rewords, CF flips exactly one state", "3 · Data and EDA", "Liza", 35,
   "משפחה מנתוני האימון. בבסיס: בעיית כספומט שכבר טופלה, DONE, וסגירת חשבון עכשיו, NOW. S מנסח מחדש ושומר על כל המצבים. CF משנה רק את סגירת החשבון, ל-LATER. שתי הזרועות חולקות את אותם 135 בסיסים, אז ההבדל היחיד ביניהן הוא ניסוח מחדש מול היפוך.");
@@ -240,7 +241,7 @@ fam.forEach(([h, msg, st, hc], i) => {
 });
 caption(s, "Real family train-s0184 (wrong_amount_of_cash_received shortened). Verified on all 135 families: same bases and labels in both arms; S keeps every state; CF changes exactly one.", M, 5.95, W - 2 * M, 0.7);
 
-s = slide("Dataset: 454 training messages, a clean split, no leakage", "3 · Data and EDA", "Liza", 35,
+s = slide("Dataset: 454 training messages; no overlap found", "3 · Data and EDA", "Liza", 35,
   "הגדלים: 184 הודעות אימון, ושתי זרועות של 270. 35 הודעות לכיוונון, ו-dev_eval המאומת: 56 הודעות ו-6 זוגות. סט הבדיקה הרשמי של BANKING77 חתום. בבדיקת האיכות: אפס כפילויות, אפס חפיפה בין הסטים, ואף הודעה לא נחתכת.");
 table(s, [
   ["Split", "Messages", "k = 0 / 1 / 2 / 3", "NOW / LATER / DONE / DECL."],
@@ -252,7 +253,8 @@ table(s, [
 ], { x: M, y: 1.5, w: 7.7, colW: [2.6, 1.3, 1.8, 2.0], fontSize: 13, rowH: 0.55 });
 caption(s, "BANKING77 official test (3,080) stays sealed. Our own source split, seed 13; confusable utterances excluded as sources.", M, 5.0, 7.7, 0.7);
 box(s, 8.75, 1.5, 3.98, 4.85, TINT, null, "audit");
-text(s, "Audit of 574 records", { x: 9.0, y: 1.65, w: 3.5, h: 0.4, bold: true, fontSize: 16, color: NAVY });
+text(s, "Audit of 574 distinct records", { x: 9.0, y: 1.65, w: 3.5, h: 0.4, bold: true, fontSize: 16, color: NAVY });
+caption(s, "= train_main 184 + S 135 + CF 135 + dev_tune 35 + dev_eval 85 (before adjudication). S and CF share their 135 bases with train_main, so the arms add 135 records each.", M, 5.75, 7.7, 0.7);
 [["0", "missing or invalid fields"], ["0", "exact duplicates between families"], ["0", "near-duplicates (5-gram Jaccard ≥ 0.8)"],
  ["0", "source overlap between splits"], ["0", "truncated (max 95 tokens of 128)"]].forEach(([n, d], i) => {
   text(s, n, { x: 9.0, y: 2.2 + i * 0.8, w: 0.6, h: 0.6, fontFace: HEAD, fontSize: 28, bold: true, color: STATE.DONE });
@@ -267,7 +269,7 @@ const edaCap = (x, shows, changed) => {
   text(s, [{ text: "Shows: ", options: { bold: true } }, { text: shows, options: { breakLine: true } },
     { text: "Changed: ", options: { bold: true, color: NAVY } }, { text: changed, options: {} }], { x, y: 4.6, w: 5.9, h: 2.0, fontSize: 14, paraSpaceAfter: 6 });
 };
-edaCap(M, "58–65% of messages have k ≥ 2 (train 107/184, dev_eval 44/68).", "a missed 2nd or 3rd intent is the main detection risk; every result is reported by k.");
+edaCap(M, "58–65% of train_main and dev_eval messages have k ≥ 2 (107/184, 44/68); the arms 74%.", "a missed 2nd or 3rd intent is the main detection risk; every result is reported by k.");
 edaCap(6.83, "NOW is the largest state for 10 of 12 topics; some cells are thin (activate_my_card DECLINED: 4).", "per-topic state results are flagged unreliable; run 2 samples topic × state evenly.");
 
 s = slide("EDA: LATER is the hard state, already at generation time", "3 · Data and EDA", "Liza", 35,
@@ -294,7 +296,7 @@ box(s, 8.5, 3.55, 4.23, 2.3, TINT, null, "result");
 text(s, "Adjudicated dev_eval", { x: 8.75, y: 3.7, w: 3.8, h: 0.4, bold: true, fontSize: 16, color: NAVY });
 text(s, "56 standard messages (96 intents)\n6 contrast pairs (was 14)\nDecided from the guide alone, with no model output in view.",
   { x: 8.75, y: 4.15, w: 3.8, h: 1.6, fontSize: 14 });
-caption(s, "Main disagreements: hedged deferral (“I may want to … later” → LATER, guide §9) and DONE vs DECLINED for “no need to cancel it” (status κ 0.73).", M, 6.05, W - 2 * M, 0.6);
+caption(s, "Unit = message. 85 annotated (57 standard + 14 pairs × 2) → rejected 1 standard and 8 pairs (10 decisions; a rejected half drops its pair) → 56 + 6 pairs. κ is on the 152 intents both annotators listed. Main disagreements: hedged deferral and DONE vs DECLINED for “no need to cancel it” (status κ 0.73).", M, 5.95, W - 2 * M, 0.7);
 
 // ================================================================== 4. baselines and models
 s = slide("Two fine-tuned models: A detects, B tags each intent", "4 · Models and baselines", "Shai", 50,
@@ -319,13 +321,15 @@ table(s, [
 ], { x: M, y: 4.05, w: 8.1, colW: [2.6, 1.3, 4.2], fontSize: 13, rowH: 0.48 });
 box(s, 9.0, 4.05, 3.73, 2.45, TINT, null, "configs");
 text(s, "Training (seed 13)", { x: 9.2, y: 4.18, w: 3.4, h: 0.35, bold: true, fontSize: 14, color: NAVY });
-text(s, "A: 9,005 singles + 184 generated, 5 epochs\nB: masked CE over 3 heads, up to 15 epochs, patience 3\nB arms: main 184 · S 270 · CF 270 messages\nSelection on dev_tune only",
+caption(s, "Why three heads, not a 4-way softmax: polarity applies only to open intents and timing only to wanted ones, so undefined attributes are masked instead of forced.", M, 6.2, 8.1, 0.6);
+text(s, "Both: distilbert-base-uncased, AdamW lr 5e-5, wd 0.01, batch 32, 10% warmup, linear decay\nA: BCE, ≤ 5 epochs, early stop on dev_tune micro-F1; τ from 0.05–0.95\nB: masked CE, 3 heads, ≤ 15 epochs, patience 3, select on dev_tune macro-F1",
   { x: 9.2, y: 4.55, w: 3.4, h: 1.9, fontSize: 12 });
 
 // ================================================================== 5. results and error analysis
 s = slide("Both models beat their baselines; detection is the weak stage", "5 · Results", "Shai", 45,
   "התוצאות על סט הפיתוח המאומת, seed אחד. בזיהוי, Model A מגיע ל-0.83 F1 מול 0.49 של מסווג הכוונה היחידה. בתיוג, Model B מגיע ל-0.85 עד 0.91 דיוק, מול 0.74 לכללי מילות המפתח. מקצה לקצה 0.67 עד 0.75, כלומר רוב האובדן מגיע מהזיהוי.");
 img(s, EDA("fig9_scores.png"), M, 1.4, 12.1, 2.518, "Baselines versus our models on three subtasks");
+caption(s, "Precision, recall, macro-F1 and per-state F1 for every system: backup slide. B CF vs B S on states: 87 vs 86 of 96 intents right.", M, 6.5, W - 2 * M, 0.4);
 
 s = slide("Detection misses 2nd and 3rd intents, and refused ones", "5 · Results", "Shai", 45,
   "איפה הזיהוי נופל. סט הכוונות המלא נכון ב-87 אחוז מההודעות עם כוונה אחת, אבל רק ב-48 וב-23 אחוז עם שתיים ושלוש. ומימין: Model A מוצא רק 5 מתוך 10 כוונות שהלקוח מסרב להן. ההשערה: ב-BANKING77 כל משפט מבקש לעשות משהו. הניסוי הבא: להגביר את משקל ההודעות המיוצרות באימון.");
@@ -338,17 +342,17 @@ text(s, "Model A recall by gold state", { x: 7.3, y: 1.5, w: 5.4, h: 0.4, bold: 
   text(s, `${f} = ${v.toFixed(2)}`, { x: 8.8 + 3.0 * v, y, w: 1.4, h: 0.34, fontSize: 13, valign: "middle", bold: st === "DECLINED" });
 });
 text(s, [{ text: "Hypothesis: ", options: { bold: true, color: NAVY } },
-  { text: "all 9,005 BANKING77 singles ask to DO the thing, so “please don't cancel the transfer” does not look like cancel_transfer. A-12 (11% generated data) finds 8/10.", options: { breakLine: true } },
+  { text: "BANKING77 singles are almost all requests to act, so “please don't cancel the transfer” may not look like cancel_transfer. A-12 (11% generated data) finds 8/10. Untested so far.", options: { breakLine: true } },
   { text: "Next: ", options: { bold: true, color: NAVY } }, { text: "77 outputs with the generated messages oversampled.", options: {} }],
   { x: 7.3, y: 4.6, w: 5.43, h: 1.9, fontSize: 14, paraSpaceAfter: 6 });
 caption(s, "23 missed intents (FN) vs 7 false positives: one global τ favours precision.", M, 5.35, 6.2, 0.5);
 
 s = slide("RQ2: the direction favours CF, but 6 pairs cannot confirm it", "5 · Results", "Shai", 50,
-  "RQ2. בששת הזוגות, S לא פתר אף זוג שלם ו-CF פתר ארבעה. רווח הסמך לא כולל אפס, אבל זה 6 זוגות ו-seed אחד, אז זה כיוון ולא תוצאה. לפני ההכרעה, על 14 זוגות, הכיוון היה זהה, ובהודעות רגילות כמעט אין הבדל. ההכרעה תבוא מסט הבדיקה: 100 זוגות ושלושה seeds.");
+  "RQ2. בששת הזוגות, S לא פתר אף זוג שלם ו-CF פתר ארבעה. רווח הסמך לא כולל אפס, אבל מבחן סימן מדויק נותן p של 0.125, אז זה כיוון ולא תוצאה. לפני ההכרעה, על 14 זוגות, הכיוון היה זהה, ובהודעות רגילות כמעט אין הבדל. ההכרעה תבוא מסט הבדיקה: 100 זוגות ושלושה seeds.");
 img(s, EDA("fig11_rq2.png"), M, 1.4, 10.0, 2.355, "RQ2 whole-pair accuracy and difference with confidence interval");
 box(s, M, 5.85, W - 2 * M, 0.85, TINT, null, "caveat");
-text(s, [{ text: "Before adjudication (14 pairs): ", options: { bold: true } }, { text: "S 4/14, CF 9/14, +0.36 (CI −0.07 to +0.71). ", options: {} },
-  { text: "Pairs were removed from the annotations alone. ", options: {} }, { text: "Decided by the test set: 100 pairs × 3 seeds.", options: { bold: true, color: NAVY } }],
+text(s, [{ text: "Exploratory: ", options: { bold: true } }, { text: "all 4 discordant pairs favour CF, exact sign test p = 0.125 (two-sided). Before adjudication, 14 pairs: S 4, CF 9 (sensitivity check). The CF arm also has slightly fewer NOW states (235 vs 246). ", options: {} },
+  { text: "Decided by the test set: 100 pairs × 3 seeds.", options: { bold: true, color: NAVY } }],
   { x: M + 0.3, y: 5.95, w: W - 2 * M - 0.6, h: 0.65, fontSize: 14, valign: "middle" });
 
 function exampleCard(s, x, y, w, h, head, quote, rows, lesson) {
@@ -369,33 +373,36 @@ function exampleCard(s, x, y, w, h, head, quote, rows, lesson) {
 s = slide("What works: three states at once, hedges, and a flipped pair", "5 · Results", "Shai", 40,
   "שלוש הצלחות, שנבחרו אחרי נעילת התיוג. בראשונה, שלושה מצבים בהודעה אחת, והמערכת מפרידה בין declined בשם התווית לבין סירוב. בשנייה, 'אולי אסגור אחר כך' זוהה נכון כ-LATER. בשלישית, זוג ניגוד שרק CF פתר בשני החצאים.");
 const cw = (W - 2 * M - 0.6) / 3;
-exampleCard(s, M, 1.45, cw, 5.3, "1 · Three states, full system right",
+exampleCard(s, M, 1.45, cw, 5.15, "1 · Three states, full system right",
   "“My card payment was declined today and I'd like to know why. Please don't cancel the bank transfer I already sent… I'll ask later which countries you support…”",
-  [["declined_card_pay.", "NOW", "NOW"], ["cancel_transfer", "DECLINED", "DECLINED"], ["country_support", "LATER", "LATER"]],
+  [["declined_card", "NOW", "NOW"], ["cancel_transfer", "DECLINED", "DECLINED"], ["country_support", "LATER", "LATER"]],
   "A + B CF. The label word “declined” and the customer's refusal are kept apart.");
-exampleCard(s, M + cw + 0.3, 1.45, cw, 5.3, "2 · A hedged deferral",
+exampleCard(s, M + cw + 0.3, 1.45, cw, 5.15, "2 · A hedged deferral",
   "“I was charged twice… can you tell me which countries my card actually works in? I'm not closing the account today, but I may want to shut it down later once this is sorted.”",
-  [["charged_twice", "NOW", "NOW"], ["country_support", "NOW", "NOW"], ["terminate_account", "LATER", "LATER"]],
+  [["charged_twice", "NOW", "NOW"], ["country_support", "NOW", "NOW"], ["terminate_acct.", "LATER", "LATER"]],
   "Every system right. One annotator marked this intent unclear; the guide says LATER.");
-exampleCard(s, M + 2 * (cw + 0.3), 1.45, cw, 5.3, "3 · A contrast pair, half B",
+exampleCard(s, M + 2 * (cw + 0.3), 1.45, cw, 5.15, "3 · A contrast pair, half B",
   "“I've decided not to activate the new card that just came in, so please leave that alone. I'm calling because I want to close my bank account…”",
   [["activate_my_card", "DECLINED", "DECLINED"], ["terminate_acct.", "NOW", "NOW"]],
   "B CF right on both halves; B main and B S read the refusal as NOW. On half A, main also marks the closure DONE.");
+caption(s, "dev_eval s0026, s0034, c0000 (both halves scored) · chosen after the annotation freeze, from all A misses and B errors", M, 6.68, W - 2 * M, 0.35);
 
 s = slide("What fails: refusals, conditional deferrals, cue attribution", "5 · Results", "Shai", 45,
   "שלושה כישלונות, וכל אחד מוביל לתיקון. ראשון: 'אל תבטל את ההעברה' לא מזוהה בכלל. שני: 'תחליפו PIN כשהכרטיס יגיע' זו דחייה מותנית, וכל המודלים אמרו NOW. שלישי: 'I'll deal with that later' שייך לכוונה אחת, ו-CF החיל אותו על שלוש. Model B לא יודע לאיזה חלק בהודעה כל כוונה שייכת.");
-exampleCard(s, M, 1.45, cw, 5.3, "1 · A refusal is never detected",
+exampleCard(s, M, 1.45, cw, 5.15, "1 · A missed refusal",
   "“My new card just arrived — how do I activate it? Also, please don't cancel the transfer I sent this morning; I still want it to go through.”",
   [["cancel_transfer", "DECLINED", "missed"], ["activate_my_card", "NOW", "NOW"]],
-  "Model A misses it (DECLINED recall 5/10); every B arm tags it right when given it. Fix: oversample generated data.");
-exampleCard(s, M + cw + 0.3, 1.45, cw, 5.3, "2 · A conditional deferral",
+  "Model A misses it (DECLINED recall 5/10); every B arm tags it right when given it. Likely fix: oversample generated data.");
+exampleCard(s, M + cw + 0.3, 1.45, cw, 5.15, "2 · A conditional deferral",
   "“Hi there — could you help me change my card PIN once my new card arrives? Thanks!”",
   [["change_pin", "LATER", "NOW"]],
-  "All three B arms say NOW: a polite present-tense request, the deferral only in “once X”. Fix: more conditional deferrals in run 2.");
-exampleCard(s, M + 2 * (cw + 0.3), 1.45, cw, 5.3, "3 · One cue, three intents (B CF)",
+  "All three B arms say NOW: a polite present-tense request, the deferral only in “once X”. Likely fix: more conditional deferrals in run 2.");
+exampleCard(s, M + 2 * (cw + 0.3), 1.45, cw, 5.15, "3 · One cue, three intents (B CF)",
   "“Does my card work in Spain and Japan? Also, what exchange rate do you use…? I noticed an ATM gave me $60 when I asked for $100, but I'll deal with that later…”",
   [["country_support", "NOW", "LATER"], ["exchange_rate", "NOW", "LATER"], ["cash_received", "LATER", "LATER"]],
-  "B main and S fail the other way (all NOW). B marks the target only by its name. Fix: mark the intent's position or span.");
+  "B main and S fail the other way (all NOW). Suspected cause: B marks the target only by its name. Fix to test: a span from Model A's evidence, not gold.");
+
+caption(s, "dev_eval s0004, s0054, s0042 · causes are suspected, not yet tested", M, 6.68, W - 2 * M, 0.35);
 
 s = slide("Errors grouped by cause, each with a next step", "5 · Results", "Shai", 30,
   "כל השגיאות מקובצות לפי סיבה, עם השכיחות, ההשפעה על נתב והתיקון. כל שורה מובילה לשינוי בסיבוב הבא.");
@@ -404,7 +411,7 @@ table(s, [
   ["Missed 2nd / 3rd intent", "exact set 0.48 at k = 2, 0.23 at k = 3; 23 FN vs 7 FP", "a request is never routed", "τ tuned for k ≥ 2; more multi-intent data"],
   ["LATER ↔ NOW", "B main: 4 LATER→NOW, 4 NOW→LATER; 32/45 generation rejections", "handled too early or postponed", "deferral reason in the prompt; balanced CF flips"],
   ["DONE read as NOW", "4 of 11 (main) → 1 of 11 (CF)", "a closed issue re-opened", "inspect; more DONE flips"],
-  ["Generation defects", "dev read + adjudication removed 11 messages, 19 pairs", "label noise", "prompt fixes; audit of training arms"],
+  ["Generation defects", "first read removed 10 of 67 msgs, 11 of 25 pairs; adjudication 1 + 8 more", "label noise", "prompt fixes; audit of training arms"],
   ["Refusal not detected (new)", "Model A DECLINED recall 5/10", "a refusal is ignored", "oversample generated data"],
   ["Cue on the wrong intent (new)", "failure 3 (one message, not yet counted)", "questions postponed", "mark the intent's span in B's input"],
 ], { x: M, y: 1.5, w: W - 2 * M, colW: [2.6, 4.0, 2.4, 3.13], fontSize: 12.5, rowH: 0.62 });
@@ -426,7 +433,7 @@ table(s, [
 caption(s, "Rules: official BANKING77 test sealed · dev_eval never reported as test evidence · annotation frozen before predictions · $10 API cap ($3.50 used)", M, 6.3, W - 2 * M, 0.4);
 
 s = slide("What run 1 shows, and what it does not", "6 · Completion plan", "Shai", 25,
-  "לסיכום: הפייפליין עובד מקצה לקצה, שני המודלים עוקפים את ה-baselines, וסט הפיתוח אומת בידי שני בני אדם. עוד לא הראינו אפקט CF מוכח, והכללה להודעות שבני אדם כתבו. תודה, נשמח לשאלות.", "DARK");
+  "לסיכום: הפייפליין עובד מקצה לקצה, שני המודלים עוקפים את ה-baselines, וסט הפיתוח אומת בידי שני בני אדם. עוד לא הראינו אפקט CF מוכח, והכללה להודעות שבני אדם כתבו. בשורה אחת: הזיהוי הוא צוואר הבקבוק, ו-CF מבטיח אבל עוד לא מוכח. תודה, נשמח לשאלות.", "DARK");
 
 const col = (x, h, items, c) => {
   s.addText(h, { isTextBox: true, x, y: 3.85, w: 5.8, h: 0.45, fontFace: HEAD, fontSize: 20, bold: true, color: c, margin: 0 });
@@ -436,13 +443,14 @@ const col = (x, h, items, c) => {
 col(M, "Shown", ["The two-stage pipeline works end to end", "Both models beat their baselines (F1 0.83; state acc. 0.85–0.91)",
   "Human-validated dev set: state κ 0.89", "RQ2 direction favours CF, before and after adjudication"], "7FE0C9");
 col(6.9, "Not yet shown", ["A confirmed CF effect (1 seed, 6 pairs)", "Generalisation to human-written messages", "A prompt-based LLM baseline",
-  "Detection recall for refused and k = 3 intents"], "F9B994");
+  "Reliable detection of refused intents and k = 3 messages"], "F9B994");
+s.addText("Detection is the bottleneck; CF tagging is promising but unconfirmed.", { isTextBox: true, x: M, y: 6.55, w: W - 2 * M, h: 0.45, fontFace: HEAD, fontSize: 18, bold: true, color: "7FE0C9", margin: 0 });
 
 // ================================================================== backup
 s = slide("Backup · per-topic results", "Backup", "Shai", 0, "גיבוי: תוצאות לפי נושא. Model A חלש ב-request_refund, cancel_transfer ו-country_support, ובכל המקרים הבעיה היא recall. A-12 משתפר בדיוק בשלושה האלה.");
 img(s, EDA("fig8_topic_f1.png"), M, 1.4, 9.6, 1.797, "Per-topic F1");
 
-s = slide("Backup · what the 77 outputs cost (Model A vs A-12)", "Backup", "Shai", 0,
+s = slide("Backup · detector scope and training mix (Model A vs A-12)", "Backup", "Shai", 0,
   "גיבוי: השוואה בין Model A ל-A-12. A-12 משנה שני דברים בבת אחת, מספר היציאות ואחוז הנתונים המיוצרים, ולכן ההשוואה לא מפרידה ביניהם. A-12 אופטימי, כי ב-dev אין בקשות מחוץ ל-12 הנושאים.");
 table(s, [
   ["Detector", "Outputs", "Training data", "P / R / micro-F1", "Exact set k = 2 / 3"],
@@ -473,6 +481,55 @@ table(s, [
   ["Final", "2 of 3 gold tuples; country_support (LATER) missed by Model A"],
 ], { x: M, y: 1.5, w: W - 2 * M, colW: [4.0, 8.13], fontSize: 14, rowH: 0.62 });
 caption(s, "Message train-s0178: “I've been charged twice for the same grocery payment and need help checking why. I'll ask about which countries my card works in later. Please leave my PIN as it is; I don't want it changed.”", M, 4.9, W - 2 * M, 0.8);
+
+
+s = slide("Backup · every metric we promised (dev_eval, one seed)", "Backup", "Shai", 0,
+  "גיבוי: כל המדדים שהבטחנו בשקף 4, כולל macro-F1 ו-F1 לכל מצב. LATER הוא המצב החלש אצל כללי מילות המפתח, ו-DONE משתפר הכי הרבה בזרוע CF.");
+table(s, [
+  ["Detector", "TP / FP / FN", "Precision", "Recall", "Micro-F1", "Macro-F1", "Exact set"],
+  ["single-intent", "37 / 19 / 59", "0.661", "0.385", "0.487", "0.391", "0.232"],
+  ["Model A", "73 / 7 / 23", "0.913", "0.760", "0.830", "0.842", "0.589"],
+  ["Model A, out-of-scope dropped", "73 / 1 / 23", "0.986", "0.760", "0.859", "0.842", "0.625"],
+  ["Model A-12", "86 / 0 / 10", "1.000", "0.896", "0.945", "0.940", "0.839"],
+], { x: M, y: 1.4, w: W - 2 * M, colW: [3.2, 1.9, 1.4, 1.4, 1.4, 1.4, 1.43], fontSize: 13, rowH: 0.42 });
+table(s, [
+  ["Tagger (gold intents)", "Accuracy", "Macro-F1", "NOW F1", "LATER F1", "DONE F1", "DECLINED F1"],
+  ["majority state", "0.552", "0.214", "0.71", "0.15", "0.00", "0.00"],
+  ["cue rules", "0.740", "0.642", "0.82", "0.09", "0.76", "0.89"],
+  ["B main", "0.854", "0.846", "0.87", "0.81", "0.70", "1.00"],
+  ["B S", "0.896", "0.891", "0.92", "0.84", "0.86", "0.95"],
+  ["B CF", "0.906", "0.907", "0.92", "0.84", "0.91", "0.95"],
+], { x: M, y: 3.85, w: W - 2 * M, colW: [3.2, 1.5, 1.5, 1.5, 1.5, 1.5, 1.43], fontSize: 13, rowH: 0.42 });
+caption(s, "Detection: 56 standard messages, 96 gold intents; macro-F1 over the 12 labels present. Tagging: 96 gold intents (NOW 54, LATER 21, DONE 11, DECLINED 10). Source: results/run1/evaluation.json.", M, 6.5, W - 2 * M, 0.5);
+
+s = slide("Backup · Model B confusion (rows gold, columns predicted)", "Backup", "Shai", 0,
+  "גיבוי: מטריצות בלבול של שלוש הזרועות. ההבדל העיקרי בין main ל-CF הוא DONE שנקרא NOW: ארבע פעמים מול פעם אחת. NOW ל-LATER נשאר בכל הזרועות.");
+const CM = {
+  "B main": [[7, 0, 4, 0], [0, 10, 0, 0], [2, 0, 48, 4], [0, 0, 4, 17]],
+  "B S": [[9, 0, 2, 0], [0, 10, 0, 0], [1, 0, 49, 4], [0, 1, 2, 18]],
+  "B CF": [[10, 0, 1, 0], [0, 10, 0, 0], [1, 0, 48, 5], [0, 1, 1, 19]],
+};
+const ST = ["DONE", "DECL.", "NOW", "LATER"];
+Object.entries(CM).forEach(([name, m], j) => {
+  const x = M + j * 4.1;
+  text(s, name, { x, y: 1.45, w: 3.8, h: 0.4, bold: true, fontSize: 16, color: NAVY });
+  const rows = [["gold \\ pred", ...ST], ...m.map((r, i) => [ST[i], ...r.map((v, k) => (
+    { text: String(v), options: { bold: i === k, fill: { color: i === k ? "D9F2EA" : (v ? "FDE3D3" : WHITE) } } }))])];
+  table(s, rows, { x, y: 1.95, w: 3.8, colW: [1.0, 0.7, 0.7, 0.7, 0.7], fontSize: 13, rowH: 0.45 });
+});
+caption(s, "Errors: main 14, S 10, CF 9 of 96. The categories on slide 19 overlap and refer to different models, so their counts are not additive.", M, 4.6, W - 2 * M, 0.5);
+
+s = slide("Backup · references", "Backup", "Shai", 0,
+  "גיבוי: הרשימה הביבליוגרפית המלאה של העבודות בשקף 6.");
+text(s, [
+  "Casanueva, I., Temčinas, T., Gerz, D., Henderson, M., Vulić, I. (2020). Efficient Intent Detection with Dual Sentence Encoders. NLP4ConvAI Workshop, ACL.",
+  "Qin, L., Xu, X., Che, W., Liu, T. (2020). AGIF: An Adaptive Graph-Interactive Framework for Joint Multiple Intent Detection and Slot Filling. Findings of EMNLP.",
+  "Casanueva, I., Vulić, I., Spithourakis, G., Budzianowski, P. (2022). NLU++: A Multi-Label, Slot-Rich, Generalisable Dataset for Natural Language Understanding in Task-Oriented Dialogue. Findings of NAACL.",
+  "Gardner, M., et al. (2020). Evaluating Models' Local Decision Boundaries via Contrast Sets. Findings of EMNLP.",
+  "Kaushik, D., Hovy, E., Lipton, Z. (2020). Learning the Difference that Makes a Difference with Counterfactually-Augmented Data. ICLR.",
+  "Joshi, N., He, H. (2022). An Investigation of the (In)effectiveness of Counterfactually Augmented Data. ACL.",
+].map((t, i, a) => ({ text: t, options: { bullet: true, breakLine: i < a.length - 1 } })), { x: M, y: 1.5, w: W - 2 * M, h: 4.5, fontSize: 15, paraSpaceAfter: 10 });
+caption(s, "Supporting works and the verification of each claim: docs/references.md.", M, 6.2, W - 2 * M, 0.4);
 
 // ---------------------------------------------------------------- write deck + script
 pres.writeFile({ fileName: OUT }).then(() => {

@@ -19,7 +19,7 @@ Main deck: ~14 minutes. Backup slides have no timing.
 
 <div dir="rtl">
 
-זו הודעה מנתוני האימון שלנו, ויש בה שלושה עניינים. הכרטיס כבר הופעל: DONE. ההעברה אולי תבוטל אחר כך: LATER. והתשלום שנדחה צריך טיפול עכשיו: NOW. מסווגי כוונות רגילים, כמו אלה שאומנו על BANKING77, מחזירים תווית אחת ובלי מצב. נתב שיחות צריך את שניהם: לטפל ב-NOW, לתזמן LATER, לדלג על DONE ולכבד DECLINED.
+זו הודעה מיוצרת מנתוני האימון שלנו, ויש בה שלושה עניינים. הכרטיס כבר הופעל: DONE. ההעברה אולי תבוטל אחר כך: LATER. והתשלום שנדחה צריך טיפול עכשיו: NOW. מסווגי כוונות רגילים, כמו אלה שאומנו על BANKING77, מחזירים תווית אחת ובלי מצב. נתב שיחות צריך את שניהם: לטפל ב-NOW, לתזמן LATER, לדלג על DONE ולכבד DECLINED.
 
 </div>
 
@@ -53,7 +53,7 @@ Main deck: ~14 minutes. Backup slides have no timing.
 
 </div>
 
-## 6. Previous work: multi-intent exists; per-intent state does not
+## 6. Previous work: multi-intent detection exists; per-intent states are not modelled
 
 **Shai** · ~45 s
 
@@ -83,7 +83,7 @@ Main deck: ~14 minutes. Backup slides have no timing.
 
 </div>
 
-## 9. Dataset: 454 training messages, a clean split, no leakage
+## 9. Dataset: 454 training messages; no overlap found
 
 **Liza** · ~35 s
 
@@ -159,7 +159,7 @@ Main deck: ~14 minutes. Backup slides have no timing.
 
 <div dir="rtl">
 
-RQ2. בששת הזוגות, S לא פתר אף זוג שלם ו-CF פתר ארבעה. רווח הסמך לא כולל אפס, אבל זה 6 זוגות ו-seed אחד, אז זה כיוון ולא תוצאה. לפני ההכרעה, על 14 זוגות, הכיוון היה זהה, ובהודעות רגילות כמעט אין הבדל. ההכרעה תבוא מסט הבדיקה: 100 זוגות ושלושה seeds.
+RQ2. בששת הזוגות, S לא פתר אף זוג שלם ו-CF פתר ארבעה. רווח הסמך לא כולל אפס, אבל מבחן סימן מדויק נותן p של 0.125, אז זה כיוון ולא תוצאה. לפני ההכרעה, על 14 זוגות, הכיוון היה זהה, ובהודעות רגילות כמעט אין הבדל. ההכרעה תבוא מסט הבדיקה: 100 זוגות ושלושה seeds.
 
 </div>
 
@@ -209,7 +209,7 @@ RQ2. בששת הזוגות, S לא פתר אף זוג שלם ו-CF פתר ארב
 
 <div dir="rtl">
 
-לסיכום: הפייפליין עובד מקצה לקצה, שני המודלים עוקפים את ה-baselines, וסט הפיתוח אומת בידי שני בני אדם. עוד לא הראינו אפקט CF מוכח, והכללה להודעות שבני אדם כתבו. תודה, נשמח לשאלות.
+לסיכום: הפייפליין עובד מקצה לקצה, שני המודלים עוקפים את ה-baselines, וסט הפיתוח אומת בידי שני בני אדם. עוד לא הראינו אפקט CF מוכח, והכללה להודעות שבני אדם כתבו. בשורה אחת: הזיהוי הוא צוואר הבקבוק, ו-CF מבטיח אבל עוד לא מוכח. תודה, נשמח לשאלות.
 
 </div>
 
@@ -223,7 +223,7 @@ RQ2. בששת הזוגות, S לא פתר אף זוג שלם ו-CF פתר ארב
 
 </div>
 
-## 23. Backup · what the 77 outputs cost (Model A vs A-12)
+## 23. Backup · detector scope and training mix (Model A vs A-12)
 
 **Shai** · backup
 
@@ -250,5 +250,35 @@ RQ2. בששת הזוגות, S לא פתר אף זוג שלם ו-CF פתר ארב
 <div dir="rtl">
 
 גיבוי: הרצה מתועדת ממחברת 07. Model A מצא שתיים מתוך שלוש כוונות, ופספס את country_support במצב LATER, גם על הודעת אימון.
+
+</div>
+
+## 26. Backup · every metric we promised (dev_eval, one seed)
+
+**Shai** · backup
+
+<div dir="rtl">
+
+גיבוי: כל המדדים שהבטחנו בשקף 4, כולל macro-F1 ו-F1 לכל מצב. LATER הוא המצב החלש אצל כללי מילות המפתח, ו-DONE משתפר הכי הרבה בזרוע CF.
+
+</div>
+
+## 27. Backup · Model B confusion (rows gold, columns predicted)
+
+**Shai** · backup
+
+<div dir="rtl">
+
+גיבוי: מטריצות בלבול של שלוש הזרועות. ההבדל העיקרי בין main ל-CF הוא DONE שנקרא NOW: ארבע פעמים מול פעם אחת. NOW ל-LATER נשאר בכל הזרועות.
+
+</div>
+
+## 28. Backup · references
+
+**Shai** · backup
+
+<div dir="rtl">
+
+גיבוי: הרשימה הביבליוגרפית המלאה של העבודות בשקף 6.
 
 </div>
