@@ -235,3 +235,7 @@ models/
 
 # pipeline runs (private expected labels, raw calls)
 data/pipeline/
+
+# local only: whole-repo archive and private branch audits (never committed)
+/notebooks.zip
+/reports/audit/
