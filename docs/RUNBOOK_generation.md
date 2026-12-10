@@ -66,8 +66,7 @@ kept in `retired.jsonl`.
      - `dev_tune.jsonl`, `dev_eval.jsonl`.
    - Arms groups are exported only when complete, and S and CF share identical bases.
 2. Train with the existing trainers:
-   - Model A: `train_model_a.py --train-records ...`;
-   - Model B: `train_model_b.py --arm S|CF --train-records ...`.
+   - Model A and Model B: notebook `06_train_evaluate` (the training code is in its cells).
 
    Then `baselines.py` and `evaluate.py`. The test pool is generated only after the experiment lock.
 

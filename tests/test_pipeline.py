@@ -43,7 +43,7 @@ def test_compare():
 def test_specs_keep_a_live_request_and_flip_one_state():
     import pytest
     if not all(f.exists() for f in P.PREREQUISITES["sources"][0]):
-        pytest.skip("BANKING77 not prepared: run python scripts/task2_partition.py")
+        pytest.skip("BANKING77 not prepared: run notebook 01")
     src = P.load_sources()
     specs = P.build_specs("train", 120, 1, src, families=True) + P.build_specs("dev_eval", 10, 2, src, n_pairs=10)
     for s in specs:

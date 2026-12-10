@@ -773,9 +773,9 @@ def corpus_audit(data_dir: Path, specs: list[dict], near: float = 0.8) -> dict:
 PREREQUISITES = {
     "sources": ([ROOT / "data" / "manifests" / "sources.csv",
                  ROOT / "data" / "raw" / "data" / "train-00000-of-00001.parquet"],
-                "python scripts/task2_partition.py   (downloads BANKING77 at the pinned revision, writes the manifests)"),
+                "run notebook 01 (its first cell downloads BANKING77 at the pinned revision and writes the manifests)"),
     "baseline": ([ROOT / "models" / "single_intent" / "config.json"],
-                 "python scripts/train_single_intent.py   (77-way single-intent baseline, ~1 min on a GPU)"),
+                 "run notebook 06 (its baseline cell trains the 77-way single-intent model when the checkpoint is missing)"),
 }
 
 

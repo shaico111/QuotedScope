@@ -108,7 +108,7 @@ Tooling (`scripts/qs/review.py`, or notebook `05_review_agreement`):
    annotator against the key, and writes `data/pipeline/run1/adjudication/` (`report.md`, `metrics.json`,
    `adjudication.xlsx` with every item where you differ from each other or from the key).
 3. Decide each item together (`decision` = keep / reject, plus `reason`), then
-   `python -m scripts.qs.review apply --run run1` adds the rejects to `curation.json`. Re-run notebooks 03 and 04 to
+   `python -m scripts.qs.review apply --run run1` adds the rejects to `curation.json`. Re-run notebooks 03, 04 and 06 to
    re-score; filled sheets are never overwritten.
 
 ## 7. Items the 20-message timing batch must include

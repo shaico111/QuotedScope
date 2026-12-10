@@ -410,7 +410,7 @@ def _report(m: dict, a: str, b: str) -> str:
               f"{m['adjudication_items']} items need a joint decision: `adjudication/adjudication.xlsx`. "
               "Look at each together, set `decision` to keep or reject and write a reason, then run "
               "`python -m scripts.qs.review apply --run <RUN>`. Rejected items are added to `curation.json`; "
-              "re-run notebook 03 and 04 to re-score on the adjudicated set.", ""]
+              "re-run notebooks 03, 04 and 06 to re-score on the adjudicated set.", ""]
     return "\n".join(lines)
 
 

@@ -87,33 +87,23 @@ Tested with Python 3.12.10 on Windows 11 with an RTX 4080 (CUDA 12.8).
 
 2. **API key** (needed only for notebook 02). Copy `.env.example` to `.env` and put your own OpenRouter key in it, or set the `OPENROUTER_API_KEY` environment variable. Never commit `.env`.
 
-3. **BANKING77 data and the source partition.** This downloads the dataset at the pinned revision into the git-ignored `data/raw/` and rewrites `data/manifests/` deterministically (seed 13):
-
-   ```powershell
-   .venv\Scripts\python scripts/task2_partition.py
-   ```
-
-4. **Single-intent baseline**, needed by notebook 04:
-
-   ```powershell
-   .venv\Scripts\python scripts/train_single_intent.py
-   ```
-
-5. **Tests:**
+3. **Tests:**
 
    ```powershell
    .venv\Scripts\python -m pytest tests
    ```
 
-6. **Notebooks.** Run them in order with the *QuotedScope (.venv)* kernel. Each starts with a preflight that names any missing step. All run outputs go to the git-ignored `data/pipeline/<RUN>/`. Use a **new `RUN` name** whenever you change prompts, specs or generation settings: cached API calls are keyed by item id within a run.
+4. **Notebooks.** The whole pipeline runs from the notebooks, in order, with the *QuotedScope (.venv)* kernel: data preparation, generation, EDA, training, evaluation and the demo. The model and figure code is in the notebook cells; `scripts/` holds the shared infrastructure they call (schema, API client, generation loop, baseline rules, scoring). All run outputs go to the git-ignored `data/pipeline/<RUN>/`. Use a **new `RUN` name** whenever you change prompts, specs or generation settings: cached API calls are keyed by item id within a run.
 
    | Notebook | Does | Needs |
    | --- | --- | --- |
-   | [01_build_specs](notebooks/01_build_specs.ipynb) | private assignments for train, dev_tune, dev_eval and contrast pairs | step 3 |
+   | [01_build_specs](notebooks/01_build_specs.ipynb) | downloads BANKING77 and writes the source partition (first run only); private assignments for train, dev_tune, dev_eval and contrast pairs | — |
    | [02_generate](notebooks/02_generate.ipynb) | write → local checks → blind read → one repair; funnel, failures, spend (per-run cap ~$3; `SMOKE_ONLY` for a pipeline check) | step 2 |
    | [03_export_review](notebooks/03_export_review.ipynb) | datasets, S/CF arms, data-quality audit, curation, blind review sheets | a manual read (see below) |
-   | [04_train_evaluate](notebooks/04_train_evaluate.ipynb) | baselines, Model A, Model B (main / S / CF), scoring, S vs CF statistics, writes `results/<RUN>/` | steps 3–4, a GPU |
+   | [04_eda](notebooks/04_eda.ipynb) | exploratory data analysis: 8 figures, each with what it shows and what it changed; writes `results/<RUN>/eda/` | 03 |
    | [05_review_agreement](notebooks/05_review_agreement.ipynb) | annotation format check, inter-annotator agreement, adjudication | two filled sheets |
+   | [06_train_evaluate](notebooks/06_train_evaluate.ipynb) | baselines, Model A and A-12, Model B (main / S / CF) with their training code, scoring, per-topic results, RQ2, writes `results/<RUN>/` | a GPU |
+   | [07_demo](notebooks/07_demo.ipynb) | one message through Model A and Model B step by step; the presentation diagrams in `visuals/` | 06 |
 
    **Manual step: curation of dev_eval.** Every evaluation message is read by a person before anyone annotates it. Notebook 03 writes `data/pipeline/<RUN>/datasets/dev_eval_all.jsonl`.
    1. Read each message there.
@@ -128,7 +118,7 @@ Tested with Python 3.12.10 on Windows 11 with an RTX 4080 (CUDA 12.8).
 
    Unread messages are held out of dev_eval, and no review sheets are written while any message is unread. Filled sheets are never overwritten.
 
-   **Manual step: blind annotation.** Each annotator fills `review/dev_eval_annotation_<name>.xlsx` alone, following [docs/annotation_guide.md](docs/annotation_guide.md). Notebook 05 then checks the format, computes agreement and lists the items for joint adjudication.
+   **Manual step: blind annotation.** Each annotator fills `review/dev_eval_annotation_<name>.xlsx` alone, following [docs/annotation_guide.md](docs/annotation_guide.md). Notebook 05 then checks the format, computes agreement and lists the items for joint adjudication. After the joint decisions, re-run notebooks 03, 04 and 06.
 
 ## Licences and synthetic data
 
@@ -141,8 +131,8 @@ Tested with Python 3.12.10 on Windows 11 with an RTX 4080 (CUDA 12.8).
 | Path | Content | Status |
 | --- | --- | --- |
 | [docs/PLAN_2026-12-10.md](docs/PLAN_2026-12-10.md), [docs/MIDTERM_REPORT_DRAFT.md](docs/MIDTERM_REPORT_DRAFT.md) | current status, plan, midterm report | **current** |
-| [notebooks/](notebooks/), [scripts/qs/](scripts/qs/) | the five notebooks; pipeline (`pipeline.py`), agreement (`review.py`), API client (`openrouter.py`) | **current** |
-| [scripts/](scripts/) | training (`train_model_a.py`, `train_model_b.py`, `train_single_intent.py`), baselines, scoring (`evaluate.py`), partition (`task2_partition.py`) | **current**; `pilot_*`, `task3_*`, `generate_*` are historical |
+| [notebooks/](notebooks/), [scripts/qs/](scripts/qs/) | the seven notebooks (the pipeline); shared code: specs, export and audit (`pipeline.py`), agreement (`review.py`), API client (`openrouter.py`), figure style (`plotstyle.py`) | **current** |
+| [scripts/](scripts/) | called from the notebooks: baselines (`baselines.py`, `train_single_intent.py`), scoring (`evaluate.py`), partition (`task2_partition.py`) | **current**; `pilot_*`, `task3_*`, `generate_*` are historical |
 | [results/run1/](results/run1/), [results/interim/](results/interim/) | public aggregates of run 1; training configs and logs | **current** |
 | [docs/annotation_guide.md](docs/annotation_guide.md) | labelling rules (v1, 12-topic scope) | **current** |
 | [tests/](tests/) | offline tests (`python -m pytest tests`) | **current** |
@@ -154,13 +144,6 @@ Tested with Python 3.12.10 on Windows 11 with an RTX 4080 (CUDA 12.8).
 | [slides/proposal/](slides/proposal/) | proposal presentation (original single-intent design) | superseded |
 | [docs/QuotedScope Literature.docx](<docs/QuotedScope Literature.docx>) | literature review (Word) | reference |
 
-**Try one message** (after notebook 04 has trained the models):
-
-```
-python scripts/infer.py --text "I was charged twice yesterday. Please don't change my PIN."
-python scripts/infer.py --examples
-```
-
-It prints Model A's top scores and threshold, the detected intents, Model B's three head probabilities for each intent, the decoded state and the final JSON. The scores are uncalibrated model scores, not probabilities of being correct.
+**Try one message:** notebook [07_demo](notebooks/07_demo.ipynb) (after notebook 06 has trained the models). `show("...")` prints Model A's top scores and threshold, the detected intents, Model B's three head decisions for each intent, the decoded state and the final JSON. The scores are uncalibrated model scores, not probabilities of being correct.
 
 **Still to add before the final submission:** a visual abstract, team contributions, a data card and a licence file for the code.

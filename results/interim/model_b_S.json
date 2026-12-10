@@ -282,11 +282,11 @@
     },
     "states_present": 4
   },
-  "runtime_s": 14.6,
+  "runtime_s": 12.9,
   "versions": {
     "torch": "2.11.0+cu128",
     "transformers": "4.57.6"
   },
-  "git_commit": "0cbf6de8f2af4f53df5603fe2cad04ca3587b5ea",
-  "run_utc": "2026-12-10T17:27:54Z"
+  "git_commit": "9327f94aaa262e79ff893c0dcc64e1c2bbfd0a44",
+  "run_utc": "2026-12-10T18:10:16Z"
 }

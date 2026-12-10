@@ -201,7 +201,7 @@ Rejected generations, with the reader's reason:
 
 60 generated items were rejected. In 45 of them the reader assigned a different state, and **32 of those 45 were LATER read as NOW**. The reader costs four times as much as the writer.
 
-**Per-topic counts (training).** Every topic has 21–35 intents in train_main, and 36–62 in each arm. The full intent × state table is in notebook 03 (backup slide). DECLINED appears only for the 6 action topics.
+**Per-topic counts (training).** Every topic has 21–35 intents in train_main, and 36–62 in each arm. The full intent × state table is in notebook 03 and figure 1 of notebook 04 (backup slide). DECLINED appears only for the 6 action topics.
 
 ### 3.4 Data-quality and leakage audit
 
@@ -230,7 +230,7 @@ Similarity *within* a family is intended (base, S, CF; the halves of a contrast 
 
 ### 3.5 Exploratory figures: what we learned and what it changed
 
-The figures are in [`results/run1/eda/`](../results/run1/eda/) and their numbers are in `eda_tables.json`. Notebook 03 rebuilds them. They show aggregates only.
+The figures are in [`results/run1/eda/`](../results/run1/eda/) and their numbers are in `eda_tables.json`. Notebook 04 draws them, with this interpretation under each figure. They show aggregates only.
 
 | Figure | What it shows | What it changes |
 |---|---|---|
@@ -273,7 +273,7 @@ With the default 5 epochs and patience 1, Model B predicted NOW for everything. 
 
 **Diagrams:** [inference pipeline](../visuals/pipeline_inference.png) and [data generation](../visuals/pipeline_generation.png).
 
-**A logged end-to-end run** (`python scripts/infer.py --examples`, Model B arm CF), on training message `train-s0178`, which the models saw in training:
+**A logged end-to-end run** (notebook `07_demo`, Model B arm CF), on training message `train-s0178`, which the models saw in training:
 
 | Step | Output |
 |---|---|
@@ -416,4 +416,4 @@ Representative successes and failures (2–3 each, per lecturer feedback F8) wil
 4. Seed-to-seed variability is reported separately, as the SD of the per-seed differences.
 5. The change on the standard test is reported the same way, with messages as the unit.
 
-**Reproducibility.** The notebooks run in order: `01_build_specs` → `02_generate` → `03_export_review` (with the audit) → `04_train_evaluate` → `05_review_agreement`. Every API call is cached and logged against a $10 project cap ($3.50 used so far). The generation prompts, the sampling policy and the repair rule are in `scripts/qs/pipeline.py` (backup slide).
+**Reproducibility.** The whole pipeline runs from seven notebooks, in order: `01_build_specs` (BANKING77 partition and assignments) → `02_generate` → `03_export_review` (with the audit) → `04_eda` → `05_review_agreement` → `06_train_evaluate` (the training code of Models A and B is in its cells) → `07_demo`. Shared infrastructure (schema, API client, generation loop, baseline rules, scoring) lives in `scripts/` and is called from the notebooks; `tests/` covers it offline. Every API call is cached and logged against a $10 project cap ($3.50 used so far). The generation prompts, the sampling policy and the repair rule are in `scripts/qs/pipeline.py` (backup slide).
