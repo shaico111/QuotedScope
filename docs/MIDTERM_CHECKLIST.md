@@ -39,7 +39,7 @@ Our material: [MIDTERM_REPORT_DRAFT.md](MIDTERM_REPORT_DRAFT.md) (v2), the noteb
 | Their practice | Use for us |
 |---|---|
 | A dedicated **EDA notebook** that exports its figures and tables to `results/pilot_eda_final/{figures,tables}` (label distribution, distribution by company and sector, violation rate, review coverage) | An EDA notebook writing to `results/run1/eda/`: topic × state frequency, k distribution, message-length histogram by split and style, topic co-occurrence heatmap, CF transition matrix, rejection reasons. **All from training data and aggregates; no dev text.** |
-| **AI review vs human review**, with a paired agreement table: original label vs AI suggestion vs human reference | Our blind reader (Gemini) is a label checker. After the annotation, measure **reader vs human** agreement. This validates the label check and answers "how good is your automatic gate?". The plan already lists it (§6 task 4); bring it forward to the midterm. |
+| **AI review vs human review**, with a paired agreement table: original label vs AI suggestion vs human reference | Our blind reader (Gemini) is a label checker, but **on accepted messages reader-vs-human is circular**: a message was kept only when the reader agreed with its assignment, so reader = assignment there, and the comparison only measures assignment vs human. That comparison is still worth reporting, as "how often the human gold differs from the generator's intended labels". To measure a reader itself, use a reader that did not filter the data (the cheaper run-2 reader, §6 task 4), or include rejected messages. |
 | Results **broken down by subgroup** (company, sector) | Break down by topic, by topic type (action / problem / info), by style (chat / email / phone) and by k |
 | Each experiment explicitly motivated by the previous error analysis ("mandatory rules account for 93% of misses → mandatory augmentation") | Our A-12 finding motivates the oversampling run, which tests whether the proportion of generated data explains the missed intents. Tell it as a chain: finding → hypothesis → next experiment. |
 | A README per results folder: dataset, configuration, main table, error analysis | A short `results/run1/README.md` |
@@ -65,7 +65,7 @@ Our material: [MIDTERM_REPORT_DRAFT.md](MIDTERM_REPORT_DRAFT.md) (v2), the noteb
 | 1 | Human annotation → agreement → adjudication → re-score | report bot M1 | — | Dec 11 |
 | 2 | ~~EDA figures~~ done (report §3.5) | guide Part 3, checklist 4 | no | done |
 | 3 | ~~Per-topic table and score chart~~ done; notebook 04 rebuilds them after adjudication | guide Part 5, checklist 6 | — | done |
-| 4 | Blind reader vs human agreement | compliRAG | yes | ~30 min |
+| 4 | Assignment (= reader on accepted data) vs human agreement; not a measure of the reader itself, see §2 | compliRAG | yes | ~30 min |
 | 5 | Model input → output examples; 2–3 successes and failures with likely causes | guide "concrete examples", checklist 9 | yes | ~1 h |
 | 6 | ~~Pipeline diagram and a before/after visual~~ done (`visuals/`); a logged inference run (`scripts/infer.py`) is in report §4 | guide "show it" | no | done |
 | 7 | Slides, Hebrew script, Q&A sheet | guide | after 1–5 | Dec 12 |

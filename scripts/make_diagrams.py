@@ -52,9 +52,10 @@ def pipeline():
     box(ax, 0.1, 2.0, 2.6, 2.0, "Customer message",
         "one English turn\n\"I was charged twice.\nI'll ask about countries\nlater. Don't change\nmy PIN.\"")
     box(ax, 3.3, 2.0, 2.9, 2.0, "Model A: detect",
-        "DistilBERT, 77 sigmoid\noutputs (BANKING77)\nkeep score ≥ τ = 0.20\n→ 0 to 3 intents", BLUE, BLUE_BG)
+        "tokenize (≤ 128 tokens)\nDistilBERT → 77 sigmoid\nscores; keep ≥ τ = 0.20\n→ 0 to 3 intents", BLUE, BLUE_BG)
     box(ax, 6.8, 2.0, 3.3, 2.0, "Model B: tag (per intent)",
-        "DistilBERT cross-encoder\ninput: \"intent [SEP] message\"\n3 heads: status · polarity\n· timing", ORANGE, ORANGE_BG)
+        "tokenize \"intent [SEP] message\"\nDistilBERT cross-encoder\n3 heads: status · polarity\n· timing → decode (below)",
+        ORANGE, ORANGE_BG)
     ax.text(0.1, 4.45, "The example shows the target output, not a logged model prediction "
             "(scripts/infer.py prints real ones).", fontsize=8.8, color=TEXT2)
     box(ax, 10.7, 2.0, 3.1, 2.0, "Target tuples",

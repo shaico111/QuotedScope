@@ -254,6 +254,8 @@ The figures are in [`results/run1/eda/`](../results/run1/eda/) and their numbers
 | Majority state | intent-specific majority from train_main, with a global fallback | oracle tagging |
 | Cue-word rules | Split the message into clauses. Align each intent to the clause the single-intent classifier scores highest for it. Apply cue pools (`configs/cue_pools.yaml`) in the order completion > negation > deferral; the default is NOW. | oracle tagging |
 
+**Why there is no prompt-based (LLM) baseline yet.** The guide lists a prompt-based solution as one baseline option, and this is an LLM course. Our blind reader (Gemini 3 Flash) already labels every message zero-shot, but it **cannot serve as a baseline**. A message was accepted only when the reader agreed with its assignment, so on accepted data the reader matches the gold by construction. A fair prompt baseline needs a model and prompt that took no part in filtering. The plan adds Qwen2.5-1.5B zero-shot (local, no API cost) for the final round (§6 task 8).
+
 **Configurations that produced the results below** (from `results/interim/model_*.json`):
 
 | Parameter | Model A | B main | B S | B CF |
@@ -395,7 +397,7 @@ Representative successes and failures (2–3 each, per lecturer feedback F8) wil
 |---|---|---|---|---|---|---|---|
 | 1 | Human validation of dev_eval | Blind double annotation of 85 items. Report: items and pairs annotated; agreement before adjudication (intent-set agreement and label F1 per message; κ for status / polarity / timing / state on intents both annotators labelled the same); corrected labels, rejected messages and invalidated pairs; final set size and state distribution. Then re-score **all** systems on the adjudicated labels. Annotation is frozen before any model prediction is shown, and items are never removed because a model gets them wrong. | Shai, Liza | 12-11 | `adjudication/report.md`, adjudicated dev_eval, updated tables | low agreement on LATER | Narrow the LATER rule, document it, and apply it to all items regardless of model output |
 | 2 | **Evidence freeze** | Save the predictions, metrics, dataset version (manifest with hashes) and configs used on the slides | Shai | 12-12 | tag `midterm-evidence` | late changes | slides cite the frozen version only |
-| 3 | Midterm presentation | slides from this report; examples from train (pipeline) and adjudicated dev (results) | Both | 12-12 | `slides/midterm/` | time | — |
+| 3 | Midterm presentation | slides from this report; examples from train (pipeline) and adjudicated dev (results) | Both | 12-12 | `slides/midterm/` (PPTX + PDF), Hebrew script, Q&A sheet | Adjudication runs late; no time to rehearse | Present the pre-adjudication numbers, clearly labelled provisional, and show the agreement status; saved `infer.py` outputs replace a live demo if it fails |
 | 4 | Generation run 2 | Writer prompt fixes (deferral trigger, no unsolicited refusals, style variety, balanced CF transitions); a cheaper reader, validated against the human dev labels; about 600 train specs | Shai | 12-16 | `data/pipeline/run2` and its funnel | reader cost | keep the current reader with a smaller run |
 | 5 | Sampled audit of the training arms | 30 families per arm. The reviewer sees base, S and CF **together** and checks that S keeps every state and CF changes exactly the designated one. | Liza | 12-17 | audit table | high defect rate | filter rules, then regenerate |
 | 6 | Generated test set | From sealed test sources only. Target 300 messages + 100 contrast pairs (minimum 150 + 50). Blind double review; frozen with SHA-256. The adjudicated dev_eval stays **development** data and is never reported as test evidence. | Both | 12-19 | frozen test | annotation hours | the minimum size, same protocol |
@@ -404,7 +406,7 @@ Representative successes and failures (2–3 each, per lecturer feedback F8) wil
 | 9 | Experiment lock | freeze configs, prompts, seeds and checkpoints; git tag | Both | 12-24 | tag + log | late changes | changes after the lock are reported as post-hoc |
 | 10 | Final scoring and statistics | One test pass. RQ1 tables. RQ2 per pair and seed (see below). | Both | 01-03 | results + CIs | inconclusive RQ2 | report it as inconclusive or negative and analyse when CF helps |
 | 11 | Probes (robustness set) | cue-swap probes as a separately labelled set | Liza | 01-03 | probe results | generation difficulty | report as a limitation |
-| 12 | **Final presentation and repository submission** | deck, README, notebooks, configs, manifests, data and licence notes, clean-environment run | Both | per the course schedule | final deck + repo | — | — |
+| 12 | **Final presentation and repository submission** | deck, README, notebooks, configs, manifests, data and licence notes, clean-environment run | Both | 01-10, or earlier if the course schedule sets it | final deck + repo | A clean-clone run fails; numbers differ between README, slides and results | Rehearse a clean-clone run on 01-05; every number in the slides and README is generated from `results/` |
 
 **Final RQ2 procedure.**
 
