@@ -219,6 +219,8 @@ Measured by `corpus_audit` in notebook 03. The audit covers 574 distinct records
 
 Similarity *within* a family is intended (base, S, CF; the halves of a contrast pair) and is not counted.
 
+The BANKING77 sources are partitioned between splits in notebook 01, before any message is generated, and a family (base, S, CF, or both halves of a pair) never crosses splits. These checks find **no overlap**; they do not rule out semantic similarity between different sources of the same topic, which the human-written test set addresses.
+
 **What EDA showed and what we change:**
 
 | Finding | Decision |
@@ -384,16 +386,19 @@ On their own subtasks, Model A beats the single-intent baseline and Model B beat
 - Model A-12 gains most on exactly these three topics.
 - The single-intent baseline scores F1 0 on 5 topics. It predicts one topic per message, and on these 5 it never picks the right one.
 
-**Per-state F1** (B main → CF):
+**Per-state F1, every tagger** (gold intents; supports NOW 54, LATER 21, DONE 11, DECLINED 10):
 
-| State | B main | CF |
-|---|---|---|
-| DONE | 0.70 | 0.91 |
-| DECLINED | 1.00 | 0.95 |
-| NOW | 0.87 | 0.92 |
-| LATER | 0.81 | 0.84 |
+| Tagger | Accuracy | Macro-F1 | NOW | LATER | DONE | DECLINED |
+|---|---|---|---|---|---|---|
+| majority state | 0.552 | 0.214 | 0.71 | 0.15 | 0.00 | 0.00 |
+| cue rules | 0.740 | 0.642 | 0.82 | 0.09 | 0.76 | 0.89 |
+| B main | 0.854 | 0.846 | 0.87 | 0.81 | 0.70 | 1.00 |
+| B S | 0.896 | 0.891 | 0.92 | 0.84 | 0.86 | 0.95 |
+| B CF | 0.906 | 0.907 | 0.92 | 0.84 | 0.91 | 0.95 |
 
-The cue rules reach LATER F1 0.09: they read 20 of 21 LATER intents as NOW. The confusion matrices are on a backup slide (`eval_dev.json`).
+B CF and B S differ by one intent (87 vs 86 of 96 right). Detection precision and recall for every detector: single-intent 0.661 / 0.385 (37 TP, 19 FP, 59 FN), Model A 0.913 / 0.760, Model A out-of-scope dropped 0.986 / 0.760, A-12 1.000 / 0.896.
+
+The cue rules reach LATER F1 0.09: they read 20 of 21 LATER intents as NOW. The confusion matrices (B main / S / CF errors: 14 / 10 / 9 of 96) are in `results/run1/evaluation.md` and on a backup slide.
 
 **RQ2: S vs CF** (oracle tagging, 6 adjudicated contrast pairs).
 
@@ -415,9 +420,9 @@ Pair-level counts:
 
 **Bootstrap.** We use a paired bootstrap over evaluation units: contrast pairs for whole-pair accuracy, messages for the standard set. It runs 10,000 resamples with seed 13 and takes the percentile 95% CI (`scripts/evaluate.py: bootstrap_ci`).
 
-These intervals cover the uncertainty from the **evaluation sample, given one training seed**. They do not include seed-to-seed variability. On the 6 adjudicated pairs the interval excludes 0, but it rests on 6 units (a percentile bootstrap over 6 pairs can take only a few values) and one seed. The standard-message interval includes 0. We read RQ2 as **a consistent direction in favour of CF, not yet a confirmed effect**: the same direction held before adjudication on 14 pairs, and the pairs were removed from the annotations alone, before any per-item prediction was inspected. The final test (100 pairs, three seeds) decides.
+These intervals cover the uncertainty from the **evaluation sample, given one training seed**. They do not include seed-to-seed variability. On the 6 adjudicated pairs the interval excludes 0, but it rests on 6 units (a percentile bootstrap over 6 pairs can take only a few values) and one seed. As a robustness check, an exact sign test on the discordant pairs (4 of 4 favour CF) gives p = 0.0625 one-sided and p = 0.125 two-sided, so it does not reject at 5%. The arms are matched in volume and families but not in every respect: CF has slightly fewer NOW states (235 vs 246) and different edits, so RQ2 compares the CF strategy as a whole with rewording, not a pure "one flip" mechanism. The standard-message interval includes 0. We read RQ2 as **a consistent direction in favour of CF, not yet a confirmed effect**: the same direction held before adjudication on 14 pairs, and the pairs were removed from the annotations alone, before any per-item prediction was inspected. The final test (100 pairs, three seeds) decides.
 
-**Error categories.** Counts are from the dev confusion matrices and the detection outputs. Causes marked *likely* are hypotheses; §5.3 shows an inspected example for categories 2, 5 and 6; categories 5 and 6 were found by reading the dev errors.
+**Error categories.** Counts are from the dev confusion matrices and the detection outputs. Causes marked *likely* are hypotheses, not tested causes. The counts overlap and come from different models, so they are not additive; §5.3 shows an inspected example for categories 2, 5 and 6; categories 5 and 6 were found by reading the dev errors.
 
 | Category | Evidence | Likely cause | Effect on a router | Fix to try |
 |---|---|---|---|---|
@@ -425,8 +430,8 @@ These intervals cover the uncertainty from the **evaluation sample, given one tr
 | 2. LATER ↔ NOW confusion | Model B main: 4 LATER→NOW and 4 NOW→LATER. The generator's blind reader made the LATER→NOW error in 32 of its 45 state rejections. | **Seen in rejected generations:** a deferral written weakly, next to a question asked now ("I'll try again later—what should I do then?"), or "later" appended mechanically | A deferred request is handled too early, or a current one is postponed | Writer prompt with an explicit deferral trigger; balanced CF transitions |
 | 3. DONE read as NOW | Errors fell from 4 of 11 DONE (main) to 1 of 11 (CF) in this pilot | A resolved matter described with a past event still reads like a problem | The agent re-opens a closed issue | Holds on the adjudicated gold; inspect the errors |
 | 4. Data-generation defects (upstream) | 10 standard messages and 11 pairs rejected on read, then 1 message and 8 pairs in human adjudication (one key error: "no need to cancel it" keyed DONE, read DECLINED by both annotators); training data not yet read | **Seen on read:** the LLM writer adds unsolicited refusals, a vague "for now", and incoherent facts | Label noise in training | Prompt fixes plus a sampled human audit of the training arms |
-| 5. Detector misses refused intents | Model A recall on DECLINED 5/10 vs 0.76–0.86 for the other states (§5.2); failure 1 in §5.3 | *Likely:* BANKING77 singles are all requests to do the thing; 28 DECLINED intents in train_main | A refusal the agent should respect is not routed | Oversample generated messages; report recall by state |
-| 6. Deferral cue attributed to the wrong intent | Failure 3 in §5.3 (one message; not yet counted) | *Likely:* Model B marks the target only by its name, not its position | Questions asked now are postponed, or the reverse | Mark the intent's position or span in the input; more k = 3 mixed-state training messages |
+| 5. Detector misses refused intents | Model A recall on DECLINED 5/10 vs 0.76–0.86 for the other states (§5.2); failure 1 in §5.3 | *Likely:* BANKING77 singles are almost all requests to act; 28 DECLINED intents in train_main | A refusal the agent should respect is not routed | Oversample generated messages; report recall by state |
+| 6. Deferral cue attributed to the wrong intent | Failure 3 in §5.3 (one message; not yet counted) | *Likely:* Model B marks the target only by its name, not its position | Questions asked now are postponed, or the reverse | Mark the intent's position or span in the input (taken from Model A's evidence at inference, never from gold); more k = 3 mixed-state training messages |
 
 **Detection recall depends on the state.** Reading Model A's misses showed a pattern: it often misses an intent the customer **refuses** ("please don't cancel the transfer"). Recall by gold state on the 56 standard messages:
 
@@ -435,11 +440,11 @@ These intervals cover the uncertainty from the **evaluation sample, given one tr
 | Model A | 41/54 = 0.76 | 18/21 = 0.86 | 9/11 = 0.82 | **5/10 = 0.50** |
 | Model A-12 | 47/54 = 0.87 | 20/21 = 0.95 | 11/11 = 1.00 | 8/10 = 0.80 |
 
-Our hypothesis: the 9,005 BANKING77 singles are all requests *to do* the thing, so a mention that refuses the action looks unlike its label. Only 28 DECLINED intents are in train_main. A-12, with a larger share of generated messages, finds 8 of 10. The supports are small (10 DECLINED intents), so this is a lead for the oversampling run, not a result.
+Our hypothesis: the 9,005 BANKING77 singles are almost all requests *to act*, so a mention that refuses the action looks unlike its label. Only 28 DECLINED intents are in train_main. A-12, with a larger share of generated messages, finds 8 of 10. The supports are small (10 DECLINED intents), so this is a lead for the oversampling run, not a result.
 
 ### 5.3 Successes and failures (adjudicated dev_eval)
 
-These examples were chosen after the annotation was frozen and adjudicated, by reading every Model A miss and every Model B state error. They are the only dev_eval messages quoted in this report. Model B columns use the gold intents (oracle); the last column is the full system, A + B CF. Notebook `06_train_evaluate`, section "Successes and failures", prints all of them.
+IDs: successes `dev_eval-s0026`, `dev_eval-s0034`, `dev_eval-c0000` (both halves); failures `dev_eval-s0004`, `dev_eval-s0054`, `dev_eval-s0042`. These examples were chosen after the annotation was frozen and adjudicated, by reading every Model A miss and every Model B state error. They are the only dev_eval messages quoted in this report. Model B columns use the gold intents (oracle); the last column is the full system, A + B CF. Notebook `06_train_evaluate`, section "Successes and failures", prints all of them.
 
 **Success 1: three states in one message, including the "declined" trap.**
 > "Hi, I noticed my card payment was declined today and I'd like to know why. Please don't cancel the bank transfer I already sent, as it needs to go through for my rent. Also, I'll ask later which countries you support for card use when I'm planning a trip."
@@ -470,7 +475,7 @@ Every system gets `transaction_charged_twice` NOW, `country_support` NOW, `termi
 
 Only CF gets both halves. B main carries "already… sorted" over to the account closure, and both main and S read "decided not to activate" as a request. This is RQ2 at the level of one pair: the flipped wording is what the CF arm was trained on.
 
-**Failure 1: a refused intent is never detected.**
+**Failure 1: a missed refusal.**
 > "Hi, my new card just arrived — how do I activate it? Also, please don't cancel the transfer I sent this morning; I still want it to go through."
 
 Model A finds `activate_my_card` but not `cancel_transfer`, so the full system drops it, even though every Model B arm tags it DECLINED when it is given the intent. This is the DECLINED recall gap above (5 of 10). *Effect:* the router never learns the customer explicitly does not want the transfer cancelled. *Fix to try:* oversample the generated messages (planned run), and report recall by state.
@@ -489,12 +494,13 @@ Gold `change_pin` LATER (rule 6: "once X" is a conditional deferral). All three 
 | `exchange_rate` | NOW | found | NOW | NOW | **LATER** |
 | `wrong_amount_of_cash_received` | LATER | found | **NOW** | **NOW** | LATER |
 
-Model A also adds `wrong_exchange_rate_for_cash_withdrawal`. The arms fail in opposite directions: main and S read every intent as NOW, CF reads every intent as LATER. *Likely cause:* Model B sees the whole message and only the intent name marks the target, so in a three-intent message the one deferral cue is not tied to its own clause. *Effect:* two questions asked now are postponed. *Fix to try:* mark the intent's position or evidence span in the input, and more k = 3 messages with mixed states in training.
+Model A also adds `wrong_exchange_rate_for_cash_withdrawal`. The arms fail in opposite directions: main and S read every intent as NOW, CF reads every intent as LATER. *Likely cause:* Model B sees the whole message and only the intent name marks the target, so in a three-intent message the one deferral cue is not tied to its own clause. *Effect:* two questions asked now are postponed. *Fix to try:* mark the intent's position or evidence span in the input (predicted at inference, not gold), and more k = 3 messages with mixed states in training.
 
 **What these results show and do not show.**
 
 - **They show:** the pipeline and both models work end to end, and the direction favours CF training.
 - **They do not show** a reliable CF effect: one seed and only 6 adjudicated pairs.
+- The blind reader is a filtering gate, not label validation. It may keep messages whose cues an LLM finds easy, and human adjudication then removed further unclear or unnatural items, so dev_eval may be easier than real traffic. The human-written test checks this.
 - The dev gold is human-adjudicated, but it comes from the same generation pipeline as the training data (in-distribution).
 
 ## 6. Completion plan
