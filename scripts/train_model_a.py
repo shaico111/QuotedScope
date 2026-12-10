@@ -1,6 +1,7 @@
 """Model A: multi-label intent detector (plan §4.1-4.2).
 
-DistilBERT with 77 sigmoid outputs, BCE loss.
+DistilBERT with 77 sigmoid outputs, BCE loss (or one output per label of --labels: a restricted-label variant,
+trained only on the BANKING77 singles of those labels; used as a secondary comparison, e.g. the 12-topic Model A-12).
 Training data = BANKING77 train-pool singles (one positive label each) + generated records (--train-records,
 0-3 gold intents each). --generated-weight W oversamples the generated records by the integer factor round(W)
 (each generated record is repeated round(W) times per epoch; plan §4.1: up-weight if k>=2 is under-predicted).
@@ -11,7 +12,8 @@ on that micro-F1 (patience 1). Prediction rule: labels with sigmoid >= tau, capp
 
 Train:    .venv/Scripts/python scripts/train_model_a.py --train-records gen1.jsonl gen2.jsonl [--tune-records t.jsonl]
               [--generated-weight 2] [--max-length 128] [--seed 13] [--max-steps N (debug)] [--tag NAME]
-Predict:  .venv/Scripts/python scripts/train_model_a.py --predict RECORDS.jsonl --out PRED.jsonl
+              [--labels L1 L2 ... --model-dir models/model_a12 --results results/interim/model_a12.json]
+Predict:  .venv/Scripts/python scripts/train_model_a.py --predict RECORDS.jsonl --out PRED.jsonl [--model-dir DIR]
 Outputs:  models/model_a/ (checkpoint, tokenizer, threshold.json), results/interim/model_a.json
 """
 from __future__ import annotations
@@ -55,22 +57,25 @@ def load_pools() -> dict[str, pd.DataFrame]:
             for p in ("train", "dev_tune", "dev_eval")}
 
 
-def singles(df: pd.DataFrame) -> list[tuple[str, list[int]]]:
-    return [(t, [int(l)]) for t, l in zip(df["text"], df["label_id"])]
+def singles(df: pd.DataFrame, remap: dict[int, int] | None = None) -> list[tuple[str, list[int]]]:
+    """BANKING77 singles; with `remap` (BANKING77 id -> output id) only the singles of those labels are kept."""
+    if remap is None:
+        return [(t, [int(l)]) for t, l in zip(df["text"], df["label_id"])]
+    return [(t, [remap[int(l)]]) for t, l in zip(df["text"], df["label_id"]) if int(l) in remap]
 
 
 def records_to_examples(rows: list[dict], label2id: dict[str, int]) -> list[tuple[str, list[int]]]:
     return [(r["message"], sorted({label2id[i["label"]] for i in r["intents"]})) for r in rows]
 
 
-def batches(examples, tok, bs, shuffle, gen=None, max_length=128):
+def batches(examples, tok, bs, shuffle, gen=None, max_length=128, n_labels=77):
     idx = np.arange(len(examples))
     if shuffle:
         gen.shuffle(idx)
     for i in range(0, len(idx), bs):
         part = [examples[j] for j in idx[i:i + bs]]
         enc = tok([p[0] for p in part], truncation=True, max_length=max_length, padding=True, return_tensors="pt")
-        y = torch.zeros(len(part), 77)
+        y = torch.zeros(len(part), n_labels)
         for r, p in enumerate(part):
             y[r, p[1]] = 1.0
         enc["labels"] = y
@@ -86,7 +91,7 @@ def predict_probs(model, tok, texts, device, max_length) -> np.ndarray:
         with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=device == "cuda"):
             logits = model(**enc).logits
         out.append(torch.sigmoid(logits.float()).cpu().numpy())
-    return np.concatenate(out) if out else np.zeros((0, 77))
+    return np.concatenate(out) if out else np.zeros((0, model.config.num_labels))
 
 
 def decide(prob_row: np.ndarray, tau: float, cap: int) -> tuple[list[int], bool]:
@@ -98,7 +103,8 @@ def decide(prob_row: np.ndarray, tau: float, cap: int) -> tuple[list[int], bool]
 
 def score_at(probs: np.ndarray, gold: list[set[int]], tau: float, cap: int) -> dict:
     tp = fp = fn = n_capped = exact = kacc = 0
-    per_tp, per_fp, per_fn = np.zeros(77), np.zeros(77), np.zeros(77)
+    nl = probs.shape[1]
+    per_tp, per_fp, per_fn = np.zeros(nl), np.zeros(nl), np.zeros(nl)
     for p, g in zip(probs, gold):
         pred, capped = decide(p, tau, cap)
         ps = set(pred); n_capped += capped
@@ -108,7 +114,7 @@ def score_at(probs: np.ndarray, gold: list[set[int]], tau: float, cap: int) -> d
         for l in g - ps: per_fn[l] += 1
     tp, fp, fn = per_tp.sum(), per_fp.sum(), per_fn.sum()
     micro = 2 * tp / (2 * tp + fp + fn) if tp + fp + fn else 0.0
-    present = [l for l in range(77) if (per_tp[l] + per_fn[l]) > 0]      # macro over labels present in gold
+    present = [l for l in range(nl) if (per_tp[l] + per_fn[l]) > 0]      # macro over labels present in gold
     macro = float(np.mean([2 * per_tp[l] / (2 * per_tp[l] + per_fp[l] + per_fn[l]) for l in present])) if present else 0.0
     n = max(len(gold), 1)
     return {"tau": tau, "micro_f1": round(float(micro), 4), "macro_f1": round(macro, 4), "labels_present": len(present),
@@ -130,18 +136,32 @@ def train(args) -> None:
         CFG["max_steps_debug"] = args.max_steps
     set_seed(CFG["seed"])
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    names = label_names(); label2id = {n: i for i, n in enumerate(names)}
+    all_names = label_names()
+    remap = None
+    if args.labels:
+        unknown = sorted(set(args.labels) - set(all_names))
+        if unknown:
+            raise SystemExit(f"unknown labels: {unknown}")
+        names = list(args.labels)
+        remap = {all_names.index(n): i for i, n in enumerate(names)}
+        CFG["labels"] = names
+    else:
+        names = all_names
+    label2id = {n: i for i, n in enumerate(names)}
+    out_model, out_res = Path(args.model_dir), Path(args.results)
     pools = load_pools()
     gen_rows = [r for p in (args.train_records or []) for r in read_jsonl(p)]
     gen_ex = records_to_examples(gen_rows, label2id)
     rep = max(int(round(args.generated_weight)), 0)
-    train_ex = singles(pools["train"]) + gen_ex * rep
+    train_singles = singles(pools["train"], remap)
+    train_ex = train_singles + gen_ex * rep
     tune_rows = [r for p in (args.tune_records or []) for r in read_jsonl(p)]
-    tune_ex = singles(pools["dev_tune"]) + records_to_examples(tune_rows, label2id)
+    tune_singles = singles(pools["dev_tune"], remap)
+    tune_ex = tune_singles + records_to_examples(tune_rows, label2id)
 
     tok = AutoTokenizer.from_pretrained(CFG["checkpoint"])
     model = AutoModelForSequenceClassification.from_pretrained(
-        CFG["checkpoint"], num_labels=77, problem_type="multi_label_classification",
+        CFG["checkpoint"], num_labels=len(names), problem_type="multi_label_classification",
         id2label=dict(enumerate(names)), label2id=label2id).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=CFG["lr"], weight_decay=CFG["weight_decay"])
     steps_per_epoch = int(np.ceil(len(train_ex) / CFG["batch_size"]))
@@ -151,10 +171,10 @@ def train(args) -> None:
     sched = get_linear_schedule_with_warmup(opt, int(CFG["warmup_ratio"] * total), total)
     gen = np.random.default_rng(CFG["seed"])
     history, best, bad, step, t0, stop = [], -1.0, 0, 0, time.time(), False
-    OUT_MODEL.mkdir(parents=True, exist_ok=True)
+    out_model.mkdir(parents=True, exist_ok=True)
     for epoch in range(1, CFG["max_epochs"] + 1):
         model.train(); losses = []
-        for b in batches(train_ex, tok, CFG["batch_size"], True, gen, CFG["max_length"]):
+        for b in batches(train_ex, tok, CFG["batch_size"], True, gen, CFG["max_length"], len(names)):
             b = {k: v.to(device) for k, v in b.items()}
             with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=device == "cuda"):
                 loss = model(**b).loss
@@ -166,8 +186,8 @@ def train(args) -> None:
         print(f"epoch {epoch}: loss {np.mean(losses):.4f}  tune micro-F1 {tune['micro_f1']} @ tau {tune['tau']}")
         if tune["micro_f1"] > best:
             best, bad = tune["micro_f1"], 0
-            model.save_pretrained(OUT_MODEL); tok.save_pretrained(OUT_MODEL)
-            (OUT_MODEL / "threshold.json").write_text(json.dumps(
+            model.save_pretrained(out_model); tok.save_pretrained(out_model)
+            (out_model / "threshold.json").write_text(json.dumps(
                 {"tau": tune["tau"], "max_labels": CFG["max_labels_per_message"], "max_length": CFG["max_length"]}) + "\n")
         else:
             bad += 1
@@ -178,22 +198,22 @@ def train(args) -> None:
 
     sel = max(history, key=lambda h: h["tune"]["micro_f1"])
     res = {
-        "model": "model_a_multilabel_distilbert", "config": CFG, "tag": args.tag,
+        "model": "model_a_multilabel_distilbert" + (f"_{len(names)}labels" if remap else ""), "config": CFG, "tag": args.tag,
         "train_records_files": args.train_records or [], "tune_records_files": args.tune_records or [],
         "device": torch.cuda.get_device_name(0) if device == "cuda" else "cpu",
-        "train_size": {"banking77_singles": len(pools["train"]), "generated_records": len(gen_ex),
+        "train_size": {"banking77_singles": len(train_singles), "generated_records": len(gen_ex),
                        "generated_repeat_factor": rep, "total_examples_per_epoch": len(train_ex)},
-        "tune_size": {"banking77_dev_tune_singles": len(pools["dev_tune"]), "tune_records": len(tune_rows), "total": len(tune_ex)},
+        "tune_size": {"banking77_dev_tune_singles": len(tune_singles), "tune_records": len(tune_rows), "total": len(tune_ex)},
         "history": history, "selected_epoch": sel["epoch"], "tau": sel["tune"]["tau"], "tune": sel["tune"],
-        "tune_by_k": tune_by_k(OUT_MODEL, tok, tune_ex, device),
+        "tune_by_k": tune_by_k(out_model, tok, tune_ex, device),
         "test": "not evaluated (test-access policy)",
         "runtime_s": round(time.time() - t0, 1),
         "versions": {"torch": torch.__version__, "transformers": __import__("transformers").__version__},
         "git_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
         "run_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    OUT_RES.parent.mkdir(parents=True, exist_ok=True)
-    OUT_RES.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    out_res.parent.mkdir(parents=True, exist_ok=True)
+    out_res.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: res[k] for k in ("selected_epoch", "tau", "tune", "tune_by_k", "runtime_s")}, indent=2))
 
 
@@ -213,10 +233,11 @@ def tune_by_k(model_dir, tok, examples, device) -> dict:
 
 def predict(args) -> None:
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    meta = json.loads((OUT_MODEL / "threshold.json").read_text())
-    tok = AutoTokenizer.from_pretrained(OUT_MODEL)
-    model = AutoModelForSequenceClassification.from_pretrained(OUT_MODEL).to(device)
-    names = label_names()
+    model_dir = Path(args.model_dir)
+    meta = json.loads((model_dir / "threshold.json").read_text())
+    tok = AutoTokenizer.from_pretrained(model_dir)
+    model = AutoModelForSequenceClassification.from_pretrained(model_dir).to(device)
+    names = [model.config.id2label[i] for i in range(model.config.num_labels)]
     rows = read_jsonl(args.predict)
     probs = predict_probs(model, tok, [r["message"] for r in rows], device, meta.get("max_length", CFG["max_length"]))
     out, capped = [], 0
@@ -236,6 +257,9 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=CFG["seed"])
     ap.add_argument("--max-steps", type=int, default=0, help="debug: stop after N optimizer steps")
     ap.add_argument("--tag", default=None, help="free-text note stored in the results JSON")
+    ap.add_argument("--labels", nargs="*", help="restrict outputs and BANKING77 singles to these label names")
+    ap.add_argument("--model-dir", default=str(OUT_MODEL), help="checkpoint directory (train: output; predict: input)")
+    ap.add_argument("--results", default=str(OUT_RES), help="training results JSON")
     ap.add_argument("--predict", help="records JSONL to predict (uses the saved model)")
     ap.add_argument("--out", help="output JSONL for --predict")
     args = ap.parse_args()

@@ -635,6 +635,7 @@ def write_review_sheets(items: list[dict], run_dir: Path, reviewers=("shai", "li
         for row in ws.iter_rows(min_row=2, max_col=2):
             row[1].alignment = Alignment(wrap_text=True, vertical="top")
         wb.save(review / f"dev_eval_annotation_{who}.xlsx")
+        add_instructions(review / f"dev_eval_annotation_{who}.xlsx")
 
     pd.DataFrame([{"item_no": i + 1, "record_id": r["record_id"], "role": r["role"], "group_id": r["group_id"],
                    "intents": json.dumps(r["intents"])} for i, r in enumerate(order)]
@@ -904,3 +905,97 @@ def rq2_summary(run_dir: Path, a: str = "S", b: str = "CF") -> dict:
                               f"{a}": float(msg[a].mean()), f"{b}": float(msg[b].mean()), "diff": ds, "ci95": [los, his]},
         "note": "one training seed: CIs cover evaluation-sample uncertainty only",
     }
+
+
+# ------------------------------------------------------------------------------------------------
+# Instructions tab for the blind review sheets (self-contained; full rules in docs/annotation_guide.md)
+
+SHEET_EXAMPLES = [   # real run1 TRAINING messages (never dev_eval), with the sheet values an annotator would enter
+    ("Hey, I got my new card activated already, so that part's sorted. I also sent a transfer this morning, but if "
+     "it hasn't gone through by later today I may want to cancel it. The bigger issue is my card payment just got "
+     "declined at checkout even though I thought everything should be fine — can you tell me why?",
+     "3", [("activate_my_card", "done", "N/A", "N/A", "I got my new card activated already"),
+           ("cancel_transfer", "open", "want", "later", "if it hasn't gone through by later today I may want to cancel it"),
+           ("declined_card_payment", "open", "want", "now", "my card payment just got declined at checkout")]),
+    ("I've been charged twice for the same grocery payment and need help checking why. I'll ask about which "
+     "countries my card works in later. Please leave my PIN as it is; I don't want it changed.",
+     "3", [("transaction_charged_twice", "open", "want", "now", "charged twice for the same grocery payment"),
+           ("country_support", "open", "want", "later", "I'll ask about which countries my card works in later"),
+           ("change_pin", "open", "not_want", "N/A", "I don't want it changed")]),
+    ("Hey, just wanted to say thanks for the quick help earlier. Hope your shift's going smoothly today.", "0", []),
+]
+
+
+def instructions_rows() -> list[list]:
+    R = [["QuotedScope · blind annotation of dev_eval (run 1)"], [],
+         ["HOW TO WORK"],
+         ["1", "Work alone. Do not open data/pipeline/run1/PRIVATE_key.csv, the run's datasets/ folder, or the other "
+               "annotator's sheet, and do not discuss items until both sheets are frozen."],
+         ["2", "Tab 'annotate': one row per message (85). Read the message, then fill the columns left to right. "
+               "Coded columns have dropdowns."],
+         ["3", "Fill intents in the order they appear in the message (i1, i2, i3). Leave unused i2_/i3_ columns empty."],
+         ["4", "Some messages are close rewrites of others. Annotate each one on its own text; do not scroll back to compare."],
+         ["5", "Record rough minutes per row in minutes_spent. Use notes for anything unsure."],
+         ["6", "When done, run the format check (notebook 05, stage 1) and fix every problem it lists."],
+         ["7", "Freeze: tell the other annotator you are done and do not edit the sheet again. After both are frozen, "
+               "notebook 05 computes agreement and lists the items to decide together (keep / reject + reason)."],
+         [], ["COLUMNS", "Values", "Meaning"],
+         ["n_intents", "0, 1, 2, 3, unclear", "number of requests/issues about the 12 topics below (other topics count too, label them 'other')"],
+         ["iN_description", "free text", "a few words in your own words: what the customer refers to"],
+         ["iN_label", "12 labels, other, unclear", "the topic (see TOPICS)"],
+         ["iN_status", "done, open, unclear", "done = already resolved; open = anything not completed (including a refusal)"],
+         ["iN_polarity", "want, not_want, N/A, unclear", "only when open: does the customer want it, or explicitly refuse it? done → N/A"],
+         ["iN_timing", "now, later, N/A, unclear", "only when open + want: now or explicitly postponed? done or not_want → N/A"],
+         ["iN_evidence_span", "copied text", "the shortest words from the message that support the label and state (copy exactly)"],
+         ["naturalness", "ok, not ok", "could a real customer plausibly write this?"],
+         ["minutes_spent", "number", "rough minutes for this row"],
+         ["notes", "free text", "doubts, alternative readings, anything odd"],
+         [], ["DECISION RULES (apply in order)"],
+         ["a", "Is it an intent? A request or issue about a topic, presented as done, wanted now, wanted later or refused. "
+               "A banking word mentioned only in passing is not an intent."],
+         ["b", "Resolved or completed → DONE (done / N/A / N/A). Completion wins over negation: "
+               "\"I don't need help activating it anymore, I activated it\" is DONE."],
+         ["c", "The customer explicitly refuses an action the bank could take → DECLINED (open / not_want / N/A). "
+               "A payment declined BY THE BANK is not this: 'my card payment was declined, help' is declined_card_payment, NOW."],
+         ["d", "Explicitly postponed to a later time, step or condition (\"next week\", \"after that\", \"once my salary "
+               "comes in\") → LATER (open / want / later). A date that only says when something happened is not LATER."],
+         ["e", "Otherwise → NOW (open / want / now). A current question or an unresolved problem is NOW even without "
+               "'please'; a question asked now about a future event is NOW."],
+         ["f", "Still two plausible states or labels → choose 'unclear' in that column and explain in notes. "
+               "\"Leave X as it is for now\" (refuse or postpone?) is unclear."],
+         ["g", "One mention per label per message. Something outside the 12 topics → label 'other'."],
+         [], ["TOPICS", "Type", "Allowed states"]]
+    for t, (kind, desc) in TOPICS.items():
+        R.append([t, f"{kind}: {desc}", ", ".join(ALLOWED[kind])])
+    R += [[], ["EXAMPLES (real training messages, not from your sheet)"]]
+    for msg, n, intents in SHEET_EXAMPLES:
+        R.append(["message", msg])
+        R.append(["n_intents", n])
+        for j, (lab, st, po, ti, ev) in enumerate(intents, 1):
+            R.append([f"i{j}", f"label={lab} · status={st} · polarity={po} · timing={ti}", f"evidence: {ev}"])
+        R.append([])
+    R.append(["Full rules: docs/annotation_guide.md (v1)."])
+    return R
+
+
+def add_instructions(path: Path) -> None:
+    """Add (or replace) the 'instructions' tab as the first tab; the 'annotate' tab is not touched."""
+    from openpyxl import load_workbook
+    from openpyxl.styles import Alignment, Font
+    wb = load_workbook(path)
+    if "instructions" in wb.sheetnames:
+        del wb["instructions"]
+    ws = wb.create_sheet("instructions", 0)
+    for row in instructions_rows():
+        ws.append(row)
+    heads = {"HOW TO WORK", "COLUMNS", "DECISION RULES (apply in order)", "TOPICS"}
+    for row in ws.iter_rows():
+        for c in row:
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+        if row[0].value and (row[0].row == 1 or row[0].value in heads or str(row[0].value).startswith("EXAMPLES")):
+            row[0].font = Font(bold=True, size=13 if row[0].row == 1 else 11)
+    ws.column_dimensions["A"].width = 24
+    ws.column_dimensions["B"].width = 95
+    ws.column_dimensions["C"].width = 60
+    wb.active = 0
+    wb.save(path)

@@ -1,0 +1,277 @@
+{
+ "n_training_messages": 454,
+ "topic_state": {
+  "activate_my_card": {
+   "NOW": 33,
+   "LATER": 16,
+   "DONE": 8,
+   "DECLINED": 4
+  },
+  "change_pin": {
+   "NOW": 34,
+   "LATER": 31,
+   "DONE": 5,
+   "DECLINED": 21
+  },
+  "cancel_transfer": {
+   "NOW": 25,
+   "LATER": 6,
+   "DONE": 17,
+   "DECLINED": 13
+  },
+  "request_refund": {
+   "NOW": 25,
+   "LATER": 16,
+   "DONE": 8,
+   "DECLINED": 13
+  },
+  "terminate_account": {
+   "NOW": 14,
+   "LATER": 21,
+   "DONE": 11,
+   "DECLINED": 12
+  },
+  "edit_personal_details": {
+   "NOW": 14,
+   "LATER": 18,
+   "DONE": 14,
+   "DECLINED": 16
+  },
+  "declined_card_payment": {
+   "NOW": 32,
+   "LATER": 30,
+   "DONE": 5,
+   "DECLINED": 0
+  },
+  "transaction_charged_twice": {
+   "NOW": 57,
+   "LATER": 20,
+   "DONE": 19,
+   "DECLINED": 0
+  },
+  "wrong_amount_of_cash_received": {
+   "NOW": 34,
+   "LATER": 14,
+   "DONE": 22,
+   "DECLINED": 0
+  },
+  "exchange_rate": {
+   "NOW": 45,
+   "LATER": 19,
+   "DONE": 10,
+   "DECLINED": 0
+  },
+  "top_up_limits": {
+   "NOW": 36,
+   "LATER": 20,
+   "DONE": 24,
+   "DECLINED": 0
+  },
+  "country_support": {
+   "NOW": 39,
+   "LATER": 38,
+   "DONE": 8,
+   "DECLINED": 0
+  }
+ },
+ "states_by_split": {
+  "train_main": {
+   "NOW": 153,
+   "LATER": 84,
+   "DONE": 50,
+   "DECLINED": 28
+  },
+  "arm S": {
+   "NOW": 246,
+   "LATER": 160,
+   "DONE": 96,
+   "DECLINED": 50
+  },
+  "arm CF": {
+   "NOW": 235,
+   "DONE": 101,
+   "LATER": 165,
+   "DECLINED": 51
+  },
+  "dev_tune": {
+   "DECLINED": 10,
+   "LATER": 13,
+   "NOW": 30,
+   "DONE": 7
+  },
+  "dev_eval": {
+   "NOW": 78,
+   "DONE": 17,
+   "DECLINED": 15,
+   "LATER": 43
+  }
+ },
+ "k_by_split": {
+  "train_main": {
+   "1": 57,
+   "0": 20,
+   "3": 44,
+   "2": 63
+  },
+  "arm S": {
+   "3": 82,
+   "1": 70,
+   "2": 118
+  },
+  "arm CF": {
+   "3": 82,
+   "1": 70,
+   "2": 118
+  },
+  "dev_tune": {
+   "2": 13,
+   "3": 8,
+   "0": 4,
+   "1": 10
+  },
+  "dev_eval": {
+   "1": 23,
+   "3": 20,
+   "0": 7,
+   "2": 35
+  }
+ },
+ "length_words": {
+  "BANKING77 source utterances (one intent)": {
+   "n": 594,
+   "median": 9.0,
+   "p10": 6.0,
+   "p90": 20.0,
+   "min": 3,
+   "max": 59
+  },
+  "Generated training messages": {
+   "n": 454,
+   "median": 38.0,
+   "p10": 24.0,
+   "p90": 52.0,
+   "min": 7,
+   "max": 74
+  },
+  "Generated dev messages (dev_tune + dev_eval)": {
+   "n": 120,
+   "median": 37.5,
+   "p10": 24.0,
+   "p90": 50.0,
+   "min": 12,
+   "max": 71
+  }
+ },
+ "length_by_style": {
+  "short email": {
+   "n": 92,
+   "median": 35.0
+  },
+  "in-app chat message": {
+   "n": 123,
+   "median": 37.0
+  },
+  "phone-call turn (transcribed)": {
+   "n": 120,
+   "median": 42.0
+  },
+  "web chat message": {
+   "n": 119,
+   "median": 37.0
+  }
+ },
+ "cooccurrence_pairs": {
+  "change_pin + activate_my_card": 12,
+  "cancel_transfer + activate_my_card": 9,
+  "cancel_transfer + change_pin": 9,
+  "request_refund + activate_my_card": 9,
+  "request_refund + change_pin": 3,
+  "request_refund + cancel_transfer": 5,
+  "terminate_account + activate_my_card": 6,
+  "terminate_account + change_pin": 12,
+  "terminate_account + cancel_transfer": 10,
+  "edit_personal_details + change_pin": 12,
+  "edit_personal_details + cancel_transfer": 12,
+  "edit_personal_details + request_refund": 7,
+  "edit_personal_details + terminate_account": 9,
+  "declined_card_payment + activate_my_card": 6,
+  "declined_card_payment + change_pin": 9,
+  "declined_card_payment + cancel_transfer": 12,
+  "declined_card_payment + request_refund": 3,
+  "declined_card_payment + terminate_account": 9,
+  "declined_card_payment + edit_personal_details": 3,
+  "transaction_charged_twice + activate_my_card": 3,
+  "transaction_charged_twice + change_pin": 25,
+  "transaction_charged_twice + cancel_transfer": 6,
+  "transaction_charged_twice + request_refund": 13,
+  "transaction_charged_twice + terminate_account": 12,
+  "transaction_charged_twice + edit_personal_details": 15,
+  "transaction_charged_twice + declined_card_payment": 15,
+  "wrong_amount_of_cash_received + activate_my_card": 6,
+  "wrong_amount_of_cash_received + change_pin": 3,
+  "wrong_amount_of_cash_received + cancel_transfer": 4,
+  "wrong_amount_of_cash_received + request_refund": 6,
+  "wrong_amount_of_cash_received + terminate_account": 4,
+  "wrong_amount_of_cash_received + edit_personal_details": 9,
+  "wrong_amount_of_cash_received + declined_card_payment": 6,
+  "wrong_amount_of_cash_received + transaction_charged_twice": 21,
+  "exchange_rate + activate_my_card": 6,
+  "exchange_rate + change_pin": 6,
+  "exchange_rate + cancel_transfer": 3,
+  "exchange_rate + request_refund": 3,
+  "exchange_rate + terminate_account": 3,
+  "exchange_rate + declined_card_payment": 3,
+  "exchange_rate + transaction_charged_twice": 6,
+  "exchange_rate + wrong_amount_of_cash_received": 9,
+  "top_up_limits + activate_my_card": 6,
+  "top_up_limits + change_pin": 18,
+  "top_up_limits + cancel_transfer": 12,
+  "top_up_limits + request_refund": 13,
+  "top_up_limits + terminate_account": 4,
+  "top_up_limits + edit_personal_details": 3,
+  "top_up_limits + declined_card_payment": 15,
+  "top_up_limits + transaction_charged_twice": 4,
+  "top_up_limits + wrong_amount_of_cash_received": 9,
+  "top_up_limits + exchange_rate": 24,
+  "country_support + activate_my_card": 9,
+  "country_support + change_pin": 22,
+  "country_support + cancel_transfer": 9,
+  "country_support + request_refund": 9,
+  "country_support + terminate_account": 6,
+  "country_support + edit_personal_details": 12,
+  "country_support + declined_card_payment": 9,
+  "country_support + transaction_charged_twice": 22,
+  "country_support + exchange_rate": 6,
+  "country_support + top_up_limits": 3
+ },
+ "cf_transitions": {
+  "NOW->LATER": 44,
+  "LATER->NOW": 35,
+  "NOW->DONE": 14,
+  "LATER->DONE": 10,
+  "DONE->NOW": 9,
+  "DONE->LATER": 6,
+  "DONE->DECLINED": 6,
+  "LATER->DECLINED": 3,
+  "DECLINED->NOW": 3,
+  "DECLINED->LATER": 3,
+  "DECLINED->DONE": 2
+ },
+ "generation_outcome": {
+  "base messages": {
+   "accepted first pass": 292,
+   "accepted after repair": 24,
+   "rejected": 22
+  },
+  "S rewordings": {
+   "accepted first pass": 141,
+   "accepted after repair": 18,
+   "rejected": 5
+  },
+  "CF flips": {
+   "accepted first pass": 144,
+   "rejected": 33,
+   "accepted after repair": 17
+  }
+ }
+}

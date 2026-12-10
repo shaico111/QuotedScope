@@ -1,6 +1,6 @@
 {
  "run": "run1",
- "git_commit_at_publish": "bffdf504cffe941ad9b74a75b6b43a5a67592464",
+ "git_commit_at_publish": "56581ef3fbd86e214a0a61a1634dad721b5f35ac",
  "dataset_sha256": {
   "arm_CF.jsonl": "a69a72c063256ac09c3263fe555607e12d4b918c760745f10c7402ac4a3fb11a",
   "arm_S.jsonl": "5f62624f6326aef03e81713d299efe653289edc4d9ac2cad1196fcebf6c7ce92",
@@ -23,6 +23,33 @@
    "seed": 13,
    "max_labels_per_message": 3,
    "generated_weight": 1.0
+  },
+  "model_a12": {
+   "checkpoint": "distilbert/distilbert-base-uncased",
+   "max_length": 128,
+   "batch_size": 32,
+   "lr": 5e-05,
+   "weight_decay": 0.01,
+   "warmup_ratio": 0.1,
+   "max_epochs": 5,
+   "patience": 1,
+   "seed": 13,
+   "max_labels_per_message": 3,
+   "generated_weight": 1.0,
+   "labels": [
+    "activate_my_card",
+    "change_pin",
+    "cancel_transfer",
+    "request_refund",
+    "terminate_account",
+    "edit_personal_details",
+    "declined_card_payment",
+    "transaction_charged_twice",
+    "wrong_amount_of_cash_received",
+    "exchange_rate",
+    "top_up_limits",
+    "country_support"
+   ]
   },
   "model_b_CF": {
    "checkpoint": "distilbert/distilbert-base-uncased",

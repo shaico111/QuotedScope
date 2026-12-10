@@ -215,6 +215,21 @@ Similarity *within* a family is intended (base, S, CF; the halves of a contrast 
 | Messages are 7–74 words, shorter than the 20–120 planned | max_length 128 truncates nothing (measured). Run 2 asks for longer phone and email turns. |
 | Reading every dev_eval message rejected **10 of 67 standard messages** and **11 of 25 contrast pairs**. Reasons: unsolicited refusals, ambiguous "for now", incoherent facts, label overlap. | Rejections are recorded with reasons. Human blind review of the remaining 85 items (57 messages and 14 pairs) on 11 Dec. |
 
+### 3.5 Exploratory figures: what we learned and what it changed
+
+The figures are in [`results/run1/eda/`](../results/run1/eda/) and their numbers are in `eda_tables.json`. Notebook 03 rebuilds them. They show aggregates only.
+
+| Figure | What it shows | What it changes |
+|---|---|---|
+| [Topic × state](../results/run1/eda/fig1_topic_state.png) (454 unique training messages) | NOW is the largest state for 10 of 12 topics. Some cells are thin: `activate_my_card` DECLINED 4, `change_pin` DONE 5, `declined_card_payment` DONE 5, `cancel_transfer` LATER 6. | Per-topic state results on thin cells are not reliable. Run 2 samples specs balanced over topic × state. |
+| [States by split](../results/run1/eda/fig2_states_by_split.png) | NOW is 43–51% of instances in every split. Train and dev have similar shapes, so there is no state shift between them. | We report macro-F1 and per-state support next to accuracy. |
+| [Intents per message](../results/run1/eda/fig3_k_by_split.png) | 59–65% of messages in train_main and dev have k ≥ 2. The S and CF arms have no k = 0, because families start from k ≥ 1 bases. | Multi-intent messages are the norm, so a missed second or third intent is the main detection risk (§5). The arms feed only Model B, where k = 0 has nothing to tag. |
+| [Message length](../results/run1/eda/fig4_length.png) | BANKING77 source utterances have a median of 9 words. Generated messages have a median of 38 words (training 7–74, dev 12–71). | Model A trains on 9,005 short single-intent utterances and 184 long multi-intent ones. This mismatch is our main hypothesis for its low recall on k ≥ 2 (see the A-12 comparison in §5). Generated text is shorter than the planned 20–120 words, but nothing is truncated at 128 tokens. |
+| [Length by style](../results/run1/eda/fig4b_length_by_style.png) | The style medians are close: 35 (short email) to 42 words (phone-call turn). | The style instruction changes wording more than length. Run 2 asks for longer phone and email turns. |
+| [Topic co-occurrence](../results/run1/eda/fig5_cooccurrence.png) (307 multi-intent training messages) | The most frequent pairs appear 21–25 times. 4 of 66 pairs never appear, for example `request_refund + terminate_account`. | Spec sampling did not spread topic pairs evenly. Run 2 balances the pairs, and the error analysis checks whether dev errors cluster on rare pairs. |
+| [CF transitions](../results/run1/eda/fig6_cf_transitions.png) | 79 of 135 flips (59%) are NOW↔LATER. DECLINED appears in only 17 flips. | RQ2 mostly tests NOW vs LATER. We report RQ2 by transition type and balance the transitions in run 2. |
+| [Generation outcome](../results/run1/eda/fig7_generation_funnel.png) | Rejected: base 22 of 338 (7%), S 5 of 164 (3%), CF 33 of 194 (17%). | A targeted single flip is the hardest instruction for the writer. Run 2 plans about 20% extra CF specs. |
+
 ## 4. Baselines and model configurations
 
 **Baselines.**
@@ -268,6 +283,28 @@ dev_eval, one seed: 57 standard messages and 99 intent instances, plus 14 contra
 | | A+B main / S / CF: exact tuple set | 0.491 / 0.526 / 0.509 |
 
 On their own subtasks, Model A beats the single-intent baseline and Model B beats the majority and cue-rule baselines, on this generated, not yet human-validated dev set.
+
+**Secondary: what the 77 outputs cost.** We ran two comparisons with the same seed and dev set:
+
+| Detector | Outputs | Training data | P / R / micro-F1 | Exact set, k = 2 / k = 3 |
+|---|---|---|---|---|
+| **Model A** (main) | 77 | 9,005 BANKING77 singles + 184 generated (2% generated) | 0.913 / 0.737 / 0.816 | 0.48 / 0.21 |
+| Model A, out-of-scope predictions dropped | 77 → 12 | same model | 0.986 / 0.737 / 0.844 | 0.52 / 0.21 |
+| Model A-12 | 12 | 1,514 singles of the 12 topics + 184 generated (11% generated) | 1.000 / 0.899 / 0.947 | 0.90 / 0.57 |
+
+- Dropping Model A's out-of-scope predictions adds only 0.03 F1, so confusion with BANKING77 neighbours is not the main cost.
+- Model A-12 gains mainly in **recall on multi-intent messages**: 10 intents missed instead of 26.
+- A-12 changes two things at once: the number of outputs, and the share of generated multi-intent messages in training, which rises from 2% to 11%. This comparison cannot separate the two.
+- Our hypothesis is that the share of generated data drives most of the gain, because the model then learns that a message can carry several intents. A planned run tests it: 77 outputs with the generated messages oversampled (`--generated-weight`).
+- A-12's numbers are optimistic by construction. dev_eval has no out-of-scope requests, so a 12-output model is never penalised for mapping a neighbouring BANKING77 request onto one of the 12. Model A stays the main detector.
+
+[Score chart](../results/run1/eda/fig9_scores.png): baselines vs our models, one panel per subtask.
+
+**Per topic** ([table](../results/run1/eda/per_topic.md), [chart](../results/run1/eda/fig8_topic_f1.png)). Supports are small: 3–12 intents per topic.
+
+- Model A is weakest on `request_refund` (F1 0.62), `cancel_transfer` (0.63) and `country_support` (0.67). In each case the problem is low recall.
+- Model A-12 gains most on exactly these three topics.
+- The single-intent baseline scores 0 on 6 topics, because it predicts one topic per message.
 
 **Per-state F1** (B main → CF):
 

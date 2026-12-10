@@ -1,0 +1,168 @@
+{
+  "model": "model_a_multilabel_distilbert_12labels",
+  "config": {
+    "checkpoint": "distilbert/distilbert-base-uncased",
+    "max_length": 128,
+    "batch_size": 32,
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_epochs": 5,
+    "patience": 1,
+    "seed": 13,
+    "max_labels_per_message": 3,
+    "generated_weight": 1.0,
+    "labels": [
+      "activate_my_card",
+      "change_pin",
+      "cancel_transfer",
+      "request_refund",
+      "terminate_account",
+      "edit_personal_details",
+      "declined_card_payment",
+      "transaction_charged_twice",
+      "wrong_amount_of_cash_received",
+      "exchange_rate",
+      "top_up_limits",
+      "country_support"
+    ]
+  },
+  "tag": "run1 12-topic",
+  "train_records_files": [
+    "C:\\GitRepos\\QuotedScope\\data\\pipeline\\run1\\datasets\\train_main.jsonl"
+  ],
+  "tune_records_files": [
+    "C:\\GitRepos\\QuotedScope\\data\\pipeline\\run1\\datasets\\dev_tune.jsonl"
+  ],
+  "device": "NVIDIA GeForce RTX 4080",
+  "train_size": {
+    "banking77_singles": 1514,
+    "generated_records": 184,
+    "generated_repeat_factor": 1,
+    "total_examples_per_epoch": 1698
+  },
+  "tune_size": {
+    "banking77_dev_tune_singles": 88,
+    "tune_records": 35,
+    "total": 123
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "steps": 54,
+      "train_loss": 0.4478,
+      "tune": {
+        "tau": 0.05,
+        "micro_f1": 0.2244,
+        "macro_f1": 0.1082,
+        "labels_present": 12,
+        "exact_set_accuracy": 0.0,
+        "k_accuracy": 0.065,
+        "n_capped": 123,
+        "n": 123
+      }
+    },
+    {
+      "epoch": 2,
+      "steps": 108,
+      "train_loss": 0.2346,
+      "tune": {
+        "tau": 0.25,
+        "micro_f1": 0.9025,
+        "macro_f1": 0.9033,
+        "labels_present": 12,
+        "exact_set_accuracy": 0.8293,
+        "k_accuracy": 0.8374,
+        "n_capped": 0,
+        "n": 123
+      }
+    },
+    {
+      "epoch": 3,
+      "steps": 162,
+      "train_loss": 0.1217,
+      "tune": {
+        "tau": 0.25,
+        "micro_f1": 0.9617,
+        "macro_f1": 0.9589,
+        "labels_present": 12,
+        "exact_set_accuracy": 0.935,
+        "k_accuracy": 0.935,
+        "n_capped": 0,
+        "n": 123
+      }
+    },
+    {
+      "epoch": 4,
+      "steps": 216,
+      "train_loss": 0.0767,
+      "tune": {
+        "tau": 0.15,
+        "micro_f1": 0.9767,
+        "macro_f1": 0.9788,
+        "labels_present": 12,
+        "exact_set_accuracy": 0.9512,
+        "k_accuracy": 0.9593,
+        "n_capped": 2,
+        "n": 123
+      }
+    },
+    {
+      "epoch": 5,
+      "steps": 270,
+      "train_loss": 0.0624,
+      "tune": {
+        "tau": 0.25,
+        "micro_f1": 0.9831,
+        "macro_f1": 0.9837,
+        "labels_present": 12,
+        "exact_set_accuracy": 0.9675,
+        "k_accuracy": 0.9756,
+        "n_capped": 1,
+        "n": 123
+      }
+    }
+  ],
+  "selected_epoch": 5,
+  "tau": 0.25,
+  "tune": {
+    "tau": 0.25,
+    "micro_f1": 0.9831,
+    "macro_f1": 0.9837,
+    "labels_present": 12,
+    "exact_set_accuracy": 0.9675,
+    "k_accuracy": 0.9756,
+    "n_capped": 1,
+    "n": 123
+  },
+  "tune_by_k": {
+    "0": {
+      "n": 4,
+      "exact_set_accuracy": 1.0,
+      "k_accuracy": 1.0
+    },
+    "1": {
+      "n": 98,
+      "exact_set_accuracy": 1.0,
+      "k_accuracy": 1.0
+    },
+    "2": {
+      "n": 13,
+      "exact_set_accuracy": 0.9231,
+      "k_accuracy": 0.9231
+    },
+    "3": {
+      "n": 8,
+      "exact_set_accuracy": 0.625,
+      "k_accuracy": 0.75
+    }
+  },
+  "test": "not evaluated (test-access policy)",
+  "runtime_s": 12.0,
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  },
+  "git_commit": "56581ef3fbd86e214a0a61a1634dad721b5f35ac",
+  "run_utc": "2026-12-10T16:42:15Z"
+}
