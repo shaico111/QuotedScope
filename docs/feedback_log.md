@@ -67,6 +67,36 @@ The bot's approval is a pre-submission check, not an official instructor decisio
 | Moderate | No public aggregate results | `results/run1/` via `publish_results` (aggregates only) |
 | Before final | Visual abstract, team contributions, data card, licence file, inference example | Listed in the README; open |
 
+## 2c. Midterm Report Reviewer, second review: report v2 with 9 figures (2026-12-10, evening)
+
+We ran a new chat, uploaded the report and the EDA and result figures, and asked for a strict item-by-item check against the midterm guide.
+
+**Verdict:** "significant revision required" for presentation readiness. The bot rated the technical work strong and the EDA "sufficient … and meaningfully interpreted". The checklist came out at 7 of 10 met and 3 partly met, with none missing. The open items are **actual model outputs and evaluated-model failures**, a **pipeline diagram**, an **RQ2 figure**, and **numerical reconciliation**.
+
+We checked each numerical claim against the data:
+
+| Bot claim | Check | Action |
+|---|---|---|
+| B main has 315 instances, but §4 says 305 | **True**: training used 315; 305 is a typo in the report | fix §4 |
+| Base acceptance 92% vs about 93.5% in Fig 7 | Both correct, different populations: 92% is train only (184/200), 93.5% is all pools (316/338) | label the population |
+| The single-intent baseline scores 0 on 5 topics, not 6 | **True** | fix §5 |
+| k ≥ 2 share: train_main is 58.2%, not 59% | **True** (107/184) | fix §3.5 |
+| Source median 10 vs 9 words | Different populations: all 9,005 train-pool utterances vs the 594 used as generation sources | label the population |
+| "No state shift" is too strong | **True**: dev_tune DECLINED is 17% vs about 9% in train | reword |
+| Accepted 636 vs 574 audited vs 454 unique training messages | Reconciles: 636 − 24 S and 1 CF without a complete family − 5 dev pair halves without a partner − 32 removed in curation = 574 | add a reconciliation table |
+| "Always NOW" scores 57/99 = 57.6%, above the intent majority (55.6%) | **True** | add as a baseline |
+| "Trained and tested with human-validated evaluation data" | Premature until Dec 11 | reword |
+| Fig 4b missing | Not attached (upload limit of 10 files); it is in the repo | — |
+
+**Still open:**
+- Pipeline and generation diagrams.
+- RQ2 figure and an exact-set-by-k figure.
+- A real DECLINED example.
+- A logged inference example (message → Model A scores → Model B attributes → tuples).
+- 2–3 successes and failures after the freeze.
+- Clarify macro-F1 label population, state reconstruction at inference and the zero-intent definition.
+- Report CF's lower exact tuple-set accuracy next to its higher tuple F1.
+
 ## 3. Peer review of task 1 (Liza, via ChatGPT, 2026-12-05)
 
 Each point was checked before acting on it.
