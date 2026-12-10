@@ -144,11 +144,11 @@
     }
   },
   "test": "not evaluated (test-access policy)",
-  "runtime_s": 34.9,
+  "runtime_s": 36.5,
   "versions": {
     "torch": "2.11.0+cu128",
     "transformers": "4.57.6"
   },
-  "git_commit": "4a293d92bd6f0e41a3afa24f9aae88df3d003282",
-  "run_utc": "2026-12-10T20:20:57Z"
+  "git_commit": "4a8603fd4e1023277331ffef94c109fbaeb5594c",
+  "run_utc": "2026-12-10T20:25:43Z"
 }

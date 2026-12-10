@@ -2,7 +2,7 @@
 
 **Team:** Shai, Liza · **Course:** LLM Course 5
 
-**Status of the numbers.** All results are from one training seed on a generated development set (dev_eval). Its labels were confirmed by a blind LLM reader, by a full read, and by **blind double annotation by the two of us (10 December), followed by joint adjudication** (§5.1). All dev_eval numbers below are on the adjudicated set. No dev_eval message text appears in this report; the examples come from the training data.
+**Status of the numbers.** All results are from one training seed on a generated development set (dev_eval). Its labels were confirmed by a blind LLM reader, by a full read, and by **blind double annotation by the two of us (10 December), followed by joint adjudication** (§5.1). All dev_eval numbers below are on the adjudicated set. dev_eval message text appears only in the successes and failures of §5.3, chosen after the annotation was frozen; the other examples come from the training data.
 
 **Changes from draft v1.** These follow the course Midterm Report Reviewer bot (10 Dec):
 
@@ -417,7 +417,7 @@ Pair-level counts:
 
 These intervals cover the uncertainty from the **evaluation sample, given one training seed**. They do not include seed-to-seed variability. On the 6 adjudicated pairs the interval excludes 0, but it rests on 6 units (a percentile bootstrap over 6 pairs can take only a few values) and one seed. The standard-message interval includes 0. We read RQ2 as **a consistent direction in favour of CF, not yet a confirmed effect**: the same direction held before adjudication on 14 pairs, and the pairs were removed from the annotations alone, before any per-item prediction was inspected. The final test (100 pairs, three seeds) decides.
 
-**Error categories.** Counts are from the dev confusion matrices and the detection outputs. The causes are hypotheses until inspected dev examples are added (next step, now that the annotation is frozen), except where noted.
+**Error categories.** Counts are from the dev confusion matrices and the detection outputs. Causes marked *likely* are hypotheses; §5.3 shows an inspected example for categories 2, 5 and 6; categories 5 and 6 were found by reading the dev errors.
 
 | Category | Evidence | Likely cause | Effect on a router | Fix to try |
 |---|---|---|---|---|
@@ -425,8 +425,71 @@ These intervals cover the uncertainty from the **evaluation sample, given one tr
 | 2. LATER ↔ NOW confusion | Model B main: 4 LATER→NOW and 4 NOW→LATER. The generator's blind reader made the LATER→NOW error in 32 of its 45 state rejections. | **Seen in rejected generations:** a deferral written weakly, next to a question asked now ("I'll try again later—what should I do then?"), or "later" appended mechanically | A deferred request is handled too early, or a current one is postponed | Writer prompt with an explicit deferral trigger; balanced CF transitions |
 | 3. DONE read as NOW | Errors fell from 4 of 11 DONE (main) to 1 of 11 (CF) in this pilot | A resolved matter described with a past event still reads like a problem | The agent re-opens a closed issue | Holds on the adjudicated gold; inspect the errors |
 | 4. Data-generation defects (upstream) | 10 standard messages and 11 pairs rejected on read, then 1 message and 8 pairs in human adjudication (one key error: "no need to cancel it" keyed DONE, read DECLINED by both annotators); training data not yet read | **Seen on read:** the LLM writer adds unsolicited refusals, a vague "for now", and incoherent facts | Label noise in training | Prompt fixes plus a sampled human audit of the training arms |
+| 5. Detector misses refused intents | Model A recall on DECLINED 5/10 vs 0.76–0.86 for the other states (§5.2); failure 1 in §5.3 | *Likely:* BANKING77 singles are all requests to do the thing; 28 DECLINED intents in train_main | A refusal the agent should respect is not routed | Oversample generated messages; report recall by state |
+| 6. Deferral cue attributed to the wrong intent | Failure 3 in §5.3 (one message; not yet counted) | *Likely:* Model B marks the target only by its name, not its position | Questions asked now are postponed, or the reverse | Mark the intent's position or span in the input; more k = 3 mixed-state training messages |
 
-Representative successes and failures (2–3 each, per lecturer feedback F8) are the next step: the human annotation is now frozen, so they can be taken from the adjudicated dev_eval.
+**Detection recall depends on the state.** Reading Model A's misses showed a pattern: it often misses an intent the customer **refuses** ("please don't cancel the transfer"). Recall by gold state on the 56 standard messages:
+
+| Detector | NOW | LATER | DONE | DECLINED |
+|---|---|---|---|---|
+| Model A | 41/54 = 0.76 | 18/21 = 0.86 | 9/11 = 0.82 | **5/10 = 0.50** |
+| Model A-12 | 47/54 = 0.87 | 20/21 = 0.95 | 11/11 = 1.00 | 8/10 = 0.80 |
+
+Our hypothesis: the 9,005 BANKING77 singles are all requests *to do* the thing, so a mention that refuses the action looks unlike its label. Only 28 DECLINED intents are in train_main. A-12, with a larger share of generated messages, finds 8 of 10. The supports are small (10 DECLINED intents), so this is a lead for the oversampling run, not a result.
+
+### 5.3 Successes and failures (adjudicated dev_eval)
+
+These examples were chosen after the annotation was frozen and adjudicated, by reading every Model A miss and every Model B state error. They are the only dev_eval messages quoted in this report. Model B columns use the gold intents (oracle); the last column is the full system, A + B CF. Notebook `06_train_evaluate`, section "Successes and failures", prints all of them.
+
+**Success 1: three states in one message, including the "declined" trap.**
+> "Hi, I noticed my card payment was declined today and I'd like to know why. Please don't cancel the bank transfer I already sent, as it needs to go through for my rent. Also, I'll ask later which countries you support for card use when I'm planning a trip."
+
+| Intent | Gold | Model A | B main | B S | B CF | A + B CF |
+|---|---|---|---|---|---|---|
+| `declined_card_payment` | NOW | found | LATER | NOW | NOW | NOW |
+| `cancel_transfer` | DECLINED | found | DECLINED | DECLINED | DECLINED | DECLINED |
+| `country_support` | LATER | found | LATER | LATER | LATER | LATER |
+
+The full system gets the whole set right. "Declined" belongs to the bank's label (`declined_card_payment`, wanted NOW), while the customer's own refusal is the DECLINED state of `cancel_transfer`: the models keep the two apart. B main reads the first intent as LATER, probably taking the "later" of the third clause.
+
+**Success 2: a hedged deferral.**
+> "I'm fed up. I was charged twice for the same purchase and I need someone to check it. Also, can you tell me which countries my card actually works in? I'm not closing the account today, but I may want to shut it down later once this is sorted."
+
+Every system gets `transaction_charged_twice` NOW, `country_support` NOW, `terminate_account` LATER. "Not today… may want to later" is not a refusal; the guide (§9) makes it LATER, and the models agree. One of the two annotators marked this intent *unclear*, which shows it is not trivial.
+
+**Success 3: one contrast pair, where CF is right and main is wrong.**
+> A: "Hi, I've **already activated** the new card that just came in, so that part is sorted. I'm calling because I want to close my bank account and need to know what needs to happen next."
+> B: "Hi, I've **decided not to activate** the new card that just came in, so please leave that alone. I'm calling because …" (same ending)
+
+| Half | Intent | Gold | B main | B S | B CF |
+|---|---|---|---|---|---|
+| A | `activate_my_card` | DONE | DONE | DONE | DONE |
+| A | `terminate_account` | NOW | **DONE** | NOW | NOW |
+| B | `activate_my_card` | DECLINED | **NOW** | **NOW** | DECLINED |
+| B | `terminate_account` | NOW | NOW | NOW | NOW |
+
+Only CF gets both halves. B main carries "already… sorted" over to the account closure, and both main and S read "decided not to activate" as a request. This is RQ2 at the level of one pair: the flipped wording is what the CF arm was trained on.
+
+**Failure 1: a refused intent is never detected.**
+> "Hi, my new card just arrived — how do I activate it? Also, please don't cancel the transfer I sent this morning; I still want it to go through."
+
+Model A finds `activate_my_card` but not `cancel_transfer`, so the full system drops it, even though every Model B arm tags it DECLINED when it is given the intent. This is the DECLINED recall gap above (5 of 10). *Effect:* the router never learns the customer explicitly does not want the transfer cancelled. *Fix to try:* oversample the generated messages (planned run), and report recall by state.
+
+**Failure 2: a conditional deferral read as NOW.**
+> "Hi there — could you help me change my card PIN once my new card arrives? Thanks!"
+
+Gold `change_pin` LATER (rule 6: "once X" is a conditional deferral). All three Model B arms say NOW. *Likely cause:* a polite request phrased in the present, with no time word ("later", "next week"); the deferral is only in the condition. This is error category 2 (LATER ↔ NOW). *Fix to try:* more conditional deferrals in the run-2 writer prompt, and CF flips between "now" and "once X".
+
+**Failure 3: one deferral cue leaks onto the other intents.**
+> "Hi! Quick question — does my card work in Spain and Japan? Also, what exchange rate do you use when I pay in another currency? I noticed an ATM gave me $60 when I asked for $100, but I'll deal with that later once I'm back home and can check the receipt."
+
+| Intent | Gold | Model A | B main | B S | B CF |
+|---|---|---|---|---|---|
+| `country_support` | NOW | **missed** | NOW | NOW | **LATER** |
+| `exchange_rate` | NOW | found | NOW | NOW | **LATER** |
+| `wrong_amount_of_cash_received` | LATER | found | **NOW** | **NOW** | LATER |
+
+Model A also adds `wrong_exchange_rate_for_cash_withdrawal`. The arms fail in opposite directions: main and S read every intent as NOW, CF reads every intent as LATER. *Likely cause:* Model B sees the whole message and only the intent name marks the target, so in a three-intent message the one deferral cue is not tied to its own clause. *Effect:* two questions asked now are postponed. *Fix to try:* mark the intent's position or evidence span in the input, and more k = 3 messages with mixed states in training.
 
 **What these results show and do not show.**
 
