@@ -36,6 +36,37 @@
 
 The bot's approval is a pre-submission check, not an official instructor decision.
 
+## 2b. Course bots on the Dec 10 pipeline (2026-12-10)
+
+**Midterm Report Reviewer** on `docs/MIDTERM_REPORT_DRAFT.md` (v1).
+
+- **Verdict:** "not ready yet, ready after targeted revisions".
+- **Accepted:** 77 → 12 topics, closing the failed pilots, the writer + blind-reader generation, one seed for now, probes postponed, an inconclusive RQ2, and withholding dev examples until the annotation is frozen.
+
+| Item | Request | Response |
+| --- | --- | --- |
+| M1 | Human validation; agreement before adjudication; re-score all systems | 11 Dec, notebook 05 (`scripts/qs/review.py`) |
+| M2 | Real examples (train) now; dev successes and failures after the freeze | Report v2 §3.2: real k = 3, k = 0, base→S→CF and rejected examples |
+| M3 | Make the 12-topic scope explicit; Model A outputs; zero / out-of-scope rules; the cap of 3 | Report v2 §1, README |
+| M4 | Generated-data quality and leakage audit | `corpus_audit` (notebook 03): 0 invalid records, 0 duplicates or near-duplicates between families, 0 source overlap |
+| M5 | Actual training configurations; arms alone or with train_main | Report v2 §4 table: S and CF trained on their arm alone; B main not volume-matched |
+| M6 | Verify the S/CF controls | 135/135 families pass every control; remaining differences reported |
+| M7 | Exact tuple set, supports, bootstrap details, 2×2 pair counts, standard-set change | Report v2 §5; `rq2_summary`; `results/run1/` |
+| M8 | Six unsupported wordings | Corrected: 32/45 LATER→NOW; messages vs pairs; global τ; measured tokens (max 95, 0 truncated); "BANKING77 source dev_eval partition"; qualified claims |
+| M9 | Final evaluation plan safeguards | Report v2 §6: dev stays development; human test frozen 12-20; RQ2 procedure defined; joint base/S/CF audit |
+
+**Repo Submission Validator** on a snapshot of the working tree.
+
+- **Verdict:** "significant revision required". The design is good, but a clean clone could not run the notebooks.
+
+| Item | Request | Response |
+| --- | --- | --- |
+| Critical | Undocumented BANKING77 preparation, manual curation and baseline checkpoint | README "Run it from a clean clone"; `preflight()` in notebooks 01, 02 and 04; documented `curation.json` format |
+| Major | Incomplete requirements; README mixes plan and state; Windows-only interpreter | Pinned notebook and test packages; README rewritten; `sys.executable` |
+| Moderate | Root search can loop; test needs data; no `.env.example`; key read only from `.env`; stale API docstring; cache keyed by item id | Guarded; the test skips without data; `.env.example` added; environment variable supported; docstring updated; README rule "new prompt = new RUN name" |
+| Moderate | No public aggregate results | `results/run1/` via `publish_results` (aggregates only) |
+| Before final | Visual abstract, team contributions, data card, licence file, inference example | Listed in the README; open |
+
 ## 3. Peer review of task 1 (Liza, via ChatGPT, 2026-12-05)
 
 Each point was checked before acting on it.

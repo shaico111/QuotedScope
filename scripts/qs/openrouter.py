@@ -1,20 +1,24 @@
-"""OpenRouter client for QuotedScope generation (plan §3.3, configs/generation.yaml).
+"""OpenRouter client for QuotedScope generation.
 
 Guarantees enforced here, for every request:
-- provider pinned to the coreweave/bf16 endpoint, no fallbacks, parameters required;
+- the provider/model come from the caller: the current pipeline (scripts/qs/pipeline.py, WRITER and READER)
+  passes GPT-5.4 Mini on openai/flex and Gemini 3 Flash on google-vertex, no fallbacks, parameters required;
+  the defaults below (Llama 3.1 8B on a pinned bf16 provider) are only used by the earlier task-3 pilot scripts;
 - a reproducible 31-bit seed per (record_id, attempt), logged;
 - a pre-request budget check against the $10 cap using the cumulative cost in the
   API ledger (retries and rejected attempts included); stop at 80% for review;
 - every call (success or failure) is appended to the ledger with tokens, cost,
   provider actually used, generation id and finish reason.
 
-The API key is read from the git-ignored `.env` file (OPENROUTER_API_KEY=...).
+The API key comes from the OPENROUTER_API_KEY environment variable, else from the git-ignored `.env`
+(copy `.env.example`).
 """
 from __future__ import annotations
 
 import hashlib
 import threading
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -45,10 +49,19 @@ class BudgetError(RuntimeError):
 
 
 def api_key() -> str:
-    for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
-        if line.startswith("OPENROUTER_API_KEY="):
-            return line.split("=", 1)[1].strip()
-    raise RuntimeError("OPENROUTER_API_KEY not found in .env")
+    """OPENROUTER_API_KEY from the process environment, else from the git-ignored .env (see .env.example)."""
+    key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if key:
+        return key
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            if line.startswith("OPENROUTER_API_KEY="):
+                key = line.split("=", 1)[1].strip()
+                if key:
+                    return key
+    raise RuntimeError("OPENROUTER_API_KEY not set: copy .env.example to .env and add your own key, "
+                       "or set the environment variable.")
 
 
 def seed_for(record_id: str, attempt: int) -> int:

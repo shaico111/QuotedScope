@@ -41,6 +41,9 @@ def test_compare():
 
 
 def test_specs_keep_a_live_request_and_flip_one_state():
+    import pytest
+    if not all(f.exists() for f in P.PREREQUISITES["sources"][0]):
+        pytest.skip("BANKING77 not prepared: run python scripts/task2_partition.py")
     src = P.load_sources()
     specs = P.build_specs("train", 120, 1, src, families=True) + P.build_specs("dev_eval", 10, 2, src, n_pairs=10)
     for s in specs:
@@ -118,3 +121,103 @@ def test_apply_curation_holds_out_unread():
     assert [r["record_id"] for r in kept] == ["s1"]          # c1 rejected whole, c2 half unread, s2 unread
     assert unread == ["c2b", "s2"]
     assert apply_curation(dev, None) == ([], sorted(r["record_id"] for r in dev))
+
+
+def _fill(path, answers):
+    """answers: {item_no: (n_intents, [(label, status, polarity, timing, evidence)], naturalness)}"""
+    from openpyxl import load_workbook
+    wb = load_workbook(path)
+    ws = wb["annotate"]
+    head = [c.value for c in ws[1]]
+    col = {h: i + 1 for i, h in enumerate(head)}
+    for row in range(2, ws.max_row + 1):
+        k = ws.cell(row=row, column=1).value
+        if k not in answers:
+            continue
+        n, intents, nat = answers[k]
+        ws.cell(row=row, column=col["n_intents"]).value = n
+        for j, (lab, st, po, ti, ev) in enumerate(intents, 1):
+            for c, v in (("label", lab), ("status", st), ("polarity", po), ("timing", ti), ("evidence_span", ev)):
+                ws.cell(row=row, column=col[f"i{j}_{c}"]).value = v
+        ws.cell(row=row, column=col["naturalness"]).value = nat
+        ws.cell(row=row, column=col["minutes_spent"]).value = 2
+    wb.save(path)
+
+
+def test_review_scoring_end_to_end(tmp_path):
+    import json
+    import pandas as pd
+    from scripts.qs.pipeline import write_review_sheets
+    from scripts.qs import review as rv
+
+    items = [
+        {"record_id": "s1", "role": "standard", "group_id": None, "message": "Please change my PIN today.",
+         "intents": [{"label": "change_pin", "state": "NOW"}]},
+        {"record_id": "s2", "role": "standard", "group_id": None, "message": "Just saying hello.", "intents": []},
+        {"record_id": "c1a", "role": "contrast_a", "group_id": "c1", "message": "I want to close my account now.",
+         "intents": [{"label": "terminate_account", "state": "NOW"}]},
+        {"record_id": "c1b", "role": "contrast_b", "group_id": "c1", "message": "I'll close my account next month.",
+         "intents": [{"label": "terminate_account", "state": "LATER"}]},
+    ]
+    write_review_sheets(items, tmp_path)
+    key = pd.read_csv(tmp_path / "PRIVATE_key.csv")
+    no = dict(zip(key.record_id, key.item_no))
+    truth = {
+        no["s1"]: (1, [("change_pin", "open", "want", "now", "change my PIN")], "ok"),
+        no["s2"]: (0, [], "ok"),
+        no["c1a"]: (1, [("terminate_account", "open", "want", "now", "close my account now")], "ok"),
+        no["c1b"]: (1, [("terminate_account", "open", "want", "later", "next month")], "ok"),
+    }
+    review = tmp_path / "review"
+    _fill(review / "dev_eval_annotation_shai.xlsx", truth)
+    liza = dict(truth)
+    liza[no["c1b"]] = (1, [("terminate_account", "open", "want", "now", "close my account")], "not ok")
+    _fill(review / "dev_eval_annotation_liza.xlsx", liza)
+
+    assert rv.check(review / "dev_eval_annotation_shai.xlsx").empty
+    m = rv.score(tmp_path)
+    assert m["agreement"]["items"] == 4
+    assert m["shai"]["full_match"] == 1.0 and m["shai"]["pairs_flip_confirmed"] == 1
+    assert m["liza"]["pairs_flip_confirmed"] == 0 and m["liza"]["full_match"] == 0.75
+    adj = pd.read_excel(tmp_path / "adjudication" / "adjudication.xlsx")
+    assert adj.record_id.tolist() == ["c1b"]
+
+    # existing (filled) sheets survive a rebuild
+    write_review_sheets(items[:2] + items[2:], tmp_path)
+    assert rv.read_sheet(review / "dev_eval_annotation_liza.xlsx")[0].done
+
+    # apply: a decision is required, then rejects go to curation.json
+    (tmp_path / "curation.json").write_text(json.dumps({"reviewed": list(no), "rejected": {}}))
+    import pytest
+    with pytest.raises(ValueError):
+        rv.apply(tmp_path)
+    adj["decision"] = "reject"; adj["reason"] = "LATER cue too weak"
+    adj.to_excel(tmp_path / "adjudication" / "adjudication.xlsx", index=False)
+    assert rv.apply(tmp_path) == ["c1b"]
+    assert "c1b" in json.loads((tmp_path / "curation.json").read_text())["rejected"]
+
+
+def test_review_check_flags_format_errors(tmp_path):
+    from scripts.qs.pipeline import write_review_sheets
+    from scripts.qs import review as rv
+    items = [{"record_id": "s1", "role": "standard", "group_id": None, "message": "Change my PIN.",
+              "intents": [{"label": "change_pin", "state": "NOW"}]}]
+    write_review_sheets(items, tmp_path)
+    _fill(tmp_path / "review" / "dev_eval_annotation_shai.xlsx",
+          {1: (2, [("change_pin", "open", "want", "", "my pin please")], None)})
+    probs = " ".join(rv.check(tmp_path / "review" / "dev_eval_annotation_shai.xlsx").problem)
+    for p in ("timing missing", "not copied", "n_intents=2", "naturalness missing"):
+        assert p in probs
+    assert rv.cohen_kappa(["a", "b", "a", "b"], ["a", "b", "a", "b"]) == 1.0
+
+
+def test_notebook_cells_compile():
+    """A syntax error in a notebook cell only shows when the notebook runs; catch it here."""
+    import nbformat
+    from pathlib import Path
+    for path in sorted((Path(__file__).resolve().parents[1] / "notebooks").glob("*.ipynb")):
+        nb = nbformat.read(path, 4)
+        for i, cell in enumerate(nb.cells):
+            if cell.cell_type == "code":
+                src = "\n".join(l for l in cell.source.splitlines() if not l.lstrip().startswith(("%", "!")))
+                compile(src, f"{path.name}[{i}]", "exec")

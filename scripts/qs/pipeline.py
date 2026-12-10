@@ -571,14 +571,32 @@ def review_order(items: list[dict], seed: int = 7, jitter: int = 10, tries: int 
     raise ValueError("could not place contrast pairs")
 
 
-def write_review_sheets(items: list[dict], run_dir: Path, reviewers=("shai", "liza"), seed: int = 7) -> Path:
-    """Write one blind .xlsx per reviewer (dropdowns on coded columns) and the key outside review/."""
+def write_review_sheets(items: list[dict], run_dir: Path, reviewers=("shai", "liza"), seed: int = 7,
+                        force: bool = False) -> Path:
+    """Write one blind .xlsx per reviewer (dropdowns on coded columns) and the key outside review/.
+
+    Existing sheets are never overwritten (they may hold annotations) unless force=True; instead the
+    existing key is checked against the current dev items and a mismatch raises.
+    """
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.worksheet.datavalidation import DataValidation
 
-    order = review_order(items, seed=seed)
     review = run_dir / "review"
+    existing = sorted(review.glob("dev_eval_annotation_*.xlsx")) if review.exists() else []
+    if existing and not force:
+        key_path = run_dir / "PRIVATE_key.csv"
+        key_ids = set(pd.read_csv(key_path).record_id) if key_path.exists() else set()
+        now_ids = {r["record_id"] for r in items}
+        added, removed = sorted(now_ids - key_ids), sorted(key_ids - now_ids)
+        if added:   # new dev items nobody has annotated: the sheets no longer cover dev_eval
+            raise ValueError(f"review sheets already exist but dev_eval has items not in them: {added}. Score and "
+                             f"back up the filled sheets first; to rebuild, call write_review_sheets(..., force=True).")
+        print("review sheets already exist; kept as they are:", [x.name for x in existing],
+              f"({len(removed)} sheet items since removed from dev_eval by curation)" if removed else "")
+        return review
+
+    order = review_order(items, seed=seed)
     review.mkdir(exist_ok=True)
     for old in review.glob("dev_eval_annotation_*.csv"):
         old.unlink()
@@ -638,3 +656,251 @@ def apply_curation(dev_all: list[dict], curation: dict | None) -> tuple[list[dic
     kept = [r for r in dev_all if r["record_id"] not in bad and r.get("group_id") not in bad_groups]
     unread = sorted(r["record_id"] for r in dev_all if r["record_id"] not in reviewed)
     return kept, unread
+
+
+# ------------------------------------------------------------------------------------------------
+# Generated-corpus audit: duplicates, leakage, label validity, distributions, S/CF controls
+
+def _shingles(text: str, n: int = 5) -> set[str]:
+    t = re.sub(r"\s+", " ", text.lower()).strip()
+    return {t[i:i + n] for i in range(max(1, len(t) - n + 1))}
+
+
+def corpus_audit(data_dir: Path, specs: list[dict], near: float = 0.8) -> dict:
+    """Checks on the exported datasets. Records of one family (base, S, CF; contrast halves) are allowed to be
+    similar; duplicates and near-duplicates are counted only between different families."""
+    splits = {n: [json.loads(l) for l in open(data_dir / f"{n}.jsonl", encoding="utf-8")]
+              for n in ("train_main", "arm_S", "arm_CF", "dev_tune", "dev_eval")}
+    fam = lambda r: r.get("group_id") or r["record_id"].split(":")[0]
+    part = lambda n: "train" if n in ("train_main", "arm_S", "arm_CF") else n
+    recs: dict[str, dict] = {}
+    for n, rs in splits.items():
+        for r in rs:
+            recs.setdefault(r["record_id"], {**r, "split": part(n), "family": fam(r)})
+    rows = list(recs.values())
+
+    # validity
+    problems = []
+    for r in rows:
+        labs = [i["label"] for i in r["intents"]]
+        if not r["message"].strip():
+            problems.append((r["record_id"], "empty message"))
+        if len(labs) > 3 or len(set(labs)) != len(labs):
+            problems.append((r["record_id"], "more than 3 or repeated labels"))
+        for i in r["intents"]:
+            if i["label"] not in TOPICS:
+                problems.append((r["record_id"], f"label outside scope: {i['label']}"))
+            elif i["state"] not in ALLOWED[TOPICS[i["label"]][0]]:
+                problems.append((r["record_id"], f"state {i['state']} not allowed for {i['label']}"))
+
+    # duplicates between families
+    sh = [_shingles(r["message"]) for r in rows]
+    exact, near_pairs = [], []
+    for a in range(len(rows)):
+        for b in range(a + 1, len(rows)):
+            if rows[a]["family"] == rows[b]["family"]:
+                continue
+            if rows[a]["message"].strip().lower() == rows[b]["message"].strip().lower():
+                exact.append((rows[a]["record_id"], rows[b]["record_id"]))
+            else:
+                j = len(sh[a] & sh[b]) / len(sh[a] | sh[b])
+                if j >= near:
+                    near_pairs.append((rows[a]["record_id"], rows[b]["record_id"], round(j, 2),
+                                       "same split" if rows[a]["split"] == rows[b]["split"] else "cross split"))
+
+    # source overlap between pools (from the private specs)
+    src: dict[str, set] = {}
+    for s in specs:
+        for i in s["intents"]:
+            src.setdefault(s["pool"], set()).add(i["source_id"])
+    pools = sorted(src)
+    overlap = {f"{a} & {b}": len(src[a] & src[b]) for x, a in enumerate(pools) for b in pools[x + 1:]}
+
+    # S/CF controls
+    sf, cf = {}, {}
+    for r in splits["arm_S"]:
+        sf.setdefault(fam(r), []).append(r)
+    for r in splits["arm_CF"]:
+        cf.setdefault(fam(r), []).append(r)
+    st = lambda r: {i["label"]: i["state"] for i in r["intents"]}
+    ctrl = Counter()
+    for f in set(sf) | set(cf):
+        ctrl["families"] += 1
+        if set(sf) != set(cf) or len(sf.get(f, [])) != 2 or len(cf.get(f, [])) != 2:
+            ctrl["family not matched in both arms"] += 1
+            continue
+        bs = [r for r in sf[f] if ":" not in r["record_id"]][0]
+        bc = [r for r in cf[f] if ":" not in r["record_id"]][0]
+        s = [r for r in sf[f] if r["record_id"].endswith(":S")][0]
+        c = [r for r in cf[f] if r["record_id"].endswith(":CF")][0]
+        ctrl["same base in both arms"] += bs["message"] == bc["message"] and st(bs) == st(bc)
+        ctrl["S keeps every intent and state"] += st(s) == st(bs)
+        ctrl["S text differs from base"] += s["message"] != bs["message"]
+        diff = [k for k in st(bs) if st(c).get(k) != st(bs)[k]]
+        ctrl["CF same intent set"] += set(st(c)) == set(st(bs))
+        ctrl["CF exactly one state changed"] += set(st(c)) == set(st(bs)) and len(diff) == 1
+    trans = Counter((st([r for r in cf[f] if ":" not in r["record_id"]][0])[k],
+                     st([r for r in cf[f] if r["record_id"].endswith(":CF")][0])[k])
+                    for f in cf if len(cf[f]) == 2
+                    for k in st([r for r in cf[f] if ":" not in r["record_id"]][0])
+                    if st([r for r in cf[f] if r["record_id"].endswith(":CF")][0]).get(k)
+                    != st([r for r in cf[f] if ":" not in r["record_id"]][0])[k])
+
+    # distributions
+    def dist(rs):
+        return pd.Series(Counter(i["label"] for r in rs for i in r["intents"])).reindex(sorted(TOPICS)).fillna(0).astype(int)
+    per_intent = pd.DataFrame({n: dist(rs) for n, rs in splits.items()})
+    train_rows = [r for r in rows if r["split"] == "train"]
+    intent_state = pd.crosstab(pd.Series([i["label"] for r in train_rows for i in r["intents"]], name="label"),
+                               pd.Series([i["state"] for r in train_rows for i in r["intents"]], name="state"))
+    dev_std = [r for r in splits["dev_eval"] if r["role"] == "standard"]
+    dev_states = pd.DataFrame({
+        "dev_eval standard": Counter(i["state"] for r in dev_std for i in r["intents"]),
+        "dev_eval contrast halves": Counter(i["state"] for r in splits["dev_eval"] if r["role"] != "standard"
+                                            for i in r["intents"]),
+        "dev_tune": Counter(i["state"] for r in splits["dev_tune"] for i in r["intents"]),
+    }).fillna(0).astype(int)
+    return {"records": len(rows), "families": len({r["family"] for r in rows}), "problems": problems,
+            "exact_duplicates": exact, "near_duplicates": near_pairs, "source_overlap": overlap,
+            "controls": dict(ctrl), "cf_transitions": {f"{a}->{b}": n for (a, b), n in trans.most_common()},
+            "per_intent": per_intent, "intent_state_train": intent_state, "dev_states": dev_states}
+
+
+# ------------------------------------------------------------------------------------------------
+# Clean-clone prerequisites: fail early with the command that fixes it
+
+PREREQUISITES = {
+    "sources": ([ROOT / "data" / "manifests" / "sources.csv",
+                 ROOT / "data" / "raw" / "data" / "train-00000-of-00001.parquet"],
+                "python scripts/task2_partition.py   (downloads BANKING77 at the pinned revision, writes the manifests)"),
+    "baseline": ([ROOT / "models" / "single_intent" / "config.json"],
+                 "python scripts/train_single_intent.py   (77-way single-intent baseline, ~1 min on a GPU)"),
+}
+
+
+def preflight(*needs: str) -> None:
+    """Raise with the exact command to run when a prerequisite of a notebook is missing."""
+    missing = []
+    for need in needs:
+        if need == "api_key":
+            from scripts.qs.openrouter import api_key
+            try:
+                api_key()
+            except RuntimeError as e:
+                missing.append(f"API key: {e}")
+            continue
+        files, fix = PREREQUISITES[need]
+        if not all(f.exists() for f in files):
+            missing.append(f"{need}: run  {fix}")
+    if missing:
+        raise RuntimeError("Missing prerequisites (see README, 'Run it from a clean clone'):\n  " + "\n  ".join(missing))
+    print("preflight ok:", ", ".join(needs))
+
+
+# ------------------------------------------------------------------------------------------------
+# Public, aggregate-only run bundle (no messages, no labels, no record ids)
+
+def publish_results(run_dir: Path, out_dir: Path, rq2: dict | None = None) -> Path:
+    """Write results/<run>/: manifest, generation funnel, dataset statistics and audit, evaluation metrics."""
+    import hashlib
+    import subprocess
+    out_dir.mkdir(parents=True, exist_ok=True)
+    data = run_dir / "datasets"
+    specs = json.loads((run_dir / "specs.json").read_text(encoding="utf-8"))
+    results = [json.loads(l) for l in open(run_dir / "results.jsonl", encoding="utf-8")]
+
+    f = funnel(results)
+    gen = (f.assign(accepted=f.status == "accepted")
+           .groupby(["pool", "part"]).agg(produced=("spec_id", "size"), accepted=("accepted", "sum"),
+                                           first_pass=("first_pass", "sum"), repaired=("repaired", "sum"))
+           .reset_index())
+    calls = [json.loads(l) for l in open(run_dir / "calls.jsonl", encoding="utf-8")] if (run_dir / "calls.jsonl").exists() else []
+    cost = Counter()
+    for c in calls:
+        cost[c.get("role", "?")] += float(c.get("cost_usd") or c.get("cost") or 0)
+    (out_dir / "generation_summary.json").write_text(json.dumps({
+        "specs": len(specs), "funnel": gen.to_dict("records"),
+        "accepted_total": int(gen.accepted.sum()), "api_cost_usd_by_role": {k: round(v, 4) for k, v in cost.items()},
+        "writer": {"model": WRITER["model"], "provider": WRITER["provider"]["only"], "params": WRITER["params"]},
+        "reader": {"model": READER["model"], "provider": READER["provider"]["only"], "params": READER["params"]},
+    }, indent=1), encoding="utf-8")
+
+    audit = corpus_audit(data, specs)
+    curation = json.loads((run_dir / "curation.json").read_text(encoding="utf-8")) if (run_dir / "curation.json").exists() else {}
+    stats = {
+        "records": audit["records"], "families": audit["families"], "invalid_records": len(audit["problems"]),
+        "exact_duplicates_between_families": len(audit["exact_duplicates"]),
+        "near_duplicates_between_families": len(audit["near_duplicates"]),
+        "source_overlap_between_pools": audit["source_overlap"], "s_cf_controls": audit["controls"],
+        "cf_state_transitions": audit["cf_transitions"],
+        "per_intent": audit["per_intent"].to_dict(), "intent_state_train": audit["intent_state_train"].to_dict(),
+        "dev_states": audit["dev_states"].to_dict(),
+        "dev_eval_curation": {"read": len(curation.get("reviewed", [])), "rejected": len(curation.get("rejected", {}))},
+    }
+    for name in ("train_main", "arm_S", "arm_CF", "dev_tune", "dev_eval"):
+        rs = [json.loads(l) for l in open(data / f"{name}.jsonl", encoding="utf-8")]
+        stats.setdefault("splits", {})[name] = {
+            "messages": len(rs), "k": dict(Counter(len(r["intents"]) for r in rs)),
+            "states": dict(Counter(i["state"] for r in rs for i in r["intents"])),
+            "roles": dict(Counter(r["role"] for r in rs))}
+    (out_dir / "dataset_statistics.json").write_text(json.dumps(stats, indent=1, ensure_ascii=False), encoding="utf-8")
+
+    ev = json.loads((run_dir / "eval_dev.json").read_text(encoding="utf-8"))
+    ev.get("gold", {}).pop("path", None)
+    (out_dir / "evaluation.json").write_text(json.dumps({**ev, "rq2": rq2 or {}}, indent=1), encoding="utf-8")
+    (out_dir / "evaluation.md").write_text((run_dir / "eval_dev.md").read_text(encoding="utf-8"), encoding="utf-8")
+
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except OSError:
+        commit = ""
+    interim = ROOT / "results" / "interim"
+    (out_dir / "run_manifest.json").write_text(json.dumps({
+        "run": run_dir.name, "git_commit_at_publish": commit,
+        "dataset_sha256": {p.name: sha(p) for p in sorted(data.glob("*.jsonl"))},
+        "specs_sha256": sha(run_dir / "specs.json"),
+        "model_configs": {p.stem: json.loads(p.read_text(encoding="utf-8")).get("config")
+                          for p in sorted(interim.glob("model_*.json"))},
+        "seeds": {"specs": "see notebook 01 parameters", "training": 13},
+        "gold_status": ("dev_eval labels = generation assignment confirmed by the blind reader and a full read; "
+                        "human validation pending" if not curation.get("adjudicated") else "human-adjudicated"),
+    }, indent=1), encoding="utf-8")
+    return out_dir
+
+
+def rq2_summary(run_dir: Path, a: str = "S", b: str = "CF") -> dict:
+    """S vs CF from the saved oracle-tagging predictions: whole-pair accuracy on contrast pairs (paired bootstrap
+    over pairs), pair-level 2x2 counts, and the same comparison on standard messages (bootstrap over messages).
+    The CIs reflect evaluation-sample uncertainty for the given training seed(s), not seed variability."""
+    import numpy as np
+    from collections import defaultdict
+    from scripts.evaluate import bootstrap_ci, message_correct
+    gold = [json.loads(l) for l in open(run_dir / "datasets" / "dev_eval.jsonl", encoding="utf-8")]
+    preds = {}
+    for arm in (a, b):
+        by = defaultdict(list)
+        for p in map(json.loads, open(run_dir / "predictions" / f"tag_B_{arm}.jsonl", encoding="utf-8")):
+            by[(p["record_id"], p["label"])].append(p)
+        preds[arm] = by
+    groups = defaultdict(dict)
+    for r in gold:
+        if r["role"] in ("contrast_a", "contrast_b"):
+            groups[r["group_id"]][r["role"]] = r
+    pair = {arm: np.array([message_correct(g["contrast_a"], preds[arm]) and message_correct(g["contrast_b"], preds[arm])
+                           for g in groups.values()], bool) for arm in (a, b)}
+    std = [r for r in gold if r["role"] == "standard" and r["intents"]]
+    msg = {arm: np.array([message_correct(r, preds[arm]) for r in std], float) for arm in (a, b)}
+    d, lo, hi = bootstrap_ci(pair[b].astype(float), pair[a].astype(float))
+    ds, los, his = bootstrap_ci(msg[b], msg[a])
+    pa, pb = pair[a], pair[b]
+    return {
+        "unit": "contrast pair (whole-pair: both halves fully correct)", "n_pairs": int(len(pa)),
+        f"{a}_pair_accuracy": float(pa.mean()), f"{b}_pair_accuracy": float(pb.mean()),
+        "diff": d, "ci95": [lo, hi], "bootstrap": {"resamples": 10000, "seed": 13, "method": "paired, percentile"},
+        "pair_counts": {"both": int((pa & pb).sum()), f"only_{a}": int((pa & ~pb).sum()),
+                        f"only_{b}": int((~pa & pb).sum()), "neither": int((~pa & ~pb).sum())},
+        "standard_messages": {"n": len(std), "unit": "message (all intent states correct)",
+                              f"{a}": float(msg[a].mean()), f"{b}": float(msg[b].mean()), "diff": ds, "ci95": [los, his]},
+        "note": "one training seed: CIs cover evaluation-sample uncertainty only",
+    }

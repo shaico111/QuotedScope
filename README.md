@@ -2,65 +2,156 @@
 
 **Mixed-Intent Detection with Per-Intent Status Tagging for Banking Support Messages**
 
-Undergraduate HIT course project on large language models for natural language processing. Authors: Liza and Shai.
+Undergraduate HIT course project (LLM Course 5) on large language models for natural language processing. Authors: Liza and Shai.
 
-> The project was reframed after the lecturer's feedback on the proposal presentation. The previous single-intent design (choosing the active one of two requests) is superseded. The detailed, reviewed plan is [MIDTERM_PLAN.md](MIDTERM_PLAN.md).
+> The project was reframed after the lecturer's feedback on the proposal presentation. The original single-intent design (choosing the active one of two requests) is superseded. The reviewed research design is [MIDTERM_PLAN.md](MIDTERM_PLAN.md). The current implementation and plan are in [docs/PLAN_2026-12-10.md](docs/PLAN_2026-12-10.md), and the midterm report draft is [docs/MIDTERM_REPORT_DRAFT.md](docs/MIDTERM_REPORT_DRAFT.md).
 
 ## Problem
 
-Intent classifiers are usually trained on data that assume one intent per message, as BANKING77 does. A real customer turn often mentions several banking topics, each in a different state: something already done, something wanted now, something for later, something explicitly not wanted. A router needs to know **which** intents are present **and** what state each one is in.
+Intent classifiers are usually trained on data that assume one intent per message, as BANKING77 does. A real customer turn often mentions several banking matters, each in a different state: something already done, something wanted now, something for later, something explicitly not wanted. A router needs to know **which** intents are present **and** what state each one is in.
 
-**Task.** Given one English customer message (20–120 words), output the set of 0–3 BANKING77 intents it contains and, for each one, its state:
+**Task.** Given one English customer message (chat, email or phone-call style), output a set of **0–3 intents from a fixed subset of 12 BANKING77 labels**, with one state for each:
 
-| State | Status | Polarity | Timing | Example |
+| State | Status | Polarity | Timing | Meaning |
 | --- | --- | --- | --- | --- |
-| DONE | done | — | — | "I already activated my card." |
-| DECLINED | open | not_want | — | "I'm not looking to close my account." |
-| NOW | open | want | now | "Can you change my PIN today?" |
-| LATER | open | want | later | "After that, I'd like to order a physical card." |
+| DONE | done | — | — | already resolved; nothing more needed |
+| DECLINED | open | not_want | — | the customer explicitly refuses an action the bank could take |
+| NOW | open | want | now | wanted now, including a current question or an unresolved problem |
+| LATER | open | want | later | wanted, but postponed to a later time, step or condition |
 
-## Planned approach
+**Scope (midterm).** The scope covers 12 topics: 6 action, 3 problem and 3 info. No two of them come from the same confusable BANKING77 family. DECLINED exists only for the action topics. The full table is in the [annotation guide](docs/annotation_guide.md).
 
-- **Data.** The design uses [BANKING77](https://huggingface.co/datasets/PolyAI/banking77) source utterances to specify controlled synthetic messages with variation in intent count, states, styles and cues. The production generator is pending. Evaluation records will be human-validated by the team.
-- **Model A (detector).** DistilBERT multi-label classifier over the 77 intents.
-- **Model B (tagger).** DistilBERT that takes `intent + message` and predicts status, polarity and timing.
-- **Baselines.** Single-intent DistilBERT, clause-split classifier, cue-word rules, majority state, Qwen2.5-1.5B-Instruct zero-shot.
-- **Compute.** All training and local inference on one RTX 4080 (16 GB) desktop; data generation through OpenRouter (budget ≤ $10).
+**A real example from the training data** (`train-s0031`, generated, accepted by the blind reader):
+
+> "Hey, I got my new card activated already, so that part's sorted. I also sent a transfer this morning, but if it hasn't gone through by later today I may want to cancel it. The bigger issue is my card payment just got declined at checkout even though I thought everything should be fine — can you tell me why?"
+
+```json
+{"intents": [{"label": "activate_my_card", "state": "DONE"},
+             {"label": "cancel_transfer", "state": "LATER"},
+             {"label": "declined_card_payment", "state": "NOW"}]}
+```
+
+**Limitations.**
+
+- English only, 0–3 intents per message, single turns.
+- The data are synthetic and in-distribution: dev and test are generated the same way as the training data.
+- A human-written test is planned.
+
+## Current approach
+
+- **Data.** [BANKING77](https://huggingface.co/datasets/PolyAI/banking77) source utterances seed controlled assignments (topics, states, style, tone). Each message is produced by a bounded loop:
+  1. GPT-5.4 Mini writes the message.
+  2. Local checks run.
+  3. Gemini 3 Flash reads it **blind**: it sees only the message and the topic definitions, never the assignment.
+  4. On a mismatch, the writer gets one repair, then the message is rejected.
+
+  Evaluation data is read in full and then annotated blind by both team members.
+- **Model A (detector).** A DistilBERT multi-label classifier with **77** sigmoid outputs. It is trained on the BANKING77 single-intent utterances plus the generated mixed-intent messages. It predicts at most 3 labels at a global threshold tuned on dev_tune.
+- **Model B (tagger).** A DistilBERT cross-encoder on `intent [SEP] message`, with three masked heads for status, polarity and timing, decoded into the four states.
+- **Controlled comparison (RQ2).** Matched standard (S: reworded, all states kept) and counterfactual (CF: exactly one state flipped) training arms are built from the same 135 base messages.
+- **Baselines evaluated so far:** single-intent DistilBERT, majority state, and cue-word rules. Clause-split and Qwen2.5-1.5B zero-shot are implemented in [scripts/baselines.py](scripts/baselines.py) and planned for the final round.
+- **Why DistilBERT:** two small fine-tuned encoders fit one RTX 4080, train in about a minute per run (so 3 seeds × 3 arms is affordable), and match the course requirement of trained models rather than prompting only.
+
+## Research questions and status
+
+| Question | Status (10 Dec 2026) |
+| --- | --- |
+| **RQ1.** How accurately does the two-stage pipeline detect intents and tag their states; which states are hard? | Preliminary dev results (one seed) |
+| **RQ2.** Does counterfactual training data improve state tagging on contrast pairs, compared with an equally sized standard set? | Preliminary comparison: direction favours CF, CI includes 0 |
+
+## Results (run 1, preliminary)
+
+Dev set: 57 generated standard messages (99 intents) and 14 contrast pairs. Gold = the assignment confirmed by the blind reader and a full read; **human validation is pending** (11 Dec). One training seed. Full aggregates: [results/run1/](results/run1/).
+
+| Area | System | Result |
+| --- | --- | --- |
+| Detection | single-intent baseline / **Model A** (micro-F1) | 0.487 / **0.816** (Model A precision 0.913, recall 0.737) |
+| Tagging with gold intents | majority / cue rules / **Model B** main / S / CF (state accuracy) | 0.556 / 0.747 / **0.859 / 0.899 / 0.909** |
+| End to end | A + B main / S / CF (tuple micro-F1) | 0.659 / 0.726 / 0.737 |
+| RQ2 | whole-pair accuracy on 14 contrast pairs: S vs CF | 0.286 vs 0.643; CF − S = +0.36, 95% CI −0.07 to +0.71 |
+
+## Run it from a clean clone
+
+Tested with Python 3.12.10 on Windows 11 with an RTX 4080 (CUDA 12.8).
+
+1. **Environment**
+
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+   .venv\Scripts\python -m pip install -r requirements.txt
+   .venv\Scripts\python -m ipykernel install --user --name quotedscope --display-name "QuotedScope (.venv)"
+   ```
+
+   On Linux or macOS, use `.venv/bin/python`, and install the PyTorch build that matches your hardware.
+
+2. **API key** (needed only for notebook 02). Copy `.env.example` to `.env` and put your own OpenRouter key in it, or set the `OPENROUTER_API_KEY` environment variable. Never commit `.env`.
+
+3. **BANKING77 data and the source partition.** This downloads the dataset at the pinned revision into the git-ignored `data/raw/` and rewrites `data/manifests/` deterministically (seed 13):
+
+   ```powershell
+   .venv\Scripts\python scripts/task2_partition.py
+   ```
+
+4. **Single-intent baseline**, needed by notebook 04:
+
+   ```powershell
+   .venv\Scripts\python scripts/train_single_intent.py
+   ```
+
+5. **Tests:**
+
+   ```powershell
+   .venv\Scripts\python -m pytest tests
+   ```
+
+6. **Notebooks.** Run them in order with the *QuotedScope (.venv)* kernel. Each starts with a preflight that names any missing step. All run outputs go to the git-ignored `data/pipeline/<RUN>/`. Use a **new `RUN` name** whenever you change prompts, specs or generation settings: cached API calls are keyed by item id within a run.
+
+   | Notebook | Does | Needs |
+   | --- | --- | --- |
+   | [01_build_specs](notebooks/01_build_specs.ipynb) | private assignments for train, dev_tune, dev_eval and contrast pairs | step 3 |
+   | [02_generate](notebooks/02_generate.ipynb) | write → local checks → blind read → one repair; funnel, failures, spend (per-run cap ~$3; `SMOKE_ONLY` for a pipeline check) | step 2 |
+   | [03_export_review](notebooks/03_export_review.ipynb) | datasets, S/CF arms, data-quality audit, curation, blind review sheets | a manual read (see below) |
+   | [04_train_evaluate](notebooks/04_train_evaluate.ipynb) | baselines, Model A, Model B (main / S / CF), scoring, S vs CF statistics, writes `results/<RUN>/` | steps 3–4, a GPU |
+   | [05_review_agreement](notebooks/05_review_agreement.ipynb) | annotation format check, inter-annotator agreement, adjudication | two filled sheets |
+
+   **Manual step: curation of dev_eval.** Every evaluation message is read by a person before anyone annotates it. Notebook 03 writes `data/pipeline/<RUN>/datasets/dev_eval_all.jsonl`.
+   1. Read each message there.
+   2. Create `data/pipeline/<RUN>/curation.json`:
+
+      ```json
+      {"reviewed": ["dev_eval-s0000", "..."], "rejected": {"dev_eval-s0007": "reason"}}
+      ```
+
+      `reviewed` lists every id you read. `rejected` maps an id to its reason; rejecting either half of a contrast pair drops the whole pair.
+   3. Re-run notebook 03.
+
+   Unread messages are held out of dev_eval, and no review sheets are written while any message is unread. Filled sheets are never overwritten.
+
+   **Manual step: blind annotation.** Each annotator fills `review/dev_eval_annotation_<name>.xlsx` alone, following [docs/annotation_guide.md](docs/annotation_guide.md). Notebook 05 then checks the format, computes agreement and lists the items for joint adjudication.
 
 ## Licences and synthetic data
 
-**Built with Llama.** The original pilot used Llama 3.1 8B Instruct under the [Llama 3.1 Community License](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE). The pilot messages are synthetic. The release plan follows the licence’s applicable attribution and naming provisions. BANKING77 is used under CC-BY-4.0.
-
-## Research questions
-
-- **RQ1.** How accurately does the two-stage pipeline detect intents and tag their states; which states are easy and which are hard?
-- **RQ2.** Does counterfactual training data (the same message with one intent's state changed) make Model B rely less on surface cues such as "last week", compared with an equally sized standard training set?
-
-## Planned evaluation
-
-Intent detection (micro/macro-F1, exact set, zero-intent errors), attribute tagging with gold intents (decoded per-attribute accuracy, 4-state macro-F1, confusion matrix), end-to-end tuple F1, and robustness on contrast pairs, misleading-cue probes, held-out styles and a human-written test.
+- **BANKING77** is used under CC-BY-4.0. Raw files are downloaded, not committed.
+- **Current generation (run 1, Dec 2026).** `openai/gpt-5.4-mini` on provider `openai/flex` (writer) and `google/gemini-3-flash-preview` on `google-vertex/global` (blind reader), through OpenRouter, with data collection denied. The exact parameters are in [results/run1/generation_summary.json](results/run1/generation_summary.json). All generated messages are synthetic. Only aggregates are published here.
+- **Earlier pilot: Built with Llama.** Llama 3.1 8B Instruct, under the [Llama 3.1 Community License](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE).
 
 ## Repository map
 
-| Path | Content |
-| --- | --- |
-| [MIDTERM_PLAN.md](MIDTERM_PLAN.md) | Full midterm plan, reviewed by the course reviewer bot |
-| [TASKS.md](TASKS.md), [WORK_PLAN.md](WORK_PLAN.md) | Dated tasks and course milestones |
-| [docs/HANDOFF.md](docs/HANDOFF.md) | Current status, proposed experiment and approval needed to resume |
-| [docs/annotation_guide.md](docs/annotation_guide.md) | Labeling rules (provisional until task 1b) |
-| [docs/references.md](docs/references.md) | References with verification status |
-| [docs/feedback_log.md](docs/feedback_log.md) | Lecturer and reviewer feedback and our responses |
-| [prompts/](prompts/), [configs/](configs/) | Generation prompt and configuration (provisional) |
-| [scripts/](scripts/) | Pipeline scripts (task 2: `task2_partition.py`) |
-| [data/manifests/](data/manifests/) | Source partition and leakage manifests (BANKING77 referenced by row id; raw data downloaded to the git-ignored `data/raw/`) |
-| [reports/](reports/) | Generated reports (task 2: [partition and leakage audit](reports/task2_partition.md)) |
-| [slides/proposal/](slides/proposal/) | Proposal presentation (original single-intent design) |
-| [docs/QuotedScope Literature.docx](<docs/QuotedScope Literature.docx>) | Literature review (Word) |
+| Path | Content | Status |
+| --- | --- | --- |
+| [docs/PLAN_2026-12-10.md](docs/PLAN_2026-12-10.md), [docs/MIDTERM_REPORT_DRAFT.md](docs/MIDTERM_REPORT_DRAFT.md) | current status, plan, midterm report | **current** |
+| [notebooks/](notebooks/), [scripts/qs/](scripts/qs/) | the five notebooks; pipeline (`pipeline.py`), agreement (`review.py`), API client (`openrouter.py`) | **current** |
+| [scripts/](scripts/) | training (`train_model_a.py`, `train_model_b.py`, `train_single_intent.py`), baselines, scoring (`evaluate.py`), partition (`task2_partition.py`) | **current**; `pilot_*`, `task3_*`, `generate_*` are historical |
+| [results/run1/](results/run1/), [results/interim/](results/interim/) | public aggregates of run 1; training configs and logs | **current** |
+| [docs/annotation_guide.md](docs/annotation_guide.md) | labelling rules (v1, 12-topic scope) | **current** |
+| [tests/](tests/) | offline tests (`python -m pytest tests`) | **current** |
+| [docs/references.md](docs/references.md), [docs/feedback_log.md](docs/feedback_log.md) | references with verification status; lecturer and reviewer-bot feedback | **current** |
+| [MIDTERM_PLAN.md](MIDTERM_PLAN.md) | reviewed research design (v4.17); generation and scope superseded by the Dec 10 plan | design reference |
+| [data/manifests/](data/manifests/), [reports/task2_partition.md](reports/task2_partition.md) | source partition and leakage audit | **current** |
+| [reports/task3/](reports/task3/), [docs/HANDOFF.md](docs/HANDOFF.md), [prompts/](prompts/), [configs/generation.yaml](configs/) | earlier generation pilots (documented negative results) | historical |
+| [TASKS.md](TASKS.md), [WORK_PLAN.md](WORK_PLAN.md) | dated tasks and milestones up to Dec 7 | historical |
+| [slides/proposal/](slides/proposal/) | proposal presentation (original single-intent design) | superseded |
+| [docs/QuotedScope Literature.docx](<docs/QuotedScope Literature.docx>) | literature review (Word) | reference |
 
-## Status
-
-Tasks 1 (provisional design) and 2 (source partitioning and leakage audit) are complete. The clean BANKING77
-single-intent baseline is available. Task 3 closed generator testing without an eligible candidate and stopped
-pilot annotation. Production and mixed-intent model training are paused. [Task 3 closeout](reports/task3/stronger_candidate_closeout.md) · [Size and cost planning](docs/sizes.md) · [Task list](TASKS.md)
-
-Setup: `python -m venv .venv` then `.venv/Scripts/python -m pip install -r requirements.txt` (Windows paths; use `.venv/bin/python` on Linux/macOS). An OpenRouter key goes in a git-ignored `.env` as `OPENROUTER_API_KEY=...`.
+**Still to add before the final submission:** a visual abstract, team contributions, a data card, a licence file for the code, and an inference example.

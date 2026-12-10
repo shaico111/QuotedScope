@@ -1,0 +1,86 @@
+{
+ "specs": 338,
+ "funnel": [
+  {
+   "pool": "dev_eval",
+   "part": "CF",
+   "produced": 30,
+   "accepted": 25,
+   "first_pass": 20,
+   "repaired": 10
+  },
+  {
+   "pool": "dev_eval",
+   "part": "base",
+   "produced": 102,
+   "accepted": 97,
+   "first_pass": 90,
+   "repaired": 12
+  },
+  {
+   "pool": "dev_tune",
+   "part": "base",
+   "produced": 36,
+   "accepted": 35,
+   "first_pass": 35,
+   "repaired": 1
+  },
+  {
+   "pool": "train",
+   "part": "CF",
+   "produced": 164,
+   "accepted": 136,
+   "first_pass": 124,
+   "repaired": 40
+  },
+  {
+   "pool": "train",
+   "part": "S",
+   "produced": 164,
+   "accepted": 159,
+   "first_pass": 141,
+   "repaired": 23
+  },
+  {
+   "pool": "train",
+   "part": "base",
+   "produced": 200,
+   "accepted": 184,
+   "first_pass": 167,
+   "repaired": 33
+  }
+ ],
+ "accepted_total": 636,
+ "api_cost_usd_by_role": {
+  "writer": 0.4924,
+  "reader": 2.123
+ },
+ "writer": {
+  "model": "openai/gpt-5.4-mini",
+  "provider": [
+   "openai/flex"
+  ],
+  "params": {
+   "temperature": null,
+   "top_p": null,
+   "max_tokens": 1500,
+   "reasoning": {
+    "effort": "low"
+   }
+  }
+ },
+ "reader": {
+  "model": "google/gemini-3-flash-preview",
+  "provider": [
+   "google-vertex/global"
+  ],
+  "params": {
+   "temperature": 0,
+   "top_p": 1,
+   "max_tokens": 2500,
+   "reasoning": {
+    "effort": "low"
+   }
+  }
+ }
+}

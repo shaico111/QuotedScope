@@ -1,0 +1,279 @@
+{
+ "records": 574,
+ "families": 290,
+ "invalid_records": 0,
+ "exact_duplicates_between_families": 0,
+ "near_duplicates_between_families": 0,
+ "source_overlap_between_pools": {
+  "dev_eval & dev_tune": 0,
+  "dev_eval & train": 0,
+  "dev_tune & train": 0
+ },
+ "s_cf_controls": {
+  "families": 135,
+  "same base in both arms": 135,
+  "S keeps every intent and state": 135,
+  "S text differs from base": 135,
+  "CF same intent set": 135,
+  "CF exactly one state changed": 135
+ },
+ "cf_state_transitions": {
+  "NOW->LATER": 44,
+  "LATER->NOW": 35,
+  "NOW->DONE": 14,
+  "LATER->DONE": 10,
+  "DONE->NOW": 9,
+  "DONE->LATER": 6,
+  "DONE->DECLINED": 6,
+  "LATER->DECLINED": 3,
+  "DECLINED->NOW": 3,
+  "DECLINED->LATER": 3,
+  "DECLINED->DONE": 2
+ },
+ "per_intent": {
+  "train_main": {
+   "activate_my_card": 21,
+   "cancel_transfer": 23,
+   "change_pin": 35,
+   "country_support": 29,
+   "declined_card_payment": 25,
+   "edit_personal_details": 24,
+   "exchange_rate": 26,
+   "request_refund": 24,
+   "terminate_account": 22,
+   "top_up_limits": 28,
+   "transaction_charged_twice": 34,
+   "wrong_amount_of_cash_received": 24
+  },
+  "arm_S": {
+   "activate_my_card": 40,
+   "cancel_transfer": 38,
+   "change_pin": 56,
+   "country_support": 56,
+   "declined_card_payment": 42,
+   "edit_personal_details": 38,
+   "exchange_rate": 48,
+   "request_refund": 38,
+   "terminate_account": 36,
+   "top_up_limits": 52,
+   "transaction_charged_twice": 62,
+   "wrong_amount_of_cash_received": 46
+  },
+  "arm_CF": {
+   "activate_my_card": 40,
+   "cancel_transfer": 38,
+   "change_pin": 56,
+   "country_support": 56,
+   "declined_card_payment": 42,
+   "edit_personal_details": 38,
+   "exchange_rate": 48,
+   "request_refund": 38,
+   "terminate_account": 36,
+   "top_up_limits": 52,
+   "transaction_charged_twice": 62,
+   "wrong_amount_of_cash_received": 46
+  },
+  "dev_tune": {
+   "activate_my_card": 7,
+   "cancel_transfer": 7,
+   "change_pin": 5,
+   "country_support": 6,
+   "declined_card_payment": 5,
+   "edit_personal_details": 2,
+   "exchange_rate": 5,
+   "request_refund": 8,
+   "terminate_account": 5,
+   "top_up_limits": 2,
+   "transaction_charged_twice": 5,
+   "wrong_amount_of_cash_received": 3
+  },
+  "dev_eval": {
+   "activate_my_card": 18,
+   "cancel_transfer": 15,
+   "change_pin": 13,
+   "country_support": 12,
+   "declined_card_payment": 7,
+   "edit_personal_details": 13,
+   "exchange_rate": 13,
+   "request_refund": 8,
+   "terminate_account": 15,
+   "top_up_limits": 9,
+   "transaction_charged_twice": 19,
+   "wrong_amount_of_cash_received": 11
+  }
+ },
+ "intent_state_train": {
+  "DECLINED": {
+   "activate_my_card": 4,
+   "cancel_transfer": 13,
+   "change_pin": 21,
+   "country_support": 0,
+   "declined_card_payment": 0,
+   "edit_personal_details": 16,
+   "exchange_rate": 0,
+   "request_refund": 13,
+   "terminate_account": 12,
+   "top_up_limits": 0,
+   "transaction_charged_twice": 0,
+   "wrong_amount_of_cash_received": 0
+  },
+  "DONE": {
+   "activate_my_card": 8,
+   "cancel_transfer": 17,
+   "change_pin": 5,
+   "country_support": 8,
+   "declined_card_payment": 5,
+   "edit_personal_details": 14,
+   "exchange_rate": 10,
+   "request_refund": 8,
+   "terminate_account": 11,
+   "top_up_limits": 24,
+   "transaction_charged_twice": 19,
+   "wrong_amount_of_cash_received": 22
+  },
+  "LATER": {
+   "activate_my_card": 16,
+   "cancel_transfer": 6,
+   "change_pin": 31,
+   "country_support": 38,
+   "declined_card_payment": 30,
+   "edit_personal_details": 18,
+   "exchange_rate": 19,
+   "request_refund": 16,
+   "terminate_account": 21,
+   "top_up_limits": 20,
+   "transaction_charged_twice": 20,
+   "wrong_amount_of_cash_received": 14
+  },
+  "NOW": {
+   "activate_my_card": 33,
+   "cancel_transfer": 25,
+   "change_pin": 34,
+   "country_support": 39,
+   "declined_card_payment": 32,
+   "edit_personal_details": 14,
+   "exchange_rate": 45,
+   "request_refund": 25,
+   "terminate_account": 14,
+   "top_up_limits": 36,
+   "transaction_charged_twice": 57,
+   "wrong_amount_of_cash_received": 34
+  }
+ },
+ "dev_states": {
+  "dev_eval standard": {
+   "NOW": 57,
+   "DONE": 11,
+   "DECLINED": 10,
+   "LATER": 21
+  },
+  "dev_eval contrast halves": {
+   "NOW": 21,
+   "DONE": 6,
+   "DECLINED": 5,
+   "LATER": 22
+  },
+  "dev_tune": {
+   "NOW": 30,
+   "DONE": 7,
+   "DECLINED": 10,
+   "LATER": 13
+  }
+ },
+ "dev_eval_curation": {
+  "read": 117,
+  "rejected": 21
+ },
+ "splits": {
+  "train_main": {
+   "messages": 184,
+   "k": {
+    "1": 57,
+    "0": 20,
+    "3": 44,
+    "2": 63
+   },
+   "states": {
+    "NOW": 153,
+    "LATER": 84,
+    "DONE": 50,
+    "DECLINED": 28
+   },
+   "roles": {
+    "standard": 184
+   }
+  },
+  "arm_S": {
+   "messages": 270,
+   "k": {
+    "3": 82,
+    "1": 70,
+    "2": 118
+   },
+   "states": {
+    "NOW": 246,
+    "LATER": 160,
+    "DONE": 96,
+    "DECLINED": 50
+   },
+   "roles": {
+    "standard": 270
+   }
+  },
+  "arm_CF": {
+   "messages": 270,
+   "k": {
+    "3": 82,
+    "1": 70,
+    "2": 118
+   },
+   "states": {
+    "NOW": 235,
+    "DONE": 101,
+    "LATER": 165,
+    "DECLINED": 51
+   },
+   "roles": {
+    "standard": 270
+   }
+  },
+  "dev_tune": {
+   "messages": 35,
+   "k": {
+    "2": 13,
+    "3": 8,
+    "0": 4,
+    "1": 10
+   },
+   "states": {
+    "DECLINED": 10,
+    "LATER": 13,
+    "NOW": 30,
+    "DONE": 7
+   },
+   "roles": {
+    "standard": 35
+   }
+  },
+  "dev_eval": {
+   "messages": 85,
+   "k": {
+    "1": 23,
+    "3": 20,
+    "0": 7,
+    "2": 35
+   },
+   "states": {
+    "NOW": 78,
+    "DONE": 17,
+    "DECLINED": 15,
+    "LATER": 43
+   },
+   "roles": {
+    "standard": 57,
+    "contrast_a": 14,
+    "contrast_b": 14
+   }
+  }
+ }
+}

@@ -99,6 +99,18 @@ A failing pair or probe is rejected as a whole.
 
 If the two annotators disagree, both look at the intended labels together, decide accept or reject, and log the reason. Compute agreement (intent-set match, Cohen's κ per dimension) **before** adjudication.
 
+Tooling (`scripts/qs/review.py`, or notebook `05_review_agreement`):
+
+1. While annotating: `python -m scripts.qs.review check data/pipeline/run1/review/dev_eval_annotation_<you>.xlsx`
+   lists format problems (missing N/A, evidence not copied from the message, `n_intents` not matching). It does not
+   read the key.
+2. Once **both** sheets are frozen: `python -m scripts.qs.review score --run run1` computes agreement and each
+   annotator against the key, and writes `data/pipeline/run1/adjudication/` (`report.md`, `metrics.json`,
+   `adjudication.xlsx` with every item where you differ from each other or from the key).
+3. Decide each item together (`decision` = keep / reject, plus `reason`), then
+   `python -m scripts.qs.review apply --run run1` adds the rejects to `curation.json`. Re-run notebooks 03 and 04 to
+   re-score; filled sheets are never overwritten.
+
 ## 7. Items the 20-message timing batch must include
 
 - At least one `declined_*` label in the NOW state (e.g. "My card payment was declined. Can you help?") to test the bank-vs-customer "declined" rule.
