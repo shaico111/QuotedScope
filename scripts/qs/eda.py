@@ -46,8 +46,8 @@ def _words(s: str) -> int:
     return len(s.split())
 
 
-def _note(ax, text: str) -> None:
-    ax.text(0, -0.16, text, transform=ax.transAxes, fontsize=8.5, color=TEXT2, va="top")
+def _note(ax, text: str, y: float = -0.16) -> None:
+    ax.text(0, y, text, transform=ax.transAxes, fontsize=8.5, color=TEXT2, va="top")
 
 
 def _heat(ax, M: np.ndarray, rows, cols, mask=None, fmt="{:d}") -> None:
@@ -118,8 +118,9 @@ def eda_figures(run_dir: Path, out_dir: Path) -> dict:
     mask = np.array([[st not in ALLOWED[TOPICS[t][0]] for st in STATES] for t in topics])
     fig, ax = plt.subplots(figsize=(6.4, 5.2))
     _heat(ax, M, [f"{t}  ({TOPICS[t][0]})" for t in topics], STATES, mask)
-    ax.set_title(f"Intent instances by topic and state (training, {len(training)} messages)", pad=10)
-    _note(ax, "Gray: state not allowed for the topic type (DECLINED exists only for action topics).")
+    ax.set_title(f"Intent instances by topic and state (training: {len(training)} unique messages, {M.sum()} instances)", pad=10)
+    _note(ax, "Unique union of train_main, arm S and arm CF (the arms share their 135 bases with train_main).\n"
+              "Gray: state not allowed for the topic type (DECLINED exists only for action topics).")
     fig.savefig(out_dir / "fig1_topic_state.png"); plt.close(fig)
     T["topic_state"] = {t: dict(zip(STATES, map(int, M[i]))) for i, t in enumerate(topics)}
 
@@ -201,6 +202,7 @@ def eda_figures(run_dir: Path, out_dir: Path) -> dict:
     _heat(ax, C, topics, [t.replace("_", " ") for t in topics], np.triu(np.ones_like(C, bool)))
     ax.set_xticklabels([t.replace("_", "\n", 1) for t in topics], rotation=90, fontsize=8)
     ax.set_title(f"Topic co-occurrence in multi-intent training messages (n={multi})", pad=10)
+    _note(ax, "Message-level counts: S and CF variants repeat their base's topic pair. \u00b7 = 0 occurrences.")
     fig.savefig(out_dir / "fig5_cooccurrence.png"); plt.close(fig)
     T["cooccurrence_pairs"] = {f"{topics[a]} + {topics[b]}": int(C[a, b]) for a in range(len(topics))
                                for b in range(a) if C[a, b]}
@@ -214,7 +216,8 @@ def eda_figures(run_dir: Path, out_dir: Path) -> dict:
     fig, ax = plt.subplots(figsize=(4.8, 3.9))
     _heat(ax, X, [f"from {s}" for s in STATES], [f"to {s}" for s in STATES], np.eye(4, dtype=bool))
     ax.set_title(f"Counterfactual flips ({X.sum()} CF messages)", pad=10)
-    _note(ax, f"NOW <-> LATER: {X[0, 1] + X[1, 0]} of {X.sum()} ({(X[0, 1] + X[1, 0]) / X.sum():.0%}).")
+    _note(ax, f"NOW <-> LATER: {X[0, 1] + X[1, 0]} of {X.sum()} ({(X[0, 1] + X[1, 0]) / X.sum():.0%}). "
+              "Gray diagonal: no change by definition; \u00b7 = 0 observed.")
     fig.savefig(out_dir / "fig6_cf_transitions.png"); plt.close(fig)
     T["cf_transitions"] = audit["cf_transitions"]
 
@@ -289,16 +292,20 @@ def result_figures(run_dir: Path, out_dir: Path) -> dict:
     ax.grid(axis="x", color=GRID, lw=0.8); ax.set_axisbelow(True)
     ax.legend(frameon=False, ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=9)
     ax.set_title("Detection F1 by topic (support in brackets)", pad=26)
+    _note(ax, y=-0.13, text="Supports are small (3-12). Model A-12 is a secondary, closed-scope comparison; its training mix also differs.")
     ax.set_xlabel("F1 on dev_eval standard messages")
     fig.savefig(out_dir / "fig8_topic_f1.png"); plt.close(fig)
 
     # score chart: three panels, one 0-1 axis each; baselines gray, ours blue, secondary light
     ev = json.loads((run_dir / "eval_dev.json").read_text(encoding="utf-8"))
+    inst = [i["state"] for r in gold for i in r["intents"]]
+    always_now = sum(x == "NOW" for x in inst) / len(inst)
     panels = [
         ("Intent detection\nmicro-F1", [("single-intent", ev["detection"]["single-intent"]["micro_f1"], "base"),
                                          ("Model A", ev["detection"]["ModelA"]["micro_f1"], "ours")]
          + ([("Model A-12*", ev["detection"]["ModelA-12"]["micro_f1"], "sec")] if "ModelA-12" in ev["detection"] else [])),
-        ("State tagging (gold intents)\naccuracy", [("majority", ev["tagging"]["majority"]["state_accuracy"]["acc"], "base"),
+        ("State tagging (gold intents)\naccuracy", [("always NOW", always_now, "base"),
+                                                    ("majority", ev["tagging"]["majority"]["state_accuracy"]["acc"], "base"),
                                                     ("cue rules", ev["tagging"]["cue-rules"]["state_accuracy"]["acc"], "base")]
          + [(f"B {a}", ev["tagging"][f"B_{a}"]["state_accuracy"]["acc"], "ours") for a in ("main", "S", "CF")]),
         ("End to end\n(intent, state) micro-F1", [(f"A+B {a}", ev["e2e"][f"A+B_{a}"]["tuple_micro_f1"]
@@ -316,9 +323,74 @@ def result_figures(run_dir: Path, out_dir: Path) -> dict:
         ax.set_ylim(0, 1.08); ax.set_title(title, fontsize=10.5)
         ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True); ax.tick_params(axis="x", length=0)
     _legend(axes[0], ["baseline", "ours", "secondary"], [GRAY, SERIES[0], SERIES[2]], ncol=3)
-    axes[0].get_legend().set_bbox_to_anchor((0, 1.22))
-    fig.text(0.01, -0.12, "dev_eval, 57 standard messages, one seed; gold pending human validation. "
-             "*A-12: 12 outputs, optimistic by construction (no out-of-scope requests in dev).", fontsize=8.5, color=TEXT2)
+    axes[0].get_legend().set_bbox_to_anchor((0, 1.2))
+    fig.subplots_adjust(top=0.78)
+    fig.suptitle(f"Baselines vs our models · dev_eval, {len(gold)} standard messages, one seed, gold pending human validation",
+                 x=0.01, ha="left", fontsize=11, fontweight="bold", color=TEXT, y=1.0)
+    fig.text(0.01, -0.12, "*A-12: secondary comparison, 12 outputs, optimistic by construction (no out-of-scope requests in dev). "
+             "Tagging uses gold intents; end to end uses Model A's intents.", fontsize=8.5, color=TEXT2)
     fig.tight_layout()
     fig.savefig(out_dir / "fig9_scores.png"); plt.close(fig)
     return {"per_topic": rows}
+
+
+def rq2_and_k_figures(run_dir: Path, out_dir: Path, rq2: dict) -> None:
+    """fig10: exact intent-set accuracy by k (single-intent vs Model A); fig11: RQ2 S vs CF on contrast pairs."""
+    ev = json.loads((run_dir / "eval_dev.json").read_text(encoding="utf-8"))
+    ks = ["0", "1", "2", "3"]
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    systems = [("single-intent", GRAY), ("ModelA", SERIES[0])]
+    w = 0.36
+    for j, (name, col) in enumerate(systems):
+        byk = ev["detection"][name]["by_k"]
+        vals = [byk[k]["exact_set"]["acc"] for k in ks]
+        x = np.arange(4) + (j - 0.5) * w
+        ax.bar(x, vals, width=w - 0.04, color=col, edgecolor="#ffffff", linewidth=2,
+               label={"ModelA": "Model A"}.get(name, name))
+        for xi, k, v in zip(x, ks, vals):
+            ax.text(xi, v + 0.02, f"{byk[k]['exact_set']['correct']}/{byk[k]['n']}", ha="center", fontsize=8.5, color=TEXT)
+    ax.set_xticks(range(4), [f"k = {k}" for k in ks])
+    ax.set_ylim(0, 1.12); ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True); ax.tick_params(axis="x", length=0)
+    ax.legend(frameon=False, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=9)
+    ax.set_title("Whole intent set correct, by number of intents in the message", pad=26)
+    _note(ax, "dev_eval standard messages, one seed, gold pending human validation. Labels: correct / messages.", y=-0.12)
+    fig.savefig(out_dir / "fig10_exact_by_k.png"); plt.close(fig)
+
+    a, b = "S", "CF"
+    n = rq2["n_pairs"]
+    pa, pb = rq2[f"{a}_pair_accuracy"], rq2[f"{b}_pair_accuracy"]
+    lo, hi = rq2["ci95"]
+    pc = rq2["pair_counts"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 3.4), gridspec_kw={"width_ratios": [1, 1.4]})
+    ax1.bar([0, 1], [pa, pb], color=[GRAY, SERIES[0]], width=0.6, edgecolor="#ffffff", linewidth=2)
+    for x, v in zip([0, 1], [pa, pb]):
+        ax1.text(x, v + 0.03, f"{round(v * n)}/{n} pairs", ha="center", fontsize=9, color=TEXT)
+    ax1.set_xticks([0, 1], ["standard (S)", "counterfactual (CF)"]); ax1.tick_params(axis="x", length=0)
+    ax1.set_ylim(0, 1); ax1.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    ax1.grid(axis="y", color=GRID, lw=0.8); ax1.set_axisbelow(True)
+    ax1.set_title("Both halves of the pair correct", fontsize=10.5)
+    d = rq2["diff"]
+    ax2.axvline(0, color=TEXT2, lw=1)
+    ax2.plot([lo, hi], [1, 1], color=SERIES[0], lw=2, solid_capstyle="round")
+    ax2.plot(d, 1, "o", ms=10, color=SERIES[0], mec="#ffffff", mew=2)
+    ax2.text(d, 1.22, f"CF − S = {d:+.2f}   (95% CI {lo:+.2f} to {hi:+.2f})", ha="center", fontsize=9.5, color=TEXT)
+    sm = rq2["standard_messages"]
+    ax2.plot([sm["ci95"][0], sm["ci95"][1]], [0, 0], color=GRAY, lw=2, solid_capstyle="round")
+    ax2.plot(sm["diff"], 0, "o", ms=10, color=GRAY, mec="#ffffff", mew=2)
+    ax2.text(sm["ci95"][1] + 0.03, 0, f"{sm['diff']:+.2f}   ({sm['ci95'][0]:+.2f} to {sm['ci95'][1]:+.2f})",
+             ha="left", va="center", fontsize=9.5, color=TEXT)
+    ax2.set_yticks([0, 1], [f"{sm['n']} standard\nmessages", f"{n} contrast\npairs"]); ax2.tick_params(axis="y", length=0)
+    ax2.set_ylim(-0.5, 1.6); ax2.set_xlim(-0.4, 0.9)
+    ax2.set_xlabel("difference in accuracy (CF − S), paired bootstrap, 10,000 resamples")
+    ax2.grid(axis="x", color=GRID, lw=0.8); ax2.set_axisbelow(True)
+    for sp in ("left",):
+        ax2.spines[sp].set_visible(False)
+    ax2.set_title("Difference with 95% CI", fontsize=10.5)
+    fig.suptitle("RQ2: does counterfactual training data help on contrast pairs?", x=0.01, ha="left",
+                 fontweight="bold", color=TEXT, y=1.04)
+    fig.text(0.01, -0.1, f"Pairs: both correct {pc['both']}, only S {pc['only_S']}, only CF {pc['only_CF']}, neither {pc['neither']}. "
+             "Oracle tagging, one training seed (CI covers evaluation-sample uncertainty only); gold pending human validation. "
+             "Direction favours CF; the CI includes 0.", fontsize=8.5, color=TEXT2, wrap=True)
+    fig.tight_layout()
+    fig.savefig(out_dir / "fig11_rq2.png"); plt.close(fig)
