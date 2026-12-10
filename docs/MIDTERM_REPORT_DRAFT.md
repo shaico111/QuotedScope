@@ -23,7 +23,7 @@ The structure follows the course Midterm Presentation guide.
 
 **Use case.** Intent classifiers are trained on datasets with one intent per message, BANKING77 included. A real customer turn often mentions several banking matters, each in a different state: one already done, one wanted now, one for later, and one the customer explicitly does not want. A support router has to know which matters are present and what state each one is in.
 
-**Main contribution.** A two-stage fine-tuned system that detects up to three banking intents in one message and tags each with its state. It is trained and tested on a controlled generated dataset with human-validated evaluation data. A matched experiment tests whether counterfactual training data (one state flipped) teaches the state better than equally sized standard data.
+**Main contribution.** A two-stage fine-tuned system that detects up to three banking intents in one message and tags each with its state. It is trained and evaluated on a controlled generated dataset. The development labels are LLM-validated now, and blind human validation is scheduled for 11 December. A matched experiment tests whether counterfactual training data (one state flipped) teaches the state better than equally sized standard data.
 
 **Formal task.** The input is one English customer turn, in chat, email or phone-call style. The output is a set of **zero to three intents from a fixed subset of 12 BANKING77 labels**, with one state for each detected intent.
 
@@ -46,7 +46,7 @@ The word "declined" inside a BANKING77 label (`declined_card_payment`) describes
 
 **Scope rules.**
 
-- *Zero intents* means the message contains no request about any of the 12 topics. The generated zero-intent messages are greetings, thanks and small talk.
+- *Zero intents* means the message contains no in-scope matter that meets the annotation criteria in any of the four states. A resolved matter (DONE) or a refused action (DECLINED) still counts as an intent, even though nothing is requested now. The generated zero-intent messages are greetings, thanks and small talk.
 - The generated messages contain no requests outside the scope, by construction: the writer gets only the listed topics, and the blind reader flags any extra request as "other", which leads to a rejection.
 - Human annotators mark an out-of-scope request as `other`. It counts as an extra intent in agreement and in the comparison with the key.
 - Model A has **77** outputs (it is also trained on BANKING77 single-intent utterances). A prediction outside the 12 topics counts as a false positive.
@@ -155,6 +155,7 @@ S and CF are edits of an accepted base. Real family `train-s0184`, where CF flip
 Other real training messages:
 
 - **k = 3** (`train-s0031`): "Hey, I got my new card activated already, so that part's sorted. I also sent a transfer this morning, but if it hasn't gone through by later today I may want to cancel it. The bigger issue is my card payment just got declined at checkout even though I thought everything should be fine — can you tell me why?" → `activate_my_card` DONE · `cancel_transfer` LATER · `declined_card_payment` NOW
+- **DECLINED** (`train-s0178`): "I've been charged twice for the same grocery payment and need help checking why. I'll ask about which countries my card works in later. Please leave my PIN as it is; I don't want it changed." → `transaction_charged_twice` NOW · `country_support` LATER · `change_pin` **DECLINED**
 - **k = 0** (`train-s0060`): "Hey, just wanted to say thanks for the quick help earlier. Hope your shift's going smoothly today." → no intent
 
 Rejected generations, with the reader's reason:
@@ -180,11 +181,23 @@ Rejected generations, with the reader's reason:
 
 **Generation funnel.**
 
-| Part | Accepted |
-|---|---|
-| Base | 92% |
-| S | 97% |
-| CF | 83% |
+| Part | Train pool: accepted / produced | All pools: accepted / produced |
+|---|---|---|
+| Base | 184 / 200 (92%) | 316 / 338 (93.5%) |
+| S | 159 / 164 (97%) | 159 / 164 (97%) |
+| CF | 136 / 164 (83%) | 161 / 194 (83%) |
+
+**From accepted messages to datasets.**
+
+| Step | Messages |
+|---|---:|
+| Accepted by the generation loop (all pools) | 636 |
+| − S rewordings whose family is incomplete (CF rejected) | −24 |
+| − CF flip whose family is incomplete (S rejected) | −1 |
+| − dev contrast halves whose partner was rejected | −5 |
+| − dev_eval messages removed when we read them (10 standard messages, 11 pairs) | −32 |
+| **Distinct records audited** (train_main 184, S 135, CF 135, dev_tune 35, dev_eval 85) | **574** |
+| of which training: 184 base messages + 135 S + 135 CF (each arm shares the 135 bases with train_main) | 454 |
 
 60 generated items were rejected. In 45 of them the reader assigned a different state, and **32 of those 45 were LATER read as NOW**. The reader costs four times as much as the writer.
 
@@ -222,13 +235,13 @@ The figures are in [`results/run1/eda/`](../results/run1/eda/) and their numbers
 | Figure | What it shows | What it changes |
 |---|---|---|
 | [Topic × state](../results/run1/eda/fig1_topic_state.png) (454 unique training messages) | NOW is the largest state for 10 of 12 topics. Some cells are thin: `activate_my_card` DECLINED 4, `change_pin` DONE 5, `declined_card_payment` DONE 5, `cancel_transfer` LATER 6. | Per-topic state results on thin cells are not reliable. Run 2 samples specs balanced over topic × state. |
-| [States by split](../results/run1/eda/fig2_states_by_split.png) | NOW is 43–51% of instances in every split. Train and dev have similar shapes, so there is no state shift between them. | We report macro-F1 and per-state support next to accuracy. |
-| [Intents per message](../results/run1/eda/fig3_k_by_split.png) | 59–65% of messages in train_main and dev have k ≥ 2. The S and CF arms have no k = 0, because families start from k ≥ 1 bases. | Multi-intent messages are the norm, so a missed second or third intent is the main detection risk (§5). The arms feed only Model B, where k = 0 has nothing to tag. |
-| [Message length](../results/run1/eda/fig4_length.png) | BANKING77 source utterances have a median of 9 words. Generated messages have a median of 38 words (training 7–74, dev 12–71). | Model A trains on 9,005 short single-intent utterances and 184 long multi-intent ones. This mismatch is our main hypothesis for its low recall on k ≥ 2 (see the A-12 comparison in §5). Generated text is shorter than the planned 20–120 words, but nothing is truncated at 128 tokens. |
+| [States by split](../results/run1/eda/fig2_states_by_split.png) | NOW is the largest state in every split (43–51%). The other states vary more: DECLINED is 17% of dev_tune vs about 9% in training. dev_eval mixes standard messages and contrast halves. The dev samples are small, so we do not draw conclusions about distribution shift. | We report macro-F1 and per-state support next to accuracy. |
+| [Intents per message](../results/run1/eda/fig3_k_by_split.png) | 58–65% of messages have k ≥ 2 (train_main 107/184, dev_tune 21/35, dev_eval 55/85; dev_eval counts standard messages and contrast halves together). The S and CF arms have no k = 0, because families start from k ≥ 1 bases. | Multi-intent messages are the norm, so a missed second or third intent is the main detection risk (§5). The arms feed only Model B, where k = 0 has nothing to tag. |
+| [Message length](../results/run1/eda/fig4_length.png) | The 594 BANKING77 utterances used as generation sources have a median of 9 words (the full 9,005-utterance train pool: 10, §3.1). Generated messages have a median of 38 words (training 7–74, dev 12–71). | Model A trains on 9,005 short single-intent utterances and 184 long multi-intent ones. This mismatch is a hypothesis for its low recall on k ≥ 2, not a demonstrated cause: length and intent count change together (see the A-12 comparison in §5). The proposal targeted 20–120 words. The acceptance rule is 6–90 words, and the observed range is 7–74. Nothing is truncated at 128 tokens. |
 | [Length by style](../results/run1/eda/fig4b_length_by_style.png) | The style medians are close: 35 (short email) to 42 words (phone-call turn). | The style instruction changes wording more than length. Run 2 asks for longer phone and email turns. |
 | [Topic co-occurrence](../results/run1/eda/fig5_cooccurrence.png) (307 multi-intent training messages) | The most frequent pairs appear 21–25 times. 4 of 66 pairs never appear, for example `request_refund + terminate_account`. | Spec sampling did not spread topic pairs evenly. Run 2 balances the pairs, and the error analysis checks whether dev errors cluster on rare pairs. |
 | [CF transitions](../results/run1/eda/fig6_cf_transitions.png) | 79 of 135 flips (59%) are NOW↔LATER. DECLINED appears in only 17 flips. | RQ2 mostly tests NOW vs LATER. We report RQ2 by transition type and balance the transitions in run 2. |
-| [Generation outcome](../results/run1/eda/fig7_generation_funnel.png) | Rejected: base 22 of 338 (7%), S 5 of 164 (3%), CF 33 of 194 (17%). | A targeted single flip is the hardest instruction for the writer. Run 2 plans about 20% extra CF specs. |
+| [Generation outcome](../results/run1/eda/fig7_generation_funnel.png) | Rejected: base 22 of 338 (7%), S 5 of 164 (3%), CF 33 of 194 (17%). The figure measures pipeline acceptance, not human-verified correctness. | A single targeted flip is the hardest case for the pipeline. The cause may be the writer, ambiguity, or the reader. Run 2 plans about 20% extra CF specs. |
 
 ## 4. Baselines and model configurations
 
@@ -237,6 +250,7 @@ The figures are in [`results/run1/eda/`](../results/run1/eda/) and their numbers
 | Baseline | Logic and configuration | Note |
 |---|---|---|
 | Single-intent DistilBERT (77-way) | Fine-tuned on the 9,005 BANKING77 train-pool utterances: 5 epochs, lr 5e-5, batch 32, max_length 128, seed 13. Predicts exactly one intent; a prediction outside the 12 topics counts as a false positive. | On our **BANKING77 source dev_eval partition (n = 479)**: 91.2% accuracy, 90.9% macro-F1. It cannot predict 0 or more than 1 intent, so comparing it with Model A shows the limit of single-intent classification. It does not isolate the architecture. |
+| Always NOW | predicts NOW for every gold intent (the most frequent state) | oracle tagging; added after the second review |
 | Majority state | intent-specific majority from train_main, with a global fallback | oracle tagging |
 | Cue-word rules | Split the message into clauses. Align each intent to the clause the single-intent classifier scores highest for it. Apply cue pools (`configs/cue_pools.yaml`) in the order completion > negation > deferral; the default is NOW. | oracle tagging |
 
@@ -245,7 +259,7 @@ The figures are in [`results/run1/eda/`](../results/run1/eda/) and their numbers
 | Parameter | Model A | B main | B S | B CF |
 |---|---|---|---|---|
 | Checkpoint | distilbert-base-uncased | same | same | same |
-| Training data | 9,005 BANKING77 singles + 184 train_main messages | train_main: 184 messages, 305 intent instances | arm S only: 270 messages, 552 instances | arm CF only: 270 messages, 552 instances |
+| Training data | 9,005 BANKING77 singles + 184 train_main messages | train_main: 184 messages, 315 intent instances | arm S only: 270 messages, 552 instances | arm CF only: 270 messages, 552 instances |
 | Loss | BCE over 77 sigmoid outputs | sum of masked cross-entropies over 3 heads; the mask comes from the gold parent attributes | same | same |
 | lr / batch / weight decay / warmup | 5e-5 / 32 / 0.01 / 10% | same | same | same |
 | Epochs / early stopping | max 5, patience 1 | max 15, patience 3 | same | same |
@@ -254,6 +268,10 @@ The figures are in [`results/run1/eda/`](../results/run1/eda/) and their numbers
 | Seed | 13 | 13 | 13 | 13 |
 
 With the default 5 epochs and patience 1, Model B predicted NOW for everything. That is why 15 / 3 was used for all three B models.
+
+**Model B at inference.** The input is `"<label in words> [SEP] <message>"`, for example `"change pin [SEP] I've been charged twice …"`. The model runs once per detected intent. The three heads predict status, polarity and timing independently, and the argmaxes are decoded hierarchically: `done` → DONE; else `not_want` → DECLINED; else `later` → LATER; else NOW. The decoding does not enforce the topic-type restriction (DECLINED only for action topics). A DECLINED prediction on a problem or info topic would count as an error. In run 1 there were none, in oracle or end-to-end mode, for any arm.
+
+**Metric populations.** Detection macro-F1 averages over the labels present in the gold of the evaluation set (all 12 topics). Model A's predictions outside the 12 topics count as false positives in micro-F1, but they do not add classes to the macro average. State macro-F1 averages over the states present in gold.
 
 B main is **not** volume-matched to S and CF: it has fewer, unpaired messages. The controlled comparison is **S vs CF**.
 
@@ -278,11 +296,14 @@ dev_eval, one seed: 57 standard messages and 99 intent instances, plus 14 contra
 | Detection | single-intent baseline: micro-F1 / exact set | 0.487 / 0.228 (it never finds k = 0 or k ≥ 2) |
 | | **Model A**: precision / recall / micro-F1 / macro-F1 / exact set | **0.913 / 0.737 / 0.816 / 0.823 / 0.579** (73 TP, 7 FP, 26 FN) |
 | Tagging with gold intents (supports: NOW 57, LATER 21, DONE 11, DECLINED 10) | majority / cue rules: accuracy (macro-F1) | 0.556 (0.21) / 0.747 (0.64) |
+| | always NOW: accuracy | 0.576 (57/99) |
 | | **Model B** main / S / CF: accuracy (macro-F1) | **0.859 (0.85) / 0.899 (0.89) / 0.909 (0.91)** |
 | End to end | A+B main / S / CF: tuple micro-F1 | 0.659 / 0.726 / 0.737 |
 | | A+B main / S / CF: exact tuple set | 0.491 / 0.526 / 0.509 |
 
-On their own subtasks, Model A beats the single-intent baseline and Model B beats the majority and cue-rule baselines, on this generated, not yet human-validated dev set.
+On their own subtasks, Model A beats the single-intent baseline and Model B beats the always-NOW, majority and cue-rule baselines, on this generated, not yet human-validated dev set.
+
+**A mixed end-to-end result.** CF has the highest tuple micro-F1 (0.737), but a lower exact tuple-set accuracy than S (0.509 vs 0.526): CF does not win on every measure. Figures: [scores](../results/run1/eda/fig9_scores.png), [exact set by k](../results/run1/eda/fig10_exact_by_k.png), [RQ2](../results/run1/eda/fig11_rq2.png).
 
 **Secondary: what the 77 outputs cost.** We ran two comparisons with the same seed and dev set:
 
@@ -304,7 +325,7 @@ On their own subtasks, Model A beats the single-intent baseline and Model B beat
 
 - Model A is weakest on `request_refund` (F1 0.62), `cancel_transfer` (0.63) and `country_support` (0.67). In each case the problem is low recall.
 - Model A-12 gains most on exactly these three topics.
-- The single-intent baseline scores 0 on 6 topics, because it predicts one topic per message.
+- The single-intent baseline scores F1 0 on 5 topics. It predicts one topic per message, and on these 5 it never picks the right one.
 
 **Per-state F1** (B main → CF):
 
