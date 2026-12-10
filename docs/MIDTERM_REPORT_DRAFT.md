@@ -269,6 +269,19 @@ The figures are in [`results/run1/eda/`](../results/run1/eda/) and their numbers
 
 With the default 5 epochs and patience 1, Model B predicted NOW for everything. That is why 15 / 3 was used for all three B models.
 
+**Diagrams:** [inference pipeline](../visuals/pipeline_inference.png) and [data generation](../visuals/pipeline_generation.png).
+
+**A logged end-to-end run** (`python scripts/infer.py --examples`, Model B arm CF), on training message `train-s0178`, which the models saw in training:
+
+| Step | Output |
+|---|---|
+| Model A, top scores (τ = 0.20) | transaction_charged_twice 0.679 ✓ · change_pin 0.438 ✓ · direct_debit_payment_not_recognised 0.054 · pin_blocked 0.048 |
+| Model B, `transaction charged twice [SEP] …` | status open 0.99 · polarity want 0.99 · timing now 0.99 → **NOW** (gold NOW) |
+| Model B, `change pin [SEP] …` | status open 0.99 · polarity not_want 0.99 → **DECLINED** (gold DECLINED) |
+| Final | 2 of 3 gold tuples. Model A **missed** `country_support` (LATER): its score stayed below τ, even on a training message. |
+
+On a hand-written message that is in no dataset ("…I already activated the new card last night… today's exchange rate for euros? Next month I'll probably want to close this account."), Model A detected only `exchange_rate`. It missed a DONE intent and a LATER intent. This is the same pattern as the k ≥ 2 recall gap in §5: intents in DONE or LATER clauses get low scores. Successes and failures on dev_eval follow after the 11 December freeze.
+
 **Model B at inference.** The input is `"<label in words> [SEP] <message>"`, for example `"change pin [SEP] I've been charged twice …"`. The model runs once per detected intent. The three heads predict status, polarity and timing independently, and the argmaxes are decoded hierarchically: `done` → DONE; else `not_want` → DECLINED; else `later` → LATER; else NOW. The decoding does not enforce the topic-type restriction (DECLINED only for action topics). A DECLINED prediction on a problem or info topic would count as an error. In run 1 there were none, in oracle or end-to-end mode, for any arm.
 
 **Metric populations.** Detection macro-F1 averages over the labels present in the gold of the evaluation set (all 12 topics). Model A's predictions outside the 12 topics count as false positives in micro-F1, but they do not add classes to the macro average. State macro-F1 averages over the states present in gold.
