@@ -100,10 +100,10 @@
    "DONE": 7
   },
   "dev_eval": {
-   "NOW": 78,
-   "DONE": 17,
-   "DECLINED": 15,
-   "LATER": 43
+   "NOW": 66,
+   "DONE": 15,
+   "DECLINED": 12,
+   "LATER": 27
   }
  },
  "k_by_split": {
@@ -130,10 +130,10 @@
    "1": 10
   },
   "dev_eval": {
-   "1": 23,
-   "3": 20,
+   "1": 17,
+   "3": 15,
    "0": 7,
-   "2": 35
+   "2": 29
   }
  },
  "length_words": {
@@ -154,9 +154,9 @@
    "max": 74
   },
   "Generated dev messages (dev_tune + dev_eval)": {
-   "n": 120,
-   "median": 37.5,
-   "p10": 24.0,
+   "n": 103,
+   "median": 37.0,
+   "p10": 23.200000000000003,
    "p90": 50.0,
    "min": 12,
    "max": 71

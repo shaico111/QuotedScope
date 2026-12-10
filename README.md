@@ -57,18 +57,18 @@ Intent classifiers are usually trained on data that assume one intent per messag
 | Question | Status (10 Dec 2026) |
 | --- | --- |
 | **RQ1.** How accurately does the two-stage pipeline detect intents and tag their states; which states are hard? | Preliminary dev results (one seed) |
-| **RQ2.** Does counterfactual training data improve state tagging on contrast pairs, compared with an equally sized standard set? | Preliminary comparison: direction favours CF, CI includes 0 |
+| **RQ2.** Does counterfactual training data improve state tagging on contrast pairs, compared with an equally sized standard set? | Preliminary comparison on 6 adjudicated pairs: direction favours CF (also before adjudication), one seed, not yet confirmed |
 
 ## Results (run 1, preliminary)
 
-Dev set: 57 generated standard messages (99 intents) and 14 contrast pairs. Gold = the assignment confirmed by the blind reader and a full read; **human validation is pending** (11 Dec). One training seed. Full aggregates: [results/run1/](results/run1/).
+Dev set: 56 generated standard messages (96 intents) and 6 contrast pairs. Gold = the assignment confirmed by the blind reader, a full read, and **blind double human annotation with joint adjudication** (10 Dec; state κ 0.89 before adjudication, 19 items adjudicated, 10 rejected). One training seed. Full aggregates: [results/run1/](results/run1/).
 
 | Area | System | Result |
 | --- | --- | --- |
-| Detection | single-intent baseline / **Model A** (micro-F1) | 0.487 / **0.816** (Model A precision 0.913, recall 0.737) |
-| Tagging with gold intents | majority / cue rules / **Model B** main / S / CF (state accuracy) | 0.556 / 0.747 / **0.859 / 0.899 / 0.909** |
-| End to end | A + B main / S / CF (tuple micro-F1) | 0.659 / 0.726 / 0.737 |
-| RQ2 | whole-pair accuracy on 14 contrast pairs: S vs CF | 0.286 vs 0.643; CF − S = +0.36, 95% CI −0.07 to +0.71 |
+| Detection | single-intent baseline / **Model A** (micro-F1) | 0.487 / **0.830** (Model A precision 0.913, recall 0.760) |
+| Tagging with gold intents | majority / cue rules / **Model B** main / S / CF (state accuracy) | 0.552 / 0.740 / **0.854 / 0.896 / 0.906** |
+| End to end | A + B main / S / CF (tuple micro-F1) | 0.670 / 0.739 / 0.750 |
+| RQ2 | whole-pair accuracy on 6 adjudicated contrast pairs: S vs CF | 0/6 vs 4/6; CF − S = +0.67, 95% CI +0.33 to +1.00 (6 pairs, one seed; before adjudication, 14 pairs: +0.36, CI −0.07 to +0.71) |
 
 ## Run it from a clean clone
 

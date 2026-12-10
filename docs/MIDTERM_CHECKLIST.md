@@ -17,9 +17,9 @@ Our material: [MIDTERM_REPORT_DRAFT.md](MIDTERM_REPORT_DRAFT.md) (v2), the noteb
 | 4 | EDA **done and interpreted, not just plotted** | ✅ (Dec 10) | Report §3.5: 8 figures in `results/run1/eda/`, each with what it shows and what it changed. Before Dec 10 the report had tables only. |
 | 5 | At least one credible baseline | ✅ | Single-intent DistilBERT, majority state, cue rules (§4) |
 | 6 | Results in clean **tables and graphs**; per-class or per-group | ✅ (Dec 10) | Score chart (fig9), per-topic table and chart (fig8), per-state F1 and results by k |
-| 7 | Errors grouped by cause, with frequency, effect and fix | ✅ partly | Report §5: 4 categories. Inspected successes and failures from dev are pending the annotation freeze. |
+| 7 | Errors grouped by cause, with frequency, effect and fix | ✅ partly | Report §5: 4 categories. Inspected successes and failures from dev are the next step (annotation frozen and adjudicated 10 Dec). |
 | 8 | A trained or fine-tuned model | ✅ | Model A and Model B are fine-tuned DistilBERT |
-| 9 | Concrete examples of data, model input/output and errors | ⚠️ | Data examples ✅ (train family, k = 3, k = 0, DECLINED, rejections). Model input → output ✅: a logged run in notebook `07_demo` (report §4) with a real miss. **Still missing:** successes and failures on dev_eval, after the 11 Dec freeze. |
+| 9 | Concrete examples of data, model input/output and errors | ⚠️ | Data examples ✅ (train family, k = 3, k = 0, DECLINED, rejections). Model input → output ✅: a logged run in notebook `07_demo` (report §4) with a real miss. **Still missing:** successes and failures on dev_eval (the annotation is now frozen, so this can be done). |
 | 10 | Completion plan with owners and dates; the last item is the final submission | ✅ | Report §6: 12 rows with owner, due date, output, risk and fallback |
 
 **"Show it, don't just claim it"** asks for three figures and a diagram:
@@ -62,10 +62,10 @@ Our material: [MIDTERM_REPORT_DRAFT.md](MIDTERM_REPORT_DRAFT.md) (v2), the noteb
 
 | # | Gap | Source | Needs the freeze? | Effort |
 |---|---|---|---|---|
-| 1 | Human annotation → agreement → adjudication → re-score | report bot M1 | — | Dec 11 |
+| 1 | ~~Human annotation → agreement → adjudication → re-score~~ done 10 Dec (report §5.1) | report bot M1 | — | done |
 | 2 | ~~EDA figures~~ done (report §3.5) | guide Part 3, checklist 4 | no | done |
 | 3 | ~~Per-topic table and score chart~~ done; notebook 06 rebuilds them after adjudication | guide Part 5, checklist 6 | — | done |
-| 4 | Assignment (= reader on accepted data) vs human agreement; not a measure of the reader itself, see §2 | compliRAG | yes | ~30 min |
+| 4 | ~~Assignment (= reader on accepted data) vs human agreement~~ done: "each annotator against the key" in report §5.1; not a measure of the reader itself, see §2 | compliRAG | — | done |
 | 5 | Model input → output examples; 2–3 successes and failures with likely causes | guide "concrete examples", checklist 9 | yes | ~1 h |
 | 6 | ~~Pipeline diagram and a before/after visual~~ done (`visuals/`); a logged inference run (notebook `07_demo`) is in report §4 | guide "show it" | no | done |
 | 7 | Slides, Hebrew script, Q&A sheet | guide | after 1–5 | Dec 12 |

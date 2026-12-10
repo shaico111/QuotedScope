@@ -1,6 +1,6 @@
 {
- "records": 574,
- "families": 290,
+ "records": 557,
+ "families": 281,
  "invalid_records": 0,
  "exact_duplicates_between_families": 0,
  "near_duplicates_between_families": 0,
@@ -88,18 +88,18 @@
    "wrong_amount_of_cash_received": 3
   },
   "dev_eval": {
-   "activate_my_card": 18,
-   "cancel_transfer": 15,
-   "change_pin": 13,
-   "country_support": 12,
-   "declined_card_payment": 7,
-   "edit_personal_details": 13,
-   "exchange_rate": 13,
+   "activate_my_card": 16,
+   "cancel_transfer": 11,
+   "change_pin": 11,
+   "country_support": 10,
+   "declined_card_payment": 5,
+   "edit_personal_details": 6,
+   "exchange_rate": 11,
    "request_refund": 8,
-   "terminate_account": 15,
-   "top_up_limits": 9,
-   "transaction_charged_twice": 19,
-   "wrong_amount_of_cash_received": 11
+   "terminate_account": 14,
+   "top_up_limits": 7,
+   "transaction_charged_twice": 13,
+   "wrong_amount_of_cash_received": 8
   }
  },
  "intent_state_train": {
@@ -162,16 +162,16 @@
  },
  "dev_states": {
   "dev_eval standard": {
-   "NOW": 57,
+   "NOW": 54,
    "DONE": 11,
    "DECLINED": 10,
    "LATER": 21
   },
   "dev_eval contrast halves": {
-   "NOW": 21,
-   "DONE": 6,
-   "DECLINED": 5,
-   "LATER": 22
+   "NOW": 12,
+   "DONE": 4,
+   "DECLINED": 2,
+   "LATER": 6
   },
   "dev_tune": {
    "NOW": 30,
@@ -182,7 +182,7 @@
  },
  "dev_eval_curation": {
   "read": 117,
-  "rejected": 21
+  "rejected": 31
  },
  "splits": {
   "train_main": {
@@ -256,23 +256,23 @@
    }
   },
   "dev_eval": {
-   "messages": 85,
+   "messages": 68,
    "k": {
-    "1": 23,
-    "3": 20,
+    "1": 17,
+    "3": 15,
     "0": 7,
-    "2": 35
+    "2": 29
    },
    "states": {
-    "NOW": 78,
-    "DONE": 17,
-    "DECLINED": 15,
-    "LATER": 43
+    "NOW": 66,
+    "DONE": 15,
+    "DECLINED": 12,
+    "LATER": 27
    },
    "roles": {
-    "standard": 57,
-    "contrast_a": 14,
-    "contrast_b": 14
+    "standard": 56,
+    "contrast_a": 6,
+    "contrast_b": 6
    }
   }
  }

@@ -1,36 +1,36 @@
 {
  "gold": {
-  "n_standard": 57,
-  "n_other": 28,
-  "n_standard_instances": 99,
+  "n_standard": 56,
+  "n_other": 12,
+  "n_standard_instances": 96,
   "k_distribution": {
    "0": 7,
    "1": 15,
    "2": 21,
-   "3": 14
+   "3": 13
   }
  },
  "detection": {
   "single-intent": {
-   "n_messages": 57,
-   "micro_f1": 0.48717948717948717,
+   "n_messages": 56,
+   "micro_f1": 0.4868421052631579,
    "micro_counts": {
-    "tp": 38,
+    "tp": 37,
     "fp": 19,
-    "fn": 61
+    "fn": 59
    },
-   "macro_f1": 0.3962301587301587,
+   "macro_f1": 0.39087301587301587,
    "labels_present": 12,
    "labels_total": 77,
    "exact_set": {
     "correct": 13,
-    "n": 57,
-    "acc": 0.22807017543859648
+    "n": 56,
+    "acc": 0.23214285714285715
    },
    "k_accuracy": {
     "correct": 15,
-    "n": 57,
-    "acc": 0.2631578947368421
+    "n": 56,
+    "acc": 0.26785714285714285
    },
    "by_k": {
     "0": {
@@ -73,15 +73,15 @@
      }
     },
     "3": {
-     "n": 14,
+     "n": 13,
      "exact_set": {
       "correct": 0,
-      "n": 14,
+      "n": 13,
       "acc": 0.0
      },
      "k_accuracy": {
       "correct": 0,
-      "n": 14,
+      "n": 13,
       "acc": 0.0
      }
     }
@@ -98,31 +98,31 @@
    },
    "invalid": {
     "count": 0,
-    "n": 57,
+    "n": 56,
     "rate": 0.0
    },
    "missing_predictions": 0
   },
   "ModelA": {
-   "n_messages": 57,
-   "micro_f1": 0.8156424581005587,
+   "n_messages": 56,
+   "micro_f1": 0.8295454545454546,
    "micro_counts": {
     "tp": 73,
     "fp": 7,
-    "fn": 26
+    "fn": 23
    },
-   "macro_f1": 0.8228612482288952,
+   "macro_f1": 0.841548116915764,
    "labels_present": 12,
    "labels_total": 77,
    "exact_set": {
     "correct": 33,
-    "n": 57,
-    "acc": 0.5789473684210527
+    "n": 56,
+    "acc": 0.5892857142857143
    },
    "k_accuracy": {
     "correct": 38,
-    "n": 57,
-    "acc": 0.6666666666666666
+    "n": 56,
+    "acc": 0.6785714285714286
    },
    "by_k": {
     "0": {
@@ -165,16 +165,16 @@
      }
     },
     "3": {
-     "n": 14,
+     "n": 13,
      "exact_set": {
       "correct": 3,
-      "n": 14,
-      "acc": 0.21428571428571427
+      "n": 13,
+      "acc": 0.23076923076923078
      },
      "k_accuracy": {
       "correct": 5,
-      "n": 14,
-      "acc": 0.35714285714285715
+      "n": 13,
+      "acc": 0.38461538461538464
      }
     }
    },
@@ -190,31 +190,31 @@
    },
    "invalid": {
     "count": 0,
-    "n": 57,
+    "n": 56,
     "rate": 0.0
    },
    "missing_predictions": 0
   },
   "ModelA-masked": {
-   "n_messages": 57,
-   "micro_f1": 0.8439306358381503,
+   "n_messages": 56,
+   "micro_f1": 0.8588235294117647,
    "micro_counts": {
     "tp": 73,
     "fp": 1,
-    "fn": 26
+    "fn": 23
    },
-   "macro_f1": 0.8228612482288952,
+   "macro_f1": 0.841548116915764,
    "labels_present": 12,
    "labels_total": 77,
    "exact_set": {
     "correct": 35,
-    "n": 57,
-    "acc": 0.6140350877192983
+    "n": 56,
+    "acc": 0.625
    },
    "k_accuracy": {
     "correct": 36,
-    "n": 57,
-    "acc": 0.631578947368421
+    "n": 56,
+    "acc": 0.6428571428571429
    },
    "by_k": {
     "0": {
@@ -257,16 +257,16 @@
      }
     },
     "3": {
-     "n": 14,
+     "n": 13,
      "exact_set": {
       "correct": 3,
-      "n": 14,
-      "acc": 0.21428571428571427
+      "n": 13,
+      "acc": 0.23076923076923078
      },
      "k_accuracy": {
       "correct": 4,
-      "n": 14,
-      "acc": 0.2857142857142857
+      "n": 13,
+      "acc": 0.3076923076923077
      }
     }
    },
@@ -282,31 +282,31 @@
    },
    "invalid": {
     "count": 0,
-    "n": 57,
+    "n": 56,
     "rate": 0.0
    },
    "missing_predictions": 0
   },
   "ModelA-12": {
-   "n_messages": 57,
-   "micro_f1": 0.9468085106382979,
+   "n_messages": 56,
+   "micro_f1": 0.945054945054945,
    "micro_counts": {
-    "tp": 89,
+    "tp": 86,
     "fp": 0,
     "fn": 10
    },
-   "macro_f1": 0.9438737590911505,
+   "macro_f1": 0.9399304801478715,
    "labels_present": 12,
    "labels_total": 77,
    "exact_set": {
-    "correct": 48,
-    "n": 57,
-    "acc": 0.8421052631578947
+    "correct": 47,
+    "n": 56,
+    "acc": 0.8392857142857143
    },
    "k_accuracy": {
-    "correct": 48,
-    "n": 57,
-    "acc": 0.8421052631578947
+    "correct": 47,
+    "n": 56,
+    "acc": 0.8392857142857143
    },
    "by_k": {
     "0": {
@@ -349,16 +349,16 @@
      }
     },
     "3": {
-     "n": 14,
+     "n": 13,
      "exact_set": {
-      "correct": 8,
-      "n": 14,
-      "acc": 0.5714285714285714
+      "correct": 7,
+      "n": 13,
+      "acc": 0.5384615384615384
      },
      "k_accuracy": {
-      "correct": 8,
-      "n": 14,
-      "acc": 0.5714285714285714
+      "correct": 7,
+      "n": 13,
+      "acc": 0.5384615384615384
      }
     }
    },
@@ -374,7 +374,7 @@
    },
    "invalid": {
     "count": 0,
-    "n": 57,
+    "n": 56,
     "rate": 0.0
    },
    "missing_predictions": 0
@@ -382,14 +382,14 @@
  },
  "tagging": {
   "majority": {
-   "n_messages": 57,
-   "n_instances": 99,
+   "n_messages": 56,
+   "n_instances": 96,
    "state_accuracy": {
-    "correct": 55,
-    "n": 99,
-    "acc": 0.5555555555555556
+    "correct": 53,
+    "n": 96,
+    "acc": 0.5520833333333334
    },
-   "state_macro_f1": 0.2135666347075743,
+   "state_macro_f1": 0.21412037037037038,
    "per_state_f1": {
     "DONE": {
      "f1": 0.0,
@@ -400,30 +400,30 @@
      "support": 10
     },
     "NOW": {
-     "f1": 0.7114093959731543,
-     "support": 57
+     "f1": 0.7083333333333334,
+     "support": 54
     },
     "LATER": {
-     "f1": 0.14285714285714285,
+     "f1": 0.14814814814814814,
      "support": 21
     }
    },
    "states_present": 4,
    "decoded_attribute_accuracy": {
     "status": {
-     "correct": 88,
-     "n": 99,
-     "acc": 0.8888888888888888
+     "correct": 85,
+     "n": 96,
+     "acc": 0.8854166666666666
     },
     "polarity": {
-     "correct": 78,
-     "n": 88,
-     "acc": 0.8863636363636364
+     "correct": 75,
+     "n": 85,
+     "acc": 0.8823529411764706
     },
     "timing": {
-     "correct": 55,
-     "n": 78,
-     "acc": 0.7051282051282052
+     "correct": 53,
+     "n": 75,
+     "acc": 0.7066666666666667
     }
    },
    "confusion": {
@@ -444,8 +444,8 @@
     "NOW": {
      "DONE": 0,
      "DECLINED": 0,
-     "NOW": 53,
-     "LATER": 4,
+     "NOW": 51,
+     "LATER": 3,
      "INVALID": 0
     },
     "LATER": {
@@ -459,18 +459,18 @@
    "accuracy_by_position": {
     "1": {
      "correct": 26,
-     "n": 50,
-     "acc": 0.52
+     "n": 49,
+     "acc": 0.5306122448979592
     },
     "2": {
-     "correct": 22,
-     "n": 35,
-     "acc": 0.6285714285714286
+     "correct": 21,
+     "n": 34,
+     "acc": 0.6176470588235294
     },
     "3": {
-     "correct": 7,
-     "n": 14,
-     "acc": 0.5
+     "correct": 6,
+     "n": 13,
+     "acc": 0.46153846153846156
     }
    },
    "accuracy_by_k": {
@@ -485,39 +485,39 @@
      "acc": 0.4523809523809524
     },
     "3": {
-     "correct": 26,
-     "n": 42,
-     "acc": 0.6190476190476191
+     "correct": 24,
+     "n": 39,
+     "acc": 0.6153846153846154
     }
    },
    "invalid": {
     "count": 0,
-    "n": 99,
+    "n": 96,
     "rate": 0.0
    },
    "missing_predictions": 0,
    "robustness": {
     "contrast_pair_accuracy": {
      "correct": 0,
-     "n": 14,
+     "n": 6,
      "acc": 0.0
     },
     "contrast_changed_intent_accuracy": {
      "correct": 0,
-     "n": 14,
+     "n": 6,
      "acc": 0.0
     }
    }
   },
   "cue-rules": {
-   "n_messages": 57,
-   "n_instances": 99,
+   "n_messages": 56,
+   "n_instances": 96,
    "state_accuracy": {
-    "correct": 74,
-    "n": 99,
-    "acc": 0.7474747474747475
+    "correct": 71,
+    "n": 96,
+    "acc": 0.7395833333333334
    },
-   "state_macro_f1": 0.6434548825059774,
+   "state_macro_f1": 0.641532555654693,
    "per_state_f1": {
     "DONE": {
      "f1": 0.7619047619047619,
@@ -528,8 +528,8 @@
      "support": 10
     },
     "NOW": {
-     "f1": 0.8321167883211679,
-     "support": 57
+     "f1": 0.8244274809160306,
+     "support": 54
     },
     "LATER": {
      "f1": 0.09090909090909091,
@@ -539,19 +539,19 @@
    "states_present": 4,
    "decoded_attribute_accuracy": {
     "status": {
-     "correct": 94,
-     "n": 99,
-     "acc": 0.9494949494949495
+     "correct": 91,
+     "n": 96,
+     "acc": 0.9479166666666666
     },
     "polarity": {
-     "correct": 86,
-     "n": 88,
-     "acc": 0.9772727272727273
+     "correct": 83,
+     "n": 85,
+     "acc": 0.9764705882352941
     },
     "timing": {
-     "correct": 58,
-     "n": 78,
-     "acc": 0.7435897435897436
+     "correct": 55,
+     "n": 75,
+     "acc": 0.7333333333333333
     }
    },
    "confusion": {
@@ -572,7 +572,7 @@
     "NOW": {
      "DONE": 0,
      "DECLINED": 0,
-     "NOW": 57,
+     "NOW": 54,
      "LATER": 0,
      "INVALID": 0
     },
@@ -586,19 +586,19 @@
    },
    "accuracy_by_position": {
     "1": {
-     "correct": 36,
-     "n": 50,
-     "acc": 0.72
+     "correct": 35,
+     "n": 49,
+     "acc": 0.7142857142857143
     },
     "2": {
-     "correct": 26,
-     "n": 35,
-     "acc": 0.7428571428571429
+     "correct": 25,
+     "n": 34,
+     "acc": 0.7352941176470589
     },
     "3": {
-     "correct": 12,
-     "n": 14,
-     "acc": 0.8571428571428571
+     "correct": 11,
+     "n": 13,
+     "acc": 0.8461538461538461
     }
    },
    "accuracy_by_k": {
@@ -613,39 +613,39 @@
      "acc": 0.6666666666666666
     },
     "3": {
-     "correct": 35,
-     "n": 42,
-     "acc": 0.8333333333333334
+     "correct": 32,
+     "n": 39,
+     "acc": 0.8205128205128205
     }
    },
    "invalid": {
     "count": 0,
-    "n": 99,
+    "n": 96,
     "rate": 0.0
    },
    "missing_predictions": 0,
    "robustness": {
     "contrast_pair_accuracy": {
-     "correct": 2,
-     "n": 14,
-     "acc": 0.14285714285714285
+     "correct": 1,
+     "n": 6,
+     "acc": 0.16666666666666666
     },
     "contrast_changed_intent_accuracy": {
-     "correct": 2,
-     "n": 14,
-     "acc": 0.14285714285714285
+     "correct": 1,
+     "n": 6,
+     "acc": 0.16666666666666666
     }
    }
   },
   "B_main": {
-   "n_messages": 57,
-   "n_instances": 99,
+   "n_messages": 56,
+   "n_instances": 96,
    "state_accuracy": {
-    "correct": 85,
-    "n": 99,
-    "acc": 0.8585858585858586
+    "correct": 82,
+    "n": 96,
+    "acc": 0.8541666666666666
    },
-   "state_macro_f1": 0.847208538587849,
+   "state_macro_f1": 0.8455627705627706,
    "per_state_f1": {
     "DONE": {
      "f1": 0.7,
@@ -656,8 +656,8 @@
      "support": 10
     },
     "NOW": {
-     "f1": 0.8793103448275862,
-     "support": 57
+     "f1": 0.8727272727272727,
+     "support": 54
     },
     "LATER": {
      "f1": 0.8095238095238095,
@@ -667,19 +667,19 @@
    "states_present": 4,
    "decoded_attribute_accuracy": {
     "status": {
-     "correct": 93,
-     "n": 99,
-     "acc": 0.9393939393939394
+     "correct": 90,
+     "n": 96,
+     "acc": 0.9375
     },
     "polarity": {
-     "correct": 86,
-     "n": 88,
-     "acc": 0.9772727272727273
+     "correct": 83,
+     "n": 85,
+     "acc": 0.9764705882352941
     },
     "timing": {
-     "correct": 68,
-     "n": 78,
-     "acc": 0.8717948717948718
+     "correct": 65,
+     "n": 75,
+     "acc": 0.8666666666666667
     }
    },
    "confusion": {
@@ -700,7 +700,7 @@
     "NOW": {
      "DONE": 2,
      "DECLINED": 0,
-     "NOW": 51,
+     "NOW": 48,
      "LATER": 4,
      "INVALID": 0
     },
@@ -714,19 +714,19 @@
    },
    "accuracy_by_position": {
     "1": {
-     "correct": 45,
-     "n": 50,
-     "acc": 0.9
+     "correct": 44,
+     "n": 49,
+     "acc": 0.8979591836734694
     },
     "2": {
-     "correct": 28,
-     "n": 35,
-     "acc": 0.8
+     "correct": 27,
+     "n": 34,
+     "acc": 0.7941176470588235
     },
     "3": {
-     "correct": 12,
-     "n": 14,
-     "acc": 0.8571428571428571
+     "correct": 11,
+     "n": 13,
+     "acc": 0.8461538461538461
     }
    },
    "accuracy_by_k": {
@@ -741,56 +741,56 @@
      "acc": 0.8095238095238095
     },
     "3": {
-     "correct": 37,
-     "n": 42,
-     "acc": 0.8809523809523809
+     "correct": 34,
+     "n": 39,
+     "acc": 0.8717948717948718
     }
    },
    "invalid": {
     "count": 0,
-    "n": 99,
+    "n": 96,
     "rate": 0.0
    },
    "missing_predictions": 0,
    "head_diagnostics": {
     "status": {
-     "correct": 93,
-     "n": 99,
-     "acc": 0.9393939393939394
+     "correct": 90,
+     "n": 96,
+     "acc": 0.9375
     },
     "polarity": {
-     "correct": 88,
-     "n": 88,
+     "correct": 85,
+     "n": 85,
      "acc": 1.0
     },
     "timing": {
-     "correct": 70,
-     "n": 78,
-     "acc": 0.8974358974358975
+     "correct": 67,
+     "n": 75,
+     "acc": 0.8933333333333333
     }
    },
    "robustness": {
     "contrast_pair_accuracy": {
      "correct": 1,
-     "n": 14,
-     "acc": 0.07142857142857142
+     "n": 6,
+     "acc": 0.16666666666666666
     },
     "contrast_changed_intent_accuracy": {
-     "correct": 2,
-     "n": 14,
-     "acc": 0.14285714285714285
+     "correct": 1,
+     "n": 6,
+     "acc": 0.16666666666666666
     }
    }
   },
   "B_S": {
-   "n_messages": 57,
-   "n_instances": 99,
+   "n_messages": 56,
+   "n_instances": 96,
    "state_accuracy": {
-    "correct": 89,
-    "n": 99,
-    "acc": 0.898989898989899
+    "correct": 86,
+    "n": 96,
+    "acc": 0.8958333333333334
    },
-   "state_macro_f1": 0.891771773537569,
+   "state_macro_f1": 0.8906552405791701,
    "per_state_f1": {
     "DONE": {
      "f1": 0.8571428571428571,
@@ -801,8 +801,8 @@
      "support": 10
     },
     "NOW": {
-     "f1": 0.9203539823008849,
-     "support": 57
+     "f1": 0.9158878504672897,
+     "support": 54
     },
     "LATER": {
      "f1": 0.8372093023255814,
@@ -812,19 +812,19 @@
    "states_present": 4,
    "decoded_attribute_accuracy": {
     "status": {
-     "correct": 96,
-     "n": 99,
-     "acc": 0.9696969696969697
+     "correct": 93,
+     "n": 96,
+     "acc": 0.96875
     },
     "polarity": {
-     "correct": 86,
-     "n": 88,
-     "acc": 0.9772727272727273
+     "correct": 83,
+     "n": 85,
+     "acc": 0.9764705882352941
     },
     "timing": {
-     "correct": 70,
-     "n": 78,
-     "acc": 0.8974358974358975
+     "correct": 67,
+     "n": 75,
+     "acc": 0.8933333333333333
     }
    },
    "confusion": {
@@ -845,7 +845,7 @@
     "NOW": {
      "DONE": 1,
      "DECLINED": 0,
-     "NOW": 52,
+     "NOW": 49,
      "LATER": 4,
      "INVALID": 0
     },
@@ -859,18 +859,18 @@
    },
    "accuracy_by_position": {
     "1": {
-     "correct": 44,
-     "n": 50,
-     "acc": 0.88
+     "correct": 43,
+     "n": 49,
+     "acc": 0.8775510204081632
     },
     "2": {
-     "correct": 31,
-     "n": 35,
-     "acc": 0.8857142857142857
+     "correct": 30,
+     "n": 34,
+     "acc": 0.8823529411764706
     },
     "3": {
-     "correct": 14,
-     "n": 14,
+     "correct": 13,
+     "n": 13,
      "acc": 1.0
     }
    },
@@ -886,56 +886,56 @@
      "acc": 0.8571428571428571
     },
     "3": {
-     "correct": 39,
-     "n": 42,
-     "acc": 0.9285714285714286
+     "correct": 36,
+     "n": 39,
+     "acc": 0.9230769230769231
     }
    },
    "invalid": {
     "count": 0,
-    "n": 99,
+    "n": 96,
     "rate": 0.0
    },
    "missing_predictions": 0,
    "head_diagnostics": {
     "status": {
-     "correct": 96,
-     "n": 99,
-     "acc": 0.9696969696969697
+     "correct": 93,
+     "n": 96,
+     "acc": 0.96875
     },
     "polarity": {
-     "correct": 87,
-     "n": 88,
-     "acc": 0.9886363636363636
+     "correct": 84,
+     "n": 85,
+     "acc": 0.9882352941176471
     },
     "timing": {
-     "correct": 72,
-     "n": 78,
-     "acc": 0.9230769230769231
+     "correct": 69,
+     "n": 75,
+     "acc": 0.92
     }
    },
    "robustness": {
     "contrast_pair_accuracy": {
-     "correct": 4,
-     "n": 14,
-     "acc": 0.2857142857142857
+     "correct": 0,
+     "n": 6,
+     "acc": 0.0
     },
     "contrast_changed_intent_accuracy": {
-     "correct": 4,
-     "n": 14,
-     "acc": 0.2857142857142857
+     "correct": 0,
+     "n": 6,
+     "acc": 0.0
     }
    }
   },
   "B_CF": {
-   "n_messages": 57,
-   "n_instances": 99,
+   "n_messages": 56,
+   "n_instances": 96,
    "state_accuracy": {
-    "correct": 90,
-    "n": 99,
-    "acc": 0.9090909090909091
+    "correct": 87,
+    "n": 96,
+    "acc": 0.90625
    },
-   "state_macro_f1": 0.9082972582972583,
+   "state_macro_f1": 0.9072483072483072,
    "per_state_f1": {
     "DONE": {
      "f1": 0.9090909090909091,
@@ -946,8 +946,8 @@
      "support": 10
     },
     "NOW": {
-     "f1": 0.9272727272727272,
-     "support": 57
+     "f1": 0.9230769230769231,
+     "support": 54
     },
     "LATER": {
      "f1": 0.8444444444444444,
@@ -957,19 +957,19 @@
    "states_present": 4,
    "decoded_attribute_accuracy": {
     "status": {
-     "correct": 97,
-     "n": 99,
-     "acc": 0.9797979797979798
+     "correct": 94,
+     "n": 96,
+     "acc": 0.9791666666666666
     },
     "polarity": {
-     "correct": 86,
-     "n": 88,
-     "acc": 0.9772727272727273
+     "correct": 83,
+     "n": 85,
+     "acc": 0.9764705882352941
     },
     "timing": {
-     "correct": 70,
-     "n": 78,
-     "acc": 0.8974358974358975
+     "correct": 67,
+     "n": 75,
+     "acc": 0.8933333333333333
     }
    },
    "confusion": {
@@ -990,7 +990,7 @@
     "NOW": {
      "DONE": 1,
      "DECLINED": 0,
-     "NOW": 51,
+     "NOW": 48,
      "LATER": 5,
      "INVALID": 0
     },
@@ -1004,19 +1004,19 @@
    },
    "accuracy_by_position": {
     "1": {
-     "correct": 48,
-     "n": 50,
-     "acc": 0.96
+     "correct": 47,
+     "n": 49,
+     "acc": 0.9591836734693877
     },
     "2": {
-     "correct": 29,
-     "n": 35,
-     "acc": 0.8285714285714286
+     "correct": 28,
+     "n": 34,
+     "acc": 0.8235294117647058
     },
     "3": {
-     "correct": 13,
-     "n": 14,
-     "acc": 0.9285714285714286
+     "correct": 12,
+     "n": 13,
+     "acc": 0.9230769230769231
     }
    },
    "accuracy_by_k": {
@@ -1031,62 +1031,62 @@
      "acc": 0.9285714285714286
     },
     "3": {
-     "correct": 37,
-     "n": 42,
-     "acc": 0.8809523809523809
+     "correct": 34,
+     "n": 39,
+     "acc": 0.8717948717948718
     }
    },
    "invalid": {
     "count": 0,
-    "n": 99,
+    "n": 96,
     "rate": 0.0
    },
    "missing_predictions": 0,
    "head_diagnostics": {
     "status": {
-     "correct": 97,
-     "n": 99,
-     "acc": 0.9797979797979798
+     "correct": 94,
+     "n": 96,
+     "acc": 0.9791666666666666
     },
     "polarity": {
-     "correct": 87,
-     "n": 88,
-     "acc": 0.9886363636363636
+     "correct": 84,
+     "n": 85,
+     "acc": 0.9882352941176471
     },
     "timing": {
-     "correct": 72,
-     "n": 78,
-     "acc": 0.9230769230769231
+     "correct": 69,
+     "n": 75,
+     "acc": 0.92
     }
    },
    "robustness": {
     "contrast_pair_accuracy": {
-     "correct": 9,
-     "n": 14,
-     "acc": 0.6428571428571429
+     "correct": 4,
+     "n": 6,
+     "acc": 0.6666666666666666
     },
     "contrast_changed_intent_accuracy": {
-     "correct": 11,
-     "n": 14,
-     "acc": 0.7857142857142857
+     "correct": 4,
+     "n": 6,
+     "acc": 0.6666666666666666
     }
    }
   }
  },
  "e2e": {
   "A+B_main": {
-   "n_messages": 57,
-   "n_gold_tuples": 99,
-   "tuple_micro_f1": 0.659217877094972,
+   "n_messages": 56,
+   "n_gold_tuples": 96,
+   "tuple_micro_f1": 0.6704545454545454,
    "tuple_counts": {
     "tp": 59,
     "fp": 21,
-    "fn": 40
+    "fn": 37
    },
    "exact_tuple_set": {
     "correct": 28,
-    "n": 57,
-    "acc": 0.49122807017543857
+    "n": 56,
+    "acc": 0.5
    },
    "by_k": {
     "0": {
@@ -1106,31 +1106,31 @@
     },
     "3": {
      "correct": 1,
-     "n": 14,
-     "acc": 0.07142857142857142
+     "n": 13,
+     "acc": 0.07692307692307693
     }
    },
    "invalid": {
     "count": 0,
-    "n": 57,
+    "n": 56,
     "rate": 0.0
    },
    "missing_predictions": 0,
    "input_format": "e2e"
   },
   "A+B_S": {
-   "n_messages": 57,
-   "n_gold_tuples": 99,
-   "tuple_micro_f1": 0.7262569832402235,
+   "n_messages": 56,
+   "n_gold_tuples": 96,
+   "tuple_micro_f1": 0.7386363636363636,
    "tuple_counts": {
     "tp": 65,
     "fp": 15,
-    "fn": 34
+    "fn": 31
    },
    "exact_tuple_set": {
     "correct": 30,
-    "n": 57,
-    "acc": 0.5263157894736842
+    "n": 56,
+    "acc": 0.5357142857142857
    },
    "by_k": {
     "0": {
@@ -1150,31 +1150,31 @@
     },
     "3": {
      "correct": 2,
-     "n": 14,
-     "acc": 0.14285714285714285
+     "n": 13,
+     "acc": 0.15384615384615385
     }
    },
    "invalid": {
     "count": 0,
-    "n": 57,
+    "n": 56,
     "rate": 0.0
    },
    "missing_predictions": 0,
    "input_format": "e2e"
   },
   "A+B_CF": {
-   "n_messages": 57,
-   "n_gold_tuples": 99,
-   "tuple_micro_f1": 0.7374301675977654,
+   "n_messages": 56,
+   "n_gold_tuples": 96,
+   "tuple_micro_f1": 0.75,
    "tuple_counts": {
     "tp": 66,
     "fp": 14,
-    "fn": 33
+    "fn": 30
    },
    "exact_tuple_set": {
     "correct": 29,
-    "n": 57,
-    "acc": 0.5087719298245614
+    "n": 56,
+    "acc": 0.5178571428571429
    },
    "by_k": {
     "0": {
@@ -1194,13 +1194,13 @@
     },
     "3": {
      "correct": 2,
-     "n": 14,
-     "acc": 0.14285714285714285
+     "n": 13,
+     "acc": 0.15384615384615385
     }
    },
    "invalid": {
     "count": 0,
-    "n": 57,
+    "n": 56,
     "rate": 0.0
    },
    "missing_predictions": 0,
@@ -1209,13 +1209,13 @@
  },
  "rq2": {
   "unit": "contrast pair (whole-pair: both halves fully correct)",
-  "n_pairs": 14,
-  "S_pair_accuracy": 0.2857142857142857,
-  "CF_pair_accuracy": 0.6428571428571429,
-  "diff": 0.35714285714285715,
+  "n_pairs": 6,
+  "S_pair_accuracy": 0.0,
+  "CF_pair_accuracy": 0.6666666666666666,
+  "diff": 0.6666666666666666,
   "ci95": [
-   -0.07142857142857142,
-   0.7142857142857143
+   0.3333333333333333,
+   1.0
   ],
   "bootstrap": {
    "resamples": 10000,
@@ -1223,20 +1223,20 @@
    "method": "paired, percentile"
   },
   "pair_counts": {
-   "both": 2,
-   "only_S": 2,
-   "only_CF": 7,
-   "neither": 3
+   "both": 0,
+   "only_S": 0,
+   "only_CF": 4,
+   "neither": 2
   },
   "standard_messages": {
-   "n": 50,
+   "n": 49,
    "unit": "message (all intent states correct)",
-   "S": 0.82,
-   "CF": 0.84,
-   "diff": 0.02,
+   "S": 0.8163265306122449,
+   "CF": 0.8367346938775511,
+   "diff": 0.02040816326530612,
    "ci95": [
-    -0.06,
-    0.1
+    -0.061224489795918366,
+    0.10204081632653061
    ]
   },
   "note": "one training seed: CIs cover evaluation-sample uncertainty only"

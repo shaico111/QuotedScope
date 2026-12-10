@@ -2,7 +2,7 @@
 
 **Team:** Shai, Liza · **Course:** LLM Course 5
 
-**Status of the numbers.** All results are from one training seed on a generated development set (dev_eval). Its labels were confirmed by a blind LLM reader and by a full read from the team's assistant, but **not yet by the two human annotators**. Their blind annotation is on 11 December. No dev_eval message appears in this draft until that annotation is frozen. The examples below come from the training data.
+**Status of the numbers.** All results are from one training seed on a generated development set (dev_eval). Its labels were confirmed by a blind LLM reader, by a full read, and by **blind double annotation by the two of us (10 December), followed by joint adjudication** (§5.1). All dev_eval numbers below are on the adjudicated set. No dev_eval message text appears in this report; the examples come from the training data.
 
 **Changes from draft v1.** These follow the course Midterm Report Reviewer bot (10 Dec):
 
@@ -14,6 +14,7 @@
 - Real examples.
 - Corrected wording.
 - Statistical procedure for the final evaluation.
+- Human validation of dev_eval: agreement, adjudication, and every dev number re-scored on the adjudicated set (§5.1).
 
 The structure follows the course Midterm Presentation guide.
 
@@ -23,7 +24,7 @@ The structure follows the course Midterm Presentation guide.
 
 **Use case.** Intent classifiers are trained on datasets with one intent per message, BANKING77 included. A real customer turn often mentions several banking matters, each in a different state: one already done, one wanted now, one for later, and one the customer explicitly does not want. A support router has to know which matters are present and what state each one is in.
 
-**Main contribution.** A two-stage fine-tuned system that detects up to three banking intents in one message and tags each with its state. It is trained and evaluated on a controlled generated dataset. The development labels are LLM-validated now, and blind human validation is scheduled for 11 December. A matched experiment tests whether counterfactual training data (one state flipped) teaches the state better than equally sized standard data.
+**Main contribution.** A two-stage fine-tuned system that detects up to three banking intents in one message and tags each with its state. It is trained and evaluated on a controlled generated dataset. The development labels are validated by two blind human annotators (state κ 0.89) and joint adjudication. A matched experiment tests whether counterfactual training data (one state flipped) teaches the state better than equally sized standard data.
 
 **Formal task.** The input is one English customer turn, in chat, email or phone-call style. The output is a set of **zero to three intents from a fixed subset of 12 BANKING77 labels**, with one state for each detected intent.
 
@@ -176,8 +177,8 @@ Rejected generations, with the reader's reason:
 | arm S (135 bases + 135 S) | 270 | 0 / 70 / 118 / 82 | 246 / 160 / 96 / 50 | 40 (18–74) |
 | arm CF (135 bases + 135 CF) | 270 | 0 / 70 / 118 / 82 | 235 / 165 / 101 / 51 | 38.5 (7–74) |
 | dev_tune | 35 | 4 / 10 / 13 / 8 | 30 / 13 / 7 / 10 | 34 (12–71) |
-| dev_eval, curated standard | 57 | 7 / 15 / 21 / 14 | 57 / 21 / 11 / 10 | — |
-| dev_eval, curated contrast pairs | 14 pairs (28 halves) | — | 21 / 22 / 6 / 5 | — |
+| dev_eval, adjudicated standard | 56 | 7 / 15 / 21 / 13 | 54 / 21 / 11 / 10 | — |
+| dev_eval, adjudicated contrast pairs | 6 pairs (12 halves) | — | 12 / 6 / 4 / 2 | — |
 
 **Generation funnel.**
 
@@ -198,6 +199,7 @@ Rejected generations, with the reader's reason:
 | − dev_eval messages removed when we read them (10 standard messages, 11 pairs) | −32 |
 | **Distinct records audited** (train_main 184, S 135, CF 135, dev_tune 35, dev_eval 85) | **574** |
 | of which training: 184 base messages + 135 S + 135 CF (each arm shares the 135 bases with train_main) | 454 |
+| dev_eval after human adjudication: 85 − 1 standard message − 8 pairs (16 halves) | 68 |
 
 60 generated items were rejected. In 45 of them the reader assigned a different state, and **32 of those 45 were LATER read as NOW**. The reader costs four times as much as the writer.
 
@@ -226,7 +228,7 @@ Similarity *within* a family is intended (base, S, CF; the halves of a contrast 
 | 65% of training messages open with "Hi" or a similar greeting | Style-diversity constraint in run 2; check that the models do not key on openers |
 | CF transitions are unbalanced: NOW→LATER 44, LATER→NOW 35, NOW→DONE 14, LATER→DONE 10, DONE→NOW 9, others ≤ 6 (59% NOW↔LATER) | Balance CF transitions over all allowed state pairs in run 2 |
 | Messages are 7–74 words, shorter than the 20–120 planned | max_length 128 truncates nothing (measured). Run 2 asks for longer phone and email turns. |
-| Reading every dev_eval message rejected **10 of 67 standard messages** and **11 of 25 contrast pairs**. Reasons: unsolicited refusals, ambiguous "for now", incoherent facts, label overlap. | Rejections are recorded with reasons. Human blind review of the remaining 85 items (57 messages and 14 pairs) on 11 Dec. |
+| Reading every dev_eval message rejected **10 of 67 standard messages** and **11 of 25 contrast pairs**. Reasons: unsolicited refusals, ambiguous "for now", incoherent facts, label overlap. | Rejections are recorded with reasons. Blind human review of the remaining 85 items (57 messages and 14 pairs), done 10 Dec, rejected 1 more message and 8 more pairs (§5.1). |
 
 ### 3.5 Exploratory figures: what we learned and what it changed
 
@@ -236,7 +238,7 @@ The figures are in [`results/run1/eda/`](../results/run1/eda/) and their numbers
 |---|---|---|
 | [Topic × state](../results/run1/eda/fig1_topic_state.png) (454 unique training messages) | NOW is the largest state for 10 of 12 topics. Some cells are thin: `activate_my_card` DECLINED 4, `change_pin` DONE 5, `declined_card_payment` DONE 5, `cancel_transfer` LATER 6. | Per-topic state results on thin cells are not reliable. Run 2 samples specs balanced over topic × state. |
 | [States by split](../results/run1/eda/fig2_states_by_split.png) | NOW is the largest state in every split (43–51%). The other states vary more: DECLINED is 17% of dev_tune vs about 9% in training. dev_eval mixes standard messages and contrast halves. The dev samples are small, so we do not draw conclusions about distribution shift. | We report macro-F1 and per-state support next to accuracy. |
-| [Intents per message](../results/run1/eda/fig3_k_by_split.png) | 58–65% of messages have k ≥ 2 (train_main 107/184, dev_tune 21/35, dev_eval 55/85; dev_eval counts standard messages and contrast halves together). The S and CF arms have no k = 0, because families start from k ≥ 1 bases. | Multi-intent messages are the norm, so a missed second or third intent is the main detection risk (§5). The arms feed only Model B, where k = 0 has nothing to tag. |
+| [Intents per message](../results/run1/eda/fig3_k_by_split.png) | 58–65% of messages have k ≥ 2 (train_main 107/184, dev_tune 21/35, dev_eval 44/68; dev_eval counts standard messages and contrast halves together). The S and CF arms have no k = 0, because families start from k ≥ 1 bases. | Multi-intent messages are the norm, so a missed second or third intent is the main detection risk (§5). The arms feed only Model B, where k = 0 has nothing to tag. |
 | [Message length](../results/run1/eda/fig4_length.png) | The 594 BANKING77 utterances used as generation sources have a median of 9 words (the full 9,005-utterance train pool: 10, §3.1). Generated messages have a median of 38 words (training 7–74, dev 12–71). | Model A trains on 9,005 short single-intent utterances and 184 long multi-intent ones. This mismatch is a hypothesis for its low recall on k ≥ 2, not a demonstrated cause: length and intent count change together (see the A-12 comparison in §5). The proposal targeted 20–120 words. The acceptance rule is 6–90 words, and the observed range is 7–74. Nothing is truncated at 128 tokens. |
 | [Length by style](../results/run1/eda/fig4b_length_by_style.png) | The style medians are close: 35 (short email) to 42 words (phone-call turn). | The style instruction changes wording more than length. Run 2 asks for longer phone and email turns. |
 | [Topic co-occurrence](../results/run1/eda/fig5_cooccurrence.png) (307 multi-intent training messages) | The most frequent pairs appear 21–25 times. 4 of 66 pairs never appear, for example `request_refund + terminate_account`. | Spec sampling did not spread topic pairs evenly. Run 2 balances the pairs, and the error analysis checks whether dev errors cluster on rare pairs. |
@@ -304,32 +306,72 @@ Remaining differences:
 
 ## 5. Initial results and error analysis
 
-dev_eval, one seed: 57 standard messages and 99 intent instances, plus 14 contrast pairs.
+### 5.1 Human validation of dev_eval
+
+Shai and Liza each annotated all 85 dev_eval items (57 standard messages and 14 contrast pairs) **blind**: separate sheets in a shuffled order, without the key and without any model output. Both sheets were frozen before the comparison. Agreement before adjudication:
+
+| Measure | Value |
+|---|---|
+| Same number of intents | 0.99 (κ 0.98) |
+| Same label set | 0.96 (label F1 0.98) |
+| Same labels and states | 0.86 |
+| κ status / polarity / timing | 0.73 / 1.00 / 0.98 |
+| κ state (152 intents both labelled the same) | 0.89 |
+
+Each annotator against the key (the intended labels):
+
+| Measure | Shai | Liza |
+|---|---|---|
+| Exact match with the key | 0.93 | 0.86 |
+| Label+state F1 | 0.96 | 0.93 |
+| Contrast pairs: intended flip seen | 12/14 | 11/14 |
+| Marked unclear | 4 | 6 |
+| Marked not natural | 0 | 7 |
+
+The two main sources of disagreement:
+
+- **Hedged deferral** ("I may want to close it later"): Liza marked 5 of these *unclear*; the guide (§9) makes them LATER, and they were kept.
+- **A matter that needs no action** ("already gone through, so no need to cancel it"): DONE vs DECLINED. This is where status κ (0.73) comes from.
+
+**Adjudication.** 19 items were flagged: the annotators differ, either one differs from the key, or one marked the item unclear or not natural. We decided each one together, from the annotations and the guide only, with no model predictions in view: **9 kept, 10 rejected**.
+
+| Reason for rejection | Items |
+|---|---|
+| Not natural (every matter deferred with no reason to contact the bank, an urgent matter postponed, or closing an account while updating its address) | 6 (1 standard, 5 contrast halves) |
+| Ambiguous: "don't activate my new card *yet*" is DECLINED or LATER (like "for now", §9) | 2 (both halves of one pair) |
+| Key error: both annotators independently read DECLINED where the key says DONE | 1 contrast half |
+| Extra request: both annotators added `other` for an unplanned request, which a contrast pair may not have (§5 of the guide) | 1 contrast half |
+
+Rejecting one half removes its pair. **The adjudicated dev_eval has 56 standard messages (96 intents) and 6 contrast pairs**, and every result below is re-scored on it. The models did not change: dev_eval is not used for training or tuning.
+
+### 5.2 Results
+
+dev_eval (adjudicated), one seed: 56 standard messages and 96 intent instances, plus 6 contrast pairs.
 
 | Area | System | Result |
 |---|---|---|
-| Detection | single-intent baseline: micro-F1 / exact set | 0.487 / 0.228 (it never finds k = 0 or k ≥ 2) |
-| | **Model A**: precision / recall / micro-F1 / macro-F1 / exact set | **0.913 / 0.737 / 0.816 / 0.823 / 0.579** (73 TP, 7 FP, 26 FN) |
-| Tagging with gold intents (supports: NOW 57, LATER 21, DONE 11, DECLINED 10) | majority / cue rules: accuracy (macro-F1) | 0.556 (0.21) / 0.747 (0.64) |
-| | always NOW: accuracy | 0.576 (57/99) |
-| | **Model B** main / S / CF: accuracy (macro-F1) | **0.859 (0.85) / 0.899 (0.89) / 0.909 (0.91)** |
-| End to end | A+B main / S / CF: tuple micro-F1 | 0.659 / 0.726 / 0.737 |
-| | A+B main / S / CF: exact tuple set | 0.491 / 0.526 / 0.509 |
+| Detection | single-intent baseline: micro-F1 / exact set | 0.487 / 0.232 (it never finds k = 0 or k ≥ 2) |
+| | **Model A**: precision / recall / micro-F1 / macro-F1 / exact set | **0.913 / 0.760 / 0.830 / 0.842 / 0.589** (73 TP, 7 FP, 23 FN) |
+| Tagging with gold intents (supports: NOW 54, LATER 21, DONE 11, DECLINED 10) | majority / cue rules: accuracy (macro-F1) | 0.552 (0.21) / 0.740 (0.64) |
+| | always NOW: accuracy | 0.563 (54/96) |
+| | **Model B** main / S / CF: accuracy (macro-F1) | **0.854 (0.85) / 0.896 (0.89) / 0.906 (0.91)** |
+| End to end | A+B main / S / CF: tuple micro-F1 | 0.670 / 0.739 / 0.750 |
+| | A+B main / S / CF: exact tuple set | 0.500 / 0.536 / 0.518 |
 
-On their own subtasks, Model A beats the single-intent baseline and Model B beats the always-NOW, majority and cue-rule baselines, on this generated, not yet human-validated dev set.
+On their own subtasks, Model A beats the single-intent baseline and Model B beats the always-NOW, majority and cue-rule baselines, on this generated, human-adjudicated dev set.
 
-**A mixed end-to-end result.** CF has the highest tuple micro-F1 (0.737), but a lower exact tuple-set accuracy than S (0.509 vs 0.526): CF does not win on every measure. Figures: [scores](../results/run1/eda/fig9_scores.png), [exact set by k](../results/run1/eda/fig10_exact_by_k.png), [RQ2](../results/run1/eda/fig11_rq2.png).
+**A mixed end-to-end result.** CF has the highest tuple micro-F1 (0.750), but a lower exact tuple-set accuracy than S (0.518 vs 0.536): CF does not win on every measure. Figures: [scores](../results/run1/eda/fig9_scores.png), [exact set by k](../results/run1/eda/fig10_exact_by_k.png), [RQ2](../results/run1/eda/fig11_rq2.png).
 
 **Secondary: what the 77 outputs cost.** We ran two comparisons with the same seed and dev set:
 
 | Detector | Outputs | Training data | P / R / micro-F1 | Exact set, k = 2 / k = 3 |
 |---|---|---|---|---|
-| **Model A** (main) | 77 | 9,005 BANKING77 singles + 184 generated (2% generated) | 0.913 / 0.737 / 0.816 | 0.48 / 0.21 |
-| Model A, out-of-scope predictions dropped | 77 → 12 | same model | 0.986 / 0.737 / 0.844 | 0.52 / 0.21 |
-| Model A-12 | 12 | 1,514 singles of the 12 topics + 184 generated (11% generated) | 1.000 / 0.899 / 0.947 | 0.90 / 0.57 |
+| **Model A** (main) | 77 | 9,005 BANKING77 singles + 184 generated (2% generated) | 0.913 / 0.760 / 0.830 | 0.48 / 0.23 |
+| Model A, out-of-scope predictions dropped | 77 → 12 | same model | 0.986 / 0.760 / 0.859 | 0.52 / 0.23 |
+| Model A-12 | 12 | 1,514 singles of the 12 topics + 184 generated (11% generated) | 1.000 / 0.896 / 0.945 | 0.90 / 0.54 |
 
 - Dropping Model A's out-of-scope predictions adds only 0.03 F1, so confusion with BANKING77 neighbours is not the main cost.
-- Model A-12 gains mainly in **recall on multi-intent messages**: 10 intents missed instead of 26.
+- Model A-12 gains mainly in **recall on multi-intent messages**: 10 intents missed instead of 23.
 - A-12 changes two things at once: the number of outputs, and the share of generated multi-intent messages in training, which rises from 2% to 11%. This comparison cannot separate the two.
 - Our hypothesis is that the share of generated data drives most of the gain, because the model then learns that a message can carry several intents. A planned run tests it: 77 outputs with the generated messages oversampled (`--generated-weight`).
 - A-12's numbers are optimistic by construction. dev_eval has no out-of-scope requests, so a 12-output model is never penalised for mapping a neighbouring BANKING77 request onto one of the 12. Model A stays the main detector.
@@ -348,54 +390,55 @@ On their own subtasks, Model A beats the single-intent baseline and Model B beat
 |---|---|---|
 | DONE | 0.70 | 0.91 |
 | DECLINED | 1.00 | 0.95 |
-| NOW | 0.88 | 0.93 |
+| NOW | 0.87 | 0.92 |
 | LATER | 0.81 | 0.84 |
 
 The cue rules reach LATER F1 0.09: they read 20 of 21 LATER intents as NOW. The confusion matrices are on a backup slide (`eval_dev.json`).
 
-**RQ2: S vs CF** (oracle tagging, 14 contrast pairs).
+**RQ2: S vs CF** (oracle tagging, 6 adjudicated contrast pairs).
 
 | Measure | S | CF | CF − S (95% CI) |
 |---|---|---|---|
-| Whole-pair accuracy | 4/14 = 0.286 | 9/14 = 0.643 | **+0.357 (−0.071 to +0.714)** |
-| Standard messages: all states correct (50 messages with k ≥ 1) | 0.820 | 0.840 | +0.020 (−0.060 to +0.100) |
-| Standard messages: mean per-message state accuracy | 0.900 | 0.917 | +0.017 (−0.033 to +0.077) |
+| Whole-pair accuracy | 0/6 = 0.000 | 4/6 = 0.667 | **+0.667 (+0.333 to +1.000)** |
+| Whole-pair accuracy before adjudication (14 pairs, for reference) | 4/14 = 0.286 | 9/14 = 0.643 | +0.357 (−0.071 to +0.714) |
+| Standard messages: all states correct (49 messages with k ≥ 1) | 0.816 | 0.837 | +0.020 (−0.061 to +0.102) |
+| Standard messages: mean per-message state accuracy | 0.898 | 0.915 | +0.017 (−0.034 to +0.078) |
 
 Pair-level counts:
 
 | | Pairs |
 |---|---|
-| Both correct | 2 |
-| Only S correct | 2 |
-| Only CF correct | 7 |
-| Neither correct | 3 |
+| Both correct | 0 |
+| Only S correct | 0 |
+| Only CF correct | 4 |
+| Neither correct | 2 |
 
 **Bootstrap.** We use a paired bootstrap over evaluation units: contrast pairs for whole-pair accuracy, messages for the standard set. It runs 10,000 resamples with seed 13 and takes the percentile 95% CI (`scripts/evaluate.py: bootstrap_ci`).
 
-These intervals cover the uncertainty from the **evaluation sample, given one training seed**. They do not include seed-to-seed variability. Both intervals include 0, so the result is **inconclusive**, although the direction favours CF.
+These intervals cover the uncertainty from the **evaluation sample, given one training seed**. They do not include seed-to-seed variability. On the 6 adjudicated pairs the interval excludes 0, but it rests on 6 units (a percentile bootstrap over 6 pairs can take only a few values) and one seed. The standard-message interval includes 0. We read RQ2 as **a consistent direction in favour of CF, not yet a confirmed effect**: the same direction held before adjudication on 14 pairs, and the pairs were removed from the annotations alone, before any per-item prediction was inspected. The final test (100 pairs, three seeds) decides.
 
-**Error categories.** Counts are from the dev confusion matrices and the detection outputs. The causes are hypotheses until the inspected examples are added after the annotation freeze, except where noted.
+**Error categories.** Counts are from the dev confusion matrices and the detection outputs. The causes are hypotheses until inspected dev examples are added (next step, now that the annotation is frozen), except where noted.
 
 | Category | Evidence | Likely cause | Effect on a router | Fix to try |
 |---|---|---|---|---|
-| 1. Missed intents in multi-intent messages | Model A exact set by k: 1.00 (k = 0), 0.87 (k = 1), 0.48 (k = 2), 0.21 (k = 3). 26 FN vs 7 FP. | One global threshold (τ = 0.20, chosen on dev_tune) that favours precision; only 44 training messages with k = 3 | A second or third request is never routed | Select τ on dev_tune for recall at k ≥ 2, or use a deployable adaptive rule (e.g. a lower τ for the 2nd and 3rd ranked labels); more k ≥ 2 training data |
+| 1. Missed intents in multi-intent messages | Model A exact set by k: 1.00 (k = 0), 0.87 (k = 1), 0.48 (k = 2), 0.23 (k = 3). 23 FN vs 7 FP. | One global threshold (τ = 0.20, chosen on dev_tune) that favours precision; only 44 training messages with k = 3 | A second or third request is never routed | Select τ on dev_tune for recall at k ≥ 2, or use a deployable adaptive rule (e.g. a lower τ for the 2nd and 3rd ranked labels); more k ≥ 2 training data |
 | 2. LATER ↔ NOW confusion | Model B main: 4 LATER→NOW and 4 NOW→LATER. The generator's blind reader made the LATER→NOW error in 32 of its 45 state rejections. | **Seen in rejected generations:** a deferral written weakly, next to a question asked now ("I'll try again later—what should I do then?"), or "later" appended mechanically | A deferred request is handled too early, or a current one is postponed | Writer prompt with an explicit deferral trigger; balanced CF transitions |
-| 3. DONE read as NOW | Errors fell from 4 of 11 DONE (main) to 1 of 11 (CF) in this pilot | A resolved matter described with a past event still reads like a problem | The agent re-opens a closed issue | Re-check after the human gold is in |
-| 4. Data-generation defects (upstream) | 10 standard messages and 11 pairs rejected on read; training data not yet read | **Seen on read:** the LLM writer adds unsolicited refusals, a vague "for now", and incoherent facts | Label noise in training | Prompt fixes plus a sampled human audit of the training arms |
+| 3. DONE read as NOW | Errors fell from 4 of 11 DONE (main) to 1 of 11 (CF) in this pilot | A resolved matter described with a past event still reads like a problem | The agent re-opens a closed issue | Holds on the adjudicated gold; inspect the errors |
+| 4. Data-generation defects (upstream) | 10 standard messages and 11 pairs rejected on read, then 1 message and 8 pairs in human adjudication (one key error: "no need to cancel it" keyed DONE, read DECLINED by both annotators); training data not yet read | **Seen on read:** the LLM writer adds unsolicited refusals, a vague "for now", and incoherent facts | Label noise in training | Prompt fixes plus a sampled human audit of the training arms |
 
-Representative successes and failures (2–3 each, per lecturer feedback F8) will be taken from dev_eval **after** the human annotation is frozen.
+Representative successes and failures (2–3 each, per lecturer feedback F8) are the next step: the human annotation is now frozen, so they can be taken from the adjudicated dev_eval.
 
 **What these results show and do not show.**
 
 - **They show:** the pipeline and both models work end to end, and the direction favours CF training.
-- **They do not show** a reliable CF effect: one seed, 14 pairs, and a CI that includes 0.
-- The dev gold comes from the same generation pipeline as the training data (in-distribution) and is not yet human-validated.
+- **They do not show** a reliable CF effect: one seed and only 6 adjudicated pairs.
+- The dev gold is human-adjudicated, but it comes from the same generation pipeline as the training data (in-distribution).
 
 ## 6. Completion plan
 
 | # | Task | Scope | Owner | Due | Output | Risk | Fallback |
 |---|---|---|---|---|---|---|---|
-| 1 | Human validation of dev_eval | Blind double annotation of 85 items. Report: items and pairs annotated; agreement before adjudication (intent-set agreement and label F1 per message; κ for status / polarity / timing / state on intents both annotators labelled the same); corrected labels, rejected messages and invalidated pairs; final set size and state distribution. Then re-score **all** systems on the adjudicated labels. Annotation is frozen before any model prediction is shown, and items are never removed because a model gets them wrong. | Shai, Liza | 12-11 | `adjudication/report.md`, adjudicated dev_eval, updated tables | low agreement on LATER | Narrow the LATER rule, document it, and apply it to all items regardless of model output |
+| 1 | Human validation of dev_eval (**done 10 Dec**, §5.1) | Blind double annotation of 85 items. Report: items and pairs annotated; agreement before adjudication (intent-set agreement and label F1 per message; κ for status / polarity / timing / state on intents both annotators labelled the same); corrected labels, rejected messages and invalidated pairs; final set size and state distribution. Then re-score **all** systems on the adjudicated labels. Annotation is frozen before any model prediction is shown, and items are never removed because a model gets them wrong. | Shai, Liza | 12-11 | `adjudication/report.md`, adjudicated dev_eval, updated tables | low agreement on LATER | Narrow the LATER rule, document it, and apply it to all items regardless of model output |
 | 2 | **Evidence freeze** | Save the predictions, metrics, dataset version (manifest with hashes) and configs used on the slides | Shai | 12-12 | tag `midterm-evidence` | late changes | slides cite the frozen version only |
 | 3 | Midterm presentation | slides from this report; examples from train (pipeline) and adjudicated dev (results) | Both | 12-12 | `slides/midterm/` (PPTX + PDF), Hebrew script, Q&A sheet | Adjudication runs late; no time to rehearse | Present the pre-adjudication numbers, clearly labelled provisional, and show the agreement status; saved `infer.py` outputs replace a live demo if it fails |
 | 4 | Generation run 2 | Writer prompt fixes (deferral trigger, no unsolicited refusals, style variety, balanced CF transitions); a cheaper reader, validated against the human dev labels; about 600 train specs | Shai | 12-16 | `data/pipeline/run2` and its funnel | reader cost | keep the current reader with a smaller run |
