@@ -4,7 +4,7 @@
 
 - **Source:** spoken feedback from the lecturer at the proposal presentation, class recording, approx. 00:13:00–00:17:52. The original was in Hebrew; below is an English paraphrase.
 - **Recorded by:** Shai and Liza.
-- **Plan response:** MIDTERM_PLAN.md v4.x, §1.2.
+- **Plan response:** MIDTERM_PLAN.md v4.x, §1.2. "Plan §" in the tables below refers to that file, now kept in the history: [MIDTERM_PLAN.md at 388eac9](https://github.com/shaico111/QuotedScope/blob/388eac9/MIDTERM_PLAN.md).
 
 | # | Feedback (paraphrase) | Action taken | Where |
 | --- | --- | --- | --- |

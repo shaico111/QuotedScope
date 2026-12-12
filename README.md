@@ -4,7 +4,7 @@
 
 Undergraduate HIT course project (LLM Course 5) on large language models for natural language processing. Authors: Liza and Shai.
 
-> The project was reframed after the lecturer's feedback on the proposal presentation. The original single-intent design (choosing the active one of two requests) is superseded. The reviewed research design is [MIDTERM_PLAN.md](MIDTERM_PLAN.md). The current implementation and plan are in [docs/PLAN_2026-12-10.md](docs/PLAN_2026-12-10.md), and the midterm report draft is [docs/MIDTERM_REPORT_DRAFT.md](docs/MIDTERM_REPORT_DRAFT.md).
+> The project was reframed after the lecturer's feedback on the proposal presentation. The original single-intent design (choosing the active one of two requests) is superseded; [docs/feedback_log.md](docs/feedback_log.md) lists each piece of feedback and what changed. The midterm report draft is [docs/MIDTERM_REPORT_DRAFT.md](docs/MIDTERM_REPORT_DRAFT.md).
 
 ## Problem
 
@@ -130,21 +130,20 @@ Tested with Python 3.12.10 on Windows 11 with an RTX 4080 (CUDA 12.8).
 
 | Path | Content | Status |
 | --- | --- | --- |
-| [docs/PLAN_2026-12-10.md](docs/PLAN_2026-12-10.md), [docs/MIDTERM_REPORT_DRAFT.md](docs/MIDTERM_REPORT_DRAFT.md) | current status, plan, midterm report | **current** |
+| [docs/MIDTERM_REPORT_DRAFT.md](docs/MIDTERM_REPORT_DRAFT.md) | midterm report: data, models, results, error analysis, completion plan | **current** |
 | [notebooks/](notebooks/), [scripts/qs/](scripts/qs/) | the seven notebooks (the pipeline); shared code: specs, export and audit (`pipeline.py`), agreement (`review.py`), API client (`openrouter.py`), figure style (`plotstyle.py`) | **current** |
-| [scripts/](scripts/) | called from the notebooks: baselines (`baselines.py`, `train_single_intent.py`), scoring (`evaluate.py`), partition (`task2_partition.py`) | **current**; `generate_*`, `export_v2.py`, `audit_v2.py`, `pilot_evaluate.py` and `task3_timing_batch.py` are older generation code still imported by `scripts/qs/` and the tests |
+| [scripts/](scripts/) | called from the notebooks: baselines (`baselines.py`, `train_single_intent.py`), scoring (`evaluate.py`), partition (`task2_partition.py`) | **current** |
 | [results/run1/](results/run1/), [results/interim/](results/interim/) | public aggregates of run 1; training configs and logs | **current** |
 | [docs/annotation_guide.md](docs/annotation_guide.md) | labelling rules (v1, 12-topic scope) | **current** |
 | [tests/](tests/) | offline tests (`python -m pytest tests`) | **current** |
 | [docs/references.md](docs/references.md), [docs/feedback_log.md](docs/feedback_log.md) | references with verification status; lecturer and reviewer-bot feedback | **current** |
-| [MIDTERM_PLAN.md](MIDTERM_PLAN.md) | reviewed research design (v4.17); generation and scope superseded by the Dec 10 plan | design reference |
 | [data/manifests/](data/manifests/), [reports/task2_partition.md](reports/task2_partition.md) | source partition and leakage audit | **current** |
-| [prompts/](prompts/), [configs/](configs/) | prompts, label tables and cue pools read by the generation code | **current** (earlier versions kept where the code still loads them) |
+| [configs/](configs/) | refusable actions (read by the generator) and cue-word pools (read by the cue-rule baseline); the writer and reader prompts are in [scripts/qs/pipeline.py](scripts/qs/pipeline.py) | **current** |
 | [slides/](slides/) | `midterm.pptx` / `midterm.pdf` (12 slides + 6 backup); `proposal.pptx` / `proposal.pdf` (original single-intent design) | **current** / superseded |
 | [docs/QuotedScope Literature.docx](<docs/QuotedScope Literature.docx>) | literature review (Word) | reference |
 
 **Try one message:** notebook [07_demo](notebooks/07_demo.ipynb) (after notebook 06 has trained the models). `show("...")` prints Model A's top scores and threshold, the detected intents, Model B's three head decisions for each intent, the decoded state and the final JSON. The scores are uncalibrated model scores, not probabilities of being correct.
 
-**Earlier pilots.** The Dec 5–7 generation pilots (Llama 3.1 8B; closed as negative results), their annotation sheets, task lists and hand-off notes were removed from `main` to keep it navigable. They stay in the history: see [commit 388eac9](https://github.com/shaico111/QuotedScope/tree/388eac9) (`reports/task3/`, `outputs/`, `TASKS.md`, `WORK_PLAN.md`, `docs/HANDOFF.md`).
+**Earlier pilots.** The Dec 5–7 generation pilots (Llama 3.1 8B; closed as negative results), their annotation sheets, task lists and hand-off notes were removed from `main` to keep it navigable. They stay in the history: see [commit 388eac9](https://github.com/shaico111/QuotedScope/tree/388eac9) (`reports/task3/`, `outputs/`, `prompts/`, the v2 generation scripts, `MIDTERM_PLAN.md` (the reviewed v4.17 design), `docs/PLAN_2026-12-10.md`, `TASKS.md`, `WORK_PLAN.md`, `docs/HANDOFF.md`).
 
 **Still to add before the final submission:** a visual abstract, team contributions, a data card and a licence file for the code.
