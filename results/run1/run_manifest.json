@@ -1,0 +1,99 @@
+{
+ "run": "run1",
+ "git_commit_at_publish": "4a8603fd4e1023277331ffef94c109fbaeb5594c",
+ "dataset_sha256": {
+  "arm_CF.jsonl": "a69a72c063256ac09c3263fe555607e12d4b918c760745f10c7402ac4a3fb11a",
+  "arm_S.jsonl": "5f62624f6326aef03e81713d299efe653289edc4d9ac2cad1196fcebf6c7ce92",
+  "dev_eval.jsonl": "ef12fddd562552bf4aa95fdd005734726f18ec4d0151c48cff56250b0e06960e",
+  "dev_eval_all.jsonl": "82044a39d5a0a143beb74c33c85ffb9eb6d3920e9ca59873dc64afa3918cb62e",
+  "dev_tune.jsonl": "ca6fda13be309e69f1df64fce3cf92310fdeefe8fa3dd3b338182218db54b0cf",
+  "train_main.jsonl": "bf3ed1e38320151f33badef256b3cc42ce4957da0c5958aa40221d27afceb632"
+ },
+ "specs_sha256": "68040303a6c4b14f2cf61b7484f5ea475075dd09363c8ce6485c2bceb089286d",
+ "model_configs": {
+  "model_a": {
+   "checkpoint": "distilbert/distilbert-base-uncased",
+   "max_length": 128,
+   "batch_size": 32,
+   "lr": 5e-05,
+   "weight_decay": 0.01,
+   "warmup_ratio": 0.1,
+   "max_epochs": 5,
+   "patience": 1,
+   "seed": 13,
+   "max_labels_per_message": 3,
+   "generated_weight": 1.0
+  },
+  "model_a12": {
+   "checkpoint": "distilbert/distilbert-base-uncased",
+   "max_length": 128,
+   "batch_size": 32,
+   "lr": 5e-05,
+   "weight_decay": 0.01,
+   "warmup_ratio": 0.1,
+   "max_epochs": 5,
+   "patience": 1,
+   "seed": 13,
+   "max_labels_per_message": 3,
+   "generated_weight": 1.0,
+   "labels": [
+    "activate_my_card",
+    "change_pin",
+    "cancel_transfer",
+    "request_refund",
+    "terminate_account",
+    "edit_personal_details",
+    "declined_card_payment",
+    "transaction_charged_twice",
+    "wrong_amount_of_cash_received",
+    "exchange_rate",
+    "top_up_limits",
+    "country_support"
+   ]
+  },
+  "model_b_CF": {
+   "checkpoint": "distilbert/distilbert-base-uncased",
+   "max_length": 128,
+   "batch_size": 32,
+   "lr": 5e-05,
+   "weight_decay": 0.01,
+   "warmup_ratio": 0.1,
+   "max_epochs": 15,
+   "patience": 3,
+   "seed": 13,
+   "dropout": 0.1,
+   "holdout_fraction": 0.1
+  },
+  "model_b_main": {
+   "checkpoint": "distilbert/distilbert-base-uncased",
+   "max_length": 128,
+   "batch_size": 32,
+   "lr": 5e-05,
+   "weight_decay": 0.01,
+   "warmup_ratio": 0.1,
+   "max_epochs": 15,
+   "patience": 3,
+   "seed": 13,
+   "dropout": 0.1,
+   "holdout_fraction": 0.1
+  },
+  "model_b_S": {
+   "checkpoint": "distilbert/distilbert-base-uncased",
+   "max_length": 128,
+   "batch_size": 32,
+   "lr": 5e-05,
+   "weight_decay": 0.01,
+   "warmup_ratio": 0.1,
+   "max_epochs": 15,
+   "patience": 3,
+   "seed": 13,
+   "dropout": 0.1,
+   "holdout_fraction": 0.1
+  }
+ },
+ "seeds": {
+  "specs": "see notebook 01 parameters",
+  "training": 13
+ },
+ "gold_status": "human-adjudicated"
+}

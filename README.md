@@ -1,54 +1,151 @@
 # QuotedScope
 
-**Active Intent Classification in Single-Message Banking Support**
+**Which banking requests appear in one customer message, and what state is each one in?**
 
-Undergraduate HIT course project on large language models for natural language processing. Authors: Liza and Shai.
+HIT course project, *Large Language Models for NLP* (LLM Course 5). Liza and Shai.
 
-## Problem
+| Presentation | PowerPoint | PDF |
+| --- | --- | --- |
+| Midterm (Dec 2026): 12 slides + 6 backup | [slides/midterm.pptx](slides/midterm.pptx) | [slides/midterm.pdf](slides/midterm.pdf) |
+| Proposal (Nov 2026): original single-intent design | [slides/proposal.pptx](slides/proposal.pptx) | [slides/proposal.pdf](slides/proposal.pdf) |
 
-A banking support message can mention a request that needs action now alongside a previous request. For example, a customer might mention activating a card last week and ask to change their PIN today. Both are valid intent labels, but only one determines the support queue.
+Full write-up: [docs/midterm_report.md](docs/midterm_report.md).
 
-Given an English message containing two distinct banking intents, one clearly active and one historical, predict the active intent as one of the 77 BANKING77 labels.
+---
 
-## Proposed hypothesis
+## The problem
 
-Role-aware synthetic training examples may improve a classifier's ability to follow changes in which request is active while preserving accuracy on ordinary single-intent messages.
+Intent classifiers are usually trained as if every message has one intent (BANKING77 does this). Real customer messages often mention several matters, each in a different state. A router has to know **which** topics are present **and** what the customer wants for each one.
 
-## Research question
+**Input:** one English customer message (chat, email or phone style).
+**Output:** 0–3 topics from 12 BANKING77 labels, each with one state.
 
-Does role-aware augmentation improve DistilBERT's pairwise accuracy compared with composite augmentation that uses the same source utterances and the same number of added messages?
-
-In a Role-Swap pair, both versions mention the same source requests in the same order. Reversing their active and historical roles changes the correct label.
-
-## Data
-
-[BANKING77](https://huggingface.co/datasets/PolyAI/banking77) provides 77 intent labels, 10,003 official training utterances and 3,080 official test utterances. Each original utterance carries one intent label. The project will generate two-intent messages from these utterances to obtain examples with controlled roles.
-
-## Planned dataset creation pipeline
-
-1. Stratify the official training split into 90% training and 10% development before generation. Reserve the official test split for evaluation and audit source IDs and near-duplicates across pools.
-2. Select source pairs with different intents. Specify the active request before generation and derive its label from the source utterance. Control mention order, attribution style, tone, length and intent similarity.
-3. Run automated checks on all generated messages, audit a stratified human sample from each training augmentation condition, and review all composite development messages.
-4. Target 300 frozen Role-Swap pairs using 600 distinct official test sources. Both team members review each candidate pair independently with labels hidden. Freeze accepted pairs before training the augmented conditions and report the actual accepted count.
-5. Reserve two attribution styles for test only. Build a separate challenge set targeting 40 human-written pairs from 80 other test sources. Evaluate clean accuracy on all 3,080 original test utterances.
-
-## Planned experimental comparison
-
-| Condition | DistilBERT training data |
+| State | Meaning |
 | --- | --- |
-| D0 — Clean | Original single-intent training utterances |
-| D1 — Paraphrase | D0 plus 2,000 single-intent paraphrases |
-| D2 — Composite | D0 plus 2,000 two-intent messages. Both versions of each source pair keep the same request active. |
-| D3 — Role-Aware | D0 plus 2,000 two-intent messages. The active request switches between versions of each source pair. |
+| `NOW` | wanted now: a question, a request or an unresolved problem |
+| `LATER` | wanted, but at a later time, step or condition |
+| `DONE` | already resolved; nothing more needed |
+| `DECLINED` | the customer explicitly refuses an action the bank could take (action topics only) |
 
-Use the same DistilBERT checkpoint, clean data, training settings and three seeds across conditions. D1–D3 use the same set of 2,000 source utterances. D2 and D3 share the first version of each source pair. Their comparison measures the complete role-aware augmentation procedure, including changes to which source requests appear as active. Planned baselines include two zero-shot Qwen models, first/last-mention and cue-word heuristics, and a Qwen extract-then-classify pipeline.
+**Example** (generated training message `train-s0031`):
 
-The primary metric is **pairwise Role-Swap accuracy**, the share of pairs where both labels are predicted correctly. The proposed success rule requires a mean D3–D2 gain of at least **5 percentage points** over three seeds, a paired-bootstrap **95% confidence interval** with a lower bound above zero, and a D3 clean accuracy drop of **at most 2 percentage points** versus D0. Secondary results include per-message accuracy, macro-F1, and breakdowns by mention order, attribution style and intent similarity.
+> "Hey, I got my new card activated already, so that part's sorted. I also sent a transfer this morning, but if it hasn't gone through by later today I may want to cancel it. The bigger issue is my card payment just got declined at checkout even though I thought everything should be fine — can you tell me why?"
 
-## Scope
+```json
+{"intents": [{"label": "activate_my_card",      "state": "DONE"},
+             {"label": "cancel_transfer",       "state": "LATER"},
+             {"label": "declined_card_payment", "state": "NOW"}]}
+```
 
-The study covers single-message classification with two distinct intents and one clearly active request. Conclusions apply to the controlled benchmark and the clean BANKING77 test. Deployment and multi-turn conversations are outside the study scope.
+**What changed since the proposal.** The proposal asked a model to choose the one active request out of two. After the lecturer's feedback, the task became detecting every topic and tagging the state of each. [docs/changes_since_proposal.md](docs/changes_since_proposal.md) lists each piece of feedback and what changed.
 
-## Status
+## How it works
 
-Proposal stage. See the [proposal slides](slides/proposal/Proposal.pptx), [dated tasks](TASKS.md) and [work plan](WORK_PLAN.md). Dataset generation, training and results are pending.
+![Inference pipeline](visuals/pipeline_inference.png)
+
+- **Model A (detector):** DistilBERT multi-label classifier with 77 sigmoid outputs. It keeps at most 3 labels above a threshold tuned on dev (0.20).
+- **Model B (tagger):** DistilBERT cross-encoder on `topic [SEP] message`, with three heads (status, polarity, timing) decoded into the four states.
+- **Research question 2:** two training sets of equal size are built from the same 135 base messages. **S** rewords each message and keeps every state; **CF** flips exactly one state. Does CF teach Model B to follow the state change?
+
+**Data.** No public dataset labels several intents with a state for each, so we generate one:
+
+![Data generation](visuals/pipeline_generation.png)
+
+1. A script draws topics, states, style and tone, seeded by BANKING77 utterances.
+2. GPT-5.4 Mini writes the message; local checks confirm each label is supported by a quote.
+3. Gemini 3 Flash reads it **blind** (message + topic definitions only). On a mismatch the writer gets one repair; otherwise the message is rejected.
+4. Every evaluation message is read by a person, then annotated blind by both of us and adjudicated jointly (state κ = 0.89 before adjudication).
+
+| Split | Messages |
+| --- | --- |
+| Train | 454 = 184 base + 135 paraphrases (S) + 135 state flips (CF) |
+| Dev, tuning | 35 |
+| Dev, evaluation (after human review) | 68 = 56 standard + 6 contrast pairs |
+
+## Results (run 1, one seed, preliminary)
+
+Evaluated on the 56 adjudicated standard dev messages (96 topic mentions) and 6 contrast pairs. Source files: [results/run1/](results/run1/).
+
+| What | Baseline | Ours |
+| --- | --- | --- |
+| Topic detection, micro-F1 | single-intent DistilBERT 0.487 | **Model A 0.830** (P 0.913, R 0.760) |
+| State tagging with correct topics, accuracy | majority 0.552 · cue rules 0.740 | **Model B** 0.854 · S 0.896 · CF **0.906** |
+| End to end, (topic, state) micro-F1 | — | A + B 0.670 · S 0.739 · CF **0.750** |
+| Contrast pairs fully correct (RQ2) | S 0/6 | **CF 4/6** (sign test p = 0.125) |
+
+The direction favours CF, but with 6 pairs and one seed this is not yet a confirmed effect. The final round uses three seeds and a larger sealed test, including human-written messages.
+
+## Repository structure
+
+```
+QuotedScope/
+├── slides/          presentations, each as .pptx and .pdf
+├── notebooks/       the whole pipeline, run in order 01 → 07
+├── scripts/         shared code the notebooks call
+│   ├── qs/          generation loop and writer/reader prompts (pipeline.py), annotation agreement, schema, API client, plot style
+│   ├── baselines.py, train_single_intent.py, evaluate.py, task2_partition.py
+├── configs/         refusable actions and cue-word pools
+├── data/manifests/  BANKING77 source partition and leakage audit (no message text)
+├── results/         run-1 metrics, EDA figures, training configs and logs
+├── visuals/         pipeline diagrams
+├── docs/            midterm report, changes since the proposal, annotation guide, references, literature review
+└── tests/           offline tests
+```
+
+| Notebook | Does |
+| --- | --- |
+| [01_build_specs](notebooks/01_build_specs.ipynb) | downloads BANKING77, partitions sources, writes the private assignments for every split |
+| [02_generate](notebooks/02_generate.ipynb) | write → local checks → blind read → one repair; funnel and spend (needs an API key) |
+| [03_export_review](notebooks/03_export_review.ipynb) | datasets, S/CF arms, data audit, curation, blind annotation sheets |
+| [04_eda](notebooks/04_eda.ipynb) | exploratory analysis: figures with what each shows and what it changed |
+| [05_review_agreement](notebooks/05_review_agreement.ipynb) | annotation checks, inter-annotator agreement, adjudication list |
+| [06_train_evaluate](notebooks/06_train_evaluate.ipynb) | baselines, Model A, Model B (main / S / CF), scoring, per-topic results, RQ2 |
+| [07_demo](notebooks/07_demo.ipynb) | one message through Model A and Model B, step by step |
+
+## Run it
+
+Tested with Python 3.12 on Windows 11 with an RTX 4080 (CUDA 12.8).
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m ipykernel install --user --name quotedscope --display-name "QuotedScope (.venv)"
+.venv\Scripts\python -m pytest tests
+```
+
+On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware. Notebook 02 needs an OpenRouter key: copy `.env.example` to `.env` and fill in `OPENROUTER_API_KEY` (never commit `.env`).
+
+Run the notebooks in order with the *QuotedScope (.venv)* kernel. Run outputs go to the git-ignored `data/pipeline/<RUN>/`; use a new `RUN` name whenever prompts or settings change.
+
+<details>
+<summary>Two manual steps between notebooks 03 and 06</summary>
+
+**Curation.** Notebook 03 writes `data/pipeline/<RUN>/datasets/dev_eval_all.jsonl`. Read every message and create `data/pipeline/<RUN>/curation.json`:
+
+```json
+{"reviewed": ["dev_eval-s0000", "..."], "rejected": {"dev_eval-s0007": "reason"}}
+```
+
+Rejecting either half of a contrast pair drops the pair. Re-run notebook 03. Unread messages stay out of dev, and no annotation sheets are written while any message is unread.
+
+**Blind annotation.** Each annotator fills `review/dev_eval_annotation_<name>.xlsx` alone, following [docs/annotation_guide.md](docs/annotation_guide.md). Notebook 05 checks the sheets, computes agreement and lists items for joint adjudication. Then re-run notebooks 03, 04 and 06.
+
+</details>
+
+## Data and licences
+
+- **BANKING77**, CC-BY-4.0. Downloaded by notebook 01, not committed.
+- **Generated messages** are synthetic: `openai/gpt-5.4-mini` (writer) and `google/gemini-3-flash-preview` (blind reader) through OpenRouter, with data collection denied. Exact settings: [results/run1/generation_summary.json](results/run1/generation_summary.json). Only aggregates are published here.
+- **Limitations:** English only, single turns, 0–3 topics; dev is generated the same way as training data. A human-written test set is planned.
+
+## Branches
+
+`main` holds only what the project needs today. The working history stays on the other branches:
+
+| Branch | Contents |
+| --- | --- |
+| [`midterm`](https://github.com/shaico111/QuotedScope/tree/midterm) | full development history: the closed Dec 5–7 Llama generation pilots and their annotation sheets, earlier plans and working notes, the Hebrew script and Q&A sheet, the earlier 28-slide deck |
+| [`proposal-kit`](https://github.com/shaico111/QuotedScope/tree/proposal-kit) | proposal-stage planning material |
+
+**Still to add before the final submission:** a visual abstract, team contributions, a data card and a licence file for the code.

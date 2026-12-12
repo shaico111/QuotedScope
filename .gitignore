@@ -220,3 +220,25 @@ __marimo__/
 .streamlit/secrets.toml
 /Info
 claude.md
+
+# Office lock files
+~$*
+
+# QuotedScope local data and archives may contain blind keys and raw generator metadata.
+data/raw/
+data/generated/
+/exports/
+/reports.zip
+
+# model checkpoints and local caches
+models/
+
+# pipeline runs (private expected labels, raw calls)
+data/pipeline/
+
+# local only: whole-repo archive and private branch audits (never committed)
+/notebooks.zip
+/reports/audit/
+
+# API spend ledger (local state for the cost cap)
+data/api_ledger.jsonl
