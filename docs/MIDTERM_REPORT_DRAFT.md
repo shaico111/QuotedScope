@@ -133,7 +133,7 @@ BANKING77 has 13,083 utterances and 77 labels. It has no nulls, empty texts or o
 | dev_eval | 479 | dev_eval sources |
 | official test | 3,080 | sealed; used once, after the experiment lock |
 
-We split the pools ourselves, with seed 13. Near-duplicates were audited at char 5-gram Jaccard ≥ 0.8, and confusable utterances are excluded as generation sources ([report](../reports/task2_partition.md)). Source utterances are short: the train median is 10 words, p95 is 30.
+We split the pools ourselves, with seed 13. Near-duplicates were audited at char 5-gram Jaccard ≥ 0.8, and confusable utterances are excluded as generation sources ([report](../data/manifests/partition_report.md)). Source utterances are short: the train median is 10 words, p95 is 30.
 
 Ying & Thomas (2022) estimate that about 14% of the training utterances may be mislabelled. That, together with the confusable families (e.g. `pending_transfer` / `failed_transfer` / `transfer_not_received_by_recipient`), motivated the 12-topic scope.
 

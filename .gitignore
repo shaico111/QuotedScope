@@ -239,3 +239,6 @@ data/pipeline/
 # local only: whole-repo archive and private branch audits (never committed)
 /notebooks.zip
 /reports/audit/
+
+# API spend ledger (local state for the cost cap)
+data/api_ledger.jsonl

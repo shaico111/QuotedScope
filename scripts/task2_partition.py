@@ -21,7 +21,7 @@ Outputs (all deterministic for a given revision and seed)
   data/manifests/overlap_report.csv      every exact / near-duplicate pair
   data/manifests/label_distribution.csv  label x pool counts
   data/manifests/manifest_meta.json      revision, file hashes, settings, counts
-  reports/task2_partition.md             human-readable report
+  data/manifests/partition_report.md     human-readable report
 
 Run:  .venv/Scripts/python scripts/task2_partition.py
 """
@@ -58,7 +58,7 @@ TEST_FAMILY_SHARES = {"standard": 0.45, "contrast": 0.25, "human": 0.10, "reserv
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 MAN = ROOT / "data" / "manifests"
-REP = ROOT / "reports"
+REP = ROOT / "data" / "manifests"
 
 
 # ---------------------------------------------------------------- helpers
@@ -387,7 +387,7 @@ def write_report(meta, df, dist, ex_conf, near_cross, diff_label) -> None:
         L.append(f"- `data/manifests/{f}` — SHA-256 `{h[:16]}…`")
     L.append("- `data/manifests/manifest_meta.json` — settings, counts and hashes")
     L.append("\nRaw parquet files are downloaded to `data/raw/` (git-ignored); the manifests reference utterances by `source_id` = split prefix + official row index at the pinned revision.\n")
-    (REP / "task2_partition.md").write_text("\n".join(L), encoding="utf-8")
+    (REP / "partition_report.md").write_text("\n".join(L), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -118,7 +118,7 @@ Tooling (`scripts/qs/review.py`, or notebook `05_review_agreement`):
 
 ## 8. Confusable BANKING77 labels found in task 2
 
-Near-identical utterances carry different official labels in these pairs ([task 2 report](../reports/task2_partition.md)). Annotators should expect disagreement here and decide with the rules in §3; such sources are already excluded from seeding generation.
+Near-identical utterances carry different official labels in these pairs ([task 2 report](../data/manifests/partition_report.md)). Annotators should expect disagreement here and decide with the rules in §3; such sources are already excluded from seeding generation.
 
 - `why_verify_identity` vs `verify_my_identity`
 - `pending_transfer` vs `failed_transfer` vs `balance_not_updated_after_bank_transfer` vs `transfer_not_received_by_recipient`
