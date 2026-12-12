@@ -1,4 +1,4 @@
-"""Shared data formats and the label schema for QuotedScope (plan §1.1, §4.1–4.4).
+"""Shared data formats and the label schema for QuotedScope.
 
 DATASET RECORDS (JSONL, one message per line) — used for training, tuning and evaluation pools:
   {"record_id": str, "message": str,

@@ -1,15 +1,13 @@
-# QuotedScope refusable actions — DRAFT pre-filled by Claude (2026-12-06) for Liza and Shai to review.
+# QuotedScope: refusable actions.
 #
-# Why (Liza's question, 2026-12-06): BANKING77 labels are topics, not speech acts. One label mixes questions, problem
-# reports and requests, so 'DECLINED' only makes sense if we say WHICH action the customer refuses. For every label
-# typed `action` in configs/label_types.yaml (Liza's review), this file names that action. The generator prompt
-# then says 'DECLINED — the customer firmly refuses: <action>', so the refusal cannot drift to another action, and
-# 'not yet' about that action is LATER, not DECLINED. Problem/info labels have no refusable action (no DECLINED).
+# BANKING77 labels are topics, not speech acts, so DECLINED only makes sense once we name WHICH action the customer
+# refuses. For every action topic, this file names that action. The generator prompt says
+# "DECLINED: the customer firmly refuses <action>", so a refusal cannot drift to another action, and "not yet" about
+# that action is LATER, not DECLINED. Problem and info topics have no refusable action (no DECLINED).
 #
-# Evidence: mined from the BANKING77 train + dev-tuning utterances of each label (request patterns such as
-# 'I want to / please / can you / how do I + verb + object'): share of utterances in request form, top verb phrases.
-# How to review: correct a phrase if it is not what customers of that label ask the bank to do; delete the line to
-# remove DECLINED for that label; then write '# Reviewed by <initials>, <date>' below.
+# The phrases were mined from the BANKING77 train and dev-tuning utterances of each label (request patterns such as
+# "I want to / please / can you / how do I + verb + object"); the comments give the share in request form and the
+# top verb phrases. Only `actions` is read by the code.
 
 actions:
   activate_my_card: "activate the card"
@@ -57,9 +55,8 @@ actions:
   verify_top_up: "verify the card used for top-ups"
     # request-form 37% of 120; top: "verify top" 17, "find top" 5, "find verification" 3
 
-# Problem labels where customers often ask for a specific action. They stay `problem` (no DECLINED) per Liza's review;
-# listed only so the team can decide consciously. To allow DECLINED for one, retype it `action` in label_types.yaml
-# and move its line above.
+# Problem labels where customers often ask for a specific action. They stay problem topics (no DECLINED); listed for
+# reference only.
 candidates_not_enabled:
   card_payment_not_recognised: "freeze the card"   # problem; request-form 12% of 160; top: "freeze card" 4, "get money" 3, "find what" 2
   cash_withdrawal_not_recognised: "freeze the card"   # problem; request-form 22% of 152; top: "help" 10, "please help" 4, "freeze card" 3

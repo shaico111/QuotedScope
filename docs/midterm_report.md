@@ -1,20 +1,8 @@
-# QuotedScope: Midterm Report (draft v2, 10 December 2026)
+# QuotedScope: Midterm Report (December 2026)
 
 **Team:** Shai, Liza · **Course:** LLM Course 5
 
 **Status of the numbers.** All results are from one training seed on a generated development set (dev_eval). Its labels were confirmed by a blind LLM reader, by a full read, and by **blind double annotation by the two of us (10 December), followed by joint adjudication** (§5.1). All dev_eval numbers below are on the adjudicated set. dev_eval message text appears only in the successes and failures of §5.3, chosen after the annotation was frozen; the other examples come from the training data.
-
-**Changes from draft v1.** These follow the course Midterm Report Reviewer bot (10 Dec):
-
-- Explicit 12-topic scope.
-- Audit of the generated data.
-- Actual training configurations.
-- Verified S/CF controls.
-- Full RQ2 statistics.
-- Real examples.
-- Corrected wording.
-- Statistical procedure for the final evaluation.
-- Human validation of dev_eval: agreement, adjudication, and every dev number re-scored on the adjudicated set (§5.1).
 
 The structure follows the course Midterm Presentation guide.
 
@@ -83,19 +71,19 @@ Model B is conditioned on each intent rather than predicting one state per messa
 
 | Change | Why |
 |---|---|
-| From "which of two intents is active" to "detect 0–3 intents and tag each with a state" | Lecturer feedback F1–F5 |
+| From "which of two intents is active" to "detect 0–3 intents and tag each with a state" | Lecturer feedback F1–F5 ([changes since the proposal](changes_since_proposal.md)) |
 | Two fine-tuned models: A detects, B tags | F7 |
 | Directional H2, with no "≥ 5 pp" target | F9 |
 
-**Changes since the midterm plan (v4.17), and why.** The plan's generation pilots (5–7 Dec) used open-weight generators, frozen phrase banks and a 26-slot qualification gate.
+**Changes during development, and why.** Our first generation attempts (5–7 Dec) used open-weight generators, frozen phrase banks and a 26-slot qualification gate.
 
 - Llama 3.1 8B accepted 9 of 20 timing-batch messages after 192 attempts.
 - Llama 3.3 70B accepted none in 56 attempts.
-- The strongest candidate produced 25 of 26 valid slots. Its matched families still failed the frozen gate: at most 3 of 6 probes and at most 14 of 18 relations ([closeout](https://github.com/shaico111/QuotedScope/blob/388eac9/reports/task3/stronger_candidate_closeout.md)).
+- The strongest candidate produced 25 of 26 valid slots. Its matched families still failed the frozen gate: at most 3 of 6 probes and at most 14 of 18 relations.
 
 We closed these as negative results and replaced the generation stage with a simpler, bounded loop:
 
-| Kept from the plan | Changed | Reason |
+| Kept | Changed | Reason |
 |---|---|---|
 | BANKING77 source partition, sealed official test, source-disjoint splits | 77 labels → **12 topics** | BANKING77 label noise and near-duplicate families made 77-way state generation unreliable at our budget. The 12 topics keep the multi-intent and state problem intact. |
 | Matched S/CF arms from the same bases; a family enters only if base, S and CF are all accepted | Writer GPT-5.4 Mini plus a **blind reader**, Gemini 3 Flash, which sees only the message and the topic definitions. One repair is allowed, then the message is rejected. | The earlier gate rejected too much. A second, different model reading blind is a cheap, auditable label check. |
@@ -118,7 +106,7 @@ We closed these as negative results and replaced the generation stage with a sim
 - **Difference from dialogue-state tracking.** DST tracks slot values across the turns of a dialogue (e.g. Kim et al. 2020). We tag the status of each requested intent within a single turn. The two are related, but DST does not label requests as done, declined, now or later.
 - **Gap (qualified).** None of the six core studies evaluates per-intent states such as done / declined / now / later.
 
-Supporting works, and the verification of every claim, are in `docs/references.md`.
+Supporting works are listed in [references.md](references.md).
 
 ## 3. Dataset and exploratory data analysis
 

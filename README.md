@@ -9,7 +9,7 @@ HIT course project, *Large Language Models for NLP* (LLM Course 5). Liza and Sha
 | Midterm (Dec 2026): 12 slides + 6 backup | [slides/midterm.pptx](slides/midterm.pptx) | [slides/midterm.pdf](slides/midterm.pdf) |
 | Proposal (Nov 2026): original single-intent design | [slides/proposal.pptx](slides/proposal.pptx) | [slides/proposal.pdf](slides/proposal.pdf) |
 
-Full write-up: [docs/MIDTERM_REPORT_DRAFT.md](docs/MIDTERM_REPORT_DRAFT.md).
+Full write-up: [docs/midterm_report.md](docs/midterm_report.md).
 
 ---
 
@@ -37,7 +37,7 @@ Intent classifiers are usually trained as if every message has one intent (BANKI
              {"label": "declined_card_payment", "state": "NOW"}]}
 ```
 
-**What changed since the proposal.** The proposal asked a model to choose the one active request out of two. After the lecturer's feedback, the task became detecting every topic and tagging the state of each. [docs/feedback_log.md](docs/feedback_log.md) lists each piece of feedback and what changed.
+**What changed since the proposal.** The proposal asked a model to choose the one active request out of two. After the lecturer's feedback, the task became detecting every topic and tagging the state of each. [docs/changes_since_proposal.md](docs/changes_since_proposal.md) lists each piece of feedback and what changed.
 
 ## How it works
 
@@ -88,7 +88,7 @@ QuotedScope/
 ├── data/manifests/  BANKING77 source partition and leakage audit (no message text)
 ├── results/         run-1 metrics, EDA figures, training configs and logs
 ├── visuals/         pipeline diagrams
-├── docs/            midterm report, annotation guide, references, feedback log, literature review
+├── docs/            midterm report, changes since the proposal, annotation guide, references, literature review
 └── tests/           offline tests
 ```
 
@@ -145,7 +145,7 @@ Rejecting either half of a contrast pair drops the pair. Re-run notebook 03. Unr
 
 | Branch | Contents |
 | --- | --- |
-| [`midterm`](https://github.com/shaico111/QuotedScope/tree/midterm) | full development history: the closed Dec 5–7 Llama generation pilots and their annotation sheets, the reviewed research plan (`MIDTERM_PLAN.md`), dated plans and task lists, the Hebrew script and Q&A sheet, the earlier 28-slide deck |
+| [`midterm`](https://github.com/shaico111/QuotedScope/tree/midterm) | full development history: the closed Dec 5–7 Llama generation pilots and their annotation sheets, earlier plans and working notes, the Hebrew script and Q&A sheet, the earlier 28-slide deck |
 | [`proposal-kit`](https://github.com/shaico111/QuotedScope/tree/proposal-kit) | proposal-stage planning material |
 
 **Still to add before the final submission:** a visual abstract, team contributions, a data card and a licence file for the code.

@@ -1,4 +1,4 @@
-"""Metrics for QuotedScope (plan §4.4), tables of plan §5.1.
+"""Metrics for QuotedScope.
 
   python scripts/evaluate.py --gold GOLD.jsonl \
       [--detection NAME=PRED.jsonl ...] [--tagging NAME=PRED.jsonl ...] [--e2e NAME=PRED.jsonl ...] \
@@ -66,7 +66,7 @@ def is_standard(r: dict) -> bool:
 
 def bootstrap_ci(per_unit_values_a, per_unit_values_b, n: int = 10000, seed: int = 13):
     """Paired bootstrap of mean(a - b) resampling units (rows). 1-D inputs: one value per unit. 2-D inputs
-    (units x seeds): per resample, the mean over seeds of the per-seed difference (plan §4.4 RQ2).
+    (units x seeds): per resample, the mean over seeds of the per-seed difference.
     Returns (mean_diff, ci_low_2.5, ci_high_97.5)."""
     d = np.asarray(per_unit_values_a, dtype=float) - np.asarray(per_unit_values_b, dtype=float)
     if d.ndim == 2:

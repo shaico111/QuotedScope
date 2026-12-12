@@ -49,9 +49,9 @@ REVISION = "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6"  # HF commit, checked 2026
 SEED = 13
 DEV_SHARE = 0.10          # of the official train split
 TUNE_SHARE = 0.50         # of dev
-NEAR_DUP_THRESHOLD = 0.80 # char 5-gram Jaccard (plan §3.3)
+NEAR_DUP_THRESHOLD = 0.80 # char 5-gram Jaccard
 NGRAM = 5
-# Test-source families. Capacities cover the stretch sizes of plan §3.1
+# Test-source families. Capacities cover the stretch sizes
 # (≈1,050 sources for 600 standard messages, ≈390 for 200 contrast pairs, ≈70 human-written).
 TEST_FAMILY_SHARES = {"standard": 0.45, "contrast": 0.25, "human": 0.10, "reserve": 0.20}
 
@@ -334,7 +334,7 @@ def write_report(meta, df, dist, ex_conf, near_cross, diff_label) -> None:
         L.append(f"| {p} | {c['pools'][p]} | {c['generation_eligible_by_pool'][p]} | {77 - c['labels_missing_per_pool'][p]}/77 | {mn} / {mx} | {lw['mean']} / {lw['median']} / {lw['p95']} / {lw['max']} |")
     L.append("\nThe official test split is unchanged (3,080 utterances) and remains the clean single-intent test for Model A.\n")
     L.append("## Test-source families (generation-eligible test utterances only)\n")
-    L.append("| Family | Sources | Use (plan §3.1) |\n| --- | --- | --- |")
+    L.append("| Family | Sources | Use |\n| --- | --- | --- |")
     use = {"standard": "generated standard test messages; probe originals come from these messages",
            "contrast": "generated contrast pairs (both versions share the pair's sources)",
            "human": "human-written test messages",

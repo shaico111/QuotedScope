@@ -1,7 +1,6 @@
-# QuotedScope — Annotation Guide (v1, 2026-12-10)
+# QuotedScope — Annotation Guide
 
-> **Status:** v1, used for the run1 dev_eval blind sheets (`data/pipeline/run1/review/`). It replaces the provisional
-> task-1 draft: the open questions of that draft are resolved in §9, and the label set is the 12-topic midterm scope (§1a).
+> Labelling rules used for the blind annotation of the development set. The label set is the 12-topic scope (§1a).
 
 ## 1. What you annotate
 

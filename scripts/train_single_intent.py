@@ -1,4 +1,4 @@
-"""Single-intent DistilBERT baseline (plan §4.2–4.3, task 6a).
+"""Single-intent DistilBERT baseline.
 
 A 77-way softmax classifier trained on the BANKING77 train pool only. It is used three ways:
   1. the "one intent per message" baseline for intent detection,
@@ -6,7 +6,7 @@ A 77-way softmax classifier trained on the BANKING77 train pool only. It is used
   3. the clause aligner of the cue-word state rules.
 
 Model selection uses the dev_tune pool only (early stopping on accuracy, patience 1). The clean dev_eval
-accuracy is reported. The official test split is NOT touched (test-access policy, plan §3.2).
+accuracy is reported. The official test split is NOT touched.
 
 Run:  .venv/Scripts/python scripts/train_single_intent.py
 Outputs: models/single_intent/ (git-ignored checkpoint), results/interim/single_intent.json

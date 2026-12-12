@@ -35,7 +35,7 @@ The official test split is unchanged (3,080 utterances) and remains the clean si
 
 ## Test-source families (generation-eligible test utterances only)
 
-| Family | Sources | Use (plan §3.1) |
+| Family | Sources | Use |
 | --- | --- | --- |
 | standard | 1325 | generated standard test messages; probe originals come from these messages |
 | contrast | 740 | generated contrast pairs (both versions share the pair's sources) |

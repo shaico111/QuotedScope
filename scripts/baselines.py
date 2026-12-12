@@ -1,4 +1,4 @@
-"""Baselines for QuotedScope (plan §4.3). Every subcommand writes a prediction file in a schema.py format.
+"""Baselines for QuotedScope. Every subcommand writes a prediction file in a schema.py format.
 
   single-intent  detection   top-1 label of the single-intent DistilBERT for the whole message
   clause-split   detection   split into clauses, classify each, keep labels with prob >= tau, de-dup, cap 3
