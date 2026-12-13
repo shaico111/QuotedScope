@@ -44,7 +44,7 @@ Scope narrowing and the detector change are two separate decisions:
 - **77 → 12 outputs for the detector** (this study): an engineering decision about Model A only.
 
 Sources used for the design, with how far each was checked, are in
-[results/model_a_scope/LITERATURE.md](results/model_a_scope/LITERATURE.md). Briefly: Zhang et al. (2022,
+[results/model_a_scope/LITERATURE.md](../results/model_a_scope/LITERATURE.md). Briefly: Zhang et al. (2022,
 arXiv:2106.04564) show in-domain out-of-scope requests in BANKING77 are hard when they are not trained on; Larson et al.
 (2019, D19-1131) compare an out-of-scope training class with thresholding; Buda et al. (arXiv:1710.05381, abstract only)
 support oversampling; Lipton et al. (arXiv:1402.1892, abstract only) motivate tuning the threshold to the F1 criterion.
@@ -53,7 +53,7 @@ support oversampling; Lipton et al. (arXiv:1402.1892, abstract only) motivate tu
 
 - Dataset SHA-256 of all six files match `results/run1/run_manifest.json`.
 - Splits: source-disjoint pools from `data/manifests/sources.csv`; the loader refuses the test split.
-- Protocol written before any new training run: [results/model_a_scope/PROTOCOL.md](results/model_a_scope/PROTOCOL.md)
+- Protocol written before any new training run: [results/model_a_scope/PROTOCOL.md](../results/model_a_scope/PROTOCOL.md)
   (factorial design, decodes, threshold rule, selection criteria, challenge design, deviations).
 - Factorial: output head {77, 12} × original singles {all 9,005; 1,514 in-scope} × generated share of each batch
   {0, 2%, 11%} = 12 configurations; fixed 1,440 steps, batch 32. Plus the historical procedure for A77 (weight 1),
@@ -203,38 +203,24 @@ refused unless `QS_ALLOW_PAID_API=1`.
 **Tests.** `pytest tests`: 30 passed (`test_results.txt`). Not run: notebooks 01–03 (generation) and a full
 top-to-bottom run of notebook 06 (only the cells the new section needs were executed, so run1 files stay untouched).
 
-**Slides and script.** Originals untouched. New deck `slides/midterm_a12.pptx` (18 → 19 slides) and Hebrew script
-(`deliverables/`, local only). Main talk 9:40 by estimate (original 9:35), Shai 4:41, Liza 4:59. Not rehearsed aloud.
+**Slides.** The study first updated the deck into a 19-slide draft (commit `f245e10`). The team revised that draft
+into the midterm deck, [slides/midterm.pptx](../slides/midterm.pptx) and [.pdf](../slides/midterm.pdf). The run1
+version of the deck, with the 77-output detector, is in the git history (commit `22b5fe0`).
 
-| Slide | Change |
-|---|---|
-| 7 | Model A box: 12 outputs, threshold 0.15; subtitle; single-intent wording |
-| 8 | chart: single-intent-12 0.632, Model A-12 0.989; footers |
-| 9 | end to end 0.884 / 0.905; whole output 46 and 47 of 56; title |
-| 10 | refusal miss replaced by the verified `s0056` miss |
-| 11 | exact topic sets 15/15, 20/21, 12/13; refusals 10/10 |
-| 12, 17 | what is done against what is planned; tests sealed |
-| 14 | footer notes the detector's miss in the second example |
-| 19 | new backup: 77 against 12, negatives, scope-matched baseline |
-| 13–18 | backup counter /6 → /7 |
+**Traceability of the numbers on the midterm slides**
 
-Script: sections now follow the deck order (12 main + 7 backup; the old DOCX had 13 main sections in a different
-order), its wording is kept where the content did not change, and every section is also the slide's speaker note.
-
-**Traceability of the numbers on the slides**
-
-| Claim | Run / source | Artifact |
-|---|---|---|
-| 0.989; 15/15, 20/21, 12/13; 10/10 | h12-all-high seed 13 | `results/run1-a12/evaluation.json` |
-| 0.632 | si-12 seed 13 | `results.json` → per_seed.si-12 |
-| 0.884, 0.905, 46/56, 47/56 | new detector + run1 Model B | `results/run1-a12/evaluation.json` |
-| 0.552, 0.740, 0.854, 0.896, 0.906, 0/6, 4/6 | run1 (unchanged) | `results/run1/evaluation.json` |
-| slide 10 scores (0.04 → 0.90) | post-hoc diagnostic | `diagnosis.json` → ablations |
-| slide 19 table | 5-seed means | `results.json` → aggregate |
-| 88% | hist-A12-w1, 5 seeds | `results.json` → aggregate |
+| Slide | Claim | Run / source | Artifact |
+|---|---|---|---|
+| 9 | 0.830, 0.958, 0.952, 0.979; 0.7%, 0.4%, 0.3%, 0.5%; 88%; 90% vs 60% | five-seed means | `results.json` → aggregate |
+| 10 | 0.989 (five seeds 0.979 ± 0.013) | h12-all-high seed 13 | `results/run1-a12/evaluation.json` |
+| 10 | 0.632 | si-12 seed 13 | `results.json` → per_seed.si-12 |
+| 10, 11 | 0.552, 0.740, 0.854, 0.896, 0.906, 0/6, 4/6, p = 0.125 | run1 (unchanged) | `results/run1/evaluation.json` |
+| 10, 11 | 0.750 → 0.905; 0.884; 46/56, 47/56 | new detector + run1 Model B | `results/run1-a12/evaluation.json` |
+| 13 | `s0056` miss; `s0004` found in all five seeds | post-hoc diagnostic | `diagnosis.json` |
+| 15 | 2 of 96 missed; 15/15, 20/21, 12/13; 10/10 | h12-all-high seed 13 | `results/run1-a12/evaluation.json` |
 
 **Remaining work.** Sealed test generation and scoring (needs paid API: skipped); three-seed Model B; a
-human-written out-of-scope and multi-intent set; a rehearsal of the new script; merging the branch (not pushed).
+human-written out-of-scope and multi-intent set.
 
 ## 11. Reproduction
 
@@ -266,17 +252,17 @@ study code was committed afterwards, in the first commit of this branch).
 
 ## 12. Files, blockers, unexecuted experiments
 
-**Added:** `MODEL_A_SCOPE_INVESTIGATION.md`, `configs/detector.json`, `configs/model_a_scope_challenge.json`,
+**Added:** this report (first at the repository root as `MODEL_A_SCOPE_INVESTIGATION.md`), `configs/detector.json`, `configs/model_a_scope_challenge.json`,
 `scripts/qs/detector.py`, `scripts/model_a_scope{,_analyze,_e2e,_verify,_report}.py`, `tests/test_detector.py`,
-`results/model_a_scope/`, `results/run1-a12/`, `visuals/pipeline_inference_a12.png`, `slides/midterm_a12.pptx`,
-`slides/midterm_a12.pdf`.
+`results/model_a_scope/`, `results/run1-a12/`, `visuals/pipeline_inference_a12.png`. A 19-slide draft deck
+(`slides/midterm_a12.*`) was later replaced by the final midterm deck.
 
 **Modified:** `notebooks/06_train_evaluate.ipynb`, `notebooks/07_demo.ipynb`, `scripts/train_single_intent.py`
 (optional labels, seed and output paths; defaults unchanged), `scripts/qs/openrouter.py` (paid-call guard),
 `.env.example`, `.gitignore`, `README.md`, `docs/midterm_report.md`, `docs/changes_since_proposal.md`,
 `docs/references.md`.
 
-**Removed:** nothing. run1 results, predictions, models, slides and the original DOCX are unchanged.
+**Removed:** nothing during the study. run1 results, predictions and models are unchanged.
 
 **Skipped:** anything needing a paid API (new data, sealed test generation, blind reading). Not done: per-topic
 thresholds (tuning support too small), probability calibration, a full-factorial repeat on a second backbone, a human

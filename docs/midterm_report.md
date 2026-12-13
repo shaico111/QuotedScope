@@ -523,7 +523,7 @@ Model A also adds `wrong_exchange_rate_for_cash_withdrawal`. The arms fail in op
 ## Update, 13 December 2026: the detector now has 12 outputs
 
 The sections above describe run1 as it was, with a 77-output Model A; they are kept unchanged. A later study
-([MODEL_A_SCOPE_INVESTIGATION.md](../MODEL_A_SCOPE_INVESTIGATION.md)) replaced that detector with a 12-output one
+([model_a_scope_investigation.md](model_a_scope_investigation.md)) replaced that detector with a 12-output one
 trained with the other BANKING77 utterances as all-zero negatives. On dev_eval (seed 13): detection micro-F1
 0.830 → 0.989, end-to-end CF 0.750 → 0.905, refused actions found 5/10 → 10/10. Model B and RQ2 are unchanged.
 The configuration was chosen on these development messages, so the gain is optimistic.

@@ -21,7 +21,7 @@
 | Task | Two intents per message, exactly one active: predict the one BANKING77 label of the active request | 0–3 intents per message: detect each one and tag its state (`NOW`, `LATER`, `DONE`, `DECLINED`) |
 | Labels | all 77 BANKING77 intents | 12 BANKING77 topics (6 action, 3 problem, 3 info) |
 | Data generation | a script picks two requests and which one is active; a local Llama 3.1 8B writes the message; automatic checks and human review | a script picks 0–3 topics, a state for each, a style and a tone; GPT-5.4 Mini writes the message; local checks; Gemini 3 Flash reads it blind; one repair, then reject; every evaluation message is read and annotated blind by both of us |
-| Model | one fine-tuned DistilBERT: message → 1 of 77 labels; alternative: Qwen2.5-1.5B extracts the active request, then a classifier labels it | two fine-tuned DistilBERT models: **Model A** detects the topics (77 multi-label outputs), **Model B** tags the state of each detected topic |
+| Model | one fine-tuned DistilBERT: message → 1 of 77 labels; alternative: Qwen2.5-1.5B extracts the active request, then a classifier labels it | two fine-tuned DistilBERT models: **Model A** detects the topics (12 multi-label outputs; 77 until 13 December), **Model B** tags the state of each detected topic |
 | Experiment | D0 clean BANKING77, D1 paraphrases, D2 two-intent pairs with the same active request, **D3 role-swap pairs** (the active request swapped) | **S** reworded copies with every state kept vs **CF** copies with exactly one state flipped, built from the same 135 base messages and equal in size. CF is the role-swap idea generalised to states |
 | Main metric | pairwise accuracy: a pair counts only if both versions are right | the same pairwise accuracy on contrast pairs, plus detection micro-F1, state accuracy and (topic, state) tuple F1 |
 | Success criterion | D3 at least +5 pp over D2, at most 2 pp loss on clean messages | directional: CF better than S, reported with a 95% confidence interval |
@@ -39,5 +39,5 @@ What stayed: BANKING77 as the source, synthetic messages built under script cont
 
 **Detector outputs (13 December 2026).** Model A now scores the 12 topics only, and learns the other BANKING77
 utterances as "no topic". It scored all 77 labels before. Evidence and limits:
-[MODEL_A_SCOPE_INVESTIGATION.md](../MODEL_A_SCOPE_INVESTIGATION.md). The research questions, Model B and the data
+[model_a_scope_investigation.md](model_a_scope_investigation.md). The research questions, Model B and the data
 are unchanged.
