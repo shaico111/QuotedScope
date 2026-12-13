@@ -34,3 +34,10 @@ What stayed: BANKING77 as the source, synthetic messages built under script cont
 **Data generation.** Our first approach used open-weight generators (Llama 3.1 8B and 3.3 70B) with fixed phrase banks and a strict acceptance gate. Too few messages passed the gate, so we replaced it with a simpler loop: GPT-5.4 Mini writes each message, Gemini 3 Flash reads it blind, and the writer gets one repair before the message is rejected.
 
 **Label scope.** We reduced the 77 BANKING77 labels to 12 topics (6 action, 3 problem, 3 info). Label noise and near-duplicate label families in BANKING77 made reliable 77-way generation impractical. The 12 topics keep the multi-intent and state problem intact.
+
+## After the midterm draft
+
+**Detector outputs (13 December 2026).** Model A now scores the 12 topics only, and learns the other BANKING77
+utterances as "no topic". It scored all 77 labels before. Evidence and limits:
+[MODEL_A_SCOPE_INVESTIGATION.md](../MODEL_A_SCOPE_INVESTIGATION.md). The research questions, Model B and the data
+are unchanged.

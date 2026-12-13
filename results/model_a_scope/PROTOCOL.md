@@ -110,4 +110,11 @@ to change this protocol's criteria.
 
 ## Deviations
 
-(none yet)
+Recorded after the results existed. The selection criteria and thresholds rule were not changed.
+
+1. The selected recipe was re-implemented as a visible cell in notebook 06 (project convention). Its checkpoint gives
+   identical scores (maximum difference 0.0) to the study's seed-13 checkpoint on every evaluation text.
+2. Post-hoc diagnostics (`diagnosis.json`): single-edit variants of `dev_eval-s0056` and `dev_eval-s0042`, and the
+   notebook-07 "three states" message. Constructed, written after seeing the errors, used for explanation only.
+3. Extra figure and the backup-slide table were designed after the results, from the preregistered metrics.
+4. For the historical A12 row, "raw" scoring uses its own historical threshold rule; its outputs need no restriction.

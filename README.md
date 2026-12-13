@@ -6,7 +6,8 @@ HIT course project, *Large Language Models for NLP* (LLM Course 5). Liza and Sha
 
 | Presentation | PowerPoint | PDF |
 | --- | --- | --- |
-| Midterm (Dec 2026): 12 slides + 6 backup | [slides/midterm.pptx](slides/midterm.pptx) | [slides/midterm.pdf](slides/midterm.pdf) |
+| Midterm (Dec 2026), 12-topic detector: 12 slides + 7 backup | [slides/midterm_a12.pptx](slides/midterm_a12.pptx) | [slides/midterm_a12.pdf](slides/midterm_a12.pdf) |
+| Midterm, run1 version (77-output detector): 12 slides + 6 backup | [slides/midterm.pptx](slides/midterm.pptx) | [slides/midterm.pdf](slides/midterm.pdf) |
 | Proposal (Nov 2026): original single-intent design | [slides/proposal.pptx](slides/proposal.pptx) | [slides/proposal.pdf](slides/proposal.pdf) |
 
 Full write-up: [docs/midterm_report.md](docs/midterm_report.md).
@@ -41,9 +42,9 @@ Intent classifiers are usually trained as if every message has one intent (BANKI
 
 ## How it works
 
-![Inference pipeline](visuals/pipeline_inference.png)
+![Inference pipeline](visuals/pipeline_inference_a12.png)
 
-- **Model A (detector):** DistilBERT multi-label classifier with 77 sigmoid outputs. It keeps at most 3 labels above a threshold tuned on dev (0.20).
+- **Model A (detector):** DistilBERT multi-label classifier with 12 sigmoid outputs, one per topic. BANKING77 utterances of other topics train it to output nothing. It keeps at most 3 labels above a threshold tuned on the tuning split (0.15). Why it changed from 77 outputs: [MODEL_A_SCOPE_INVESTIGATION.md](MODEL_A_SCOPE_INVESTIGATION.md).
 - **Model B (tagger):** DistilBERT cross-encoder on `topic [SEP] message`, with three heads (status, polarity, timing) decoded into the four states.
 - **Research question 2:** two training sets of equal size are built from the same 135 base messages. **S** rewords each message and keeps every state; **CF** flips exactly one state. Does CF teach Model B to follow the state change?
 
@@ -62,18 +63,20 @@ Intent classifiers are usually trained as if every message has one intent (BANKI
 | Dev, tuning | 35 |
 | Dev, evaluation (after human review) | 68 = 56 standard + 6 contrast pairs |
 
-## Results (run 1, one seed, preliminary)
+## Results (development data, training seed 13, preliminary)
 
-Evaluated on the 56 adjudicated standard dev messages (96 topic mentions) and 6 contrast pairs. Source files: [results/run1/](results/run1/).
+Evaluated on the 56 adjudicated standard dev messages (96 topic mentions) and 6 contrast pairs. Source files: [results/run1-a12/](results/run1-a12/) (current detector), [results/run1/](results/run1/) (run1: taggers, and the earlier 77-output detector).
 
 | What | Baseline | Ours |
 | --- | --- | --- |
-| Topic detection, micro-F1 | single-intent DistilBERT 0.487 | **Model A 0.830** (P 0.913, R 0.760) |
+| Topic detection, micro-F1 | single-intent DistilBERT (12 topics) 0.632 | **Model A 0.989** (5-seed mean 0.979) · run1 77-output 0.830 |
 | State tagging with correct topics, accuracy | majority 0.552 · cue rules 0.740 | **Model B** 0.854 · S 0.896 · CF **0.906** |
-| End to end, (topic, state) micro-F1 | — | A + B 0.670 · S 0.739 · CF **0.750** |
+| End to end, (topic, state) micro-F1 | — | A + B 0.842 · S 0.884 · CF **0.905** |
 | Contrast pairs fully correct (RQ2) | S 0/6 | **CF 4/6** (sign test p = 0.125) |
 
-The direction favours CF, but with 6 pairs and one seed this is not yet a confirmed effect. The final round uses three seeds and a larger sealed test, including human-written messages.
+The detector configuration was chosen using these development messages, so the detection and end-to-end numbers are optimistic. The sealed tests are unopened.
+
+The RQ2 direction favours CF, but with 6 pairs and one seed this is not yet a confirmed effect. The final round uses three seeds and a larger sealed test, including human-written messages.
 
 ## Repository structure
 
@@ -82,7 +85,8 @@ QuotedScope/
 ├── slides/          presentations, each as .pptx and .pdf
 ├── notebooks/       the whole pipeline, run in order 01 → 07
 ├── scripts/         shared code the notebooks call
-│   ├── qs/          generation loop and writer/reader prompts (pipeline.py), annotation agreement, schema, API client, plot style
+│   ├── qs/          generation loop and writer/reader prompts (pipeline.py), detector, annotation agreement, schema, API client, plot style
+│   ├── model_a_scope*.py   the 77-vs-12 detector study
 │   ├── baselines.py, train_single_intent.py, evaluate.py, task2_partition.py
 ├── configs/         refusable actions and cue-word pools
 ├── data/manifests/  BANKING77 source partition and leakage audit (no message text)

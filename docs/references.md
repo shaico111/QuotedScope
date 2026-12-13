@@ -39,3 +39,12 @@
 | `openai/gpt-5.4-mini` (writer), `google/gemini-3-flash-preview` (blind reader), via OpenRouter | provider terms | [OpenRouter](https://openrouter.ai/) |
 
 All generated messages are synthetic and labelled as AI-generated.
+
+## Used for the detector study (December 2026)
+
+- Zhang et al., 2022. In-domain out-of-scope intent detection (BANKING77 split). arXiv:2106.04564.
+- Larson et al., 2019. An evaluation dataset for intent classification and out-of-scope prediction. ACL Anthology D19-1131.
+- Buda et al., 2018. A systematic study of the class imbalance problem in convolutional neural networks. arXiv:1710.05381 (abstract read).
+- Lipton et al., 2014. Thresholding classifiers to maximize F1 score. arXiv:1402.1892 (abstract read).
+
+Notes on what each was used for: [results/model_a_scope/LITERATURE.md](../results/model_a_scope/LITERATURE.md).

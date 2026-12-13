@@ -242,3 +242,6 @@ data/pipeline/
 
 # API spend ledger (local state for the cost cap)
 data/api_ledger.jsonl
+
+# presentation script drafts (local only)
+/deliverables/
