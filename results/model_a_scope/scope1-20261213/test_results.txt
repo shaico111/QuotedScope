@@ -1,0 +1,39 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\GitRepos\QuotedScope\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitRepos\QuotedScope
+plugins: anyio-4.16.0, platformdirs-4.14.10
+collecting ... collected 30 items
+
+tests/test_detector.py::test_canonical_labels_match_the_pipeline_scope PASSED [  3%]
+tests/test_detector.py::test_12_output_ids_are_not_banking77_ids PASSED  [  6%]
+tests/test_detector.py::test_check_names_rejects_wrong_mappings PASSED   [ 10%]
+tests/test_detector.py::test_decode_scope_filter_order_and_cap PASSED    [ 13%]
+tests/test_detector.py::test_decode_returns_zero_to_three[0] PASSED      [ 16%]
+tests/test_detector.py::test_decode_returns_zero_to_three[1] PASSED      [ 20%]
+tests/test_detector.py::test_decode_returns_zero_to_three[2] PASSED      [ 23%]
+tests/test_detector.py::test_decode_returns_zero_to_three[3] PASSED      [ 26%]
+tests/test_detector.py::test_decode_is_deterministic_on_ties PASSED      [ 30%]
+tests/test_detector.py::test_threshold_round_trip_and_legacy_format PASSED [ 33%]
+tests/test_detector.py::test_detector_loads_both_heads_and_refuses_a_mismatch PASSED [ 36%]
+tests/test_detector.py::test_sealed_split_cannot_be_requested PASSED     [ 40%]
+tests/test_detector.py::test_paid_api_calls_need_an_explicit_opt_in PASSED [ 43%]
+tests/test_detector.py::test_single_intent_defaults_are_the_historical_ones PASSED [ 46%]
+tests/test_detector.py::test_streams_use_every_example_before_repeating PASSED [ 50%]
+tests/test_detector.py::test_out_of_scope_target_encoding PASSED         [ 53%]
+tests/test_detector.py::test_challenge_is_disjoint_from_training_and_anchors PASSED [ 56%]
+tests/test_detector.py::test_active_detector_is_the_one_in_the_saved_end_to_end_predictions PASSED [ 60%]
+tests/test_detector.py::test_rq2_oracle_tags_are_unchanged PASSED        [ 63%]
+tests/test_detector.py::test_demo_notebook_loads_the_active_detector PASSED [ 66%]
+tests/test_pipeline.py::test_local_checks_pass_and_fail PASSED           [ 70%]
+tests/test_pipeline.py::test_compare PASSED                              [ 73%]
+tests/test_pipeline.py::test_specs_keep_a_live_request_and_flip_one_state PASSED [ 76%]
+tests/test_pipeline.py::test_export_pairs_reach_the_scorer PASSED        [ 80%]
+tests/test_pipeline.py::test_partial_family_is_not_exported PASSED       [ 83%]
+tests/test_pipeline.py::test_review_order_keeps_pairs_apart PASSED       [ 86%]
+tests/test_pipeline.py::test_apply_curation_holds_out_unread PASSED      [ 90%]
+tests/test_pipeline.py::test_review_scoring_end_to_end PASSED            [ 93%]
+tests/test_pipeline.py::test_review_check_flags_format_errors PASSED     [ 96%]
+tests/test_pipeline.py::test_notebook_cells_compile PASSED               [100%]
+
+============================= 30 passed in 6.64s ==============================

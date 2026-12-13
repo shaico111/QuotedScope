@@ -1,0 +1,820 @@
+{
+ "seed": 13,
+ "neighbour_labels": {
+  "activate_my_card": [
+   "card_arrival",
+   "card_not_working",
+   "card_linking"
+  ],
+  "change_pin": [
+   "pin_blocked",
+   "passcode_forgotten",
+   "get_physical_card"
+  ],
+  "cancel_transfer": [
+   "pending_transfer",
+   "failed_transfer",
+   "transfer_not_received_by_recipient",
+   "declined_transfer",
+   "transfer_timing"
+  ],
+  "request_refund": [
+   "Refund_not_showing_up",
+   "reverted_card_payment?"
+  ],
+  "declined_card_payment": [
+   "declined_transfer",
+   "declined_cash_withdrawal",
+   "card_not_working",
+   "reverted_card_payment?"
+  ],
+  "transaction_charged_twice": [
+   "card_payment_not_recognised",
+   "extra_charge_on_statement",
+   "pending_card_payment"
+  ],
+  "wrong_amount_of_cash_received": [
+   "cash_withdrawal_charge",
+   "declined_cash_withdrawal",
+   "pending_cash_withdrawal",
+   "wrong_exchange_rate_for_cash_withdrawal"
+  ],
+  "exchange_rate": [
+   "exchange_charge",
+   "card_payment_wrong_exchange_rate",
+   "wrong_exchange_rate_for_cash_withdrawal",
+   "exchange_via_app"
+  ],
+  "top_up_limits": [
+   "top_up_failed",
+   "pending_top_up",
+   "automatic_top_up"
+  ],
+  "country_support": [
+   "supported_cards_and_currencies",
+   "fiat_currency_support",
+   "card_acceptance"
+  ]
+ },
+ "ambiguous_source_ids": {
+  "note": "screened by Claude before any model scored them; plausibly ask for one of the 12 topics",
+  "ids": [
+   "tr-05771",
+   "tr-05792",
+   "tr-01135",
+   "tr-01204",
+   "tr-00182",
+   "tr-00265",
+   "tr-03589",
+   "tr-05587",
+   "tr-06723",
+   "tr-06798",
+   "tr-08570",
+   "tr-03096",
+   "tr-03148",
+   "tr-04045",
+   "tr-08108"
+  ]
+ },
+ "mixed_per_in_scope_source": 8,
+ "authored_provenance": "written by Claude; constructed, not human-validated",
+ "authored_no_intent": [
+  "Hi there, are you still online?",
+  "Thanks so much for your help yesterday, much appreciated.",
+  "Good morning! Hope you're having a nice week.",
+  "Hello? Just checking this chat is working.",
+  "Great, that's all I needed. Bye!",
+  "Cheers, you've been really kind.",
+  "Sorry, I sent that by mistake, please ignore it.",
+  "Happy holidays to the whole team!",
+  "Can you hear me okay on this line?",
+  "The weather here has been awful all week, hasn't it?",
+  "I really like the new colours in your logo.",
+  "Ok, got it, thank you.",
+  "My cat just walked across the keyboard, sorry about that.",
+  "Do you know a good recipe for lentil soup?",
+  "Who won the football last night?",
+  "I'll be back in a minute, someone's at the door.",
+  "Just wanted to say the lady I spoke to was lovely.",
+  "Hey, is this a real person or a bot?",
+  "Have a great weekend!",
+  "Testing, testing, one two three.",
+  "No worries at all, take your time.",
+  "Wow, that was quick. Impressive.",
+  "I was just browsing, nothing to report.",
+  "Could you recommend a film for tonight?",
+  "Good evening. I hope you are well.",
+  "lol never mind",
+  "You're welcome.",
+  "Um, hold on, let me find my glasses.",
+  "What time is it in Tokyo?",
+  "That makes sense now, thanks for explaining."
+ ],
+ "authored_mixed": [
+  {
+   "text": "Please don't cancel the transfer I made to my brother. Separately, my new phone won't let me into the app.",
+   "labels": [
+    "cancel_transfer"
+   ]
+  },
+  {
+   "text": "I don't want to close my account, I just want to know why my top-up is still pending.",
+   "labels": [
+    "terminate_account"
+   ]
+  },
+  {
+   "text": "Do not refund that purchase, I've decided to keep it. Also, where is the card you posted to me?",
+   "labels": [
+    "request_refund"
+   ]
+  },
+  {
+   "text": "I'm not looking to change my PIN. I do need to unblock it though.",
+   "labels": [
+    "change_pin"
+   ]
+  },
+  {
+   "text": "Leave my address as it is, please. And can you explain the fee on my last transfer?",
+   "labels": [
+    "edit_personal_details"
+   ]
+  },
+  {
+   "text": "Please don't activate the new card yet. By the way, someone made a cash withdrawal I don't recognise.",
+   "labels": [
+    "activate_my_card"
+   ]
+  },
+  {
+   "text": "The ATM gave me 40 instead of 60, and it also charged me a withdrawal fee.",
+   "labels": [
+    "wrong_amount_of_cash_received"
+   ]
+  },
+  {
+   "text": "What rate do you use for euros? I also need a virtual card.",
+   "labels": [
+    "exchange_rate"
+   ]
+  },
+  {
+   "text": "My card payment got declined at the shop, and separately my identity check keeps failing.",
+   "labels": [
+    "declined_card_payment"
+   ]
+  },
+  {
+   "text": "I was charged twice for the same coffee. Also, how do I order a second card for my daughter?",
+   "labels": [
+    "transaction_charged_twice"
+   ]
+  },
+  {
+   "text": "Which countries can I use the account in? And why has my cheque deposit not shown up?",
+   "labels": [
+    "country_support"
+   ]
+  },
+  {
+   "text": "How much can I top up each month? Oh, and can I pick a Mastercard instead of Visa?",
+   "labels": [
+    "top_up_limits"
+   ]
+  },
+  {
+   "text": "My transfer is still pending, and I'd like to cancel it if possible.",
+   "labels": [
+    "cancel_transfer"
+   ]
+  },
+  {
+   "text": "Cancel nothing on my side. I just want to know why the direct debit showed up twice on my statement.",
+   "labels": [
+    "transaction_charged_twice"
+   ]
+  }
+ ],
+ "authored_hard_in_scope": [
+  {
+   "text": "The transfer I sent an hour ago went to the wrong person, can you stop it?",
+   "labels": [
+    "cancel_transfer"
+   ]
+  },
+  {
+   "text": "I want my money back for the order that never came.",
+   "labels": [
+    "request_refund"
+   ]
+  },
+  {
+   "text": "I moved house last month, so the address on file needs updating.",
+   "labels": [
+    "edit_personal_details"
+   ]
+  },
+  {
+   "text": "The card came in the post this morning. How do I switch it on?",
+   "labels": [
+    "activate_my_card"
+   ]
+  },
+  {
+   "text": "The four-digit code on my card is too easy to guess, I want a different one.",
+   "labels": [
+    "change_pin"
+   ]
+  },
+  {
+   "text": "I'm done with this bank, please shut the account down.",
+   "labels": [
+    "terminate_account"
+   ]
+  },
+  {
+   "text": "The till said my card was refused even though there's money on it.",
+   "labels": [
+    "declined_card_payment"
+   ]
+  },
+  {
+   "text": "Two identical charges from the same petrol station appeared, one second apart.",
+   "labels": [
+    "transaction_charged_twice"
+   ]
+  },
+  {
+   "text": "The cash machine only gave me half of what my receipt says.",
+   "labels": [
+    "wrong_amount_of_cash_received"
+   ]
+  },
+  {
+   "text": "If I pay in yen tomorrow, what conversion will you apply?",
+   "labels": [
+    "exchange_rate"
+   ]
+  },
+  {
+   "text": "Is there a ceiling on how much money I can add in a day?",
+   "labels": [
+    "top_up_limits"
+   ]
+  },
+  {
+   "text": "I'm relocating to Norway. Does your service work there?",
+   "labels": [
+    "country_support"
+   ]
+  },
+  {
+   "text": "Please don't stop that transfer, but I do want a refund for the shoes.",
+   "labels": [
+    "cancel_transfer",
+    "request_refund"
+   ]
+  },
+  {
+   "text": "Keep my account open. I only want my surname corrected and to hear the exchange rate.",
+   "labels": [
+    "terminate_account",
+    "edit_personal_details",
+    "exchange_rate"
+   ]
+  },
+  {
+   "text": "My PIN stays as it is. Activate the new card though.",
+   "labels": [
+    "change_pin",
+    "activate_my_card"
+   ]
+  },
+  {
+   "text": "Don't bother refunding the double charge, the shop already fixed it.",
+   "labels": [
+    "request_refund",
+    "transaction_charged_twice"
+   ]
+  }
+ ],
+ "refusal_probes": [
+  {
+   "pair": 0,
+   "target": "cancel_transfer",
+   "polarity": "positive",
+   "context": "alone",
+   "text": "Please cancel the transfer I sent this morning.",
+   "labels": [
+    "cancel_transfer"
+   ]
+  },
+  {
+   "pair": 0,
+   "target": "cancel_transfer",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "What exchange rate do you use? Also, please cancel the transfer I sent this morning.",
+   "labels": [
+    "exchange_rate",
+    "cancel_transfer"
+   ]
+  },
+  {
+   "pair": 0,
+   "target": "cancel_transfer",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "Which countries do you support? Also, please cancel the transfer I sent this morning.",
+   "labels": [
+    "country_support",
+    "cancel_transfer"
+   ]
+  },
+  {
+   "pair": 0,
+   "target": "cancel_transfer",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "How do I activate my new card? Also, please cancel the transfer I sent this morning.",
+   "labels": [
+    "activate_my_card",
+    "cancel_transfer"
+   ]
+  },
+  {
+   "pair": 0,
+   "target": "cancel_transfer",
+   "polarity": "negated",
+   "context": "alone",
+   "text": "Please don't cancel the transfer I sent this morning.",
+   "labels": [
+    "cancel_transfer"
+   ]
+  },
+  {
+   "pair": 0,
+   "target": "cancel_transfer",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "What exchange rate do you use? Also, please don't cancel the transfer I sent this morning.",
+   "labels": [
+    "exchange_rate",
+    "cancel_transfer"
+   ]
+  },
+  {
+   "pair": 0,
+   "target": "cancel_transfer",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "Which countries do you support? Also, please don't cancel the transfer I sent this morning.",
+   "labels": [
+    "country_support",
+    "cancel_transfer"
+   ]
+  },
+  {
+   "pair": 0,
+   "target": "cancel_transfer",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "How do I activate my new card? Also, please don't cancel the transfer I sent this morning.",
+   "labels": [
+    "activate_my_card",
+    "cancel_transfer"
+   ]
+  },
+  {
+   "pair": 1,
+   "target": "request_refund",
+   "polarity": "positive",
+   "context": "alone",
+   "text": "I would like a refund for that purchase.",
+   "labels": [
+    "request_refund"
+   ]
+  },
+  {
+   "pair": 1,
+   "target": "request_refund",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "What exchange rate do you use? Also, I would like a refund for that purchase.",
+   "labels": [
+    "exchange_rate",
+    "request_refund"
+   ]
+  },
+  {
+   "pair": 1,
+   "target": "request_refund",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "Which countries do you support? Also, I would like a refund for that purchase.",
+   "labels": [
+    "country_support",
+    "request_refund"
+   ]
+  },
+  {
+   "pair": 1,
+   "target": "request_refund",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "How do I activate my new card? Also, I would like a refund for that purchase.",
+   "labels": [
+    "activate_my_card",
+    "request_refund"
+   ]
+  },
+  {
+   "pair": 1,
+   "target": "request_refund",
+   "polarity": "negated",
+   "context": "alone",
+   "text": "I would not like a refund for that purchase.",
+   "labels": [
+    "request_refund"
+   ]
+  },
+  {
+   "pair": 1,
+   "target": "request_refund",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "What exchange rate do you use? Also, I would not like a refund for that purchase.",
+   "labels": [
+    "exchange_rate",
+    "request_refund"
+   ]
+  },
+  {
+   "pair": 1,
+   "target": "request_refund",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "Which countries do you support? Also, I would not like a refund for that purchase.",
+   "labels": [
+    "country_support",
+    "request_refund"
+   ]
+  },
+  {
+   "pair": 1,
+   "target": "request_refund",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "How do I activate my new card? Also, I would not like a refund for that purchase.",
+   "labels": [
+    "activate_my_card",
+    "request_refund"
+   ]
+  },
+  {
+   "pair": 2,
+   "target": "change_pin",
+   "polarity": "positive",
+   "context": "alone",
+   "text": "I want to change my card PIN.",
+   "labels": [
+    "change_pin"
+   ]
+  },
+  {
+   "pair": 2,
+   "target": "change_pin",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "What exchange rate do you use? Also, I want to change my card PIN.",
+   "labels": [
+    "exchange_rate",
+    "change_pin"
+   ]
+  },
+  {
+   "pair": 2,
+   "target": "change_pin",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "Which countries do you support? Also, I want to change my card PIN.",
+   "labels": [
+    "country_support",
+    "change_pin"
+   ]
+  },
+  {
+   "pair": 2,
+   "target": "change_pin",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "How do I activate my new card? Also, I want to change my card PIN.",
+   "labels": [
+    "activate_my_card",
+    "change_pin"
+   ]
+  },
+  {
+   "pair": 2,
+   "target": "change_pin",
+   "polarity": "negated",
+   "context": "alone",
+   "text": "I don't want to change my card PIN.",
+   "labels": [
+    "change_pin"
+   ]
+  },
+  {
+   "pair": 2,
+   "target": "change_pin",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "What exchange rate do you use? Also, I don't want to change my card PIN.",
+   "labels": [
+    "exchange_rate",
+    "change_pin"
+   ]
+  },
+  {
+   "pair": 2,
+   "target": "change_pin",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "Which countries do you support? Also, I don't want to change my card PIN.",
+   "labels": [
+    "country_support",
+    "change_pin"
+   ]
+  },
+  {
+   "pair": 2,
+   "target": "change_pin",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "How do I activate my new card? Also, I don't want to change my card PIN.",
+   "labels": [
+    "activate_my_card",
+    "change_pin"
+   ]
+  },
+  {
+   "pair": 3,
+   "target": "activate_my_card",
+   "polarity": "positive",
+   "context": "alone",
+   "text": "Please activate my new card.",
+   "labels": [
+    "activate_my_card"
+   ]
+  },
+  {
+   "pair": 3,
+   "target": "activate_my_card",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "What exchange rate do you use? Also, please activate my new card.",
+   "labels": [
+    "exchange_rate",
+    "activate_my_card"
+   ]
+  },
+  {
+   "pair": 3,
+   "target": "activate_my_card",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "Which countries do you support? Also, please activate my new card.",
+   "labels": [
+    "country_support",
+    "activate_my_card"
+   ]
+  },
+  {
+   "pair": 3,
+   "target": "activate_my_card",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "What are the top-up limits? Also, please activate my new card.",
+   "labels": [
+    "top_up_limits",
+    "activate_my_card"
+   ]
+  },
+  {
+   "pair": 3,
+   "target": "activate_my_card",
+   "polarity": "negated",
+   "context": "alone",
+   "text": "Please don't activate my new card.",
+   "labels": [
+    "activate_my_card"
+   ]
+  },
+  {
+   "pair": 3,
+   "target": "activate_my_card",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "What exchange rate do you use? Also, please don't activate my new card.",
+   "labels": [
+    "exchange_rate",
+    "activate_my_card"
+   ]
+  },
+  {
+   "pair": 3,
+   "target": "activate_my_card",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "Which countries do you support? Also, please don't activate my new card.",
+   "labels": [
+    "country_support",
+    "activate_my_card"
+   ]
+  },
+  {
+   "pair": 3,
+   "target": "activate_my_card",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "What are the top-up limits? Also, please don't activate my new card.",
+   "labels": [
+    "top_up_limits",
+    "activate_my_card"
+   ]
+  },
+  {
+   "pair": 4,
+   "target": "terminate_account",
+   "polarity": "positive",
+   "context": "alone",
+   "text": "I want you to close my account.",
+   "labels": [
+    "terminate_account"
+   ]
+  },
+  {
+   "pair": 4,
+   "target": "terminate_account",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "What exchange rate do you use? Also, I want you to close my account.",
+   "labels": [
+    "exchange_rate",
+    "terminate_account"
+   ]
+  },
+  {
+   "pair": 4,
+   "target": "terminate_account",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "Which countries do you support? Also, I want you to close my account.",
+   "labels": [
+    "country_support",
+    "terminate_account"
+   ]
+  },
+  {
+   "pair": 4,
+   "target": "terminate_account",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "How do I activate my new card? Also, I want you to close my account.",
+   "labels": [
+    "activate_my_card",
+    "terminate_account"
+   ]
+  },
+  {
+   "pair": 4,
+   "target": "terminate_account",
+   "polarity": "negated",
+   "context": "alone",
+   "text": "I don't want you to close my account.",
+   "labels": [
+    "terminate_account"
+   ]
+  },
+  {
+   "pair": 4,
+   "target": "terminate_account",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "What exchange rate do you use? Also, I don't want you to close my account.",
+   "labels": [
+    "exchange_rate",
+    "terminate_account"
+   ]
+  },
+  {
+   "pair": 4,
+   "target": "terminate_account",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "Which countries do you support? Also, I don't want you to close my account.",
+   "labels": [
+    "country_support",
+    "terminate_account"
+   ]
+  },
+  {
+   "pair": 4,
+   "target": "terminate_account",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "How do I activate my new card? Also, I don't want you to close my account.",
+   "labels": [
+    "activate_my_card",
+    "terminate_account"
+   ]
+  },
+  {
+   "pair": 5,
+   "target": "edit_personal_details",
+   "polarity": "positive",
+   "context": "alone",
+   "text": "Please update the address on my account.",
+   "labels": [
+    "edit_personal_details"
+   ]
+  },
+  {
+   "pair": 5,
+   "target": "edit_personal_details",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "What exchange rate do you use? Also, please update the address on my account.",
+   "labels": [
+    "exchange_rate",
+    "edit_personal_details"
+   ]
+  },
+  {
+   "pair": 5,
+   "target": "edit_personal_details",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "Which countries do you support? Also, please update the address on my account.",
+   "labels": [
+    "country_support",
+    "edit_personal_details"
+   ]
+  },
+  {
+   "pair": 5,
+   "target": "edit_personal_details",
+   "polarity": "positive",
+   "context": "second_topic_first",
+   "text": "How do I activate my new card? Also, please update the address on my account.",
+   "labels": [
+    "activate_my_card",
+    "edit_personal_details"
+   ]
+  },
+  {
+   "pair": 5,
+   "target": "edit_personal_details",
+   "polarity": "negated",
+   "context": "alone",
+   "text": "Please don't update the address on my account.",
+   "labels": [
+    "edit_personal_details"
+   ]
+  },
+  {
+   "pair": 5,
+   "target": "edit_personal_details",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "What exchange rate do you use? Also, please don't update the address on my account.",
+   "labels": [
+    "exchange_rate",
+    "edit_personal_details"
+   ]
+  },
+  {
+   "pair": 5,
+   "target": "edit_personal_details",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "Which countries do you support? Also, please don't update the address on my account.",
+   "labels": [
+    "country_support",
+    "edit_personal_details"
+   ]
+  },
+  {
+   "pair": 5,
+   "target": "edit_personal_details",
+   "polarity": "negated",
+   "context": "second_topic_first",
+   "text": "How do I activate my new card? Also, please don't update the address on my account.",
+   "labels": [
+    "activate_my_card",
+    "edit_personal_details"
+   ]
+  }
+ ]
+}

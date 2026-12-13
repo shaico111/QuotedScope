@@ -39,6 +39,7 @@ PROVIDER = {
     "data_collection": "deny",  # served by coreweave/bf16 (task 3 smoke test, 2026-12-05)
 }
 PRICE_PER_TOKEN = {"prompt": 0.22e-6, "completion": 0.22e-6}  # coreweave/bf16, checked 2026-12-05
+PAID_API_FLAG = "QS_ALLOW_PAID_API"
 BUDGET_CAP_USD = 10.0
 REVIEW_AT_FRACTION = 0.8
 DEFAULTS = {"temperature": 0.8, "top_p": 0.95, "max_tokens": 400}
@@ -123,6 +124,8 @@ def chat(messages: list[dict], *, record_id: str, attempt: int, purpose: str,
     """One chat completion with all project guarantees. `seed` overrides seed_for() (repeatability tests only).
     `model` / `provider` / `price` replace the generator defaults (used by the label-support verifier, qs/verifier.py);
     the budget cap and the ledger are shared."""
+    if os.environ.get(PAID_API_FLAG) != "1":     # opt-in: cached pipeline replays never reach this function
+        raise BudgetError(f"paid API calls are disabled; set {PAID_API_FLAG}=1 to allow them")
     s = seed_for(record_id, attempt) if seed is None else seed
     model = model or MODEL
     price = price or PRICE_PER_TOKEN

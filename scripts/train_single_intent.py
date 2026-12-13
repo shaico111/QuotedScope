@@ -79,14 +79,23 @@ def evaluate(model, tok, df, device) -> dict:
             "labels_present": int(len(np.unique(y)))}
 
 
-def main() -> None:
-    set_seed(CFG["seed"])
+def main(labels=None, seed=None, out_model=OUT_MODEL, out_res=OUT_RES) -> None:
+    """Defaults reproduce the historical 77-way baseline. `labels` restricts the classifier (and every split) to
+    those labels, with contiguous output ids in the given order."""
+    cfg = dict(CFG, seed=CFG["seed"] if seed is None else seed)
+    set_seed(cfg["seed"])
     device = "cuda" if torch.cuda.is_available() else "cpu"
     pools = load_pools()
     names = label_names(ROOT / "data" / "raw" / "README.md")
+    if labels:
+        remap = {names.index(n): i for i, n in enumerate(labels)}
+        pools = {k: df[df["label_id"].isin(list(remap))].assign(label_id=lambda d: d["label_id"].map(remap))
+                 for k, df in pools.items()}
+        names = list(labels)
+        cfg["labels"] = names
     tok = AutoTokenizer.from_pretrained(CFG["checkpoint"])
     model = AutoModelForSequenceClassification.from_pretrained(
-        CFG["checkpoint"], num_labels=77, id2label=dict(enumerate(names)), label2id={n: i for i, n in enumerate(names)}
+        CFG["checkpoint"], num_labels=len(names), id2label=dict(enumerate(names)), label2id={n: i for i, n in enumerate(names)}
     ).to(device)
     lens = [len(x) for x in tok(pools["train"]["text"].tolist())["input_ids"]]
     n_trunc = int(sum(l > CFG["max_length"] for l in lens))
@@ -95,7 +104,7 @@ def main() -> None:
     steps_per_epoch = int(np.ceil(len(pools["train"]) / CFG["batch_size"]))
     total = steps_per_epoch * CFG["max_epochs"]
     sched = get_linear_schedule_with_warmup(opt, int(CFG["warmup_ratio"] * total), total)
-    gen = np.random.default_rng(CFG["seed"])
+    gen = np.random.default_rng(cfg["seed"])
     history, best, bad, t0 = [], -1.0, 0, time.time()
     for epoch in range(1, CFG["max_epochs"] + 1):
         model.train(); losses = []
@@ -109,15 +118,15 @@ def main() -> None:
         print(f"epoch {epoch}: loss {np.mean(losses):.4f}  dev_tune acc {tune['accuracy']}")
         if tune["accuracy"] > best:
             best, bad = tune["accuracy"], 0
-            model.save_pretrained(OUT_MODEL); tok.save_pretrained(OUT_MODEL)
+            model.save_pretrained(out_model); tok.save_pretrained(out_model)
         else:
             bad += 1
             if bad > CFG["patience"] - 1:
                 print("early stopping"); break
 
-    model = AutoModelForSequenceClassification.from_pretrained(OUT_MODEL).to(device)
+    model = AutoModelForSequenceClassification.from_pretrained(out_model).to(device)
     res = {
-        "model": "single_intent_distilbert", "config": CFG, "device": torch.cuda.get_device_name(0) if device == "cuda" else "cpu",
+        "model": "single_intent_distilbert", "config": cfg, "device": torch.cuda.get_device_name(0) if device == "cuda" else "cpu",
         "train_size": len(pools["train"]), "train_texts_truncated": n_trunc,
         "history": history, "selected_epoch": max(history, key=lambda h: h["dev_tune"]["accuracy"])["epoch"],
         "dev_tune": evaluate(model, tok, pools["dev_tune"], device),
@@ -128,8 +137,8 @@ def main() -> None:
         "git_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
         "run_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    OUT_RES.parent.mkdir(parents=True, exist_ok=True)
-    OUT_RES.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    Path(out_res).parent.mkdir(parents=True, exist_ok=True)
+    Path(out_res).write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: res[k] for k in ("selected_epoch", "dev_tune", "dev_eval_clean", "runtime_s", "train_texts_truncated")}, indent=2))
 
 

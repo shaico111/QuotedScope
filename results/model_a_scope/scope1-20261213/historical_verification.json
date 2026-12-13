@@ -1,0 +1,54 @@
+{
+ "dataset_sha256_match": {
+  "arm_CF.jsonl": true,
+  "arm_S.jsonl": true,
+  "dev_eval.jsonl": true,
+  "dev_eval_all.jsonl": true,
+  "dev_tune.jsonl": true,
+  "train_main.jsonl": true
+ },
+ "rescored": {
+  "single-intent": {
+   "micro_f1": 0.4868,
+   "published": 0.4868,
+   "match": true
+  },
+  "ModelA": {
+   "micro_f1": 0.8295,
+   "published": 0.8295,
+   "match": true
+  },
+  "ModelA-masked": {
+   "micro_f1": 0.8588,
+   "published": 0.8588,
+   "match": true
+  },
+  "ModelA-12": {
+   "micro_f1": 0.9451,
+   "published": 0.9451,
+   "match": true
+  }
+ },
+ "reinferred": {
+  "single-intent": {
+   "n": 68,
+   "different_predictions": 0,
+   "ids": []
+  },
+  "ModelA": {
+   "n": 68,
+   "different_predictions": 0,
+   "ids": []
+  },
+  "ModelA-masked": {
+   "n": 68,
+   "different_predictions": 0,
+   "ids": []
+  },
+  "ModelA-12": {
+   "n": 68,
+   "different_predictions": 0,
+   "ids": []
+  }
+ }
+}

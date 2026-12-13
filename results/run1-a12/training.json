@@ -1,0 +1,52 @@
+{
+ "config": {
+  "checkpoint": "distilbert/distilbert-base-uncased",
+  "max_length": 128,
+  "batch_size": 32,
+  "lr": 5e-05,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "max_epochs": 5,
+  "patience": 1,
+  "seed": 13,
+  "max_labels_per_message": 3,
+  "generated_weight": 1.0,
+  "steps": 1440,
+  "eval_every": 288,
+  "generated_share": 0.11
+ },
+ "history": [
+  {
+   "step": 288,
+   "tau": 0.15,
+   "tune_micro_f1": 0.5979
+  },
+  {
+   "step": 576,
+   "tau": 0.25,
+   "tune_micro_f1": 0.9342
+  },
+  {
+   "step": 864,
+   "tau": 0.4,
+   "tune_micro_f1": 0.9595
+  },
+  {
+   "step": 1152,
+   "tau": 0.3,
+   "tune_micro_f1": 0.963
+  },
+  {
+   "step": 1440,
+   "tau": 0.15,
+   "tune_micro_f1": 0.9635
+  }
+ ],
+ "runtime_s": 34.0,
+ "train_size": {
+  "originals": 9005,
+  "originals_with_a_topic": 1514,
+  "generated": 184
+ },
+ "tune_size": 554
+}

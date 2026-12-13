@@ -6,10 +6,12 @@ HIT course project, *Large Language Models for NLP* (LLM Course 5). Liza and Sha
 
 | Presentation | PowerPoint | PDF |
 | --- | --- | --- |
-| Midterm (Dec 2026): 12 slides + 6 backup | [slides/midterm.pptx](slides/midterm.pptx) | [slides/midterm.pdf](slides/midterm.pdf) |
+| Midterm (Dec 2026): 16 slides + 3 Q&A, Hebrew speaker notes | [slides/midterm.pptx](slides/midterm.pptx) | [slides/midterm.pdf](slides/midterm.pdf) |
 | Proposal (Nov 2026): original single-intent design | [slides/proposal.pptx](slides/proposal.pptx) | [slides/proposal.pdf](slides/proposal.pdf) |
 
-Full write-up: [docs/midterm_report.md](docs/midterm_report.md).
+Full write-up: [docs/midterm_report.md](docs/midterm_report.md). Detector study (77 or 12 outputs): [docs/model_a_scope_investigation.md](docs/model_a_scope_investigation.md).
+
+The speaker notes cite `HANDOFF_SUMMARY.md` and `tables/…`; both are in [results/model_a_scope/handoff/](results/model_a_scope/handoff/). The `predictions/…` files hold message text and are not published. Earlier versions of the midterm deck are in the git history: the run1 version with the 77-output detector (commit `22b5fe0`) and the 19-slide draft from the detector study (commit `f245e10`).
 
 ---
 
@@ -41,9 +43,9 @@ Intent classifiers are usually trained as if every message has one intent (BANKI
 
 ## How it works
 
-![Inference pipeline](visuals/pipeline_inference.png)
+![Inference pipeline](visuals/pipeline_inference_a12.png)
 
-- **Model A (detector):** DistilBERT multi-label classifier with 77 sigmoid outputs. It keeps at most 3 labels above a threshold tuned on dev (0.20).
+- **Model A (detector):** DistilBERT multi-label classifier with 12 sigmoid outputs, one per topic. BANKING77 utterances of other topics train it to output nothing. It keeps at most 3 labels above a threshold tuned on the tuning split (0.15). Why it changed from 77 outputs: [docs/model_a_scope_investigation.md](docs/model_a_scope_investigation.md).
 - **Model B (tagger):** DistilBERT cross-encoder on `topic [SEP] message`, with three heads (status, polarity, timing) decoded into the four states.
 - **Research question 2:** two training sets of equal size are built from the same 135 base messages. **S** rewords each message and keeps every state; **CF** flips exactly one state. Does CF teach Model B to follow the state change?
 
@@ -62,18 +64,20 @@ Intent classifiers are usually trained as if every message has one intent (BANKI
 | Dev, tuning | 35 |
 | Dev, evaluation (after human review) | 68 = 56 standard + 6 contrast pairs |
 
-## Results (run 1, one seed, preliminary)
+## Results (development data, training seed 13, preliminary)
 
-Evaluated on the 56 adjudicated standard dev messages (96 topic mentions) and 6 contrast pairs. Source files: [results/run1/](results/run1/).
+Evaluated on the 56 adjudicated standard dev messages (96 topic mentions) and 6 contrast pairs. Source files: [results/run1-a12/](results/run1-a12/) (current detector), [results/run1/](results/run1/) (run1: taggers, and the earlier 77-output detector).
 
 | What | Baseline | Ours |
 | --- | --- | --- |
-| Topic detection, micro-F1 | single-intent DistilBERT 0.487 | **Model A 0.830** (P 0.913, R 0.760) |
+| Topic detection, micro-F1 | single-intent DistilBERT (12 topics) 0.632 | **Model A 0.989** (5-seed mean 0.979) · run1 77-output 0.830 |
 | State tagging with correct topics, accuracy | majority 0.552 · cue rules 0.740 | **Model B** 0.854 · S 0.896 · CF **0.906** |
-| End to end, (topic, state) micro-F1 | — | A + B 0.670 · S 0.739 · CF **0.750** |
+| End to end, (topic, state) micro-F1 | — | A + B 0.842 · S 0.884 · CF **0.905** |
 | Contrast pairs fully correct (RQ2) | S 0/6 | **CF 4/6** (sign test p = 0.125) |
 
-The direction favours CF, but with 6 pairs and one seed this is not yet a confirmed effect. The final round uses three seeds and a larger sealed test, including human-written messages.
+The detector configuration was chosen using these development messages, so the detection and end-to-end numbers are optimistic. The project's test sets are not built yet, and the official BANKING77 test split is not used.
+
+The RQ2 direction favours CF, but with 6 pairs and one seed this is not yet a confirmed effect. The final round uses three seeds and a larger sealed test, including human-written messages.
 
 ## Repository structure
 
@@ -82,13 +86,14 @@ QuotedScope/
 ├── slides/          presentations, each as .pptx and .pdf
 ├── notebooks/       the whole pipeline, run in order 01 → 07
 ├── scripts/         shared code the notebooks call
-│   ├── qs/          generation loop and writer/reader prompts (pipeline.py), annotation agreement, schema, API client, plot style
+│   ├── qs/          generation loop and writer/reader prompts (pipeline.py), detector, annotation agreement, schema, API client, plot style
+│   ├── model_a_scope*.py   the 77-vs-12 detector study
 │   ├── baselines.py, train_single_intent.py, evaluate.py, task2_partition.py
 ├── configs/         refusable actions and cue-word pools
 ├── data/manifests/  BANKING77 source partition and leakage audit (no message text)
-├── results/         run-1 metrics, EDA figures, training configs and logs
+├── results/         run1 metrics and EDA (run1/), current detector on run1 (run1-a12/), detector study (model_a_scope/)
 ├── visuals/         pipeline diagrams
-├── docs/            midterm report, changes since the proposal, annotation guide, references, literature review
+├── docs/            midterm report, detector study, changes since the proposal, annotation guide, references, literature review
 └── tests/           offline tests
 ```
 
@@ -114,7 +119,7 @@ python -m venv .venv
 .venv\Scripts\python -m pytest tests
 ```
 
-On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware. Notebook 02 needs an OpenRouter key: copy `.env.example` to `.env` and fill in `OPENROUTER_API_KEY` (never commit `.env`).
+On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware. Notebook 02 needs an OpenRouter key: copy `.env.example` to `.env` and fill in `OPENROUTER_API_KEY` (never commit `.env`). Paid calls are also refused unless the environment variable `QS_ALLOW_PAID_API=1` is set.
 
 Run the notebooks in order with the *QuotedScope (.venv)* kernel. Run outputs go to the git-ignored `data/pipeline/<RUN>/`; use a new `RUN` name whenever prompts or settings change.
 
@@ -147,5 +152,6 @@ Rejecting either half of a contrast pair drops the pair. Re-run notebook 03. Unr
 | --- | --- |
 | [`midterm`](https://github.com/shaico111/QuotedScope/tree/midterm) | full development history: the closed Dec 5–7 Llama generation pilots and their annotation sheets, earlier plans and working notes, the Hebrew script and Q&A sheet, the earlier 28-slide deck |
 | [`proposal-kit`](https://github.com/shaico111/QuotedScope/tree/proposal-kit) | proposal-stage planning material |
+| [`model-a-scope`](https://github.com/shaico111/QuotedScope/tree/model-a-scope) | the detector study as it was developed (merged into `main`) |
 
-**Still to add before the final submission:** a visual abstract, team contributions, a data card and a licence file for the code.
+**Still to add before the final submission** (course [GitHub submission guide](https://www.apartsin.com/teaching/guides/github-submission.html)): a visual abstract, team members and contributions, a `LICENSE` file, sample data files, and the final slides.

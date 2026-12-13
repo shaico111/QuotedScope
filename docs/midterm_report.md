@@ -517,3 +517,18 @@ Model A also adds `wrong_exchange_rate_for_cash_withdrawal`. The arms fail in op
 5. The change on the standard test is reported the same way, with messages as the unit.
 
 **Reproducibility.** The whole pipeline runs from seven notebooks, in order: `01_build_specs` (BANKING77 partition and assignments) → `02_generate` → `03_export_review` (with the audit) → `04_eda` → `05_review_agreement` → `06_train_evaluate` (the training code of Models A and B is in its cells) → `07_demo`. Shared infrastructure (schema, API client, generation loop, baseline rules, scoring) lives in `scripts/` and is called from the notebooks; `tests/` covers it offline. Every API call is cached and logged against a $10 project cap ($3.50 used so far). The generation prompts, the sampling policy and the repair rule are in `scripts/qs/pipeline.py` (backup slide).
+
+---
+
+## Update, 13 December 2026: the detector now has 12 outputs
+
+The sections above describe run1 as it was, with a 77-output Model A; they are kept unchanged. A later study
+([model_a_scope_investigation.md](model_a_scope_investigation.md)) replaced that detector with a 12-output one
+trained with the other BANKING77 utterances as all-zero negatives. On dev_eval (seed 13): detection micro-F1
+0.830 → 0.989, end-to-end CF 0.750 → 0.905, refused actions found 5/10 → 10/10. Model B and RQ2 are unchanged.
+The configuration was chosen on these development messages, so the gain is optimistic.
+
+Two statements above no longer hold for the current system. First, the 0.945 of Model A-12 (§5) came from a model that
+activates on about 88% of out-of-scope messages, so it was not a usable 12-output detector. Second, "add refusals to
+training" is no longer needed to fix the `dev_eval-s0004` miss; the current misses are two indirectly worded requests
+(`dev_eval-s0056`, `dev_eval-s0042`).
