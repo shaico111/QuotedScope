@@ -2,8 +2,8 @@
 
 Run `scope1-20261213` · branch `model-a-scope` · 13 December 2026 · local training only
 
-All numbers are on development data. The official BANKING77 test split and the project's sealed test sets were not
-opened or scored. No paid API was called.
+All numbers are on development data. The official BANKING77 test split was not opened or scored, and the project's
+own sealed test sets have not been created yet. No paid API was called.
 
 ## 1. Summary and decision
 
@@ -93,6 +93,9 @@ metric: `tables.md` and `results.json` (per seed) in the run directory. Figure: 
 | **h12-all-high** | **0.979 ± 0.013** | **0.90** | **0.98** | **0.005** |
 | single-intent-12 | 0.632 ± 0.009 | 0.70 | 0.28 | 1.000 (by design) |
 | single-intent-77 | 0.500 ± 0.016 | 0.44 | 0.22 | 0.003 |
+
+Note: the 0.830 in this table is a five-seed mean under the common scoring. It happens to equal the published run1
+value, which is seed 13 under the historical 77-way scoring (five-seed mean of that: 0.762).
 
 Paired bootstrap over the 56 dev messages (seed-averaged micro-F1 difference, 95% CI):
 
