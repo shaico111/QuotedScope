@@ -1,0 +1,32 @@
+{
+ "run": "scope1-20261213",
+ "counts": {
+  "challenge/ambiguous": 15,
+  "challenge/authored_in": 16,
+  "challenge/authored_mixed": 14,
+  "challenge/in_scope": 12,
+  "challenge/mixed": 96,
+  "challenge/no_intent": 30,
+  "challenge/oos": 384,
+  "dev_eval/contrast_a": 6,
+  "dev_eval/contrast_b": 6,
+  "dev_eval/standard": 56,
+  "probe/probe": 48,
+  "tune/generated": 35,
+  "tune/single_in": 88,
+  "tune/single_oos": 431
+ },
+ "dropped_near_duplicates": 0,
+ "neighbour_oos": 182,
+ "eval_items_sha256": "f4b75294b34fb5a10b135f985a6585df48ab683b0521d82f7e49d92452490e0a",
+ "challenge_config_sha256": "928daaff8526edd69e08ac14d14e64de818a3022273c8e0c403e175afe83a66a",
+ "dataset_sha256": {
+  "arm_CF.jsonl": "a69a72c063256ac09c3263fe555607e12d4b918c760745f10c7402ac4a3fb11a",
+  "arm_S.jsonl": "5f62624f6326aef03e81713d299efe653289edc4d9ac2cad1196fcebf6c7ce92",
+  "dev_eval.jsonl": "ef12fddd562552bf4aa95fdd005734726f18ec4d0151c48cff56250b0e06960e",
+  "dev_eval_all.jsonl": "82044a39d5a0a143beb74c33c85ffb9eb6d3920e9ca59873dc64afa3918cb62e",
+  "dev_tune.jsonl": "ca6fda13be309e69f1df64fce3cf92310fdeefe8fa3dd3b338182218db54b0cf",
+  "train_main.jsonl": "bf3ed1e38320151f33badef256b3cc42ce4957da0c5958aa40221d27afceb632"
+ },
+ "sources_manifest_sha256": "eb789d72a1645e4c6b59509f7f7a88bba61ab96fd46e472108b49c859924cb55"
+}

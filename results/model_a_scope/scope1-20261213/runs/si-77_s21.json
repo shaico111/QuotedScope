@@ -1,0 +1,75 @@
+{
+ "kind": "single",
+ "config": "si-77",
+ "seed": 21,
+ "head": 77,
+ "steps": 1128,
+ "selected_epoch": 3,
+ "unique": {
+  "originals": 9005,
+  "generated": 0
+ },
+ "exposures": {
+  "originals": 36020,
+  "generated": 0
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 3.0821,
+   "dev_tune": {
+    "n": 519,
+    "accuracy": 0.8285,
+    "macro_f1": 0.7751,
+    "labels_present": 77
+   }
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.6724,
+   "dev_tune": {
+    "n": 519,
+    "accuracy": 0.9326,
+    "macro_f1": 0.9259,
+    "labels_present": 77
+   }
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.2712,
+   "dev_tune": {
+    "n": 519,
+    "accuracy": 0.9422,
+    "macro_f1": 0.9403,
+    "labels_present": 77
+   }
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.1466,
+   "dev_tune": {
+    "n": 519,
+    "accuracy": 0.9345,
+    "macro_f1": 0.9329,
+    "labels_present": 77
+   }
+  }
+ ],
+ "train_seconds": 35.3,
+ "run": "scope1-20261213",
+ "device": "NVIDIA GeForce RTX 4080",
+ "versions": {
+  "python": "3.12.10",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.6"
+ },
+ "checkpoint": "distilbert/distilbert-base-uncased",
+ "batch_size": 32,
+ "lr": 5e-05,
+ "weight_decay": 0.01,
+ "max_length": 128,
+ "eval_items_sha256": "f4b75294b34fb5a10b135f985a6585df48ab683b0521d82f7e49d92452490e0a",
+ "git_commit": "323813c8fa7d2cc130ba11910c711df11dbacc6b",
+ "command": "python scripts/model_a_scope.py train",
+ "run_utc": "2026-12-13T12:17:07Z"
+}

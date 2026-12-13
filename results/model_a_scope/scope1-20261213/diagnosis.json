@@ -1,0 +1,5164 @@
+{
+ "cases": {
+  "dev_eval-s0004": {
+   "hist-A77-w1": {
+    "13": {
+     "tau": 0.2,
+     "decode": "raw",
+     "top3": [
+      [
+       "activate_my_card",
+       0.804
+      ],
+      [
+       "cancel_transfer",
+       0.075
+      ],
+      [
+       "terminate_account",
+       0.072
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.075,
+       "rank": 2,
+       "kept": false
+      },
+      "activate_my_card": {
+       "score": 0.804,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "activate_my_card",
+       0.66
+      ],
+      [
+       "beneficiary_not_allowed",
+       0.086
+      ],
+      [
+       "cancel_transfer",
+       0.085
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.085,
+       "rank": 3,
+       "kept": false
+      },
+      "activate_my_card": {
+       "score": 0.66,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "activate_my_card",
+       0.508
+      ],
+      [
+       "cancel_transfer",
+       0.285
+      ],
+      [
+       "card_linking",
+       0.033
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.285,
+       "rank": 2,
+       "kept": false
+      },
+      "activate_my_card": {
+       "score": 0.508,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.2,
+     "decode": "raw",
+     "top3": [
+      [
+       "activate_my_card",
+       0.689
+      ],
+      [
+       "cancel_transfer",
+       0.034
+      ],
+      [
+       "declined_card_payment",
+       0.033
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.034,
+       "rank": 2,
+       "kept": false
+      },
+      "activate_my_card": {
+       "score": 0.689,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "activate_my_card",
+       0.716
+      ],
+      [
+       "cancel_transfer",
+       0.213
+      ],
+      [
+       "request_refund",
+       0.04
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.213,
+       "rank": 2,
+       "kept": false
+      },
+      "activate_my_card": {
+       "score": 0.716,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "hist-A77-w6": {
+    "13": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "activate_my_card",
+       0.889
+      ],
+      [
+       "cancel_transfer",
+       0.535
+      ],
+      [
+       "terminate_account",
+       0.069
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.535,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.889,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "activate_my_card",
+       0.855
+      ],
+      [
+       "cancel_transfer",
+       0.607
+      ],
+      [
+       "request_refund",
+       0.036
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.607,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.855,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "activate_my_card",
+       0.893
+      ],
+      [
+       "cancel_transfer",
+       0.506
+      ],
+      [
+       "request_refund",
+       0.025
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.506,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.893,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "activate_my_card",
+       0.797
+      ],
+      [
+       "cancel_transfer",
+       0.669
+      ],
+      [
+       "country_support",
+       0.053
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.669,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.797,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "activate_my_card",
+       0.853
+      ],
+      [
+       "cancel_transfer",
+       0.524
+      ],
+      [
+       "country_support",
+       0.031
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.524,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.853,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "hist-A12-w1": {
+    "13": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.796
+      ],
+      [
+       "cancel_transfer",
+       0.527
+      ],
+      [
+       "declined_card_payment",
+       0.077
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.527,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.796,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.603
+      ],
+      [
+       "cancel_transfer",
+       0.462
+      ],
+      [
+       "declined_card_payment",
+       0.066
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.462,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.603,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.624
+      ],
+      [
+       "cancel_transfer",
+       0.434
+      ],
+      [
+       "country_support",
+       0.056
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.434,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.624,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.603
+      ],
+      [
+       "activate_my_card",
+       0.542
+      ],
+      [
+       "country_support",
+       0.063
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.603,
+       "rank": 1,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.542,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.614
+      ],
+      [
+       "cancel_transfer",
+       0.464
+      ],
+      [
+       "terminate_account",
+       0.102
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.464,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.614,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h77-all-high": {
+    "13": {
+     "tau": 0.3,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.856
+      ],
+      [
+       "cancel_transfer",
+       0.377
+      ],
+      [
+       "terminate_account",
+       0.057
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.377,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.856,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.3,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.861
+      ],
+      [
+       "cancel_transfer",
+       0.338
+      ],
+      [
+       "request_refund",
+       0.035
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.338,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.861,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.742
+      ],
+      [
+       "cancel_transfer",
+       0.549
+      ],
+      [
+       "request_refund",
+       0.035
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.549,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.742,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.847
+      ],
+      [
+       "cancel_transfer",
+       0.422
+      ],
+      [
+       "change_pin",
+       0.055
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.422,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.847,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.759
+      ],
+      [
+       "cancel_transfer",
+       0.519
+      ],
+      [
+       "request_refund",
+       0.034
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.519,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.759,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h12-all-low": {
+    "13": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.974
+      ],
+      [
+       "cancel_transfer",
+       0.354
+      ],
+      [
+       "declined_card_payment",
+       0.029
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.354,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.974,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.813
+      ],
+      [
+       "activate_my_card",
+       0.597
+      ],
+      [
+       "declined_card_payment",
+       0.015
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.813,
+       "rank": 1,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.597,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.35,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.954
+      ],
+      [
+       "cancel_transfer",
+       0.434
+      ],
+      [
+       "declined_card_payment",
+       0.022
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.434,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.954,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.925
+      ],
+      [
+       "activate_my_card",
+       0.583
+      ],
+      [
+       "change_pin",
+       0.025
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.925,
+       "rank": 1,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.583,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.951
+      ],
+      [
+       "cancel_transfer",
+       0.507
+      ],
+      [
+       "terminate_account",
+       0.04
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.507,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.951,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h12-all-high": {
+    "13": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.958
+      ],
+      [
+       "cancel_transfer",
+       0.912
+      ],
+      [
+       "terminate_account",
+       0.017
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.912,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.958,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.939
+      ],
+      [
+       "activate_my_card",
+       0.909
+      ],
+      [
+       "terminate_account",
+       0.013
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.939,
+       "rank": 1,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.909,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.35,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.901
+      ],
+      [
+       "cancel_transfer",
+       0.89
+      ],
+      [
+       "terminate_account",
+       0.025
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.89,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.901,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.1,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.948
+      ],
+      [
+       "cancel_transfer",
+       0.887
+      ],
+      [
+       "change_pin",
+       0.02
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.887,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.948,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "activate_my_card",
+       0.917
+      ],
+      [
+       "cancel_transfer",
+       0.901
+      ],
+      [
+       "change_pin",
+       0.08
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.901,
+       "rank": 2,
+       "kept": true
+      },
+      "activate_my_card": {
+       "score": 0.917,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   }
+  },
+  "dev_eval-s0026": {
+   "hist-A77-w1": {
+    "13": {
+     "tau": 0.2,
+     "decode": "raw",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.35
+      ],
+      [
+       "country_support",
+       0.335
+      ],
+      [
+       "declined_card_payment",
+       0.335
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.35,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.335,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.335,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.411
+      ],
+      [
+       "declined_card_payment",
+       0.147
+      ],
+      [
+       "reverted_card_payment?",
+       0.145
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.411,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.147,
+       "rank": 2,
+       "kept": false
+      },
+      "country_support": {
+       "score": 0.101,
+       "rank": 4,
+       "kept": false
+      }
+     }
+    },
+    "42": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.586
+      ],
+      [
+       "declined_card_payment",
+       0.285
+      ],
+      [
+       "terminate_account",
+       0.129
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.586,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.285,
+       "rank": 2,
+       "kept": false
+      },
+      "country_support": {
+       "score": 0.077,
+       "rank": 6,
+       "kept": false
+      }
+     }
+    },
+    "87": {
+     "tau": 0.2,
+     "decode": "raw",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.369
+      ],
+      [
+       "declined_card_payment",
+       0.252
+      ],
+      [
+       "country_support",
+       0.171
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.369,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.252,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.171,
+       "rank": 3,
+       "kept": false
+      }
+     }
+    },
+    "100": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.392
+      ],
+      [
+       "country_support",
+       0.255
+      ],
+      [
+       "declined_card_payment",
+       0.235
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.392,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.235,
+       "rank": 3,
+       "kept": false
+      },
+      "country_support": {
+       "score": 0.255,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    }
+   },
+   "hist-A77-w6": {
+    "13": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "country_support",
+       0.837
+      ],
+      [
+       "declined_card_payment",
+       0.733
+      ],
+      [
+       "cancel_transfer",
+       0.567
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.567,
+       "rank": 3,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.733,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.837,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.788
+      ],
+      [
+       "country_support",
+       0.642
+      ],
+      [
+       "declined_card_payment",
+       0.53
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.788,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.53,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.642,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "country_support",
+       0.73
+      ],
+      [
+       "declined_card_payment",
+       0.706
+      ],
+      [
+       "cancel_transfer",
+       0.652
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.652,
+       "rank": 3,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.706,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.73,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "country_support",
+       0.676
+      ],
+      [
+       "cancel_transfer",
+       0.67
+      ],
+      [
+       "declined_card_payment",
+       0.571
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.67,
+       "rank": 2,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.571,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.676,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "declined_card_payment",
+       0.77
+      ],
+      [
+       "cancel_transfer",
+       0.683
+      ],
+      [
+       "country_support",
+       0.568
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.683,
+       "rank": 2,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.77,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.568,
+       "rank": 3,
+       "kept": true
+      }
+     }
+    }
+   },
+   "hist-A12-w1": {
+    "13": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.603
+      ],
+      [
+       "declined_card_payment",
+       0.575
+      ],
+      [
+       "country_support",
+       0.532
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.603,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.575,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.532,
+       "rank": 3,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.588
+      ],
+      [
+       "declined_card_payment",
+       0.588
+      ],
+      [
+       "cancel_transfer",
+       0.569
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.569,
+       "rank": 3,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.588,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.588,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "declined_card_payment",
+       0.633
+      ],
+      [
+       "cancel_transfer",
+       0.523
+      ],
+      [
+       "country_support",
+       0.362
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.523,
+       "rank": 2,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.633,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.362,
+       "rank": 3,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.677
+      ],
+      [
+       "cancel_transfer",
+       0.658
+      ],
+      [
+       "declined_card_payment",
+       0.578
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.658,
+       "rank": 2,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.578,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.677,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.765
+      ],
+      [
+       "country_support",
+       0.683
+      ],
+      [
+       "declined_card_payment",
+       0.491
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.765,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.491,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.683,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h77-all-high": {
+    "13": {
+     "tau": 0.3,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.761
+      ],
+      [
+       "declined_card_payment",
+       0.693
+      ],
+      [
+       "cancel_transfer",
+       0.495
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.495,
+       "rank": 3,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.693,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.761,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.3,
+     "decode": "task",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.678
+      ],
+      [
+       "declined_card_payment",
+       0.6
+      ],
+      [
+       "country_support",
+       0.461
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.678,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.6,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.461,
+       "rank": 3,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "declined_card_payment",
+       0.734
+      ],
+      [
+       "cancel_transfer",
+       0.549
+      ],
+      [
+       "country_support",
+       0.51
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.549,
+       "rank": 2,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.734,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.51,
+       "rank": 3,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.666
+      ],
+      [
+       "declined_card_payment",
+       0.632
+      ],
+      [
+       "country_support",
+       0.63
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.666,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.632,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.63,
+       "rank": 3,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.727
+      ],
+      [
+       "country_support",
+       0.589
+      ],
+      [
+       "declined_card_payment",
+       0.513
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.727,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.513,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.589,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h12-all-low": {
+    "13": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.853
+      ],
+      [
+       "declined_card_payment",
+       0.792
+      ],
+      [
+       "cancel_transfer",
+       0.343
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.343,
+       "rank": 3,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.792,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.853,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.745
+      ],
+      [
+       "country_support",
+       0.551
+      ],
+      [
+       "declined_card_payment",
+       0.451
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.745,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.451,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.551,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.35,
+     "decode": "task",
+     "top3": [
+      [
+       "declined_card_payment",
+       0.861
+      ],
+      [
+       "cancel_transfer",
+       0.639
+      ],
+      [
+       "country_support",
+       0.626
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.639,
+       "rank": 2,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.861,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.626,
+       "rank": 3,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "declined_card_payment",
+       0.807
+      ],
+      [
+       "cancel_transfer",
+       0.712
+      ],
+      [
+       "country_support",
+       0.485
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.712,
+       "rank": 2,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.807,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.485,
+       "rank": 3,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.746
+      ],
+      [
+       "declined_card_payment",
+       0.719
+      ],
+      [
+       "cancel_transfer",
+       0.683
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.683,
+       "rank": 3,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.719,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.746,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h12-all-high": {
+    "13": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.886
+      ],
+      [
+       "cancel_transfer",
+       0.884
+      ],
+      [
+       "declined_card_payment",
+       0.865
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.884,
+       "rank": 2,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.865,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.886,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.915
+      ],
+      [
+       "cancel_transfer",
+       0.871
+      ],
+      [
+       "declined_card_payment",
+       0.808
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.871,
+       "rank": 2,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.808,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.915,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.35,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.857
+      ],
+      [
+       "declined_card_payment",
+       0.824
+      ],
+      [
+       "cancel_transfer",
+       0.61
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.61,
+       "rank": 3,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.824,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.857,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.1,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.924
+      ],
+      [
+       "cancel_transfer",
+       0.848
+      ],
+      [
+       "declined_card_payment",
+       0.833
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.848,
+       "rank": 2,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.833,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.924,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "cancel_transfer",
+       0.91
+      ],
+      [
+       "declined_card_payment",
+       0.846
+      ],
+      [
+       "country_support",
+       0.672
+      ]
+     ],
+     "gold": {
+      "cancel_transfer": {
+       "score": 0.91,
+       "rank": 1,
+       "kept": true
+      },
+      "declined_card_payment": {
+       "score": 0.846,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.672,
+       "rank": 3,
+       "kept": true
+      }
+     }
+    }
+   }
+  },
+  "dev_eval-s0034": {
+   "hist-A77-w1": {
+    "13": {
+     "tau": 0.2,
+     "decode": "raw",
+     "top3": [
+      [
+       "transaction_charged_twice",
+       0.624
+      ],
+      [
+       "country_support",
+       0.372
+      ],
+      [
+       "terminate_account",
+       0.212
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.212,
+       "rank": 3,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.624,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.372,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "country_support",
+       0.547
+      ],
+      [
+       "transaction_charged_twice",
+       0.421
+      ],
+      [
+       "exchange_rate",
+       0.124
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.024,
+       "rank": 27,
+       "kept": false
+      },
+      "transaction_charged_twice": {
+       "score": 0.421,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.547,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "transaction_charged_twice",
+       0.697
+      ],
+      [
+       "country_support",
+       0.223
+      ],
+      [
+       "edit_personal_details",
+       0.101
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.073,
+       "rank": 5,
+       "kept": false
+      },
+      "transaction_charged_twice": {
+       "score": 0.697,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.223,
+       "rank": 2,
+       "kept": false
+      }
+     }
+    },
+    "87": {
+     "tau": 0.2,
+     "decode": "raw",
+     "top3": [
+      [
+       "transaction_charged_twice",
+       0.678
+      ],
+      [
+       "country_support",
+       0.269
+      ],
+      [
+       "terminate_account",
+       0.142
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.142,
+       "rank": 3,
+       "kept": false
+      },
+      "transaction_charged_twice": {
+       "score": 0.678,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.269,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "country_support",
+       0.573
+      ],
+      [
+       "transaction_charged_twice",
+       0.247
+      ],
+      [
+       "terminate_account",
+       0.114
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.114,
+       "rank": 3,
+       "kept": false
+      },
+      "transaction_charged_twice": {
+       "score": 0.247,
+       "rank": 2,
+       "kept": false
+      },
+      "country_support": {
+       "score": 0.573,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "hist-A77-w6": {
+    "13": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "terminate_account",
+       0.94
+      ],
+      [
+       "transaction_charged_twice",
+       0.61
+      ],
+      [
+       "country_support",
+       0.546
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.94,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.61,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.546,
+       "rank": 3,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "country_support",
+       0.84
+      ],
+      [
+       "transaction_charged_twice",
+       0.745
+      ],
+      [
+       "terminate_account",
+       0.499
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.499,
+       "rank": 3,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.745,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.84,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "terminate_account",
+       0.831
+      ],
+      [
+       "country_support",
+       0.746
+      ],
+      [
+       "transaction_charged_twice",
+       0.529
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.831,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.529,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.746,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "terminate_account",
+       0.828
+      ],
+      [
+       "country_support",
+       0.481
+      ],
+      [
+       "transaction_charged_twice",
+       0.379
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.828,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.379,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.481,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "terminate_account",
+       0.845
+      ],
+      [
+       "country_support",
+       0.671
+      ],
+      [
+       "transaction_charged_twice",
+       0.598
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.845,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.598,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.671,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    }
+   },
+   "hist-A12-w1": {
+    "13": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "terminate_account",
+       0.777
+      ],
+      [
+       "country_support",
+       0.554
+      ],
+      [
+       "transaction_charged_twice",
+       0.369
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.777,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.369,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.554,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.711
+      ],
+      [
+       "terminate_account",
+       0.503
+      ],
+      [
+       "transaction_charged_twice",
+       0.466
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.503,
+       "rank": 2,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.466,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.711,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.555
+      ],
+      [
+       "terminate_account",
+       0.467
+      ],
+      [
+       "transaction_charged_twice",
+       0.405
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.467,
+       "rank": 2,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.405,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.555,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.652
+      ],
+      [
+       "terminate_account",
+       0.617
+      ],
+      [
+       "transaction_charged_twice",
+       0.254
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.617,
+       "rank": 2,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.254,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.652,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.722
+      ],
+      [
+       "transaction_charged_twice",
+       0.457
+      ],
+      [
+       "terminate_account",
+       0.342
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.342,
+       "rank": 3,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.457,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.722,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h77-all-high": {
+    "13": {
+     "tau": 0.3,
+     "decode": "task",
+     "top3": [
+      [
+       "terminate_account",
+       0.829
+      ],
+      [
+       "country_support",
+       0.657
+      ],
+      [
+       "transaction_charged_twice",
+       0.618
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.829,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.618,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.657,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.3,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.828
+      ],
+      [
+       "transaction_charged_twice",
+       0.691
+      ],
+      [
+       "terminate_account",
+       0.499
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.499,
+       "rank": 3,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.691,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.828,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.752
+      ],
+      [
+       "transaction_charged_twice",
+       0.685
+      ],
+      [
+       "terminate_account",
+       0.668
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.668,
+       "rank": 3,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.685,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.752,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "terminate_account",
+       0.734
+      ],
+      [
+       "country_support",
+       0.66
+      ],
+      [
+       "transaction_charged_twice",
+       0.385
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.734,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.385,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.66,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "terminate_account",
+       0.758
+      ],
+      [
+       "country_support",
+       0.613
+      ],
+      [
+       "transaction_charged_twice",
+       0.409
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.758,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.409,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.613,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h12-all-low": {
+    "13": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "terminate_account",
+       0.814
+      ],
+      [
+       "transaction_charged_twice",
+       0.739
+      ],
+      [
+       "country_support",
+       0.729
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.814,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.739,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.729,
+       "rank": 3,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.898
+      ],
+      [
+       "terminate_account",
+       0.781
+      ],
+      [
+       "transaction_charged_twice",
+       0.477
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.781,
+       "rank": 2,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.477,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.898,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.35,
+     "decode": "task",
+     "top3": [
+      [
+       "terminate_account",
+       0.884
+      ],
+      [
+       "country_support",
+       0.61
+      ],
+      [
+       "transaction_charged_twice",
+       0.523
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.884,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.523,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.61,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "country_support",
+       0.816
+      ],
+      [
+       "terminate_account",
+       0.808
+      ],
+      [
+       "transaction_charged_twice",
+       0.553
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.808,
+       "rank": 2,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.553,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.816,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "transaction_charged_twice",
+       0.796
+      ],
+      [
+       "terminate_account",
+       0.739
+      ],
+      [
+       "country_support",
+       0.703
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.739,
+       "rank": 2,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.796,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.703,
+       "rank": 3,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h12-all-high": {
+    "13": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "terminate_account",
+       0.977
+      ],
+      [
+       "country_support",
+       0.681
+      ],
+      [
+       "transaction_charged_twice",
+       0.485
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.977,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.485,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.681,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "terminate_account",
+       0.955
+      ],
+      [
+       "country_support",
+       0.861
+      ],
+      [
+       "transaction_charged_twice",
+       0.841
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.955,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.841,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.861,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.35,
+     "decode": "task",
+     "top3": [
+      [
+       "terminate_account",
+       0.901
+      ],
+      [
+       "country_support",
+       0.842
+      ],
+      [
+       "transaction_charged_twice",
+       0.745
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.901,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.745,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.842,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.1,
+     "decode": "task",
+     "top3": [
+      [
+       "transaction_charged_twice",
+       0.906
+      ],
+      [
+       "country_support",
+       0.899
+      ],
+      [
+       "terminate_account",
+       0.89
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.89,
+       "rank": 3,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.906,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.899,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "terminate_account",
+       0.893
+      ],
+      [
+       "country_support",
+       0.808
+      ],
+      [
+       "transaction_charged_twice",
+       0.737
+      ]
+     ],
+     "gold": {
+      "terminate_account": {
+       "score": 0.893,
+       "rank": 1,
+       "kept": true
+      },
+      "transaction_charged_twice": {
+       "score": 0.737,
+       "rank": 3,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.808,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    }
+   }
+  },
+  "dev_eval-s0042": {
+   "hist-A77-w1": {
+    "13": {
+     "tau": 0.2,
+     "decode": "raw",
+     "top3": [
+      [
+       "wrong_amount_of_cash_received",
+       0.371
+      ],
+      [
+       "exchange_rate",
+       0.35
+      ],
+      [
+       "wrong_exchange_rate_for_cash_withdrawal",
+       0.271
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.371,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.01,
+       "rank": 16,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.35,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "wrong_exchange_rate_for_cash_withdrawal",
+       0.478
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.196
+      ],
+      [
+       "card_payment_wrong_exchange_rate",
+       0.179
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.196,
+       "rank": 2,
+       "kept": false
+      },
+      "country_support": {
+       "score": 0.009,
+       "rank": 20,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.125,
+       "rank": 4,
+       "kept": false
+      }
+     }
+    },
+    "42": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "wrong_exchange_rate_for_cash_withdrawal",
+       0.392
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.235
+      ],
+      [
+       "exchange_rate",
+       0.206
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.235,
+       "rank": 2,
+       "kept": false
+      },
+      "country_support": {
+       "score": 0.008,
+       "rank": 17,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.206,
+       "rank": 3,
+       "kept": false
+      }
+     }
+    },
+    "87": {
+     "tau": 0.2,
+     "decode": "raw",
+     "top3": [
+      [
+       "wrong_exchange_rate_for_cash_withdrawal",
+       0.404
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.227
+      ],
+      [
+       "exchange_rate",
+       0.193
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.227,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.008,
+       "rank": 20,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.193,
+       "rank": 3,
+       "kept": false
+      }
+     }
+    },
+    "100": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "wrong_exchange_rate_for_cash_withdrawal",
+       0.272
+      ],
+      [
+       "card_payment_wrong_exchange_rate",
+       0.17
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.134
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.134,
+       "rank": 3,
+       "kept": false
+      },
+      "country_support": {
+       "score": 0.026,
+       "rank": 7,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.121,
+       "rank": 4,
+       "kept": false
+      }
+     }
+    }
+   },
+   "hist-A77-w6": {
+    "13": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "wrong_amount_of_cash_received",
+       0.827
+      ],
+      [
+       "exchange_rate",
+       0.733
+      ],
+      [
+       "transaction_charged_twice",
+       0.083
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.827,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.043,
+       "rank": 5,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.733,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "exchange_rate",
+       0.822
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.728
+      ],
+      [
+       "top_up_limits",
+       0.156
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.728,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.063,
+       "rank": 4,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.822,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "exchange_rate",
+       0.816
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.687
+      ],
+      [
+       "transaction_charged_twice",
+       0.082
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.687,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.028,
+       "rank": 5,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.816,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "wrong_amount_of_cash_received",
+       0.773
+      ],
+      [
+       "exchange_rate",
+       0.77
+      ],
+      [
+       "wrong_exchange_rate_for_cash_withdrawal",
+       0.071
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.773,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.015,
+       "rank": 10,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.77,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "exchange_rate",
+       0.803
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.693
+      ],
+      [
+       "top_up_limits",
+       0.118
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.693,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.047,
+       "rank": 5,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.803,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "hist-A12-w1": {
+    "13": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.7
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.587
+      ],
+      [
+       "country_support",
+       0.116
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.587,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.116,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.7,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.769
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.428
+      ],
+      [
+       "country_support",
+       0.15
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.428,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.15,
+       "rank": 3,
+       "kept": true
+      },
+      "exchange_rate": {
+       "score": 0.769,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "wrong_amount_of_cash_received",
+       0.599
+      ],
+      [
+       "exchange_rate",
+       0.52
+      ],
+      [
+       "country_support",
+       0.099
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.599,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.099,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.52,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.787
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.48
+      ],
+      [
+       "country_support",
+       0.11
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.48,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.11,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.787,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.553
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.437
+      ],
+      [
+       "country_support",
+       0.126
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.437,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.126,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.553,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h77-all-high": {
+    "13": {
+     "tau": 0.3,
+     "decode": "task",
+     "top3": [
+      [
+       "wrong_amount_of_cash_received",
+       0.739
+      ],
+      [
+       "exchange_rate",
+       0.665
+      ],
+      [
+       "top_up_limits",
+       0.061
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.739,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.046,
+       "rank": 5,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.665,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.3,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.77
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.614
+      ],
+      [
+       "top_up_limits",
+       0.162
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.614,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.09,
+       "rank": 4,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.77,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.758
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.65
+      ],
+      [
+       "top_up_limits",
+       0.121
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.65,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.057,
+       "rank": 5,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.758,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "wrong_amount_of_cash_received",
+       0.745
+      ],
+      [
+       "exchange_rate",
+       0.684
+      ],
+      [
+       "top_up_limits",
+       0.094
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.745,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.028,
+       "rank": 8,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.684,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "wrong_amount_of_cash_received",
+       0.708
+      ],
+      [
+       "exchange_rate",
+       0.557
+      ],
+      [
+       "top_up_limits",
+       0.119
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.708,
+       "rank": 1,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.041,
+       "rank": 5,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.557,
+       "rank": 2,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h12-all-low": {
+    "13": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.902
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.504
+      ],
+      [
+       "country_support",
+       0.147
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.504,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.147,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.902,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.866
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.395
+      ],
+      [
+       "country_support",
+       0.128
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.395,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.128,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.866,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.35,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.903
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.445
+      ],
+      [
+       "country_support",
+       0.153
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.445,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.153,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.903,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.845
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.587
+      ],
+      [
+       "country_support",
+       0.17
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.587,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.17,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.845,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.852
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.52
+      ],
+      [
+       "country_support",
+       0.516
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.52,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.516,
+       "rank": 3,
+       "kept": true
+      },
+      "exchange_rate": {
+       "score": 0.852,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h12-all-high": {
+    "13": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.976
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.88
+      ],
+      [
+       "country_support",
+       0.08
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.88,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.08,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.976,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.932
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.84
+      ],
+      [
+       "country_support",
+       0.047
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.84,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.047,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.932,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.35,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.87
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.83
+      ],
+      [
+       "country_support",
+       0.093
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.83,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.093,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.87,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.1,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.967
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.84
+      ],
+      [
+       "country_support",
+       0.051
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.84,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.051,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.967,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "exchange_rate",
+       0.969
+      ],
+      [
+       "wrong_amount_of_cash_received",
+       0.463
+      ],
+      [
+       "country_support",
+       0.08
+      ]
+     ],
+     "gold": {
+      "wrong_amount_of_cash_received": {
+       "score": 0.463,
+       "rank": 2,
+       "kept": true
+      },
+      "country_support": {
+       "score": 0.08,
+       "rank": 3,
+       "kept": false
+      },
+      "exchange_rate": {
+       "score": 0.969,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   }
+  },
+  "dev_eval-s0056": {
+   "hist-A77-w1": {
+    "13": {
+     "tau": 0.2,
+     "decode": "raw",
+     "top3": [
+      [
+       "change_pin",
+       0.749
+      ],
+      [
+       "declined_card_payment",
+       0.046
+      ],
+      [
+       "request_refund",
+       0.032
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.028,
+       "rank": 4,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.749,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "change_pin",
+       0.773
+      ],
+      [
+       "edit_personal_details",
+       0.04
+      ],
+      [
+       "cash_withdrawal_not_recognised",
+       0.028
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.022,
+       "rank": 7,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.773,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "change_pin",
+       0.833
+      ],
+      [
+       "pin_blocked",
+       0.053
+      ],
+      [
+       "get_physical_card",
+       0.042
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.03,
+       "rank": 4,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.833,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.2,
+     "decode": "raw",
+     "top3": [
+      [
+       "change_pin",
+       0.681
+      ],
+      [
+       "pin_blocked",
+       0.07
+      ],
+      [
+       "get_physical_card",
+       0.066
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.04,
+       "rank": 5,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.681,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "change_pin",
+       0.829
+      ],
+      [
+       "get_physical_card",
+       0.036
+      ],
+      [
+       "edit_personal_details",
+       0.021
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.015,
+       "rank": 6,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.829,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "hist-A77-w6": {
+    "13": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "change_pin",
+       0.96
+      ],
+      [
+       "activate_my_card",
+       0.089
+      ],
+      [
+       "country_support",
+       0.026
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.089,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.96,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "change_pin",
+       0.962
+      ],
+      [
+       "activate_my_card",
+       0.064
+      ],
+      [
+       "edit_personal_details",
+       0.04
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.064,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.962,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "change_pin",
+       0.966
+      ],
+      [
+       "activate_my_card",
+       0.049
+      ],
+      [
+       "transaction_charged_twice",
+       0.026
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.049,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.966,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.25,
+     "decode": "raw",
+     "top3": [
+      [
+       "change_pin",
+       0.954
+      ],
+      [
+       "activate_my_card",
+       0.11
+      ],
+      [
+       "country_support",
+       0.057
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.11,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.954,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.3,
+     "decode": "raw",
+     "top3": [
+      [
+       "change_pin",
+       0.972
+      ],
+      [
+       "activate_my_card",
+       0.046
+      ],
+      [
+       "country_support",
+       0.045
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.046,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.972,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "hist-A12-w1": {
+    "13": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.833
+      ],
+      [
+       "activate_my_card",
+       0.169
+      ],
+      [
+       "country_support",
+       0.064
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.169,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.833,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.906
+      ],
+      [
+       "activate_my_card",
+       0.181
+      ],
+      [
+       "country_support",
+       0.063
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.181,
+       "rank": 2,
+       "kept": true
+      },
+      "change_pin": {
+       "score": 0.906,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.902
+      ],
+      [
+       "activate_my_card",
+       0.116
+      ],
+      [
+       "edit_personal_details",
+       0.094
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.116,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.902,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.865
+      ],
+      [
+       "activate_my_card",
+       0.191
+      ],
+      [
+       "declined_card_payment",
+       0.067
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.191,
+       "rank": 2,
+       "kept": true
+      },
+      "change_pin": {
+       "score": 0.865,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.911
+      ],
+      [
+       "activate_my_card",
+       0.19
+      ],
+      [
+       "cancel_transfer",
+       0.088
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.19,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.911,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h77-all-high": {
+    "13": {
+     "tau": 0.3,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.94
+      ],
+      [
+       "activate_my_card",
+       0.055
+      ],
+      [
+       "country_support",
+       0.029
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.055,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.94,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.3,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.943
+      ],
+      [
+       "activate_my_card",
+       0.111
+      ],
+      [
+       "country_support",
+       0.058
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.111,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.943,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.916
+      ],
+      [
+       "activate_my_card",
+       0.053
+      ],
+      [
+       "country_support",
+       0.04
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.053,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.916,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.937
+      ],
+      [
+       "activate_my_card",
+       0.09
+      ],
+      [
+       "country_support",
+       0.059
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.09,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.937,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.967
+      ],
+      [
+       "edit_personal_details",
+       0.089
+      ],
+      [
+       "activate_my_card",
+       0.078
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.078,
+       "rank": 3,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.967,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h12-all-low": {
+    "13": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.985
+      ],
+      [
+       "activate_my_card",
+       0.156
+      ],
+      [
+       "country_support",
+       0.044
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.156,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.985,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.986
+      ],
+      [
+       "activate_my_card",
+       0.098
+      ],
+      [
+       "country_support",
+       0.025
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.098,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.986,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.35,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.991
+      ],
+      [
+       "activate_my_card",
+       0.066
+      ],
+      [
+       "edit_personal_details",
+       0.051
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.066,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.991,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.25,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.99
+      ],
+      [
+       "activate_my_card",
+       0.102
+      ],
+      [
+       "declined_card_payment",
+       0.03
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.102,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.99,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.987
+      ],
+      [
+       "activate_my_card",
+       0.086
+      ],
+      [
+       "cancel_transfer",
+       0.043
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.086,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.987,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   },
+   "h12-all-high": {
+    "13": {
+     "tau": 0.15,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.998
+      ],
+      [
+       "activate_my_card",
+       0.035
+      ],
+      [
+       "top_up_limits",
+       0.021
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.035,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.998,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "21": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.998
+      ],
+      [
+       "activate_my_card",
+       0.119
+      ],
+      [
+       "country_support",
+       0.027
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.119,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.998,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "42": {
+     "tau": 0.35,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.997
+      ],
+      [
+       "activate_my_card",
+       0.063
+      ],
+      [
+       "edit_personal_details",
+       0.056
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.063,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.997,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "87": {
+     "tau": 0.1,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.997
+      ],
+      [
+       "activate_my_card",
+       0.138
+      ],
+      [
+       "terminate_account",
+       0.028
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.138,
+       "rank": 2,
+       "kept": true
+      },
+      "change_pin": {
+       "score": 0.997,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    },
+    "100": {
+     "tau": 0.2,
+     "decode": "task",
+     "top3": [
+      [
+       "change_pin",
+       0.994
+      ],
+      [
+       "activate_my_card",
+       0.147
+      ],
+      [
+       "cancel_transfer",
+       0.045
+      ]
+     ],
+     "gold": {
+      "activate_my_card": {
+       "score": 0.147,
+       "rank": 2,
+       "kept": false
+      },
+      "change_pin": {
+       "score": 0.994,
+       "rank": 1,
+       "kept": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "ablations": {
+  "activate_my_card": {
+   "record": "dev_eval-s0056",
+   "A77 run1": {
+    "original": 0.028,
+    "topic_wording": 0.43,
+    "other_request_removed": 0.224,
+    "tau": 0.2
+   },
+   "active A12": {
+    "original": 0.035,
+    "topic_wording": 0.902,
+    "other_request_removed": 0.473,
+    "tau": 0.15
+   }
+  },
+  "country_support": {
+   "record": "dev_eval-s0042",
+   "A77 run1": {
+    "original": 0.01,
+    "topic_wording": 0.011,
+    "other_request_removed": 0.102,
+    "tau": 0.2
+   },
+   "active A12": {
+    "original": 0.08,
+    "topic_wording": 0.129,
+    "other_request_removed": 0.258,
+    "tau": 0.15
+   }
+  }
+ },
+ "demo_message": {
+  "A77 run1": {
+   "kept": [
+    "exchange_rate"
+   ],
+   "gold": [
+    "activate_my_card",
+    "exchange_rate",
+    "terminate_account"
+   ]
+  },
+  "active A12": {
+   "kept": [
+    "terminate_account"
+   ],
+   "gold": [
+    "activate_my_card",
+    "exchange_rate",
+    "terminate_account"
+   ]
+  }
+ },
+ "ablation_edits": {
+  "activate_my_card": {
+   "record": "dev_eval-s0056",
+   "topic_wording": [
+    "what I have to do to get it working",
+    "what I have to do to activate it"
+   ],
+   "other_request_removed": [
+    " Also, please don’t change the PIN on it — I want to keep the one I already set up.",
+    ""
+   ]
+  },
+  "country_support": {
+   "record": "dev_eval-s0042",
+   "topic_wording": [
+    "does my card work in Spain and Japan?",
+    "which countries do you support, for example Spain and Japan?"
+   ],
+   "other_request_removed": [
+    " I noticed an ATM gave me $60 when I asked for $100, but I’ll deal with that later once I’m back home and can check the receipt.",
+    ""
+   ]
+  }
+ },
+ "training_exposure": {
+  "activate_my_card": {
+   "banking77_train_singles": 143,
+   "generated_mentions": 21,
+   "generated_declined": 1
+  },
+  "change_pin": {
+   "banking77_train_singles": 110,
+   "generated_mentions": 35,
+   "generated_declined": 7
+  },
+  "cancel_transfer": {
+   "banking77_train_singles": 141,
+   "generated_mentions": 23,
+   "generated_declined": 6
+  },
+  "request_refund": {
+   "banking77_train_singles": 152,
+   "generated_mentions": 24,
+   "generated_declined": 4
+  },
+  "terminate_account": {
+   "banking77_train_singles": 97,
+   "generated_mentions": 22,
+   "generated_declined": 4
+  },
+  "edit_personal_details": {
+   "banking77_train_singles": 109,
+   "generated_mentions": 24,
+   "generated_declined": 6
+  },
+  "declined_card_payment": {
+   "banking77_train_singles": 138,
+   "generated_mentions": 25,
+   "generated_declined": 0
+  },
+  "transaction_charged_twice": {
+   "banking77_train_singles": 158,
+   "generated_mentions": 34,
+   "generated_declined": 0
+  },
+  "wrong_amount_of_cash_received": {
+   "banking77_train_singles": 162,
+   "generated_mentions": 24,
+   "generated_declined": 0
+  },
+  "exchange_rate": {
+   "banking77_train_singles": 101,
+   "generated_mentions": 26,
+   "generated_declined": 0
+  },
+  "top_up_limits": {
+   "banking77_train_singles": 87,
+   "generated_mentions": 28,
+   "generated_declined": 0
+  },
+  "country_support": {
+   "banking77_train_singles": 116,
+   "generated_mentions": 29,
+   "generated_declined": 0
+  }
+ }
+}

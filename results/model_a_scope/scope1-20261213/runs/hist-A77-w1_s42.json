@@ -1,0 +1,111 @@
+{
+ "kind": "historical",
+ "config": "hist-A77-w1",
+ "seed": 42,
+ "head": 77,
+ "steps": 1440,
+ "selected_step": 1440,
+ "tau_hist": 0.3,
+ "unique": {
+  "originals": 9005,
+  "generated": 184
+ },
+ "exposures": {
+  "originals": 45025,
+  "generated": 920
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "steps": 288,
+   "train_loss": 0.2307,
+   "tune": {
+    "tau": 0.05,
+    "micro_f1": 0.0,
+    "macro_f1": 0.0,
+    "labels_present": 77,
+    "exact_set_accuracy": 0.0072,
+    "k_accuracy": 0.0072,
+    "n_capped": 0,
+    "n": 554
+   }
+  },
+  {
+   "epoch": 2,
+   "steps": 576,
+   "train_loss": 0.067,
+   "tune": {
+    "tau": 0.05,
+    "micro_f1": 0.5117,
+    "macro_f1": 0.3831,
+    "labels_present": 77,
+    "exact_set_accuracy": 0.2383,
+    "k_accuracy": 0.3285,
+    "n_capped": 23,
+    "n": 554
+   }
+  },
+  {
+   "epoch": 3,
+   "steps": 864,
+   "train_loss": 0.0421,
+   "tune": {
+    "tau": 0.15,
+    "micro_f1": 0.7945,
+    "macro_f1": 0.7326,
+    "labels_present": 77,
+    "exact_set_accuracy": 0.6751,
+    "k_accuracy": 0.7256,
+    "n_capped": 0,
+    "n": 554
+   }
+  },
+  {
+   "epoch": 4,
+   "steps": 1152,
+   "train_loss": 0.0244,
+   "tune": {
+    "tau": 0.2,
+    "micro_f1": 0.8792,
+    "macro_f1": 0.8472,
+    "labels_present": 77,
+    "exact_set_accuracy": 0.8141,
+    "k_accuracy": 0.852,
+    "n_capped": 0,
+    "n": 554
+   }
+  },
+  {
+   "epoch": 5,
+   "steps": 1440,
+   "train_loss": 0.0181,
+   "tune": {
+    "tau": 0.3,
+    "micro_f1": 0.8919,
+    "macro_f1": 0.8522,
+    "labels_present": 77,
+    "exact_set_accuracy": 0.8448,
+    "k_accuracy": 0.8899,
+    "n_capped": 0,
+    "n": 554
+   }
+  }
+ ],
+ "train_seconds": 57.0,
+ "run": "scope1-20261213",
+ "device": "NVIDIA GeForce RTX 4080",
+ "versions": {
+  "python": "3.12.10",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.6"
+ },
+ "checkpoint": "distilbert/distilbert-base-uncased",
+ "batch_size": 32,
+ "lr": 5e-05,
+ "weight_decay": 0.01,
+ "max_length": 128,
+ "eval_items_sha256": "f4b75294b34fb5a10b135f985a6585df48ab683b0521d82f7e49d92452490e0a",
+ "git_commit": "323813c8fa7d2cc130ba11910c711df11dbacc6b",
+ "command": "python scripts/model_a_scope.py train",
+ "run_utc": "2026-12-13T12:18:09Z"
+}

@@ -114,7 +114,7 @@ python -m venv .venv
 .venv\Scripts\python -m pytest tests
 ```
 
-On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware. Notebook 02 needs an OpenRouter key: copy `.env.example` to `.env` and fill in `OPENROUTER_API_KEY` (never commit `.env`).
+On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware. Notebook 02 needs an OpenRouter key: copy `.env.example` to `.env` and fill in `OPENROUTER_API_KEY` (never commit `.env`). Paid calls are also refused unless the environment variable `QS_ALLOW_PAID_API=1` is set.
 
 Run the notebooks in order with the *QuotedScope (.venv)* kernel. Run outputs go to the git-ignored `data/pipeline/<RUN>/`; use a new `RUN` name whenever prompts or settings change.
 

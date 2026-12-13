@@ -1,0 +1,32 @@
+{
+ "detector": "model_a12_oos (h12-all-high, seed 13)",
+ "git_commit": "323813c8fa7d2cc130ba11910c711df11dbacc6b",
+ "model_files_sha256": {
+  "config.json": "ad112f0733a07552d3f66681c1d6d286d4e4b70f2b299528944a93f768da9f72",
+  "model.safetensors": "c354e16d1be348199d778f30b3fc57541b27ebf7a9deefb76bb196eb683b4c40",
+  "special_tokens_map.json": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+  "threshold.json": "08ec511960e0c92a26bd5886ccafb62f451b572ac43a0cbcceddcc61cbbab44d",
+  "tokenizer.json": "2fc687b11de0bc1b3d8348f92e3b49ef1089a621506c7661fbf3248fcd54947e",
+  "tokenizer_config.json": "21c3bea73b6711617c657664adcd4d0b02ce20d2db4b2ebdd722a6da8da28bcd",
+  "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+ },
+ "dataset_sha256": {
+  "arm_CF.jsonl": "a69a72c063256ac09c3263fe555607e12d4b918c760745f10c7402ac4a3fb11a",
+  "arm_S.jsonl": "5f62624f6326aef03e81713d299efe653289edc4d9ac2cad1196fcebf6c7ce92",
+  "dev_eval.jsonl": "ef12fddd562552bf4aa95fdd005734726f18ec4d0151c48cff56250b0e06960e",
+  "dev_eval_all.jsonl": "82044a39d5a0a143beb74c33c85ffb9eb6d3920e9ca59873dc64afa3918cb62e",
+  "dev_tune.jsonl": "ca6fda13be309e69f1df64fce3cf92310fdeefe8fa3dd3b338182218db54b0cf",
+  "train_main.jsonl": "bf3ed1e38320151f33badef256b3cc42ce4957da0c5958aa40221d27afceb632"
+ },
+ "model_b": {
+  "main": "24ce415e4d630ae632e1e35ea230b5f598f06f10fa78558475d60986cb2aa8d4",
+  "S": "10bd610bd1d668560cd534a38fe707eb5c520463ca1bd1b710d01185cd815c06",
+  "CF": "63a62f4bb340a86e8b83a5341c4f57f5ea39e1d8b7d0220a49b08c68df3a4be2"
+ },
+ "device": "NVIDIA GeForce RTX 4080",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.6"
+ },
+ "test": "not evaluated (test-access policy)"
+}
