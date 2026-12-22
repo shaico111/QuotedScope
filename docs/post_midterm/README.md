@@ -1,0 +1,118 @@
+# QuotedScope after the midterm: plan and entry point
+
+Written 22 December 2026 on branch `post-midterm`, created from `main` at `2c36335` (the midterm state).
+**Status: plan only.** No code, data or model has changed since the midterm.
+
+Read this file first. It is enough to understand the direction; the numbered files hold the details.
+
+| File | Contents |
+| --- | --- |
+| [01_feedback_analysis.md](01_feedback_analysis.md) | What the lecturer said after the midterm, sorted into instructions, suggestions and open points, and our critique of each |
+| [02_task_and_labels.md](02_task_and_labels.md) | Problem definition, label schema, annotation rules, edge cases, research questions |
+| [03_data_plan.md](03_data_plan.md) | Reuse of run1, new generation, annotation, test sets, budget, EDA |
+| [04_models_and_experiments.md](04_models_and_experiments.md) | Architectures, alternatives, training, baselines, experiments, statistics |
+| [05_schedule_and_tasks.md](05_schedule_and_tasks.md) | Tasks with owners, dependencies, outputs, acceptance criteria, gates, risks |
+| [06_course_requirements.md](06_course_requirements.md) | Which course rules apply to us, and where we stand on each |
+| [07_open_questions.md](07_open_questions.md) | Questions for Shai, Liza and the lecturer, each with a default so that work can continue |
+
+## The project in one minute
+
+HIT B.Sc. course project (*Large Language Models for NLP*) by Liza and Shai; lecturer Dr. Alexander (Sasha) Apartsin.
+A bank customer writes one message that may mention several matters. We find which of 12 banking intents it raises and
+what the customer wants for each one.
+
+At the midterm (14 December 2026) the system was a pipeline: **Model A** (DistilBERT, 12 outputs) finds the topics, and
+**Model B** (DistilBERT, reads `topic [SEP] message`) assigns one of four states: `NOW`, `LATER`, `DONE`, `DECLINED`.
+
+The lecturer then suggested one model that outputs three values for every intent:
+
+| Dimension | −1 | 0 | +1 |
+| --- | --- | --- | --- |
+| **Polarity** | customer does not want it | intent not raised | customer wants it |
+| **Time** | past | now | future |
+| **Completion** | the bank refused | still open | done |
+
+## Main conclusions
+
+1. **Adopt the three-dimension labels, with written rules.** They express cases our four states cannot: "you rejected my
+   refund and I disagree", and "I closed the account, please reopen it". The proposal is not consistent as spoken; the
+   rules in file 02 fix that by allowing 7 of the 18 possible combinations.
+2. **Test the single model; do not assume it wins.** It is a suggestion with a good argument behind it, and the
+   literature on a similar task supports it. Our data is small, though, and the pipeline shares what it learns about
+   states across all 12 intents. A naive 36-output model does not. The comparison becomes research question 1.
+3. **Predict classes, not regressed numbers.** On a −1…+1 regression scale, a model torn between "wants" and "does not
+   want" outputs 0, which means "not raised", so the request disappears. We predict three classes per dimension and
+   derive the −1…+1 score from the probabilities. Regression stays as an ablation.
+4. **The new labels need new data.** A keyword search over run1's 454 training messages found no case of the bank
+   refusing a request. The four old states map onto four of the seven new ones; the other three have no examples.
+5. **The evaluation is the largest gap, not the model.** There is still no test set, every tagging number is from one
+   seed, RQ2 rests on 6 pairs, and there is no LLM baseline, which the course requires.
+6. **RQ2 (counterfactual training) stays.** It is our clearest contribution and fits the same experiment grid.
+
+## Decisions this plan makes
+
+| Topic | Decision | Status |
+| --- | --- | --- |
+| Intents | Keep the 12, reworded as actions the bank can take | recommended; Q-S1 |
+| Labels | Polarity × Time × Completion, 7 allowed combinations | recommended; tested by a labelling pilot (gate G1) |
+| Architecture | Compare pipeline against one joint model on identical data | recommended |
+| Output form | Three classes per dimension; regression as ablation | recommended |
+| Data | Reuse run1 after relabelling, generate a smaller targeted run2 | recommended; needs budget approval (Q-T2) |
+| Test | One frozen generated test plus 40 human-written messages, scored once | required |
+| Fallback | If the labels or the data fail their gate, finish with the midterm task and a proper test | fixed in advance |
+
+## State of the repository on 22 December 2026
+
+| Item | State |
+| --- | --- |
+| `main` | Midterm version; must not be changed. Contains everything from `model-a-scope` |
+| Tests | `pytest tests`: 30 passed on 22 December |
+| Midterm plan items due 16–20 December (new data, training audit, test sets) | no trace of them in any branch or in the local data folders |
+| run1 messages, API ledger, checkpoints | **only on Shai's desktop** (git-ignored: `data/pipeline/`, `data/api_ledger.jsonl`, `models/`) |
+| API spend | $3.50 of the $10 project cap; the code stops at 80% ($8.00) |
+| Hardware | RTX 4080, 16 GB. A detector trains in under a minute and a tagger in about 10–15 seconds |
+
+A new contributor without access to that desktop can read all results but cannot retrain. Task T0.1 fixes this.
+
+### Branches
+
+| Branch | What is in it | Use now |
+| --- | --- | --- |
+| `main` | midterm state | baseline for everything |
+| `post-midterm` | this plan, later the implementation | **work here** |
+| `model-a-scope` | detector study; merged. Differs from `main` only in the two midterm slide files | none |
+| `midterm` | full history up to 10 December: earlier pilots, prompts, plans, feedback log, Hebrew script | reference: `docs/feedback_log.md`, `slides/midterm/script_he.md` |
+| `presentation-ready` (local only) | preparation of `main`; merged | none |
+| `proposal-kit` | proposal planning | none |
+| `evidence/liza-final20` (remote) | Liza's independent generation and annotation experiments | reuse the advice on mixed states and varied wording: `reports/task3/liza-independent-handoff/NEXT_ATTEMPT_REVIEW.md` |
+| `lizaafo-patch-1`, `lizaafo-patch-2` (remote) | early README and work-plan edits | none |
+
+### Which documents to trust
+
+| Document | Trust |
+| --- | --- |
+| `docs/post_midterm/*` | current plan |
+| [docs/model_a_scope_investigation.md](../model_a_scope_investigation.md), `results/run1-a12/`, `results/model_a_scope/` | current results |
+| [README.md](../../README.md) | accurate for the midterm system |
+| [docs/midterm_report.md](../midterm_report.md) | accurate history. Its §6 completion plan is **superseded** by file 05 |
+| [docs/annotation_guide.md](../annotation_guide.md) | valid for the four old states only; replaced by v2 in task T1.1 |
+| On `midterm`: `AGENTS.md`, `MIDTERM_PLAN.md`, `WORK_PLAN.md`, `TASKS.md`, `docs/HANDOFF.md`, `docs/PLAN_2026-12-10.md` | **outdated**. `AGENTS.md` there is the original proposal-stage request, not guidance |
+
+## Rules for whoever continues
+
+- Work on `post-midterm`. Do not change `main` or `slides/midterm.*`. Push, open PRs and merge only when Shai asks.
+- Commit after each complete change, with tests passing.
+- Never commit keys, `.env`, or evaluation messages before they are frozen and scored.
+- Never read the official BANKING77 test split except to seed the generated test (T4.1). Never tune on a test set.
+- The pipeline runs from the numbered notebooks with visible logic; `scripts/` holds shared code only.
+- Read every generated message before it goes to an annotator, and drop bad ones with a recorded reason.
+- Paid API calls need `QS_ALLOW_PAID_API=1` and budget approval.
+- On Windows, import `torch` before `pandas`.
+- Repository text is in English. No success thresholds for research effects (lecturer's feedback F9).
+- When a decision changes, edit the relevant file here and add a line to the log below.
+
+## Decision log
+
+| Date | Change |
+| --- | --- |
+| 2026-12-22 | Plan created |

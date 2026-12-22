@@ -1,0 +1,159 @@
+# 05 · Schedule and tasks
+
+## Deadlines
+
+**The final dates are not confirmed.** The sources disagree:
+
+| Source | Final presentation | Repository |
+| --- | --- | --- |
+| Our work plan of 5 December (`midterm` branch) | Thu 7 January | Sun 17 January |
+| Midterm deck, slide 17 | by Sun 10 January | by Sun 10 January |
+| Syllabus and course slides | week 13 | two weeks after the last class |
+| Inferred: the midterm was on Mon 14 December; if that was week 9 and no week is skipped | Mon 11 January | about Mon 25 January |
+
+We plan for the earliest: **deck ready on 6 January, repository ready on 10 January.** Later dates become buffer, not extra
+scope. Confirm in Moodle (Q-T1).
+
+The midterm plan's tasks for 16–20 December (new data, audit, test sets) have not been done as far as the repository shows,
+so this plan starts about a week behind the old one and is cut accordingly.
+
+## Overview
+
+| Phase | Dates | Result | Gate |
+| --- | --- | --- | --- |
+| 0 · Secure and decide | 22–23 Dec | backup, answers to the urgent questions | — |
+| 1 · Labels | 23–25 Dec | guide v2, labelling pilot | **G1**, 25 Dec |
+| 2 · Data | 25–28 Dec | code for seven states, run2 | **G2**, 27 Dec |
+| 3 · Models on dev | 27–30 Dec | both designs, baselines, selection | **G3**, 31 Dec |
+| 4 · Test sets | 28 Dec – 2 Jan | generated and human-written tests, frozen | **G4**, 2 Jan |
+| 5–6 · Final runs | 2–3 Jan | locked runs, one scoring | — |
+| 7 · Analysis and deck | 3–6 Jan | final deck | — |
+| 8 · Repository | 6–10 Jan | submission | **G5**, 10 Jan |
+
+Phases 3 and 4 run in parallel: models are mostly computer time, the test is mostly human time.
+
+Owners are proposals. **AI** means an assistant does the work and the named person reviews and can explain it. Both team
+members must understand the whole project.
+
+## Tasks
+
+### Phase 0 · Secure and decide
+
+| ID | Task | Owner | Needs | Output | Done when |
+| --- | --- | --- | --- | --- | --- |
+| T0.1 | Back up `data/pipeline/`, `data/api_ledger.jsonl`, `models/` outside the desktop; share with Liza privately | Shai | — | private copy + SHA-256 list | Liza can open it; dataset hashes match `items_manifest.json` |
+| T0.2 | Tag `2c36335` as the midterm version | Shai | approval | git tag | tag exists |
+| T0.3 | Answer Q-T1 to Q-T4; decide whether to write to the lecturer | both | — | decision log | each has an answer or uses its default |
+
+### Phase 1 · Labels
+
+| ID | Task | Owner | Needs | Output | Done when |
+| --- | --- | --- | --- | --- | --- |
+| T1.1 | Write annotation guide v2 from file 02 | Liza + AI | — | `docs/annotation_guide.md` v2 | covers all rules, with an example per state |
+| T1.2 | Build a 40-message pilot: 20 from run1 dev, 20 new ones for `CONTESTED`, `REFUSED_CLOSED`, `REVERSAL` and hard cases | Shai + AI | T1.1 | pilot sheets | each state appears at least 4 times |
+| T1.3 | Label it blind, compute agreement, discuss | both | T1.2 | agreement report | **G1** |
+| T1.4 | Freeze the guide; migrate run1 labels with manual checks | Liza + AI | G1 | relabelled run1 | mapping test passes; every changed label has a reason |
+
+### Phase 2 · Data
+
+| ID | Task | Owner | Needs | Output | Done when |
+| --- | --- | --- | --- | --- | --- |
+| T2.1 | Implement schema, prompts, reader, review sheets (D1–D12) | Shai + AI | G1 | code + tests | tests pass, old ones included |
+| T2.2 | 10 prompts by hand, then a 40-spec smoke run; read all of it | both | T2.1, budget | notes, prompt v2 | **G2** |
+| T2.3 | Generate run2 train and dev | Shai | G2 | `data/pipeline/run2` | minimum sizes met; every state × type cell filled |
+| T2.4 | Read all dev messages; label `dev_eval` blind; check `dev_tune` | both | T2.3 | dev v2 | agreement reported, adjudicated |
+| T2.5 | Audit 30 training families | Liza | T2.3 | audit table | label errors ≤ 10%, or fixed and re-audited |
+| T2.6 | Eight-point EDA | Shai + AI | T2.4 | notebook 04, figures | every row has a finding and an action |
+
+### Phase 3 · Models on dev
+
+| ID | Task | Owner | Needs | Output | Done when |
+| --- | --- | --- | --- | --- | --- |
+| T3.1 | Update the scorer; add the legacy view | Shai + AI | T2.1 | `scripts/evaluate.py` | reproduces run1's 0.905 from saved predictions |
+| T3.2 | Implement `U-att` and `U-cls` | Shai + AI | T2.1 | `scripts/qs/joint.py` | overfits 20 messages; masking and decoding tested |
+| T3.3 | Retrain the pipeline on the new labels | Shai | T2.3 | checkpoints | legacy score reported next to 0.905 |
+| T3.4 | Equal tuning; E4; E5 if time allows | Shai | T3.2, T3.3, T2.4 | run log | 8 configurations per design logged |
+| T3.5 | LLM baselines and cue rules | Liza + AI | T2.4 | prompts, dev scores | at most 5 prompt versions logged; prompt frozen |
+| T3.6 | Dev error analysis; one improvement round | both | T3.4 | error table | one change, measured before and after |
+
+### Phase 4 · Test sets
+
+| ID | Task | Owner | Needs | Output | Done when |
+| --- | --- | --- | --- | --- | --- |
+| T4.1 | Generate the test from official test sources with frozen prompts | Shai | G2 | raw test | no source shared with train or dev |
+| T4.2 | Read and pre-filter; build blind sheets | AI + Shai | T4.1 | sheets, rejection log | every message read |
+| T4.3 | Label blind, agreement, adjudicate | both | T4.2 | frozen test + hash | **G4** |
+| T4.4 | Write 20 messages each; label each other's | both | T1.4 | frozen human test + hash | authors did not look at generated messages |
+
+### Phases 5–6 · Lock, train, score
+
+| ID | Task | Owner | Needs | Output | Done when |
+| --- | --- | --- | --- | --- | --- |
+| T5.1 | Write and commit the experiment lock: configs, seeds, prompts, data hashes, primary metrics | both | G3, G4 | `results/run2/LOCK.md` | committed **before** scoring |
+| T5.2 | Train E1 and E3, 5 seeds | Shai | T5.1 | checkpoints, logs | all runs finished; failures listed |
+| T6.1 | Score every system once on both tests | Shai | T5.2 | metrics, predictions | produced by one notebook run |
+| T6.2 | Statistics, tables, figures | Shai + AI | T6.1 | `results/run2/` | every number regenerable from saved predictions |
+
+Any change after T6.1 is reported as post-hoc.
+
+### Phase 7 · Analysis and final deck
+
+| ID | Task | Owner | Needs | Output | Done when |
+| --- | --- | --- | --- | --- | --- |
+| T7.1 | Logged literature search; update references and claims | Liza + AI | — (start any time) | `docs/references.md` | queries and dates logged; papers read, not only abstracts |
+| T7.2 | Test error analysis, 3 successes, 3 failures | both | T6.1 | tables, examples | at least 30 errors read |
+| T7.3 | Final deck in English; Hebrew text only in the speaker notes, no separate script file | both | T6.2 | `slides/final.pptx`, `.pdf` | file 06 checklist passes; each number has a source file |
+| T7.4 | Course review bot, then two timed rehearsals | both | T7.3 | fixes | within the time limit (Q-T1); each can answer for the whole project |
+
+### Phase 8 · Repository
+
+| ID | Task | Owner | Needs | Output | Done when |
+| --- | --- | --- | --- | --- | --- |
+| T8.1 | README, visual abstract, data card, licence, team contributions, samples | Liza + AI | T6.2 | files | file 06 checklist passes |
+| T8.2 | Clean clone on another folder or machine; run the README commands | whoever did not write them | T8.1 | log | main table reproduced |
+| T8.3 | Secret and privacy scan; link check; repository validator bot | Shai + AI | T8.2 | fixes | nothing found |
+| T8.4 | Decide what goes to `main`; open a PR | Shai | T8.3 | PR | **G5**, only with Shai's approval |
+
+## Gates and fallbacks
+
+| Gate | Question | Continue if | Otherwise |
+| --- | --- | --- | --- |
+| **G1** labels | Can two people apply the definitions? | after one discussion round, the remaining disagreements come from unclear messages, not unclear rules. Guide: κ ≥ 0.7 per dimension; 40 messages are too few for a strict cut-off | drop `REFUSED_CLOSED` first, then `REVERSAL`. If completion still fails, keep the four old states and compare designs on those |
+| **G2** generation | Are the new states written naturally? | at least 75% of the smoke run is usable, and no new state is below 50% | two prompt rounds at most; then hand-write or edit examples for the weak state, or drop it |
+| **G3** models | Do both designs learn the task on dev? | both beat cue rules and predict all states | debug one more day; if the joint model still fails, report it as a negative result |
+| **G4** test | Enough valid items? | at least 90 standard messages and 40 pairs | keep what is valid, report wider intervals. Do **not** generate more after seeing results |
+| **G5** submission | Reproducible? | clean clone reproduces the main table | fix before submitting |
+
+These numbers are quality checks for our process. They are not success criteria for the research questions.
+
+## What to cut, in order
+
+1. E7 (larger encoder, QLoRA)
+2. E5 (regression), described as future work
+3. E6 (challenge set)
+4. Test size down to the minimum
+5. Few-shot variant of the API model
+6. 3 seeds instead of 5
+
+**Never cut:** the pilot (G1), blind human labels on the test, one-time scoring, E1, at least one LLM baseline, the
+human-written test (24 messages at least), the clean-clone run.
+
+## Risks
+
+| Risk | Likelihood | Effect | Response |
+| --- | --- | --- | --- |
+| Not enough human time for labelling | high | no valid test | start T4.4 early; minimum sizes need about 2 hours a day each from 24 December to 2 January; with less, cut `dev_eval` and the training audit before the test |
+| Contrast pairs fail review, as before (6 of 25 survived) | high | weak RQ2 | better prompts, spare pairs, pre-filter |
+| New states sound artificial | medium | models learn a phrase | read the smoke run; shortcut check in the EDA |
+| Presentation is on 7 January | medium | no buffer | plan already assumes it |
+| Loss of the desktop's data | low | cannot reproduce anything | T0.1 first |
+| Budget stop at $8 | high at target size | generation halts | Q-T2 before T2.2 |
+| Lecturer disagrees with the 12-intent wording | medium | relabelling | Q-S1 now; action-only results can be reported from the same data |
+| Joint model needs long debugging | medium | delays E1 | tiny-overfit test first; the pipeline result stands alone |
+
+## Next three days
+
+1. **Today:** T0.1 (backup) and the four urgent questions in file 07.
+2. **23 December:** guide v2 and the pilot sheets.
+3. **24–25 December:** both label the pilot, discuss, decide G1. Coding of the parts that do not depend on the labels
+   (scorer paths, joint model skeleton) can start meanwhile.
