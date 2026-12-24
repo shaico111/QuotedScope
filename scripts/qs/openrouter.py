@@ -6,7 +6,7 @@ Guarantees enforced here, for every request:
   the defaults below (Llama 3.1 8B on a pinned bf16 provider) are only used by the earlier task-3 pilot scripts;
 - a reproducible 31-bit seed per (record_id, attempt), logged;
 - a pre-request budget check against the $10 cap using the cumulative cost in the
-  API ledger (retries and rejected attempts included); stop at 80% for review;
+  API ledger (retries and rejected attempts included); stop at 95% ($9.50) for review;
 - every call (success or failure) is appended to the ledger with tokens, cost,
   provider actually used, generation id and finish reason.
 
@@ -41,7 +41,7 @@ PROVIDER = {
 PRICE_PER_TOKEN = {"prompt": 0.22e-6, "completion": 0.22e-6}  # coreweave/bf16, checked 2026-12-05
 PAID_API_FLAG = "QS_ALLOW_PAID_API"
 BUDGET_CAP_USD = 10.0
-REVIEW_AT_FRACTION = 0.8
+REVIEW_AT_FRACTION = 0.95     # stop at $9.50, approved by Shai on 2026-12-24 (was 0.8)
 DEFAULTS = {"temperature": 0.8, "top_p": 0.95, "max_tokens": 400}
 
 

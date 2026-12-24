@@ -8,7 +8,6 @@ Every question has a default. If nobody answers by the date, continue with the d
 | ID | Question | Why it matters | Default | By |
 | --- | --- | --- | --- | --- |
 | **Q-T1** | What are the exact dates of the final talk and the submission, and how long is the talk? (Moodle) | our sources give 7, 10 and 11 January | 7 January and 10 January; 15 minutes | 23 Dec |
-| **Q-T2** | May generation use up to $9.50 of the $10 cap? The code stops at $8.00 | target sizes cost about $5.55 and only $4.50 is available | no: use the minimum sizes | 24 Dec |
 | **Q-T3** | May we publish the generated messages and labels, and the human-written ones, after scoring? | the course asks for data; a clean clone cannot train today | publish 50 samples only | 5 Jan |
 | **Q-T4** | Which licence for the code, and how do you want your contributions described? | both are missing | MIT for code; wording left empty for you to fill in | 5 Jan |
 
@@ -54,6 +53,7 @@ Not worth asking: 12 or 13 heads (he computed 12 × 3 = 36 himself), numbers or 
 
 | ID | Question | Answer |
 | --- | --- | --- |
+| Q-T2 | May generation use up to $9.50 of the $10 cap? | Yes (Shai, 24 December). Use the target sizes for generated data; the code now stops at $9.50 |
 | Q-T5 | How were the December `dev_eval` sheets filled? | By hand (Shai, 24 December). The midterm description of two human annotators, state κ = 0.89, stands |
 
 ## Decided here, open to objection

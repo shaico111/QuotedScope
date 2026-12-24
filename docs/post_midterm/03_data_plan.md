@@ -169,9 +169,9 @@ Based on run1: $2.62 for 636 accepted messages, about $0.0041 each.
 The test row covers about 150 standard messages and 110 pairs. It assumes about 55% of pairs survive review; in run1 only
 24% did, so check this rate at G2 before paying for the test. The minimum sizes cost about $4.10 on the same basis.
 
-We have $6.50 under the $10 cap, but the code stops at $8.00, which leaves only **$4.50**. Either approve raising the stop to
-$9.50 (Q-T2), or use the minimum sizes. A cheaper reader could also help, but only if it matches the December labels on
-run1 `dev_eval` at least as well as the current one.
+**Approved on 24 December:** spending up to $9.50 of the $10 cap. After the $3.50 already spent, that leaves $6.00, enough for the
+target sizes with a small reserve. The stop in `scripts/qs/openrouter.py` is set to this limit. The manual test file can still use
+the minimum size, because its limit is time and not money.
 
 ## EDA to run before training
 

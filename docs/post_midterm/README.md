@@ -59,7 +59,7 @@ The lecturer then suggested one model that outputs three values for every intent
 | Labels | Polarity × Time × Completion, 7 allowed combinations | recommended; tested by a labelling pilot (gate G1) |
 | Architecture | Compare pipeline against one joint model on identical data | recommended |
 | Output form | Three classes per dimension; regression as ablation | recommended |
-| Data | Reuse run1 after relabelling, generate a smaller targeted run2 | recommended; needs budget approval (Q-T2) |
+| Data | Reuse run1 after relabelling, generate a smaller targeted run2 | recommended; budget approved |
 | Test | One frozen generated test, labelled by hand, scored once. It is the team's only manual pass | required |
 | Fallback | If the labels or the data fail their gate, finish with the midterm task and a proper test | fixed in advance |
 
@@ -70,11 +70,11 @@ The lecturer then suggested one model that outputs three values for every intent
 | `main` | Midterm version; must not be changed. Contains everything from `model-a-scope` |
 | Tests | `pytest tests`: 30 passed on 22 December |
 | Midterm plan items due 16–20 December (new data, training audit, test sets) | no trace of them in any branch or in the local data folders |
-| run1 messages, API ledger, checkpoints | **only on Shai's desktop** (git-ignored: `data/pipeline/`, `data/api_ledger.jsonl`, `models/`) |
-| API spend | $3.50 of the $10 project cap; the code stops at 80% ($8.00) |
+| run1 messages, API ledger, checkpoints | on Shai's desktop, with a backup on a second drive there (git-ignored: `data/pipeline/`, `data/api_ledger.jsonl`, `models/`) |
+| API spend | $3.50 of the $10 project cap; the code stops at $9.50 |
 | Hardware | RTX 4080, 16 GB. A detector trains in under a minute and a tagger in about 10–15 seconds |
 
-A new contributor without access to that desktop can read all results but cannot retrain. Task T0.1 fixes this.
+A new contributor without access to that desktop can read all results but cannot retrain. A copy outside that computer is still missing (T0.1).
 
 ### Branches
 
@@ -123,3 +123,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-24 | The first 20 pilot messages form a core that can be used alone |
 | 2026-12-24 | First pilot sheet analysed; it was filled with Gemini. One comment adopted (D13), one softened (D14), one dropped; two label questions wait for GPT's sheet |
 | 2026-12-24 | Team decision: one manual pass only. It goes to the test set; pilot, dev and training audit are checked by AI. Human-written messages become optional |
+| 2026-12-24 | API spending up to $9.50 approved. Private data and checkpoints backed up to a second drive |

@@ -41,7 +41,7 @@ members must understand the whole project.
 
 | ID | Task | Owner | Needs | Output | Done when |
 | --- | --- | --- | --- | --- | --- |
-| T0.1 | Back up `data/pipeline/`, `data/api_ledger.jsonl`, `models/` outside the desktop; share with Liza privately | Shai | — | private copy + SHA-256 list | Liza can open it; dataset hashes match `items_manifest.json` |
+| T0.1 | Back up private data and checkpoints outside the main drive; share the data with Liza privately | Shai | — | **Backup done 24 December** on a second drive of the same computer, with SHA-256 list and a git bundle | open: a copy outside the computer, and Liza can open it |
 | T0.2 | Tag `2c36335` as the midterm version | Shai | approval | git tag | tag exists |
 | T0.3 | Answer Q-T1 to Q-T4; decide whether to write to the lecturer | both | — | decision log | each has an answer or uses its default |
 
@@ -149,7 +149,7 @@ clean-clone run.
 | New states sound artificial | medium | models learn a phrase | read the smoke run; shortcut check in the EDA |
 | Presentation is on 7 January | medium | no buffer | plan already assumes it |
 | Loss of the desktop's data | low | cannot reproduce anything | T0.1 first |
-| Budget stop at $8 | high at target size | generation halts | Q-T2 before T2.2 |
+| Budget runs out | low | generation halts | stop raised to $9.50; check the pair survival rate at G2 |
 | Lecturer disagrees with the 12-intent wording | medium | relabelling | Q-S1 now; action-only results can be reported from the same data |
 | Joint model needs long debugging | medium | delays E1 | tiny-overfit test first; the pipeline result stands alone |
 
