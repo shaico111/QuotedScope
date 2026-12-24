@@ -1,7 +1,7 @@
 # QuotedScope after the midterm: plan and entry point
 
 Written 22 December 2026 on branch `post-midterm`, created from `main` at `2c36335` (the midterm state).
-**Status, 24 December: labelling pilot ready** (tasks T1.1 and T1.2). Annotation and gate G1 are next. No training data or
+**Status, 24 December: labelling pilot under way**, one of two sheets received ([file 08](08_label_pilot.md)). Gate G1 is open. No training data or
 model has changed since the midterm.
 
 Read this file first. It is enough to understand the direction; the numbered files hold the details.
@@ -15,6 +15,7 @@ Read this file first. It is enough to understand the direction; the numbered fil
 | [05_schedule_and_tasks.md](05_schedule_and_tasks.md) | Tasks with owners, dependencies, outputs, acceptance criteria, gates, risks |
 | [06_course_requirements.md](06_course_requirements.md) | Which course rules apply to us, and where we stand on each |
 | [07_open_questions.md](07_open_questions.md) | Questions for Shai, Liza and the lecturer, each with a default so that work can continue |
+| [08_label_pilot.md](08_label_pilot.md) | Pilot results and feedback. Liza: read it only after finishing your sheet |
 
 ## The project in one minute
 
@@ -119,3 +120,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-22 | Plan created |
 | 2026-12-24 | Guide v2 drafted as a separate file. An assistant labelled the 40 pilot messages first: 34 matched the intended labels. The six differences led to clearer rules 2, 3, 6, 9 and 10 and one replaced message |
 | 2026-12-24 | The first 20 pilot messages form a core that can be used alone |
+| 2026-12-24 | First pilot sheet analysed. Naturalness feedback added as D13 and D14; two label questions wait for the second sheet |

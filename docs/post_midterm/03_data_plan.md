@@ -42,6 +42,8 @@ chosen first, attributes sampled, prompts and outputs logged.
 | D10 | Local check: a `CONTESTED` or `REFUSED_CLOSED` quote must contain the refusal | keeps C = −1 observable |
 | D11 | Every message with k ≥ 1 still contains something that needs a reason to write | as in run1, with `CONTESTED`, `REVERSAL` and `UNWANTED` counted as reasons |
 | D12 | New prompts mean a new `RUN` name (`run2`); run1 files are never overwritten | cache is keyed by item |
+| D13 | An `UNWANTED` intent needs a trigger in the message: an earlier request, an offer or notice from the bank, a similar action being taken, or a worry that it might happen. No refusals of things nobody raised | pilot feedback P1, [file 08](08_label_pilot.md) |
+| D14 | No remarks about the channel ("I'm on a call"). Messages with no intent need a reason to be sent, not pure small talk | pilot feedback P2, P3 |
 
 **Contrast and CF edits** use eight transitions, balanced:
 
@@ -112,7 +114,8 @@ effect and cannot settle a small one. We report the interval either way.
 6. **Record real minutes.** In December one sheet had no times and the other had exactly 1 for every row, so our time
    estimates are assumptions.
 
-**Training audit.** 30 families (15 from run1, 15 from run2), each read as base + S + CF. If more than 10% have a wrong label,
+**Training audit.** 30 families (15 from run1, 15 from run2), each read as base + S + CF. Also mark unnatural messages, and read
+the run1 families with an unwanted intent first (pilot feedback P1). If more than 10% have a wrong label,
 find the pattern, filter it, and audit another 15.
 
 **Estimated human time at 2 minutes per message**
