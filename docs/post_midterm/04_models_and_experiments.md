@@ -61,7 +61,7 @@ The heads are independent, so they can produce a combination that is not allowed
 | Singles | in-scope: P = +1 for the label, T and C masked. Out-of-scope: P = 0 for all 12 |
 | Joint loss | CE(P) over 12 intents + λ · [CE(T) + CE(C)] over raised intents only |
 | Pipeline loss | detector: BCE; tagger: masked CE, as today |
-| Optimiser | AdamW, lr 5e-5, weight decay 0.01, 10% warm-up, batch 32 |
+| Optimiser | AdamW, lr 5e-5 for the encoder and **1e-3 for the new layers**, weight decay 0.01, 10% warm-up, batch 32. The same rule for the new layers of the pipeline, so that the comparison is fair |
 | Budget | fixed number of steps, best checkpoint on `dev_tune` |
 | Seeds | 13, 21, 42, 87, 100 for final runs; 3 of them during selection |
 | Selection metric | tuple micro-F1 on `dev_tune`; ties go to the simpler model |
@@ -69,6 +69,10 @@ The heads are independent, so they can produce a combination that is not allowed
 **Tuning, equal for all designs:** 8 configurations each. Joint (`U-att` and `U-reg`): λ ∈ {0.5, 1}, generated share ∈ {0.11, 0.3},
 lr ∈ {3e-5, 5e-5}. Pipeline: generated share and lr for the detector, lr and epochs for the tagger. Use the same rule and
 the same `dev_tune`. Log every run, including poor ones.
+
+**The second learning rate matters.** With 5e-5 for every layer, `U-att` could not even memorise 20 messages (tuple F1 0.30), while
+`U-cls` could. With 1e-3 for the new layers it reaches 1.00 without a change of design. Other changes tried on dev (starting values of
+the queries, two extra terms) did not solve it. See [notebook 10](../../notebooks/10_joint_model_check.ipynb).
 
 **Known trap:** with 5 epochs and patience 1, Model B predicted `NOW` for everything on this small corpus. Check the
 prediction distribution after every first run.
@@ -113,7 +117,7 @@ dimension is one `tanh` output between −1 and +1, trained with squared error a
 not raised.
 
 - *Decoding:* an intent is raised if |P| ≥ τ, and the sign gives the direction. T and C each get two thresholds. All five thresholds
-  are tuned on `dev_tune`. If the result is not an allowed state, take the allowed state nearest to the three numbers.
+  are tuned on `dev_tune`: first those of T and C on the gold intents, then τ on tuple F1. If the result is not an allowed state, take the allowed state nearest to the three numbers.
 - *Tuning:* the same number of configurations as the other designs.
 - *Reported:* the same tuple F1 and pair accuracy as `U-att`, plus how often a true `UNWANTED` or `REVERSAL` is predicted as "not
   raised", the failure predicted in C2. We also show the raw numbers for a few messages.
@@ -181,7 +185,7 @@ On dev during development and on the test after scoring:
 | `scripts/qs/pipeline.py` | D1–D17: specs, prompts, reader format, transitions |
 | `scripts/qs/review.py` | P/T/C columns, κ per dimension |
 | `scripts/evaluate.py` | tuples over P/T/C, next step, seeds, legacy view. **Remove the absolute path from reports** |
-| `scripts/qs/joint.py` (new) | the joint model, its decoding, save and load |
+| `scripts/qs/joint.py` (**done**) | the three joint models, loss, decoding, thresholds, save and load |
 | `scripts/baselines.py` | 12 intents, new states, few-shot, API model |
 | Notebooks 01–07 | parameter `RUN = "run2"`; training loops stay visible in notebook 06 |
 | `tests/` | allowed states, legacy mapping round trip, masking, decoding, S/CF integrity, no split overlap |

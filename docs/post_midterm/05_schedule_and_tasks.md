@@ -75,7 +75,7 @@ members must understand the whole project.
 | ID | Task | Owner | Needs | Output | Done when |
 | --- | --- | --- | --- | --- | --- |
 | T3.1 | Update the scorer; add the legacy view | Shai + AI | T2.1 | `scripts/evaluate.py` | reproduces run1's 0.905 from saved predictions |
-| T3.2 | Implement `U-att`, `U-cls` and `U-reg` | Shai + AI | T2.1 | `scripts/qs/joint.py` | overfits 20 messages; masking, decoding and thresholds tested |
+| T3.2 ✓ | Implement `U-att`, `U-cls` and `U-reg` | Shai + AI | T2.1 | `scripts/qs/joint.py` | overfits 20 messages; masking, decoding and thresholds tested |
 | T3.3 | Retrain the pipeline on the new labels | Shai | T2.3 | checkpoints | legacy score reported next to 0.905 |
 | T3.4 | Equal tuning of all designs, `U-reg` included; E4 | Shai | T3.2, T3.3, T2.4 | run log | 8 configurations per design logged |
 | T3.5 | LLM baselines and cue rules | Liza + AI | T2.4 | prompts, dev scores | at most 5 prompt versions logged; prompt frozen |
