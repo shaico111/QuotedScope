@@ -134,7 +134,7 @@ No API key is needed and nothing here costs money.
 python -m pytest -q tests
 ```
 
-Expected: no failures. On a clean clone 34 pass and 6 are skipped, because they need local data that is not in the repository.
+Expected: no failures. On a clean clone a few tests are skipped, because they need local data that is not in the repository.
 
 | Check | Where | OK? |
 | --- | --- | --- |

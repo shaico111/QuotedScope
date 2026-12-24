@@ -16,7 +16,7 @@ checked every technical claim against the code before acting on it.
 
 **Effect so far:** none found. In the 179 matters that the reader returned in the trials, every quote was in the message and no naturalness
 mark was missing. The fixes close a possible failure; they do not correct existing data. They are covered by offline tests and have
-**not yet run with the real models**.
+since run with the real models in a small trial ([file 09](09_generation_trial.md)).
 
 It also found that an emoji was reported as non-English text. Fixed. A message in Spanish still passes this check; the reader and the
 reading by hand would catch it.

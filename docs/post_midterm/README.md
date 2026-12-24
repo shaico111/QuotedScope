@@ -138,3 +138,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-24 | The lecturer is contacted only if we are stuck. Q-S1 to Q-S4 are closed with our own working decisions; main results are also reported for the 6 action intents alone |
 | 2026-12-24 | Five examples generated (4 accepted, one reads well without reservation). The full run waits for Liza's review |
 | 2026-12-24 | External AI review checked against the code. Four acceptance, counting and cache bugs fixed; four guide clarifications (G-a to G-d) proposed, not applied |
+| 2026-12-24 | G-a to G-d approved and applied. Last small trial: 32 of 32 accepted, 31 usable by the assistant's reading. The full run still waits |

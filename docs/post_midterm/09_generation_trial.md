@@ -40,6 +40,29 @@ that was not clearly dropped, one stray word in another language, and the reader
 assignments were run again: 7 of 9 base messages were accepted, and all seven read well. This was a check of the fixes and is not part
 of the table.
 
+## Last small trial, after the fixes of file 11
+
+[Notebook 09](../../notebooks/09_reader_check_and_trial.ipynb), 24 December. Twelve assignments in a row from a run2-sized plan, each
+with a rewording and a one-state edit where there is a matter.
+
+| | Result |
+| --- | --- |
+| Accepted | 32 of 32 messages; all 10 families complete |
+| Usable after the assistant read them | 31 of 32. One edit contradicts itself ("put it through after all… so that part is sorted") |
+| Reader check: short sentences with a known label | 23 of 25 |
+| Cost | about $0.0035 per accepted message; $0.27 for the whole notebook, including a repeat |
+
+**Read this with care.** Twelve assignments are a small sample, and the same assistant wrote the prompts and read the results. We read the
+messages once with 30 of 32 accepted, corrected one reader rule and read the same texts again; the two rejected ones then passed. Such
+borderline readings can go either way.
+
+**The two sentences the reader got wrong**
+
+- "I missed the deadline, so there's nothing I can do now": fits none of the seven states and is not generated. After the correction
+  the reader at least no longer calls it a refusal by the bank.
+- "Please don't change my PIN yet. I'll come back to this on Friday": the external review expected `DEFERRED`; the reader said
+  `UNWANTED`. By rule 10, `DEFERRED` needs a request for the action at a later time, so the reader's answer follows the guide.
+
 ## Still to watch in run2
 
 - "I'm not going to push it further" and "I don't agree" repeat in dropped matters. The EDA's cue-word check will measure it.
@@ -48,13 +71,13 @@ of the table.
 
 ## Proposed size of run2
 
-One accepted message costs about $0.0052, more than in run1 ($0.0041), because the reader's rules are longer. $3.85 is spent; $5.65 is
+One accepted message costs about $0.0052, more than in run1 ($0.0041), because the reader's rules are longer. $3.85 was spent at that point; $5.65 was
 left before the $9.50 stop. The target sizes in file 03 would leave nothing in reserve, so run2 is set just above the minimum:
 
 | Part | Assignments | Expected accepted | Cost |
 | --- | --- | --- | --- |
 | Train | 305, of which 207 with S and CF children | about 250 base messages, 120 or more full families | $3.00 |
 | Dev | 84 standard, 14 pairs | about 70 standard, 10 pairs | $0.45 |
-| Left for the test and the LLM baseline | | | $2.20 |
+| Left for the test and the LLM baseline | | | $1.90 after the later trials |
 
 The test needs about $1.55 and the baseline $0.30.

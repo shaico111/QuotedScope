@@ -84,8 +84,8 @@ We want to know which combinations we missed. Use `unclear` only when you cannot
    impossible and the message does not say that the bank told them (*"I missed the deadline, so there's nothing to do"*), no state
    fits: enter want / past / open and add a note. Such messages are not generated and are removed from the test with a reason.
    **Judge the result, not the process:** if the bank investigated and rejected the claim, the completion is `refused`, although
-   the investigation is finished. Ask what the customer wanted. If it was an answer, it is `done` once the answer is given. If it was money or a
-   correction and the bank denied it, it is `refused`, even if the customer accepts the reason.
+   the investigation is finished. Ask what the customer wanted. If it was an answer, it is `done` once the answer is given. If it
+   was money or a correction and the bank denied it, it is `refused`, even if the customer accepts the reason.
    A case closed with no stated result is `open`.
 7. **"Declined" in `declined_card_payment` is the event, not a refusal.** *"My card was declined at the till, why?"* → want /
    now / open. It is `refused` only if the bank refused to deal with the problem.
@@ -93,13 +93,12 @@ We want to know which combinations we missed. Use `unclear` only when you cannot
 9. **`later` needs a stated later time, step or condition.** *"I'll deal with that later"* and *"I'll come back to it"* count,
    even if the customer plans to take the next step. A question asked now about a future event is `now`.
 10. **"At the moment", "for now", "not yet"**, when they limit the customer's own wish → not_want / now / open: the customer does
-    not want it now. *"I don't need to change
-    my PIN at the moment"*, *"Don't activate the card yet, I'm not ready"*. It is `later` only if the customer asks for the action
+    not want it now. *"I don't need to change my PIN at the moment"*, *"Don't activate the card yet, I'm not ready"*. It is `later` only if the customer asks for the action
     at a later time, step or condition: *"Don't activate it yet, do it on Sunday when I'm back"*.
     The words alone decide nothing: *"You haven't changed my PIN yet, please do it"* describes the bank's progress and is want /
     now / open.
 11. **One row per intent.** A request that the customer changes or corrects is one row, with the final wish. Two different
-    events, such as two transfers, are not: If the same intent appears twice in different states, set `n_intents` to `unclear` and add a note.
+    events, such as two transfers, do not fit in one row: set `n_intents` to `unclear` and add a note.
 
 ## Filling the sheet
 
