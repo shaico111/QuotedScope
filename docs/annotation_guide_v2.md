@@ -1,6 +1,7 @@
 # Annotation guide v2
 
 **Status: frozen on 24 December 2026**, approved by Shai and Liza after the [labelling pilot](post_midterm/08_label_pilot.md).
+Clarified the same day in rules 2, 6, 10 and 11 ([G-a to G-d](post_midterm/11_external_ai_review.md)).
 Any later change needs an entry in the decision log and a check of the labels already made. Labels in run1 and the midterm results use
 [guide v1](annotation_guide.md). The reasoning behind v2 is in
 [02_task_and_labels.md](post_midterm/02_task_and_labels.md).
@@ -68,6 +69,8 @@ We want to know which combinations we missed. Use `unclear` only when you cannot
 2. **Which intent?** If undoing one thing is a *different* intent on the list, use that intent. *"Stop the payment I sent to
    Dan"* is `cancel_transfer`, want / now / open. If the customer wants to go back on a change that was already made under the
    *same* intent, it is a `REVERSAL` of that intent, not a new request: a changed name, address or PIN put back as it was.
+   It does not matter who made the change. *"You cancelled my transfer and I never asked for that. Put it back"* is also a
+   `REVERSAL` of `cancel_transfer`.
 3. **The current wish wins.** *"I was going to close the account but I'm staying"* → `terminate_account`, not_want / now / open.
    **After a refusal it is different:** a customer who accepts the refusal, gives up, or no longer needs the action is want /
    past / refused. They did want it, and nothing is asked of the bank now.
@@ -81,17 +84,22 @@ We want to know which combinations we missed. Use `unclear` only when you cannot
    impossible and the message does not say that the bank told them (*"I missed the deadline, so there's nothing to do"*), no state
    fits: enter want / past / open and add a note. Such messages are not generated and are removed from the test with a reason.
    **Judge the result, not the process:** if the bank investigated and rejected the claim, the completion is `refused`, although
-   the investigation is finished. It is `done` only if the problem was solved or the customer accepts the explanation as an answer.
+   the investigation is finished. Ask what the customer wanted. If it was an answer, it is `done` once the answer is given. If it was money or a
+   correction and the bank denied it, it is `refused`, even if the customer accepts the reason.
    A case closed with no stated result is `open`.
 7. **"Declined" in `declined_card_payment` is the event, not a refusal.** *"My card was declined at the till, why?"* → want /
    now / open. It is `refused` only if the bank refused to deal with the problem.
 8. **Not needed and never done** → not_want / now / open. It is not `done`.
 9. **`later` needs a stated later time, step or condition.** *"I'll deal with that later"* and *"I'll come back to it"* count,
    even if the customer plans to take the next step. A question asked now about a future event is `now`.
-10. **"At the moment", "for now", "not yet"** → not_want / now / open: the customer does not want it now. *"I don't need to change
+10. **"At the moment", "for now", "not yet"**, when they limit the customer's own wish → not_want / now / open: the customer does
+    not want it now. *"I don't need to change
     my PIN at the moment"*, *"Don't activate the card yet, I'm not ready"*. It is `later` only if the customer asks for the action
     at a later time, step or condition: *"Don't activate it yet, do it on Sunday when I'm back"*.
-11. **One row per intent.** If the same intent appears twice in different states, set `n_intents` to `unclear` and add a note.
+    The words alone decide nothing: *"You haven't changed my PIN yet, please do it"* describes the bank's progress and is want /
+    now / open.
+11. **One row per intent.** A request that the customer changes or corrects is one row, with the final wish. Two different
+    events, such as two transfers, are not: If the same intent appears twice in different states, set `n_intents` to `unclear` and add a note.
 
 ## Filling the sheet
 

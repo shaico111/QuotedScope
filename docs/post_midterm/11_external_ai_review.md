@@ -31,14 +31,14 @@ reading by hand would catch it.
 | Test whether the state can be guessed from the intent, the number of matters, length or cue words alone | **Adopted** in the EDA. Our rules never let `FULFILLED` or `REFUSED_CLOSED` stand alone, so the number of matters does give a hint |
 | Compare four prompt variants, rated blind | **Not adopted.** Too much time and cost for this project. One new trial with all fixes, read in full, is enough |
 | Allow "limit today, close the account next month" | **Not adopted.** It is possible but rare; leaving it out costs nothing |
-| `CORRECTION` as an eighth state (separate suggestion: the bank acted without being asked) | **Not adopted.** Its three values are the same as `REVERSAL`. An example is proposed below |
+| `CORRECTION` as an eighth state (separate suggestion: the bank acted without being asked) | **Not adopted.** Its three values are the same as `REVERSAL`. An example was added to the guide |
 
-## Proposed clarifications to the frozen guide
+## Clarifications to the frozen guide
 
-**Waiting for Shai and Liza. The guide and the reader's rules have not been changed.** None of them should change a label that follows
-the guide as we meant it.
+**Approved on 24 December (Shai reports for both) and applied** to the guide, the specification and the reader's rules. None of them
+should change a label that follows the guide as we meant it.
 
-| # | Rule | Problem | Proposed text |
+| # | Rule | Problem | Clarification |
 | --- | --- | --- | --- |
 | G-a | 10 | read literally, "You haven't changed my PIN **yet**, please do it" would be `not_want` | The rule applies only when the phrase limits the customer's own wish. "Not changed yet" describes the state of the request: want / now / open |
 | G-b | 6 | "done if the customer accepts the explanation" can clash with "a rejected claim is refused" | Ask what the customer wanted. An answer: done once it is given. A correction or money that the bank denied: refused, even if the customer accepts the reason |

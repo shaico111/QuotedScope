@@ -338,15 +338,15 @@ READER_RULES = """For each matter answer three questions:
 Use "unclear" for a value the text does not settle.
 
 Rules:
-1. A banking word in passing, or background to another request, is not a matter. A matter the customer presents as settled is one. An unsolved problem the customer reports is wanted now. General thanks or praise that names no action from the list is not a matter. Give at most one entry per action, describing the situation at the end of the message.
-2. If undoing one thing is a different action on the list, use that action: stopping a sent payment is cancel_transfer, want / now / open. Going back on a change already made under the same action is not_want / now / done (a new PIN put back to the old one, a closed account reopened, a cancelled transfer sent after all). This holds whoever made the change, customer or bank: the change itself is done, only its undoing is still open.
+1. A banking word in passing, or background to another request, is not a matter. A matter the customer presents as settled is one. An unsolved problem the customer reports is wanted now. General thanks or praise that names no action from the list is not a matter. One request that the customer changes or corrects is one entry, with the final wish. Only two different events, such as two transfers, get two entries of the same action.
+2. If undoing one thing is a different action on the list, use that action: stopping a sent payment is cancel_transfer, want / now / open. Going back on a change already made under the same action is not_want / now / done (a new PIN put back to the old one, a closed account reopened, a cancelled transfer sent after all). This holds whoever made the change, customer or bank, asked for or not: the change itself is done, only its undoing is still open.
 3. The current wish counts: "I was going to close it but I'm staying" is not_want / now / open. After a refusal, a customer who accepts it, gives up or no longer needs the action is want / past / refused.
 4. A past date is not past time: "I asked on Monday and I'm still waiting" is want / now / open.
-5. "refused" needs a stated no from the bank. "We can't" is a no. So is a finished investigation that rejects the claim. Silence, delay and technical errors are open. If the customer asks again after a refusal, even with new documents, it is one matter: want / now / refused.
+5. "refused" needs a stated no from the bank. "We can't" is a no. So is a finished investigation that rejects the claim, even if the customer accepts the reason. If the customer only wanted an answer and got it, it is done. Silence, delay and technical errors are open. If the customer asks again after a refusal, even with new documents, it is one matter: want / now / refused.
 6. In declined_card_payment the declined payment is the problem itself, not a refusal.
 7. Not needed and never done is not_want / now / open. Finished, with nothing more needed, is want / past / done.
 8. "later" needs a stated later time, step or condition for the action, or "I'll come back to it". A question asked now about a future event is now.
-9. "Not yet", "for now" or "at the moment" without asking for the action at a later time, step or condition is not_want / now / open."""
+9. When "not yet", "for now" or "at the moment" limits the customer's own wish, and the action is not requested for a later time, step or condition, it is not_want / now / open. When the words describe progress ("you haven't changed it yet, please do"), the request is want / now / open."""
 
 
 def reader_prompt(message: str) -> list[dict]:
