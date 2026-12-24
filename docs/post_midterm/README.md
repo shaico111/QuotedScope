@@ -15,7 +15,7 @@ Read this file first. It is enough to understand the direction; the numbered fil
 | [05_schedule_and_tasks.md](05_schedule_and_tasks.md) | Tasks with owners, dependencies, outputs, acceptance criteria, gates, risks |
 | [06_course_requirements.md](06_course_requirements.md) | Which course rules apply to us, and where we stand on each |
 | [07_open_questions.md](07_open_questions.md) | Questions for Shai, Liza and the lecturer, each with a default so that work can continue |
-| [08_label_pilot.md](08_label_pilot.md) | Pilot results and feedback. Liza: read it only after finishing your sheet |
+| [08_label_pilot.md](08_label_pilot.md) | Pilot results and comments (AI check of the rules, not human annotation) |
 
 ## The project in one minute
 
@@ -60,7 +60,7 @@ The lecturer then suggested one model that outputs three values for every intent
 | Architecture | Compare pipeline against one joint model on identical data | recommended |
 | Output form | Three classes per dimension; regression as ablation | recommended |
 | Data | Reuse run1 after relabelling, generate a smaller targeted run2 | recommended; needs budget approval (Q-T2) |
-| Test | One frozen generated test plus 40 human-written messages, scored once | required |
+| Test | One frozen generated test, labelled by hand, scored once. It is the team's only manual pass | required |
 | Fallback | If the labels or the data fail their gate, finish with the midterm task and a proper test | fixed in advance |
 
 ## State of the repository on 22 December 2026
@@ -107,6 +107,7 @@ A new contributor without access to that desktop can read all results but cannot
 - Never commit keys, `.env`, or evaluation messages before they are frozen and scored.
 - Never read the official BANKING77 test split except to seed the generated test (T4.1). Never tune on a test set.
 - The pipeline runs from the numbered notebooks with visible logic; `scripts/` holds shared code only.
+- AI-filled sheets are never reported as human annotation. The test file is labelled without AI tools.
 - Read every generated message before it goes to an annotator, and drop bad ones with a recorded reason.
 - Paid API calls need `QS_ALLOW_PAID_API=1` and budget approval.
 - On Windows, import `torch` before `pandas`.
@@ -120,4 +121,5 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-22 | Plan created |
 | 2026-12-24 | Guide v2 drafted as a separate file. An assistant labelled the 40 pilot messages first: 34 matched the intended labels. The six differences led to clearer rules 2, 3, 6, 9 and 10 and one replaced message |
 | 2026-12-24 | The first 20 pilot messages form a core that can be used alone |
-| 2026-12-24 | First pilot sheet analysed. Naturalness feedback added as D13 and D14; two label questions wait for the second sheet |
+| 2026-12-24 | First pilot sheet analysed; it was filled with Gemini. One comment adopted (D13), one softened (D14), one dropped; two label questions wait for GPT's sheet |
+| 2026-12-24 | Team decision: one manual pass only. It goes to the test set; pilot, dev and training audit are checked by AI. Human-written messages become optional |

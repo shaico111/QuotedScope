@@ -42,8 +42,8 @@ chosen first, attributes sampled, prompts and outputs logged.
 | D10 | Local check: a `CONTESTED` or `REFUSED_CLOSED` quote must contain the refusal | keeps C = −1 observable |
 | D11 | Every message with k ≥ 1 still contains something that needs a reason to write | as in run1, with `CONTESTED`, `REVERSAL` and `UNWANTED` counted as reasons |
 | D12 | New prompts mean a new `RUN` name (`run2`); run1 files are never overwritten | cache is keyed by item |
-| D13 | An `UNWANTED` intent needs a trigger in the message: an earlier request, an offer or notice from the bank, a similar action being taken, or a worry that it might happen. No refusals of things nobody raised | pilot feedback P1, [file 08](08_label_pilot.md) |
-| D14 | No remarks about the channel ("I'm on a call"). Messages with no intent need a reason to be sent, not pure small talk | pilot feedback P2, P3 |
+| D13 | An `UNWANTED` intent needs a trigger in the message: an earlier request, an offer or notice from the bank, a similar action being taken, or a worry that it might happen. No refusals of things nobody raised | pilot comment P1, [file 08](08_label_pilot.md) |
+| D14 | At most a quarter of the messages with no intent may be pure small talk; the rest are thanks, a greeting, or a banking remark with no request | pilot comment P2 |
 
 **Contrast and CF edits** use eight transitions, balanced:
 
@@ -67,21 +67,21 @@ No transition may exceed 20% of the edits. "One change" means one intent's state
 | **Relabel run1 and add a targeted run2** | **Recommended.** Cheapest way to cover the three new states |
 | Regenerate everything | Cleaner, but costs budget and human time for no clear gain |
 | Relabel run1 only | Three states would have no examples |
-| Real customer data | None public with these labels. The human-written test partly covers this |
+| Real customer data | None public with these labels. Optional human-written messages would partly cover this |
 | Templates | Cheap and exact, but teaches the template. Not used |
 
 ## Target sizes
 
 | Set | Source pool | Accepted target | Minimum | Human review |
 | --- | --- | --- | --- | --- |
-| Pilot (gate G1) | run1 dev + hand-written | 40 | 40 | both, blind |
-| run2 train, standard | train | 360 | 250 | automatic read, then sampled audit |
-| run2 train, S and CF families | train | 180 families (within the 360) | 120 | sampled audit |
-| run2 `dev_tune` | dev_tune | 60 | 40 | one person |
-| run2 `dev_eval` | dev_eval | 40 + 10 pairs | 30 + 10 | both, blind |
-| **Generated test**, standard | **official test** | **120** | 90 | both, blind |
-| **Generated test**, pairs | **official test** | **60 valid** | 40 | both, blind |
-| **Human-written test** | none | **40** (20 each) | 24 | written by one, labelled blind by the other |
+| Pilot (gate G1) | run1 dev + hand-written | 40 | 40 | none; AI check |
+| run2 train, standard | train | 360 | 250 | none; AI audit of a sample |
+| run2 train, S and CF families | train | 180 families (within the 360) | 120 | none; AI audit of a sample |
+| run2 `dev_tune` | dev_tune | 60 | 40 | none; AI check |
+| run2 `dev_eval` | dev_eval | 40 + 10 pairs | 30 + 10 | none; AI check |
+| **Generated test**, standard | **official test** | **120** | 90 | **blind; 60 messages shared, the rest split** |
+| **Generated test**, pairs | **official test** | **60 valid** | 40 | **same file** |
+| Human-written test (optional) | none | 24 (12 each) | 0 | written by one, labelled blind by the other |
 
 With run1 included, training has up to 315 families (135 + 180) and 544 distinct base messages (184 + 360). Each of the 24
 new intent–state cells gets at least 10 base mentions.
@@ -104,36 +104,54 @@ effect and cannot settle a small one. We report the interval either way.
 
 ## Annotation
 
-1. Write guide v2 from file 02. Keep the spreadsheet workflow in `scripts/qs/review.py`; replace status / polarity / timing
-   with P / T / C dropdowns.
-2. Claude or another assistant reads **every** message first and drops bad ones with a reason. This is a filter, not a
-   label.
-3. Shai and Liza label independently, blind to the intended labels and to model output.
-4. Freeze both sheets, then compute agreement: intent-set match, κ for P, T, C and state, with counts.
-5. Adjudicate together. Never remove an item because a model gets it wrong.
-6. **Record real minutes.** In December one sheet had no times and the other had exactly 1 for every row, so our time
-   estimates are assumptions.
+### One manual pass
 
-**Training audit.** 30 families (15 from run1, 15 from run2), each read as base + S + CF. Also mark unnatural messages, and read
-the run1 families with an unwanted intent first (pilot feedback P1). If more than 10% have a wrong label,
-find the pattern, filter it, and audit another 15.
+Shai and Liza go over **one file by hand, once: the test set.** Everything else is checked by AI. The test is where human labels
+matter most, because every final claim rests on it. A test labelled only by models would measure agreement with models from the
+same families that wrote and filtered the data.
 
-**Estimated human time at 2 minutes per message**
-
-| Work | Messages | Hours per person |
+| Set | Checked by | How we describe it |
 | --- | --- | --- |
-| Pilot and discussion | 40 | 2.0 |
-| Relabel check of run1 dev | 103 | 1.0 (split) |
-| run2 `dev_tune` | 60 | 1.0 (split) |
-| run2 `dev_eval` | 60 | 2.0 |
-| Training audit | 90 | 1.5 (split) |
-| Generated test, including items later rejected | about 300 | 10.0 (minimum size, about 215: 7.0) |
-| Human-written test | 40 | 2.0 |
-| Adjudication | — | 2.5 |
-| **Total** | | **about 22 (minimum size: about 19)** |
+| Pilot, run1 relabelling | AI; the team decides rule questions | AI-assisted rule check |
+| run2 train | blind reader, plus an AI audit of 30 families | synthetic, AI-checked |
+| run2 `dev_tune`, `dev_eval` | AI, from a different model family than the writer and reader | AI-checked development data |
+| **Test** | **Shai and Liza, blind** | human-labelled |
 
-From 24 December to 2 January that is about **2 hours a day each at the minimum size**, and more at the target size. This is
-the bottleneck of the project. Everything the computer does fits in a few hours.
+**The test file**
+
+1. An assistant reads every generated test message first and removes broken or unnatural ones, with a reason. It never removes a
+   message because its label is disputed: that would leave only easy items.
+2. Each person gets one file, `.xlsx` or `.csv`, with the message and empty label columns. No intended labels, no model output.
+3. **60 messages are the same in both files** and come first. Agreement (κ) is computed on these. The rest is split; both
+   messages of a pair go to the same person.
+4. **No AI tools for this file.** If a tool is used anyway, we say so and do not call the test human-labelled.
+5. After both files are frozen, compare with the intended labels and discuss only the differences.
+
+**Estimated time per person**
+
+| Work | Rows | Hours at 2 minutes each |
+| --- | --- | --- |
+| Test file, minimum size (about 215 messages before rejects) | about 140 | 4.7 |
+| Test file, target size (about 300) | 180 | 6.0 |
+| Joint discussion of differences | — | 1.0 |
+
+The 2 minutes are an assumption: no reliable times exist. The minimum size is the default.
+
+**Alternatives considered**
+
+| Option | Verdict |
+| --- | --- |
+| **Split test with a shared part** | **Recommended**: about 6 hours each, and agreement can still be measured |
+| Both label everything | stronger, about 8 hours each at minimum size |
+| Show the intended label and only confirm it | faster, but people tend to accept what they see |
+| AI labels only | no manual work, and no independent evidence for any result |
+
+**Human-written messages** are now optional, because they are work outside the one file. If there is time, each person writes 12;
+they are added to the other person's file. Without them, the report says that the test is fully synthetic.
+
+**Training audit.** An assistant reads 30 families (15 from run1, 15 from run2) as base + S + CF, marks unnatural messages, and
+starts with the run1 families that have an unwanted intent (pilot comment P1). If more than 10% have a wrong label, find the
+pattern, filter it, and audit another 15.
 
 ## Budget
 
@@ -152,8 +170,8 @@ The test row covers about 150 standard messages and 110 pairs. It assumes about 
 24% did, so check this rate at G2 before paying for the test. The minimum sizes cost about $4.10 on the same basis.
 
 We have $6.50 under the $10 cap, but the code stops at $8.00, which leaves only **$4.50**. Either approve raising the stop to
-$9.50 (Q-T2), or use the minimum sizes. A cheaper reader could also help, but only if it matches the human labels on
-`dev_eval` at least as well as the current one.
+$9.50 (Q-T2), or use the minimum sizes. A cheaper reader could also help, but only if it matches the December labels on
+run1 `dev_eval` at least as well as the current one.
 
 ## EDA to run before training
 
@@ -163,7 +181,7 @@ One section in notebook 04 per item of the course's eight-point EDA guide:
 | --- | --- | --- |
 | Sanity | schema, allowed states, duplicates, random read | 0 invalid |
 | Coverage | intent × state, P × T × C, transitions, topic pairs | every allowed cell filled, transitions ≤ 20% |
-| Realism | length and vocabulary against BANKING77 and the human-written set | reported |
+| Realism | length and vocabulary against BANKING77; how often the channel is mentioned | reported |
 | Variability | openings, near-duplicates, embedding clusters | greetings ≤ 35% |
 | Label quality | agreement, audit error rate | reported; audit ≤ 10% |
 | Leakage | cross-split overlap; **state predicted from cue words alone and from message length alone** | overlap 0; shortcut scores reported |
@@ -177,7 +195,7 @@ scoring, publish the generated messages with labels, split and run, plus a data 
 
 - keep the BANKING77 attribution (CC-BY-4.0) and check the terms of the writer and reader providers;
 - mark everything as synthetic;
-- ask Liza about the human-written messages;
+- if there are human-written messages, ask their authors;
 - publish test messages only after T6.1.
 
 If this is not approved, publish about 50 samples and exact regeneration steps.

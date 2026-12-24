@@ -300,7 +300,9 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("build")
     sub.add_parser("check").add_argument("sheet", type=Path)
-    sub.add_parser("score")
+    s = sub.add_parser("score")
+    s.add_argument("--a", default="shai")
+    s.add_argument("--b", default="liza")
     args = ap.parse_args(argv)
     if args.cmd == "build":
         for p in build():
@@ -308,7 +310,7 @@ def main(argv=None):
     elif args.cmd == "check":
         check(args.sheet)
     else:
-        score()
+        score(a=args.a, b=args.b)
 
 
 if __name__ == "__main__":

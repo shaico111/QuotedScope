@@ -10,6 +10,7 @@ Every question has a default. If nobody answers by the date, continue with the d
 | **Q-T1** | What are the exact dates of the final talk and the submission, and how long is the talk? (Moodle) | our sources give 7, 10 and 11 January | 7 January and 10 January; 15 minutes | 23 Dec |
 | **Q-T2** | May generation use up to $9.50 of the $10 cap? The code stops at $8.00 | target sizes cost about $5.55 and only $4.50 is available | no: use the minimum sizes | 24 Dec |
 | **Q-T3** | May we publish the generated messages and labels, and the human-written ones, after scoring? | the course asks for data; a clean clone cannot train today | publish 50 samples only | 5 Jan |
+| **Q-T5** | How were the December `dev_eval` sheets filled: by hand, or with AI help? | the README and midterm report describe two annotators (κ = 0.89); the final deck and README must describe it accurately | until answered, do not repeat that figure as human agreement in new material | 28 Dec |
 | **Q-T4** | Which licence for the code, and how do you want your contributions described? | both are missing | MIT for code; wording left empty for you to fill in | 5 Jan |
 
 ## For Shai
@@ -17,7 +18,7 @@ Every question has a default. If nobody answers by the date, continue with the d
 | ID | Question | Default |
 | --- | --- | --- |
 | Q-H1 | Can Liza get a private copy of the data and checkpoints (T0.1)? | yes, through a private shared folder |
-| Q-H2 | How many hours can you label between 24 December and 2 January? | 2 hours a day, which is enough for the minimum sizes only |
+| Q-H2 | Can you reserve about 6 hours between 29 December and 2 January for the test file? | yes, minimum size |
 | Q-H3 | Should `main` stay at the midterm version until the end? | yes; one PR at the end |
 | Q-H4 | May we install `peft` and try a small fine-tuned LLM if time remains? | only after E1–E3 are done |
 
@@ -27,7 +28,7 @@ Every question has a default. If nobody answers by the date, continue with the d
 | --- | --- | --- |
 | Q-L1 | You objected in the meeting that the dimensions do not fit questions and requests well. Do the action wording and rules 4–7 in file 02 solve that? | tested in the pilot |
 | Q-L2 | Is `REFUSED_CLOSED` natural enough to keep? | keep; first to be dropped at G1 |
-| Q-L3 | Same as Q-H2: how many hours can you label? | 2 hours a day |
+| Q-L3 | Same as Q-H2 | yes, minimum size |
 | Q-L4 | Will you lead guide v2 and the training audit? | yes |
 
 ## For the lecturer

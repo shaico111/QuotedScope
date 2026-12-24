@@ -141,7 +141,7 @@ system. The gold-intent version is reported next to it for continuity.
 - Report the mean and standard deviation over seeds separately.
 - Two primary comparisons, RQ1 and RQ2. If we give p-values, use Holm's correction for these two. Everything else is
   descriptive.
-- Report the generated test and the human-written test separately. With 40 messages the latter is a reality check.
+- If human-written messages are added, report them separately, as a small reality check.
 - An interval that includes zero is reported as inconclusive, not as "no difference".
 
 ## What would change our mind

@@ -25,7 +25,7 @@ so this plan starts about a week behind the old one and is cut accordingly.
 | 1 · Labels | 23–25 Dec | guide v2, labelling pilot | **G1**, 25 Dec |
 | 2 · Data | 25–28 Dec | code for seven states, run2 | **G2**, 27 Dec |
 | 3 · Models on dev | 27–30 Dec | both designs, baselines, selection | **G3**, 31 Dec |
-| 4 · Test sets | 28 Dec – 2 Jan | generated and human-written tests, frozen | **G4**, 2 Jan |
+| 4 · Test sets | 28 Dec – 2 Jan | generated test, labelled by hand, frozen | **G4**, 2 Jan |
 | 5–6 · Final runs | 2–3 Jan | locked runs, one scoring | — |
 | 7 · Analysis and deck | 3–6 Jan | final deck | — |
 | 8 · Repository | 6–10 Jan | submission | **G5**, 10 Jan |
@@ -43,7 +43,7 @@ members must understand the whole project.
 | --- | --- | --- | --- | --- | --- |
 | T0.1 | Back up `data/pipeline/`, `data/api_ledger.jsonl`, `models/` outside the desktop; share with Liza privately | Shai | — | private copy + SHA-256 list | Liza can open it; dataset hashes match `items_manifest.json` |
 | T0.2 | Tag `2c36335` as the midterm version | Shai | approval | git tag | tag exists |
-| T0.3 | Answer Q-T1 to Q-T4; decide whether to write to the lecturer | both | — | decision log | each has an answer or uses its default |
+| T0.3 | Answer Q-T1 to Q-T5; decide whether to write to the lecturer | both | — | decision log | each has an answer or uses its default |
 
 ### Phase 1 · Labels
 
@@ -51,7 +51,7 @@ members must understand the whole project.
 | --- | --- | --- | --- | --- | --- |
 | T1.1 | Write annotation guide v2 from file 02 | Liza + AI | — | [annotation_guide_v2.md](../annotation_guide_v2.md); v1 stays for run1 | covers all rules, with an example per state |
 | T1.2 | Build a 40-message pilot: 20 from run1 dev, 20 new ones for `CONTESTED`, `REFUSED_CLOSED`, `REVERSAL` and hard cases | Shai + AI | T1.1 | sheets in `data/pipeline/label_pilot/`, code in `scripts/qs/pilot.py` | each state appears at least 4 times; the first 20 messages are enough for a short pilot |
-| T1.3 | Label it blind, compute agreement, discuss | both | T1.2 | agreement report | **G1** |
+| T1.3 | Fill the sheets with two AI models, compare, decide the rule questions | both + AI | T1.2 | agreement report | **G1** |
 | T1.4 | Freeze the guide; migrate run1 labels with manual checks | Liza + AI | G1 | relabelled run1 | mapping test passes; every changed label has a reason |
 
 ### Phase 2 · Data
@@ -59,10 +59,10 @@ members must understand the whole project.
 | ID | Task | Owner | Needs | Output | Done when |
 | --- | --- | --- | --- | --- | --- |
 | T2.1 | Implement schema, prompts, reader, review sheets (D1–D14) | Shai + AI | G1 | code + tests | tests pass, old ones included |
-| T2.2 | 10 prompts by hand, then a 40-spec smoke run; read all of it | both | T2.1, budget | notes, prompt v2 | **G2** |
+| T2.2 | 10 prompts by hand, then a 40-spec smoke run; read all of it | AI, Shai samples | T2.1, budget | notes, prompt v2 | **G2** |
 | T2.3 | Generate run2 train and dev | Shai | G2 | `data/pipeline/run2` | minimum sizes met; every state × type cell filled |
-| T2.4 | Read all dev messages; label `dev_eval` blind; check `dev_tune` | both | T2.3 | dev v2 | agreement reported, adjudicated |
-| T2.5 | Audit 30 training families | Liza | T2.3 | audit table | label errors ≤ 10%, or fixed and re-audited |
+| T2.4 | Read and label all dev messages blind, with a model family other than the writer and reader | AI | T2.3 | dev v2 | differences from the intended labels resolved and logged; described as AI-checked |
+| T2.5 | Audit 30 training families | AI | T2.3 | audit table | label errors ≤ 10%, or fixed and re-audited |
 | T2.6 | Eight-point EDA | Shai + AI | T2.4 | notebook 04, figures | every row has a finding and an action |
 
 ### Phase 3 · Models on dev
@@ -81,9 +81,9 @@ members must understand the whole project.
 | ID | Task | Owner | Needs | Output | Done when |
 | --- | --- | --- | --- | --- | --- |
 | T4.1 | Generate the test from official test sources with frozen prompts | Shai | G2 | raw test | no source shared with train or dev |
-| T4.2 | Read and pre-filter; build blind sheets | AI + Shai | T4.1 | sheets, rejection log | every message read |
-| T4.3 | Label blind, agreement, adjudicate | both | T4.2 | frozen test + hash | **G4** |
-| T4.4 | Write 20 messages each; label each other's | both | T1.4 | frozen human test + hash | authors did not look at generated messages |
+| T4.2 | Read and pre-filter; build one blind file per person | AI | T4.1 | sheets, rejection log | every message read |
+| T4.3 | **The one manual pass:** label the file by hand, then discuss differences | both, no AI tools | T4.2 | frozen test + hash | **G4** |
+| T4.4 | Optional: write 12 messages each, added to the other person's file | both | T1.4 | frozen human test + hash | authors did not look at generated messages |
 
 ### Phases 5–6 · Lock, train, score
 
@@ -91,7 +91,7 @@ members must understand the whole project.
 | --- | --- | --- | --- | --- | --- |
 | T5.1 | Write and commit the experiment lock: configs, seeds, prompts, data hashes, primary metrics | both | G3, G4 | `results/run2/LOCK.md` | committed **before** scoring |
 | T5.2 | Train E1 and E3, 5 seeds | Shai | T5.1 | checkpoints, logs | all runs finished; failures listed |
-| T6.1 | Score every system once on both tests | Shai | T5.2 | metrics, predictions | produced by one notebook run |
+| T6.1 | Score every system once on the test | Shai | T5.2 | metrics, predictions | produced by one notebook run |
 | T6.2 | Statistics, tables, figures | Shai + AI | T6.1 | `results/run2/` | every number regenerable from saved predictions |
 
 Any change after T6.1 is reported as post-hoc.
@@ -118,7 +118,8 @@ Any change after T6.1 is reported as post-hoc.
 
 | Gate | Question | Continue if | Otherwise |
 | --- | --- | --- | --- |
-| **G1** labels | Can two people apply the definitions? | after one discussion round, the remaining disagreements come from unclear messages, not unclear rules. Guide: κ ≥ 0.7 per dimension; 40 messages are too few for a strict cut-off | drop `REFUSED_CLOSED` first, then `REVERSAL`. If completion still fails, keep the four old states and compare designs on those |
+| **G1** labels | Are the rules clear? | after reading every difference between the two AI sheets, what remains comes from unclear messages or model errors, not unclear rules | fix the rule; if a state stays unclear, drop `REFUSED_CLOSED` first, then `REVERSAL`. If completion still fails, keep the four old states |
+| **G1b** people | Do Shai and Liza agree? First known from the 60 shared test messages | κ ≥ 0.7 per dimension as a guide | report it as it is, discuss, and show results without the weakest state as well. Do not relabel after seeing model results |
 | **G2** generation | Are the new states written naturally? | at least 75% of the smoke run is usable, and no new state is below 50% | two prompt rounds at most; then hand-write or edit examples for the weak state, or drop it |
 | **G3** models | Do both designs learn the task on dev? | both beat cue rules and predict all states | debug one more day; if the joint model still fails, report it as a negative result |
 | **G4** test | Enough valid items? | at least 90 standard messages and 40 pairs | keep what is valid, report wider intervals. Do **not** generate more after seeing results |
@@ -136,13 +137,14 @@ These numbers are quality checks for our process. They are not success criteria 
 6. 3 seeds instead of 5
 
 **Never cut:** the pilot (G1), blind human labels on the test, one-time scoring, E1, at least one LLM baseline, the
-human-written test (24 messages at least), the clean-clone run.
+clean-clone run.
 
 ## Risks
 
 | Risk | Likelihood | Effect | Response |
 | --- | --- | --- | --- |
-| Not enough human time for labelling | high | no valid test | start T4.4 early; minimum sizes need about 2 hours a day each from 24 December to 2 January; with less, cut `dev_eval` and the training audit before the test |
+| The manual pass is skipped or done with AI | medium | no independent evidence for the final results | one file, minimum size, about 6 hours each including discussion; reserve the time between 29 December and 2 January |
+| Shai and Liza read the rules differently, found only in the test | medium | noisy test labels | the 60 shared messages come first; if the first 20 differ a lot, stop and clarify the guide before going on |
 | Contrast pairs fail review, as before (6 of 25 survived) | high | weak RQ2 | better prompts, spare pairs, pre-filter |
 | New states sound artificial | medium | models learn a phrase | read the smoke run; shortcut check in the EDA |
 | Presentation is on 7 January | medium | no buffer | plan already assumes it |
@@ -153,7 +155,7 @@ human-written test (24 messages at least), the clean-clone run.
 
 ## Next three days
 
-1. **Today:** T0.1 (backup) and the four urgent questions in file 07.
+1. **Today:** T0.1 (backup) and the urgent questions in file 07.
 2. **23 December:** guide v2 and the pilot sheets.
-3. **24–25 December:** both label the pilot, discuss, decide G1. Coding of the parts that do not depend on the labels
+3. **24–25 December:** the second AI sheet, comparison, and G1. Coding of the parts that do not depend on the labels
    (scorer paths, joint model skeleton) can start meanwhile.
