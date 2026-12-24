@@ -114,7 +114,7 @@ this? Your answer:
 | Weak point | Why it matters | Is it serious enough to stop? |
 | --- | --- | --- |
 | The pilot labels came from Gemini and GPT, the same model families that write and read our data | their agreement (66 of 67 states) says little about people | |
-| No person has read the new messages | "usable" is the assistant's own judgement | |
+| No person has reviewed the new messages | "usable" is the assistant's own judgement | |
 | In the small trials `DEFERRED`, `FULFILLED` and `UNWANTED` were rare, because the quota rule fills other states first. A full-size plan is balanced | these states are less tested in the new prompts | |
 | Phrases repeat, for example "I'm not going to push it further" | a model could learn the phrase and not the meaning | |
 | All messages are synthetic and in one polite style | results may not carry over to real customers | |
@@ -131,13 +131,13 @@ No API key is needed and nothing here costs money.
 python -m pytest -q tests
 ```
 
-Expected: no failures. One test is skipped if BANKING77 has not been prepared (notebook 01).
+Expected: no failures. On a clean clone 34 pass and 6 are skipped, because they need local data that is not in the repository.
 
 | Check | Where | OK? |
 | --- | --- | --- |
 | The seven states and the states allowed per intent type match the guide | `scripts/qs/labels_v2.py`: `STATES`, `ALLOWED` | |
 | The rules given to the reader say the same as the guide | `scripts/qs/pipeline_v2.py`: `READER_RULES` | |
-| The reader's prompt contains only the message, never the intended labels | `reader_prompt` in the same file | |
+| The reader gets the message, the action list and the rules, never the intended labels | `reader_prompt` in the same file | |
 | The descriptions given to the writer match the meaning of each state | `describe` in the same file | |
 | The test split of BANKING77 is never used for generation | `load_sources` in `scripts/qs/pipeline.py` | |
 
