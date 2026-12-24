@@ -1,0 +1,114 @@
+"""Offline tests for scripts/qs/pipeline_v2.py (no API calls)."""
+import json
+import sys
+from collections import Counter
+from itertools import combinations
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.qs import pipeline as v1  # noqa: E402
+from scripts.qs import pipeline_v2 as P  # noqa: E402
+from scripts.qs.labels_v2 import ACTION, ALLOWED, QUIET, STATES, TRANSITIONS, TYPE_OF  # noqa: E402
+
+SRC = pd.DataFrame([{"source_id": f"tr-{lab}-{i}", "pool": "train", "label": lab, "text": f"example {i} {lab}"}
+                    for lab in TYPE_OF for i in range(5)])
+EXP = [{"label": "request_refund", "state": "CONTESTED", "refusal": "said_no"}]
+MSG = "You turned my refund down last week and I don't accept that. Please look at it again."
+GOOD = {"outcome": "ok", "message": MSG, "intents": [{"label": "request_refund", "evidence": MSG[:58]}]}
+READ = {"matters": [{"label": "request_refund", "polarity": "want", "time": "now", "completion": "refused"}],
+        "naturalness": "pass"}
+
+
+@pytest.fixture(scope="module")
+def specs():
+    return P.build_specs("train", 360, 3, SRC, families=True)
+
+
+def test_specs_follow_the_quotas(specs):
+    cells = Counter((x["label"], x["state"]) for s in specs for x in s["intents"])
+    allowed = {(lab, st) for lab, kind in TYPE_OF.items() for st in ALLOWED[kind]}
+    assert set(cells) == allowed and len(allowed) == 66
+    assert min(n for (_, st), n in cells.items() if st in ("CONTESTED", "REFUSED_CLOSED", "REVERSAL")) >= 10
+    edges = Counter(frozenset((s["target"]["old"], s["target"]["new"])) for s in specs if "target" in s)
+    assert set(edges) == {frozenset(t) for t in TRANSITIONS}
+    assert max(edges.values()) <= 0.2 * sum(edges.values())
+    pairs = Counter(p for s in specs for p in combinations(sorted(x["label"] for x in s["intents"]), 2))
+    assert len(pairs) == 66 and max(pairs.values()) <= 3 * min(pairs.values())
+    assert sum(s["opening"] == "greeting" for s in specs) / len(specs) <= 0.35
+
+
+def test_specs_have_a_reason_and_few_quiet_matters(specs):
+    for s in specs:
+        states = [x["state"] for x in s["intents"]]
+        assert len({x["label"] for x in s["intents"]}) == s["k"] == len(states)
+        assert P.has_reason(states) and sum(st in QUIET for st in states) <= (2 if s["k"] == 3 else 1)
+        if "target" in s:
+            child = P.child_intents(s)
+            changed = [(a["state"], b["state"]) for a, b in zip(s["intents"], child) if a["state"] != b["state"]]
+            assert changed == [(s["target"]["old"], s["target"]["new"])]
+            assert P.has_reason([x["state"] for x in child])
+
+
+def test_prompts_hide_state_names_and_the_reader_is_blind(specs):
+    for s in specs:
+        prompts = [P.writer_prompt(s), P.repair_prompt("text", s["intents"], ["issue"])]
+        if "target" in s:
+            prompts += [P.edit_prompt("text", s, m, i) for m, i in (("S", s["intents"]), ("CF", P.child_intents(s)))]
+        for p in prompts:
+            assert not any(st in p[1]["content"] for st in STATES)
+    p = P.reader_prompt("hello")[1]["content"]
+    assert not any(st in p for st in STATES) and all(a in p for a in ACTION.values())
+
+
+def test_local_checks():
+    assert P.local_checks(GOOD, EXP, []) == []
+    quote = lambda q: {**GOOD, "intents": [{"label": "request_refund", "evidence": q}]}  # noqa: E731
+    assert any("refusal" in i for i in P.local_checks(quote("Please look at it again."), EXP, []))
+    assert any("exact quote" in i for i in P.local_checks(quote("not in the text"), EXP, []))
+    assert any("differ" in i for i in P.local_checks({**GOOD, "intents": []}, EXP, []))
+    assert any("source example" in i for i in P.local_checks(GOOD, EXP, [MSG]))
+    assert P.local_checks(None, EXP, []) == ["output was not valid JSON"]
+    assert P.local_checks({"outcome": "infeasible"}, EXP, [])[0].startswith("INFEASIBLE")
+
+
+def test_compare_maps_dimensions_to_states():
+    assert P.compare(READ, EXP) == []
+    for dim, value in (("completion", "open"), ("time", "past"), ("time", "unclear"), ("polarity", "maybe"),
+                       ("polarity", "not_want")):
+        issues = P.compare({**READ, "matters": [{**READ["matters"][0], dim: value}]}, EXP)
+        assert len(issues) == 1 and "should be want / now / refused" in issues[0]
+    assert "did not find" in P.compare({**READ, "matters": []}, EXP)[0]
+    extra = [*READ["matters"], {"label": "other", "evidence": "x"}, {"label": "change_pin"}]
+    assert len(P.compare({**READ, "matters": extra}, EXP)) == 2
+    assert P.compare({**READ, "naturalness": "implausible"}, EXP)
+    assert P.compare(None, EXP) == ["READER_FAILED"]
+
+
+def test_run_repairs_once_and_exports_pairs(tmp_path, monkeypatch):
+    """A fake writer and reader go through the whole loop; the first reading of the base is wrong."""
+    monkeypatch.setattr(v1, "OUT", tmp_path)
+    spec = {"spec_id": "r2-dev_eval-c0000", "pool": "dev_eval", "kind": "pair", "k": 1, "style": "short email",
+            "tone": "neutral", "opening": "direct", "directness": "direct", "link": None, "zero_kind": None,
+            "intents": [{**EXP[0], "source_id": "a", "source_text": "unrelated"}],
+            "target": {"label": "request_refund", "old": "CONTESTED", "new": "REFUSED_CLOSED", "refusal": "said_no"}}
+    ops = []
+
+    def fake(self, op_id, role, messages):
+        ops.append(op_id)
+        if role == "writer":
+            return GOOD
+        time = "past" if ":CF:" in op_id else "later" if op_id.endswith("v0") else "now"
+        return {**READ, "matters": [{**READ["matters"][0], "time": time}]}
+
+    monkeypatch.setattr(P.Run, "call", fake)
+    results = P.Run("t").run([spec], progress=False)
+    assert results[0]["base"]["repaired"] and results[0]["CF"]["status"] == "accepted"
+    assert sum(o.endswith(":repair") for o in ops) == 1
+    man = v1.export(results, tmp_path / "data")
+    assert man["dev_eval"]["roles"] == {"contrast_a": 1, "contrast_b": 1}
+    rows = [json.loads(line) for line in open(tmp_path / "data" / "dev_eval.jsonl", encoding="utf-8")]
+    assert [r["intents"][0]["state"] for r in rows] == ["CONTESTED", "REFUSED_CLOSED"]

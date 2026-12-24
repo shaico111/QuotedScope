@@ -1,6 +1,6 @@
 """Three-dimension labels (docs/annotation_guide_v2.md): polarity x time x completion, seven expected states.
 
-Draft until the labelling pilot (gate G1). The midterm's four states stay in schema.py, unchanged.
+Final since gate G1 (24 December 2026). The midterm's four states stay in schema.py, unchanged.
 """
 from __future__ import annotations
 
@@ -41,3 +41,27 @@ def state_of(label: str, polarity: str, time: str, completion: str) -> str:
         return UNCLEAR
     state = STATE_OF.get((polarity, time, completion))
     return state if state and state in ALLOWED[TYPE_OF[label]] else OUTSIDE
+
+
+# What the bank would do for each intent (docs/post_midterm/02_task_and_labels.md); used in prompts instead of the names.
+ACTION = {
+    "activate_my_card": "activate the new card",
+    "change_pin": "change the card PIN",
+    "cancel_transfer": "cancel a transfer that was already sent",
+    "request_refund": "refund a purchase or payment",
+    "terminate_account": "close the account",
+    "edit_personal_details": "change the customer's name, address or other personal details",
+    "declined_card_payment": "investigate or fix a declined card payment",
+    "transaction_charged_twice": "investigate or fix a double charge",
+    "wrong_amount_of_cash_received": "investigate or fix a cash machine paying out the wrong amount",
+    "exchange_rate": "answer a question about the exchange rate the bank uses",
+    "top_up_limits": "answer a question about how much or how often the account can be topped up",
+    "country_support": "answer a question about which countries the bank or card supports",
+}
+# States that ask nothing of the bank. A message needs at least one matter outside CLOSED to have a reason to be sent.
+CLOSED = ("FULFILLED", "REFUSED_CLOSED")
+QUIET = ("UNWANTED", *CLOSED)
+# One-state edits used for CF children and contrast pairs (undirected).
+TRANSITIONS = [("ACTIVE", "DEFERRED"), ("ACTIVE", "UNWANTED"), ("ACTIVE", "CONTESTED"), ("UNWANTED", "REVERSAL"),
+               ("CONTESTED", "REFUSED_CLOSED"), ("FULFILLED", "REFUSED_CLOSED"), ("ACTIVE", "FULFILLED"),
+               ("FULFILLED", "REVERSAL")]

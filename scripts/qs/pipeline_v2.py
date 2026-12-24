@@ -1,0 +1,404 @@
+r"""Generation with the seven states of labels_v2 (run2). Same loop as pipeline.py, which stays as it was for run1:
+
+    spec -> WRITE -> local checks -> BLIND READ -> compare -> accepted | one repair | rejected
+
+What is new (requirement numbers: docs/post_midterm/03_data_plan.md):
+- the writer gets descriptions, never state names (D1); the reader gets the guide's rules and returns polarity, time and
+  completion separately, and code maps them to a state (D2, D3);
+- sampled attributes for deferral, refusal, trigger, directness, opening and the link between matters (D4-D8, D13, D16);
+- specs are drawn against quotas over intent x state cells, topic pairs and transitions (D9, D11, D15).
+Reused from pipeline.py: models, prices, sources, call cache, run cap, funnel and export.
+"""
+from __future__ import annotations
+
+import random
+import re
+from collections import Counter
+from itertools import combinations
+
+from scripts.qs import pipeline as v1
+from scripts.qs.labels_v2 import (ACTION, ALLOWED, CLOSED, COMPLETION, OUTSIDE, POLARITY, QUIET, STATES, TIME,
+                                  TRANSITIONS, TYPE_OF, UNCLEAR, state_of)
+
+# --------------------------------------------------------------------------------------------------
+# Specs
+# --------------------------------------------------------------------------------------------------
+# Relative target of one intent x state cell. New states get more because run1 has none of them.
+CELL_WEIGHT = {"ACTIVE": 2.0, "DEFERRED": 1.0, "FULFILLED": 1.0, "UNWANTED": 1.0,
+               "CONTESTED": 2.0, "REFUSED_CLOSED": 2.0, "REVERSAL": 2.0}
+DEFERRAL = {
+    "date": "names a later day or date for it",
+    "condition": "wants it once something outside the bank has happened",
+    "after_step": "wants it after another step the customer still has to take",
+    "vague": "says they will come back to it later, without a date",
+}
+REFUSAL = {
+    "said_no": "someone at the bank said no",
+    "impossible": "the bank told the customer that it cannot be done",
+    "after_review": "the bank looked into it and rejected the request or claim",
+    "rule": "the bank refused because of a rule, deadline or missing document",
+}
+TRIGGER = {
+    "earlier_request": "the customer asked for it or considered it earlier and has changed their mind",
+    "bank_offer": "the bank offered it, announced it or asked about it",
+    "similar_action": "a related action is being taken and this one must not happen with it",
+    "worry": "something the customer saw makes them worry that it might happen",
+}
+OPENING = {"greeting": "Open with a short greeting.",
+           "direct": "Start straight with the point, without a greeting.",
+           "context": "Start with a bit of context, without a greeting."}
+OPENING_WEIGHT = {"greeting": 0.3, "direct": 0.35, "context": 0.35}
+LINK = {"situation": "All matters come from one everyday situation that you choose, for example a trip, a new card or "
+                     "moving home.",
+        "main": "One matter is the reason for writing and gets most of the words. The others are short additions that "
+                "come up naturally."}
+ZERO = {"small talk or a friendly remark unrelated to any banking request": 0.2,
+        "a thank-you or acknowledgment with no new request": 0.3,
+        "a greeting or a check that the line or chat works": 0.2,
+        "a remark about the bank or the customer's own banking that asks for nothing and reports no problem": 0.3}
+
+
+def _pick(options: dict, rng: random.Random):
+    return rng.choices(list(options), weights=list(options.values()))[0]
+
+
+def _detail(state: str, rng: random.Random) -> dict:
+    if state == "DEFERRED":
+        return {"deferral": rng.choice(list(DEFERRAL))}
+    if state in ("CONTESTED", "REFUSED_CLOSED"):
+        return {"refusal": rng.choice(list(REFUSAL))}
+    if state == "UNWANTED":
+        return {"trigger": rng.choice(list(TRIGGER)), "for_now": rng.random() < 0.15}
+    return {}
+
+
+def has_reason(states: list[str]) -> bool:
+    """D11: something in the message explains why the customer writes at all."""
+    return not states or any(s not in CLOSED for s in states)
+
+
+def _base_ok(states: list[str]) -> bool:
+    quiet = sum(s in QUIET for s in states)
+    return has_reason(states) and quiet <= (2 if len(states) == 3 else 1)      # D11, D15
+
+
+def _neighbours(label: str, state: str) -> list[tuple[int, str]]:
+    """(transition index, new state) for every allowed one-state edit."""
+    out = []
+    for i, (a, b) in enumerate(TRANSITIONS):
+        if state in (a, b):
+            new = b if state == a else a
+            if new in ALLOWED[TYPE_OF[label]]:
+                out.append((i, new))
+    return out
+
+
+def build_specs(pool: str, n: int, seed: int, sources, n_pairs: int = 0, families: bool = False,
+                prefix: str = "r2") -> list[dict]:
+    """n standard specs with k by v1.K_SHARES, then n_pairs contrast pairs. families=True: every k >= 1 spec also gets
+    an S and a CF child. Each draw takes the candidate that best fills the cells and topic pairs still behind quota."""
+    rng = random.Random(seed)
+    by_label = {lab: g["source_id"].tolist() for lab, g in sources[sources["pool"] == pool].groupby("label")}
+    text = dict(zip(sources["source_id"], sources["text"]))
+    ks = [k for k, share in v1.K_SHARES.items() for _ in range(round(share * n))]
+    ks = (ks + [2] * n)[:n]
+    rng.shuffle(ks)
+    cells, pairs, edges = Counter(), Counter(), Counter()
+
+    def draw(k: int) -> list[tuple[str, str]]:
+        best, best_cost = [], None
+        for _ in range(200 if k else 0):
+            labels = rng.sample(sorted(TYPE_OF), k)
+            cand = [(lab, rng.choice(ALLOWED[TYPE_OF[lab]])) for lab in labels]
+            if not _base_ok([s for _, s in cand]):
+                continue
+            cost = (sum((cells[c] + 1) / CELL_WEIGHT[c[1]] for c in cand) / k
+                    + 0.5 * sum(pairs[p] for p in combinations(sorted(labels), 2)) + rng.random() * 0.1)
+            if best_cost is None or cost < best_cost:
+                best, best_cost = cand, cost
+        return best
+
+    def one(sid: str, k: int, kind: str) -> dict:
+        intents = []
+        for lab, st in draw(k):
+            ref = rng.choice(by_label[lab])
+            intents.append({"label": lab, "state": st, "source_id": ref, "source_text": text[ref], **_detail(st, rng)})
+            cells[(lab, st)] += 1
+        pairs.update(combinations(sorted(x["label"] for x in intents), 2))
+        spec = {"spec_id": sid, "pool": pool, "kind": kind, "k": k, "intents": intents,
+                "style": rng.choice(v1.STYLES), "tone": rng.choice(v1.TONES), "opening": _pick(OPENING_WEIGHT, rng),
+                "directness": "indirect" if k and rng.random() < 0.3 else "direct",
+                "link": rng.choice(list(LINK)) if k > 1 else None, "zero_kind": _pick(ZERO, rng) if k == 0 else None}
+        if k and (families or kind == "pair"):
+            options = [(edges[e], rng.random(), e, x, new) for i, x in enumerate(intents)
+                       for e, new in _neighbours(x["label"], x["state"])
+                       if has_reason([y["state"] for j, y in enumerate(intents) if j != i] + [new])]
+            _, _, e, x, new = min(options, key=lambda o: o[:2])
+            edges[e] += 1
+            spec["target"] = {"label": x["label"], "old": x["state"], "new": new, **_detail(new, rng)}
+        return spec
+
+    specs = [one(f"{prefix}-{pool}-s{i:04d}", k, "standard") for i, k in enumerate(ks)]
+    return specs + [one(f"{prefix}-{pool}-c{i:04d}", rng.choice([1, 2, 2, 3]), "pair") for i in range(n_pairs)]
+
+
+def child_intents(spec: dict) -> list[dict]:
+    """The spec's intents with the target state applied (CF child)."""
+    t = spec["target"]
+    detail = {k: v for k, v in t.items() if k not in ("label", "old", "new")}
+    return [{"label": x["label"], "state": t["new"], **detail} if x["label"] == t["label"] else x
+            for x in spec["intents"]]
+
+
+# --------------------------------------------------------------------------------------------------
+# Writer prompts
+# --------------------------------------------------------------------------------------------------
+UNDO = {
+    "activate_my_card": "the new card was activated, and the customer wants it deactivated again",
+    "change_pin": "the PIN was changed, and the customer wants the old PIN back",
+    "cancel_transfer": "the bank cancelled the transfer as asked, and the customer now wants it to go through after all",
+    "request_refund": "the refund was paid, and the customer now wants the bank to take it back",
+    "terminate_account": "the account was closed, and the customer wants it opened again",
+    "edit_personal_details": "the detail was changed, and the customer wants the earlier one put back",
+}
+REFUSED_PROBLEM = {
+    "declined_card_payment": "the bank refused to look into the declined payment or to change anything about it (the "
+                             "declined payment itself is not the refusal)",
+    "transaction_charged_twice": "the bank refused to correct the double charge",
+    "wrong_amount_of_cash_received": "the bank refused to correct the wrong cash amount",
+}
+
+
+def describe(x: dict) -> str:
+    """What the writer is told about one matter. No state names, so that they cannot leak into the text."""
+    lab, st, kind = x["label"], x["state"], TYPE_OF[x["label"]]
+    act = ACTION[lab]
+    if st == "ACTIVE":
+        return {"action": f"the customer wants the bank to {act} now; nobody has refused it",
+                "problem": f"the problem is unsolved and the customer wants the bank to {act} now; the bank has not refused",
+                "info": f"the customer wants the bank to {act} now"}[kind]
+    if st == "DEFERRED":
+        return (f"the customer will want the bank to {act}, but explicitly not now: the customer {DEFERRAL[x['deferral']]}. "
+                "The matter itself is postponed; it is not a question asked now about the future")
+    if st == "FULFILLED":
+        did = {"action": "done it", "problem": "solved it", "info": "answered"}[kind]
+        return f"the customer had wanted the bank to {act}; the bank has {did} and nothing more is needed"
+    if st in ("CONTESTED", "REFUSED_CLOSED"):
+        no = REFUSED_PROBLEM.get(lab, f"the bank refused to {act}")
+        end = ("The customer does not accept this and still wants it now" if st == "CONTESTED" else
+               "The customer accepts this or gives up, and wants nothing more done about it")
+        return f"{no}: {REFUSAL[x['refusal']]}. The message says so. {end}"
+    if st == "UNWANTED":
+        soft = ('The customer may say "for now", "at the moment" or "not yet", but does not ask for it at a later time'
+                if x["for_now"] else 'Do not write "for now", "at the moment" or "not yet"')
+        return (f"the customer does not want the bank to {act}, and it has not been done. It comes up because "
+                f"{TRIGGER[x['trigger']]}; the message makes this clear. {soft}")
+    return UNDO[lab]                                                                                     # REVERSAL
+
+
+def _matters(intents: list[dict], with_source: bool = True) -> str:
+    out = []
+    for n, x in enumerate(intents, 1):
+        line = f"{n}. `{x['label']}`: {describe(x)}."
+        if with_source and x.get("source_text"):
+            line += f' A real customer on this topic (topic only; do not copy its wording): "{x["source_text"]}"'
+        out.append(line)
+    return "\n".join(out)
+
+
+RULES = ("Rules:\n"
+         "- Write as this customer would really write. Every matter needs a believable reason to be in the message.\n"
+         "- Raise exactly the listed matters. No other request, question, complaint or problem for the bank.\n"
+         "- The reader must be able to tell from the text alone what the customer wants, when, and what the bank has "
+         "already done or refused. Say it the way people do, not as a status report, and vary the wording.\n"
+         "- Do not use the topic names as set phrases. No urgency words unless the situation needs them.\n"
+         "- Do not mention being on a call or in a chat. 8 to 80 words.")
+FORMAT = ('Return JSON: {"outcome": "ok" or "infeasible", "message": "...", "intents": [{"label": "...", "evidence": '
+          '"exact contiguous quote from the message"}], "reason": "..."}. List exactly the assigned matters (an empty '
+          "list for none). The quote must show what the customer wants and, if the bank refused or finished something, "
+          'the words that say so; it may span sentences. Use "infeasible" with a short reason if no real customer would '
+          "write this.")
+
+
+def _wrap(task: str) -> list[dict]:
+    return [{"role": "system", "content": v1.WRITER_SYSTEM},
+            {"role": "user", "content": f"{task}\n\n{RULES}\n\n{FORMAT}"}]
+
+
+def writer_prompt(spec: dict) -> list[dict]:
+    head = f"Write one {spec['style']} to the bank in a {spec['tone']} tone. {OPENING[spec['opening']]}"
+    if spec["k"] == 0:
+        return _wrap(f"{head}\nIt contains NO banking request, question or problem: {spec['zero_kind']}.")
+    if spec["directness"] == "indirect":
+        head += (" The customer is indirect: they describe their situation and what they need instead of giving "
+                 "instructions, but their wish is still clear.")
+    if spec["link"]:
+        head += " " + LINK[spec["link"]]
+    return _wrap(f"{head}\nThe message raises these matters, in any natural order:\n{_matters(spec['intents'])}")
+
+
+def edit_prompt(base_msg: str, spec: dict, mode: str, intents: list[dict]) -> list[dict]:
+    if mode == "S":
+        task = ("Rewrite this customer message with clearly different wording and sentence structure. Keep the same facts "
+                "and the same matters, and keep what the customer wants, when, and what the bank did.")
+    else:
+        t = next(x for x in intents if x["label"] == spec["target"]["label"])
+        task = (f"Edit this customer message so that only the matter `{t['label']}` changes. In the new version, "
+                f"{describe(t)}. Change as few words as possible, only in the part about that matter, but the result must "
+                "still make sense as a whole. Everything else stays exactly as it is.")
+    return _wrap(f'{task}\n\nOriginal message: "{base_msg}"\n\nThe new message raises exactly these matters:\n'
+                 f"{_matters(intents, with_source=False)}")
+
+
+def repair_prompt(message: str, intents: list[dict], issues: list[str]) -> list[dict]:
+    task = (f"It should raise exactly these matters:\n{_matters(intents, with_source=False)}" if intents else
+            "It should contain NO banking request, question or problem.")
+    return _wrap(f'Customer message: "{message}"\n\n{task}\n\nProblems found:\n' + "\n".join(f"- {i}" for i in issues)
+                 + "\n\nFix only what causes these problems and keep the rest. Make the meaning clear the way a real "
+                   "customer would, not with a status phrase.")
+
+
+# --------------------------------------------------------------------------------------------------
+# Blind reader
+# --------------------------------------------------------------------------------------------------
+READER_RULES = """For each matter answer three questions:
+- polarity: "want" = the customer wants the action, or wanted it in the past; "not_want" = the customer does not want it, or wants it undone.
+- time, when the customer wants the bank to act: "now"; "later" = at a later time, step or condition; "past" = nothing is wanted any more.
+- completion, what has happened to the named action: "open" = not done, or no answer yet; "refused" = the bank said no; "done".
+Use "unclear" for a value the text does not settle.
+
+Rules:
+1. A banking word in passing, or background to another request, is not a matter. A matter the customer presents as settled is one. An unsolved problem the customer reports is wanted now.
+2. If undoing one thing is a different action on the list, use that action: stopping a sent payment is cancel_transfer, want / now / open. Going back on a change already made under the same action is not_want / now / done (a new PIN put back to the old one, a closed account reopened, a cancelled transfer sent after all).
+3. The current wish counts: "I was going to close it but I'm staying" is not_want / now / open. After a refusal, a customer who accepts it, gives up or no longer needs the action is want / past / refused.
+4. A past date is not past time: "I asked on Monday and I'm still waiting" is want / now / open.
+5. "refused" needs a stated no from the bank. "We can't" is a no. So is a finished investigation that rejects the claim. Silence, delay and technical errors are open. If the customer asks again after a refusal, it is still refused.
+6. In declined_card_payment the declined payment is the problem itself, not a refusal.
+7. Not needed and never done is not_want / now / open. Finished, with nothing more needed, is want / past / done.
+8. "later" needs a stated later time, step or condition for the action, or "I'll come back to it". A question asked now about a future event is now.
+9. "Not yet", "for now" or "at the moment" without asking for the action at a later time, step or condition is not_want / now / open."""
+
+
+def reader_prompt(message: str) -> list[dict]:
+    actions = "\n".join(f"- {lab}: {act}" for lab, act in ACTION.items())
+    return [{"role": "system", "content": "You analyse messages from bank customers. You return only valid JSON."},
+            {"role": "user", "content":
+                "Read this customer message to a bank. A matter is an action or answer the customer wants, wanted, or "
+                "explicitly does not want from the bank. Find every matter (usually 0 to 3) and name it with the action "
+                f'from this list, or "other" for a real matter that is not in the list:\n{actions}\n\n{READER_RULES}\n\n'
+                "Then judge naturalness: would a real customer plausibly send this, with a clear purpose and consistent "
+                "facts? Answer pass, questionable or implausible, with a short reason.\n\n"
+                f'Message: "{message}"\n\n'
+                'Return JSON: {"matters": [{"label": "...", "evidence": "exact quote", '
+                '"polarity": "want|not_want|unclear", "time": "past|now|later|unclear", '
+                '"completion": "refused|open|done|unclear"}], '
+                '"naturalness": "pass|questionable|implausible", "naturalness_reason": "..."}'}]
+
+
+# --------------------------------------------------------------------------------------------------
+# Checks
+# --------------------------------------------------------------------------------------------------
+REFUSAL_WORDS = re.compile(
+    r"n['’]t\b|\bno\b|\bnot\b|\bcannot\b|\bunable\b|\bimpossible\b|refus|reject|den(?:y|ied)|turn(?:ed|ing)\b.{0,60}\bdown|"
+    r"declin|against|\bvalid\b|\bcorrect\b|dismiss|\bruled\b|too late|\bnothing\b", re.I)
+
+
+def local_checks(obj: dict | None, expected: list[dict], anchors: list[str]) -> list[str]:
+    """Deterministic checks of a writer output (empty list = pass)."""
+    if obj is None:
+        return ["output was not valid JSON"]
+    if obj.get("outcome") == "infeasible":
+        return [f"INFEASIBLE: {obj.get('reason', '')}"]
+    msg = obj.get("message")
+    if not isinstance(msg, str) or not msg.strip():
+        return ["no message text"]
+    issues, state = [], {x["label"]: x["state"] for x in expected}
+    listed = [x if isinstance(x, dict) else {} for x in obj.get("intents") or []]
+    if Counter(x.get("label") for x in listed) != Counter(list(state)):
+        issues.append(f"the listed matters {[x.get('label') for x in listed]} differ from the assignment {list(state)}")
+    for x in listed:
+        ev = x.get("evidence")
+        if not isinstance(ev, str) or not ev.strip() or ev not in msg:
+            issues.append(f"evidence for {x.get('label')} is not an exact quote")
+        elif state.get(x.get("label")) in ("CONTESTED", "REFUSED_CLOSED") and not REFUSAL_WORDS.search(ev):
+            issues.append(f"the quote for `{x['label']}` does not contain the bank's refusal")                    # D10
+    words = len(msg.split())
+    if not 6 <= words <= 90:
+        issues.append(f"length {words} words (allowed 6-90)")
+    if any(v1.jaccard(msg, a) >= 0.6 for a in anchors):
+        issues.append("too close to a source example")
+    return issues
+
+
+def read_state(m: dict) -> str:
+    """State of one matter in a blind reading; 'unclear' and 'OUTSIDE' never match an assignment."""
+    vals = [str(m.get(d) or UNCLEAR).strip().lower() for d in ("polarity", "time", "completion")]
+    if any(v not in (*allowed, UNCLEAR) for v, allowed in zip(vals, (POLARITY, TIME, COMPLETION))):
+        return OUTSIDE
+    return state_of(m["label"], *vals)
+
+
+def compare(reading: dict | None, expected: list[dict]) -> list[str]:
+    """Blind reading against the assignment. Issues are phrased for the repair (empty list = match)."""
+    if reading is None or not isinstance(reading.get("matters"), list):
+        return ["READER_FAILED"]
+    issues, want, got = [], {x["label"]: x["state"] for x in expected}, {}
+    for m in (m for m in reading["matters"] if isinstance(m, dict)):
+        lab = m.get("label")
+        if lab not in TYPE_OF:
+            issues.append(f"the reader found an extra banking matter outside the assignment: \"{m.get('evidence', '')}\"")
+        elif lab in got:
+            issues.append(f"the reader counted `{lab}` twice")
+        else:
+            got[lab] = m
+    for lab, state in want.items():
+        if lab not in got:
+            issues.append(f"the reader did not find the matter `{lab}` ({ACTION[lab]})")
+        elif read_state(got[lab]) != state:
+            read = " / ".join(str(got[lab].get(d)) for d in ("polarity", "time", "completion"))
+            issues.append(f"the matter `{lab}` should be {' / '.join(STATES[state])} but was read as {read}")
+    issues += [f"the reader found an unintended matter `{lab}` ({ACTION[lab]})" for lab in got if lab not in want]
+    if reading.get("naturalness") == "implausible":
+        issues.append(f"the message reads as implausible: {reading.get('naturalness_reason', '')}")
+    return issues
+
+
+# --------------------------------------------------------------------------------------------------
+# Run
+# --------------------------------------------------------------------------------------------------
+class Run(v1.Run):
+    """v1.Run (cache, caps, threads, results.jsonl) with the prompts and checks above."""
+
+    def make_message(self, item_id: str, first_prompt: list[dict], expected: list[dict], anchors: list[str]) -> dict:
+        public = [{"label": x["label"], "state": x["state"]} for x in expected]
+        trace = {"item_id": item_id, "expected": public, "versions": []}
+        obj = self.call(f"{item_id}:write", "writer", first_prompt)
+        for version in range(2):
+            issues, reading = local_checks(obj, expected, anchors), None
+            if not issues:
+                reading = self.call(f"{item_id}:read:v{version}", "reader", reader_prompt(obj["message"]))
+                issues = compare(reading, expected)
+            message = (obj or {}).get("message")
+            trace["versions"].append({"message": message, "writer_intents": (obj or {}).get("intents"),
+                                      "reading": reading, "issues": issues})
+            if not issues:
+                trace.update(status="accepted", message=message, repaired=version == 1,
+                             flags=v1.label_copy_flags(message, public))
+                return trace
+            if version == 1 or not message or any(i.startswith(("INFEASIBLE", "READER_FAILED")) for i in issues):
+                break
+            obj = self.call(f"{item_id}:repair", "writer", repair_prompt(message, expected, issues))
+        trace.update(status="rejected", message=None, repaired=len(trace["versions"]) > 1)
+        return trace
+
+    def process_spec(self, spec: dict) -> dict:
+        out = {"spec": spec, "base": None, "S": None, "CF": None}
+        anchors = [x["source_text"] for x in spec["intents"]]
+        out["base"] = base = self.make_message(spec["spec_id"], writer_prompt(spec), spec["intents"], anchors)
+        if base["status"] != "accepted" or "target" not in spec:
+            return out
+        for mode in ("CF",) if spec["kind"] == "pair" else ("S", "CF"):
+            intents = spec["intents"] if mode == "S" else child_intents(spec)
+            out[mode] = self.make_message(f"{spec['spec_id']}:{mode}", edit_prompt(base["message"], spec, mode, intents),
+                                          intents, anchors)
+        return out

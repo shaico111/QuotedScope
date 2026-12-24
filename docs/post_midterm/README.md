@@ -97,7 +97,7 @@ A new contributor without access to that desktop can read all results but cannot
 | [docs/model_a_scope_investigation.md](../model_a_scope_investigation.md), `results/run1-a12/`, `results/model_a_scope/` | current results |
 | [README.md](../../README.md) | accurate for the midterm system |
 | [docs/midterm_report.md](../midterm_report.md) | accurate history. Its §6 completion plan is **superseded** by file 05 |
-| [docs/annotation_guide.md](../annotation_guide.md) | valid for the four old states only; [v2](../annotation_guide_v2.md) is a draft until G1 |
+| [docs/annotation_guide.md](../annotation_guide.md) | valid for the four old states only; [v2](../annotation_guide_v2.md) is the frozen guide for the seven states |
 | On `midterm`: `AGENTS.md`, `MIDTERM_PLAN.md`, `WORK_PLAN.md`, `TASKS.md`, `docs/HANDOFF.md`, `docs/PLAN_2026-12-10.md` | **outdated**. `AGENTS.md` there is the original proposal-stage request, not guidance |
 
 ## Rules for whoever continues
