@@ -16,6 +16,7 @@ import json
 import random
 import re
 import unicodedata
+import zlib
 from collections import Counter
 from itertools import combinations
 
@@ -251,6 +252,18 @@ def describe(x: dict) -> str:
                             "incident to explain it, also when the matter is already settled" if facts else "")
 
 
+# One wording would become a cue for the state: with a single instruction, 23 of 23 messages said "I'm leaving that there".
+WAYS_TO_GIVE_UP = ("as something like \"I won't take it any further\"", 'as something like "fair enough, I accept that"',
+                   'as something like "I\'ll leave it"', 'as something like "it isn\'t worth arguing about"',
+                   'as something like "I can live with that"', 'as something like "consider my request withdrawn"',
+                   'as something like "I\'ve stopped asking for it"', 'as something like "no need to look at it again"')
+
+
+def _way_to_give_up(x: dict) -> str:
+    key = f"{x['label']}|{x.get('source_id')}|{x['give_up']}"
+    return WAYS_TO_GIVE_UP[zlib.crc32(key.encode()) % len(WAYS_TO_GIVE_UP)]
+
+
 def _situation(x: dict) -> str:
     lab, st, kind = x["label"], x["state"], TYPE_OF[x["label"]]
     act = WRITER_ACTION[lab]
@@ -267,7 +280,9 @@ def _situation(x: dict) -> str:
     if st in ("CONTESTED", "REFUSED_CLOSED"):
         no = REFUSED_PROBLEM.get(lab, f"the bank refused to {act}")
         end = PROTEST[x["protest"]] if st == "CONTESTED" else GIVE_UP[x["give_up"]]
-        drop = "" if st == "CONTESTED" else ". The message makes clear that the customer is dropping it"
+        drop = "" if st == "CONTESTED" else (
+            ". The message must say both things about this matter: that the bank said no, "
+            f"and that the customer gives up on it. Giving up is said {_way_to_give_up(x)}, not with another set phrase")
         return f"{no}: {REFUSAL[x['refusal']]}. The message says so. {end}{drop}"
     if st == "UNWANTED":
         soft = ('The customer may say "for now", "at the moment" or "not yet", but does not ask for it at a later time'

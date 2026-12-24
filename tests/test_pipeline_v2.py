@@ -98,6 +98,15 @@ def test_the_full_run_waits_for_both_approvals():
     assert P.gated(specs, "all", "Shai and Liza") == specs
 
 
+def test_only_a_dropped_refusal_asks_for_both_facts():
+    dropped = P.describe({"label": "change_pin", "state": "REFUSED_CLOSED", "refusal": "said_no", "give_up": "other_way"})
+    contested = P.describe({"label": "change_pin", "state": "CONTESTED", "refusal": "said_no", "protest": "disagrees"})
+    assert "must say both things" in dropped and "must say both things" not in contested
+    ways = Counter(P._way_to_give_up({**x, "give_up": x["give_up"]}) for spec in P.build_specs("train", 300, 31, SRC, families=200)
+                   for x in spec["intents"] if x["state"] == "REFUSED_CLOSED")
+    assert len(ways) == len(P.WAYS_TO_GIVE_UP) and max(ways.values()) < 0.3 * sum(ways.values())       # no wording dominates
+
+
 def test_quotes_keep_order_and_negation():
     text = "I asked for a refund but it was never approved. My receipt is valid."
     assert P._in_text("I asked for a refund", text) and P._in_text("a refund ... it was never approved", text)

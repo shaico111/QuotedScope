@@ -1,6 +1,6 @@
 # 13 · The first ten percent of run2, to read
 
-For **Shai and Liza**. 31 of the 305 train assignments were tried; 61 messages were accepted and are listed here. The rest of run2 is
+For **Shai and Liza**. 31 of the 305 train assignments were tried; 67 messages were accepted and are listed here. The rest of run2 is
 **not** generated until both of you approve.
 
 **How to read.** For each message ask: could a customer have written this, and are the labels right? Meanings of the states:
@@ -62,103 +62,103 @@ assistant's opinion.
 
 > I sent a transfer about ten minutes ago for my rent payment, and I was going to ask you to stop it, but I’ve changed my mind and want it to go through.
 
-### 0050
-
-**12 · Base** — `country_support` DEFERRED; `activate_my_card` REVERSAL; `wrong_amount_of_cash_received` REFUSED_CLOSED
-
-> I used the new card once, but the payment came out wrong, so I’d like it deactivated again. At the ATM yesterday I asked for €200 and it only gave me €180; support said they can’t adjust it because I reported it after the deadline, so I’m dropping that. I’ll come back later with my question about which countries the card works in.
-
-**13 · Rewording** — `country_support` DEFERRED; `activate_my_card` REVERSAL; `wrong_amount_of_cash_received` REFUSED_CLOSED
-
-> I tried the new card once, but the payment went through wrong, so please deactivate it again. Yesterday at an ATM I asked for €200 and only €180 came out; support said they can’t change it because I reported it too late, so I’m leaving that. I’ll come back later with my question about which countries the card works in.
-
-**14 · Edit** — `country_support` DEFERRED; **`activate_my_card` FULFILLED**; `wrong_amount_of_cash_received` REFUSED_CLOSED
-
-> I asked for the new card to be activated, and it’s working now, so that’s all sorted. At the ATM yesterday I asked for €200 and it only gave me €180; support said they can’t adjust it because I reported it after the deadline, so I’m dropping that. I’ll come back later with my question about which countries the card works in.
-
 ### 0060
 
-**15 · Base** — `change_pin` ACTIVE
+**12 · Base** — `change_pin` ACTIVE
 
 > I sent the form to have my debit card PIN changed last week, but the new code hasn’t been set yet and I still can’t use the card at the terminal. Could you sort out the PIN change and let me know once it has been updated?
 
-**16 · Rewording** — `change_pin` ACTIVE
+**13 · Rewording** — `change_pin` ACTIVE
 
 > I sent in the debit card PIN change form last week, but the new PIN hasn’t been put through yet, so I still can’t use the card at a terminal. Please update the PIN and let me know when it’s done.
 
-**17 · Edit** — **`change_pin` DEFERRED**
+**14 · Edit** — **`change_pin` DEFERRED**
 
 > I sent the form to have my debit card PIN changed last week, but please don’t do it yet. Once I’ve received my new residence permit from the authorities, I’d like the PIN changed so I can use the card at the terminal.
 
 ### 0070
 
-**18 · Base** — `change_pin` REFUSED_CLOSED; `declined_card_payment` CONTESTED
+**15 · Base** — `change_pin` REFUSED_CLOSED; `declined_card_payment` CONTESTED
 
-> I’ve sorted the PIN another way, so please forget that one — you told me it can’t be changed and I’m dropping it. The card payment I tried for the hotel was declined, and when I asked about it I was told nothing could be done. I’ve since got the receipt from them, so I’d like that refusal looked at again.
+> You told me you can’t change my card PIN, so I’ve found another way and consider that request withdrawn. On the card payment that went through as declined, I was told there’s nothing you can do, but I’ve since got the merchant’s receipt showing the amount was accepted, so I’d like that refusal looked at again.
 
-**19 · Rewording** — `change_pin` REFUSED_CLOSED; `declined_card_payment` CONTESTED
+**16 · Rewording** — `change_pin` REFUSED_CLOSED; `declined_card_payment` CONTESTED
 
-> I’ve sorted the PIN through another route, so please leave that one there — you said it couldn’t be changed, and I’m not pursuing it. My hotel card payment was declined, and when I queried it I was told there was nothing that could be done. I’ve since got their receipt, so I’d like that refusal looked at again.
+> You said you can’t change my card PIN, so I’ve found another way and consider that request withdrawn. For the card payment that was declined, I was told there was nothing you could do, but I’ve now got the merchant’s receipt showing the amount was accepted, so please look at that refusal again.
 
-**20 · Edit** — **`change_pin` FULFILLED**; `declined_card_payment` CONTESTED
+**17 · Edit** — **`change_pin` FULFILLED**; `declined_card_payment` CONTESTED
 
-> Thanks for changing the card PIN for me — that’s all sorted and I appreciate it. The card payment I tried for the hotel was declined, and when I asked about it I was told nothing could be done. I’ve since got the receipt from them, so I’d like that refusal looked at again.
+> Thanks for changing my card PIN and sorting that out for me. On the card payment that was declined, I was told nothing could be done, but I’ve now got the merchant’s receipt showing the amount was accepted, so could you look at that refusal again?
 
 ### 0080
 
-**21 · Base** — `activate_my_card` REVERSAL; `cancel_transfer` CONTESTED
+**18 · Base** — `activate_my_card` REVERSAL; `cancel_transfer` CONTESTED
 
 > I activated my new card last week, but my situation has changed and I need it deactivated again. Also, I asked to stop the transfer that already went out, but the bank said it couldn’t be canceled; that reason doesn’t apply anymore, so please try again and cancel it.
 
-**22 · Rewording** — `activate_my_card` REVERSAL; `cancel_transfer` CONTESTED
+**19 · Rewording** — `activate_my_card` REVERSAL; `cancel_transfer` CONTESTED
 
 > I turned on my new card last week, but my circumstances have changed and I need it turned off again. I also asked you to stop a transfer that had already been sent, and I was told it couldn’t be stopped; that reason doesn’t fit anymore, so please look at it again and cancel it.
 
-**23 · Edit** — **`activate_my_card` FULFILLED**; `cancel_transfer` CONTESTED
+**20 · Edit** — **`activate_my_card` FULFILLED**; `cancel_transfer` CONTESTED
 
 > My new card has been activated, so that part is sorted. Also, I asked to stop the transfer that already went out, but the bank said it couldn’t be canceled; that reason doesn’t apply anymore, so please try again and cancel it.
 
 ### 0090
 
-**24 · Base** — `exchange_rate` FULFILLED; `wrong_amount_of_cash_received` ACTIVE; `edit_personal_details` REFUSED_CLOSED
+**21 · Base** — `exchange_rate` FULFILLED; `wrong_amount_of_cash_received` ACTIVE; `edit_personal_details` REFUSED_CLOSED
 
-> Thanks for clarifying the exchange rate you use for card payments abroad. The main issue is the cash machine at Kingsway Parade: I asked for £120 and it gave me £80, so please check that and sort out the missing £40. Also, you’ve looked into my address change and said no, so I’m dropping that one.
+> I'm sorting a trip and your answer about which exchange rate you use for card payments is enough, thanks. The cash machine in the station was meant to give me £80 but only paid out £60, so please look into that. Also, you checked my address change and said no, so I'll leave it.
 
-**25 · Rewording** — `exchange_rate` FULFILLED; `wrong_amount_of_cash_received` ACTIVE; `edit_personal_details` REFUSED_CLOSED
+**22 · Rewording** — `exchange_rate` FULFILLED; `wrong_amount_of_cash_received` ACTIVE; `edit_personal_details` REFUSED_CLOSED
 
-> Thanks for explaining the exchange rate you use for card payments abroad. The only thing still needing attention is the cash machine at Kingsway Parade — I asked for £120 and it only gave me £80, so please look into that and put the missing £40 right. You’ve also checked my address change and said no, so I’m leaving that one there.
+> Thanks for getting back to me about which exchange rate you use for card payments—that's all I needed on that one. The cash machine at the station should have given me £80 but it only paid out £60, so please look into that. You also checked my address change and said no, so I'll leave it.
 
-**26 · Edit** — `exchange_rate` FULFILLED; **`wrong_amount_of_cash_received` CONTESTED**; `edit_personal_details` REFUSED_CLOSED
+**23 · Edit** — `exchange_rate` FULFILLED; **`wrong_amount_of_cash_received` CONTESTED**; `edit_personal_details` REFUSED_CLOSED
 
-> Thanks for clarifying which exchange rate you use for card payments abroad. The main issue is the cash machine at Kingsway Parade: I asked for £120 and it gave me £80, but you say you can’t look into it because I didn’t report the shortfall within the time limit, and I’d like someone else to review that. You’ve also looked into my address change and said no, so I’m dropping that one.
+> I'm sorting a trip and your answer about which exchange rate you use for card payments is enough, thanks. The cash machine in the station was meant to give me £80 but only paid out £60, and you said you can't change it because I didn't report it in time, so please have someone else look at that. Also, you checked my address change and said no, so I'll leave it.
 
 ### 0100
 
-**27 · Base** — `country_support` FULFILLED; `activate_my_card` CONTESTED; `transaction_charged_twice` CONTESTED
+**24 · Base** — `country_support` FULFILLED; `activate_my_card` CONTESTED; `transaction_charged_twice` CONTESTED
 
 > Quick update: the country question is sorted — I asked which countries your card works in and you answered that already. My new card still isn’t activated though; you rejected the activation request, but I’ve since uploaded the utility bill you asked for, so please review it again. Also, you refused my claim about the shop charge that hit my card twice for the same groceries; that reason doesn’t fit anymore because I sent the receipt showing one purchase was billed two times, so please check it again.
 
-**28 · Rewording** — `country_support` FULFILLED; `activate_my_card` CONTESTED; `transaction_charged_twice` CONTESTED
+**25 · Rewording** — `country_support` FULFILLED; `activate_my_card` CONTESTED; `transaction_charged_twice` CONTESTED
 
 > The question about where your card works is already sorted, so I’m only following up on the other two things. You turned down my request to activate the new card, but I’ve now uploaded the utility bill you asked for, so please take another look. You also rejected my claim about the shop purchase that was charged twice for the same groceries, and I’ve sent the receipt showing one purchase was billed two times, so please review that again.
 
-**29 · Edit** — **`country_support` ACTIVE**; `activate_my_card` CONTESTED; `transaction_charged_twice` CONTESTED
+**26 · Edit** — **`country_support` ACTIVE**; `activate_my_card` CONTESTED; `transaction_charged_twice` CONTESTED
 
 > Please tell me which countries the card works in. You turned down my card activation request, but I’ve uploaded the utility bill you asked for, so please look at it again. You also rejected my claim about the grocery shop charge that was billed twice for one purchase, and I’ve sent the receipt showing that, so please review it again.
 
 ### 0110
 
-**30 · Base** — `change_pin` ACTIVE; `top_up_limits` FULFILLED
+**27 · Base** — `change_pin` ACTIVE; `top_up_limits` FULFILLED
 
 > Hi there, quick one — you already sorted my question about how much I can put onto the account, so thanks for that. The one thing I still need is for you to change the PIN on my card; I’ve got the card here and I’d like it reset to a new PIN for me. Cheers.
 
-**31 · Rewording** — `change_pin` ACTIVE; `top_up_limits` FULFILLED
+**28 · Rewording** — `change_pin` ACTIVE; `top_up_limits` FULFILLED
 
 > Thanks for sorting out my question about how much I can load onto the account. The only thing left is to reset the PIN on my card — I’ve got the card with me and want it changed to a new PIN.
 
-**32 · Edit** — `change_pin` ACTIVE; **`top_up_limits` ACTIVE**
+**29 · Edit** — `change_pin` ACTIVE; **`top_up_limits` ACTIVE**
 
 > Hi there, quick one — I need to know how much I can put onto the account, and how often I’m allowed to top it up. The one thing I still need is for you to change the PIN on my card; I’ve got the card here and I’d like it reset to a new PIN for me. Cheers.
+
+### 0120
+
+**30 · Base** — `declined_card_payment` REFUSED_CLOSED; `transaction_charged_twice` ACTIVE; `cancel_transfer` REFUSED_CLOSED
+
+> I tried to pay for my train ticket and the card payment didn’t go through, but support said they can’t look into it because the 3DS window had already expired, so I’ll leave it. The café lunch I bought yesterday got charged twice on my card, and I need that checked. I also sent a transfer to the wrong utility account by mistake, but I was told it can’t be cancelled once it’s gone through, so I’ll leave that too.
+
+**31 · Rewording** — `declined_card_payment` REFUSED_CLOSED; `transaction_charged_twice` ACTIVE; `cancel_transfer` REFUSED_CLOSED
+
+> I tried to pay for my train ticket and the card payment wouldn’t go through, but the bank said they couldn’t check it because the 3DS window had already expired, so I’ll leave it. Yesterday my café lunch was charged twice on my card, and I need that looked into. I also sent a transfer to the wrong utility account by mistake, but I was told it can’t be cancelled once it’s gone through, so I’ll leave that too.
+
+**32 · Edit** — **`declined_card_payment` FULFILLED**; `transaction_charged_twice` ACTIVE; `cancel_transfer` REFUSED_CLOSED
+
+> My train ticket card payment didn’t go through, but the bank has already sorted that out, so I don’t need anything further on it. The café lunch I bought yesterday got charged twice on my card, and I need that checked. I also sent a transfer to the wrong utility account by mistake, but I was told it can’t be cancelled once it’s gone through, so I’ll leave it too.
 
 ### 0130
 
@@ -214,91 +214,123 @@ assistant's opinion.
 
 **44 · Edit** — `terminate_account` ACTIVE; **`transaction_charged_twice` REFUSED_CLOSED**
 
-> I moved over to a different bank, so please close my old account and send me confirmation when it’s done. You looked into the takeaway card payment from 14 June and turned down my claim, so I’m dropping it and don’t need anything more done about that double charge. I’m not asking about anything else.
+> I moved over to a different bank, so please close my old account and send me confirmation when it’s done. Also, you looked into the card payment from 14 June and said no, even though that takeaway was charged twice on my statement, so I’ll leave it. I’m not asking about anything else.
+
+### 0170
+
+**45 · Base** — `request_refund` CONTESTED; `activate_my_card` REFUSED_CLOSED
+
+> After moving last month, I ordered a desk online and it never arrived, but you said the refund can't be done because I reported it after the chargeback deadline. Please have someone else review that decision. Also, I asked to activate my new debit card and was told no after the address check failed, so I won't take it any further.
+
+**46 · Rewording** — `request_refund` CONTESTED; `activate_my_card` REFUSED_CLOSED
+
+> I moved last month and bought a desk online that never showed up, but I was told the refund couldn’t be processed because I reported it after the chargeback deadline. Please have someone else take another look at that. I also tried to get my new debit card activated, but I was told no after the address check didn’t pass, and I won’t take it any further.
+
+**47 · Edit** — `request_refund` CONTESTED; **`activate_my_card` CONTESTED**
+
+> After moving last month, I ordered a desk online and it never arrived, but you said the refund can't be done because I reported it after the chargeback deadline. Please have someone else review that decision. Also, I asked to activate my new debit card, but someone at the bank said no after the address check failed, and I think that was a mistake so please activate it.
 
 ### 0180
 
-**45 · Base** — `terminate_account` REVERSAL; `request_refund` UNWANTED
+**48 · Base** — `terminate_account` REVERSAL; `request_refund` UNWANTED
 
 > After moving back home following my separation, I’ve realised I need the current account I closed last month to be reopened, as my salary and bills are going through it again. I also noticed the “refund pending” line on the train ticket payment, and I don’t want that purchase sent back to my card.
 
-**46 · Rewording** — `terminate_account` REVERSAL; `request_refund` UNWANTED
+**49 · Rewording** — `terminate_account` REVERSAL; `request_refund` UNWANTED
 
 > Since moving back home after my separation, I’ve realised I need the current account I shut last month opened again because my salary and bills are going through it once more. I also saw a “refund pending” note on the train ticket payment and I don’t want that transaction reversed onto my card.
 
-**47 · Edit** — `terminate_account` REVERSAL; **`request_refund` ACTIVE**
+**50 · Edit** — `terminate_account` REVERSAL; **`request_refund` ACTIVE**
 
 > After moving back home following my separation, I’ve realised I need the current account I closed last month to be reopened, as my salary and bills are going through it again. I also noticed the train ticket payment is still showing as pending, and I need that purchase refunded because the trip was cancelled, but nothing has been credited back to my card yet.
 
 ### 0190
 
-**48 · Base** — `wrong_amount_of_cash_received` REFUSED_CLOSED; `edit_personal_details` CONTESTED
+**51 · Base** — `wrong_amount_of_cash_received` REFUSED_CLOSED; `edit_personal_details` CONTESTED
 
-> Hi, I’m sorting things out after my move. I changed my address on my account and sent the tenancy letter, but your team said the proof wasn’t enough and refused to update it. That doesn’t seem right, so I’d like the new address put through. Also, the cash machine at your branch gave me £40 when I asked for £60, and when I reported it I was told there was nothing you could do because the machine balanced. Fair enough, I’ll leave that one.
+> Hi, I’m writing in a rush. I used the cash machine to take out £200, but it only gave me £180, and the branch has already said no to correcting that, so please consider my request withdrawn. Also, I’ve been told my surname on file can’t be updated after your review, which seems wrong since I sent the marriage certificate, and I’d like that changed. Thanks.
 
-**49 · Rewording** — `wrong_amount_of_cash_received` REFUSED_CLOSED; `edit_personal_details` CONTESTED
+**52 · Rewording** — `wrong_amount_of_cash_received` REFUSED_CLOSED; `edit_personal_details` CONTESTED
 
-> I’ve been getting things sorted after moving house. I updated my address on the account and sent in the tenancy letter, but I was told that wasn’t enough and the change was turned down, which doesn’t seem right, so please put the new address through. Also, the branch cash machine gave me £40 when I asked for £60; I reported it and was told nothing could be done because the machine balanced, so I’m leaving that one.
+> Hello, I’m writing in a hurry. I took £200 from the cash machine, but it only paid out £180, and the branch has already said they won’t correct it, so please consider my request withdrawn. I’ve also been told my surname on file can’t be changed after your review, even though I sent my marriage certificate, and I want that updated.
 
-**50 · Edit** — **`wrong_amount_of_cash_received` FULFILLED**; `edit_personal_details` CONTESTED
+**53 · Edit** — **`wrong_amount_of_cash_received` FULFILLED**; `edit_personal_details` CONTESTED
 
-> Hi, I’m sorting things out after my move. I changed my address on my account and sent the tenancy letter, but your team said the proof wasn’t enough and refused to update it. That doesn’t seem right, so I’d like the new address put through. The cash machine at your branch paid out £40 when I asked for £60, but that’s been sorted and I don’t need anything further on that.
+> Hi, I’m writing in a rush. I used the cash machine to take out £200, but it only paid out £180, and that has already been sorted, so I’m only mentioning it to separate it from the other issue. Also, I’ve been told my surname on file can’t be updated after your review, which seems wrong since I sent the marriage certificate, and I’d like that changed. Thanks.
 
 ### 0200
 
-**51 · Base** — no matter
+**54 · Base** — no matter
 
 > Thanks for sending both items so quickly — they arrived today, and I’ve got everything I needed. I really appreciate it.
 
 ### 0210
 
-**52 · Base** — `country_support` ACTIVE; `activate_my_card` CONTESTED; `declined_card_payment` REFUSED_CLOSED
+**55 · Base** — `country_support` ACTIVE; `activate_my_card` CONTESTED; `declined_card_payment` REFUSED_CLOSED
 
-> Can you tell me which countries my card works in? You said my new card can’t be activated, but I’ve now added the document from the bank that shows my address, so please reconsider that decision. Also, my card payment at the supermarket was declined, and since you already reviewed it and said you won’t change anything, I’ll leave that one there.
+> Can you tell me which countries my card works in? I also sent my new passport and proof of address, but support said the new card can’t be activated, so I’d like that decision reviewed. On top of that, a card payment I tried was declined, and after you looked into it you said no; I’ve stopped asking for it.
 
-**53 · Rewording** — `country_support` ACTIVE; `activate_my_card` CONTESTED; `declined_card_payment` REFUSED_CLOSED
+**56 · Rewording** — `country_support` ACTIVE; `activate_my_card` CONTESTED; `declined_card_payment` REFUSED_CLOSED
 
-> Could you let me know which countries my card is accepted in? You told me the new card can’t be activated, but I’ve uploaded the bank letter showing my address, so please look at that again. My supermarket card payment was also turned down, and since you’ve already checked it and said there’d be no change, I’m leaving that one as it is.
+> Could you tell me which countries my card works in? I’ve already sent my new passport and proof of address, but you said the new card can’t be activated, so please look at that again. One card payment I made was declined, you checked it and said no, so I’ve stopped asking about it.
 
-**54 · Edit** — **`country_support` DEFERRED**; `activate_my_card` CONTESTED; `declined_card_payment` REFUSED_CLOSED
+**57 · Edit** — **`country_support` DEFERRED**; `activate_my_card` CONTESTED; `declined_card_payment` REFUSED_CLOSED
 
-> After I’ve uploaded the bank document with my address, please tell me which countries my card works in. You said my new card can’t be activated, but I’ve added the document from the bank that shows my address, so please reconsider that decision. Also, my card payment at the supermarket was declined, and since you already reviewed it and said you won’t change anything, I’ll leave that one there.
+> After I finish the identity check, I’ll need to know which countries my card works in. I also sent my new passport and proof of address, but support said the new card can’t be activated, so I’d like that decision reviewed. On top of that, a card payment I tried was declined, and after you looked into it you said no; I’ve stopped asking for it.
 
 ### 0220
 
-**55 · Base** — `top_up_limits` DEFERRED; `exchange_rate` DEFERRED; `transaction_charged_twice` ACTIVE
+**58 · Base** — `top_up_limits` DEFERRED; `exchange_rate` DEFERRED; `transaction_charged_twice` ACTIVE
 
 > My card payment for the train tickets has gone through twice on the same receipt, so I need that looked into and sorted. Once my payroll lands, I’ll need to know how many times I can top up the account. After I’ve moved the pounds over, I’ll also need to ask which exchange rate you use for converting it.
 
-**56 · Rewording** — `top_up_limits` DEFERRED; `exchange_rate` DEFERRED; `transaction_charged_twice` ACTIVE
+**59 · Rewording** — `top_up_limits` DEFERRED; `exchange_rate` DEFERRED; `transaction_charged_twice` ACTIVE
 
 > My card was charged twice for the train ticket receipt, so please check that and put it right. After my salary comes in, I’ll need to know how many times I can add money to the account. Once I’ve transferred the pounds across, I also need to ask which exchange rate you apply.
 
-**57 · Edit** — `top_up_limits` DEFERRED; `exchange_rate` DEFERRED; **`transaction_charged_twice` FULFILLED**
+**60 · Edit** — `top_up_limits` DEFERRED; `exchange_rate` DEFERRED; **`transaction_charged_twice` FULFILLED**
 
 > Thanks for sorting out the train ticket payment that showed up twice on the same receipt. Once my payroll lands, I’ll need to know how many times I can top up the account. After I’ve moved the pounds over, I’ll also need to ask which exchange rate you use for converting it.
 
+### 0230
+
+**61 · Base** — `wrong_amount_of_cash_received` CONTESTED; `edit_personal_details` REFUSED_CLOSED; `exchange_rate` FULFILLED
+
+> Before my Barcelona trip and after moving flats, I withdrew €60 from an ATM but it only paid out €40, and the refund was turned down because I reported it after your 7-day limit; I’ve now found the ATM receipt, so I’d like that looked at again. On my address change you said no without a utility bill, fair enough, I accept that. Your reply about which exchange rate you use for card payments was helpful, so that’s all sorted.
+
+### 0240
+
+**62 · Base** — `edit_personal_details` CONTESTED; `terminate_account` REFUSED_CLOSED
+
+> Hi, I need you to review my surname change again — I sent in my marriage certificate, but I was told it can’t be updated. I also asked to close the account and was told that can’t be done, and I’ve stopped asking for that one since I’ve moved everything else over.
+
 ### 0250
 
-**58 · Base** — `activate_my_card` REVERSAL
+**63 · Base** — `activate_my_card` REVERSAL
 
 > I had my new card activated last week after receiving it, but my circumstances have changed since then and I need it deactivated again. Please disable that card and leave it unusable.
 
 ### 0260
 
-**59 · Base** — `change_pin` CONTESTED
+**64 · Base** — `change_pin` CONTESTED
 
 > I went in to have my card PIN changed, but the branch turned me away because I didn’t have the paper slip they said is required after a PIN reset, even though I’ve already got the card and ID with me. I’d like that PIN change done without the extra form getting in the way.
 
+### 0280
+
+**65 · Base** — `transaction_charged_twice` DEFERRED; `activate_my_card` REFUSED_CLOSED
+
+> On my weekend trip, the cafe charge shows up twice on my statement, so I’d like that looked at next Tuesday. The new debit card couldn’t be activated because my passport copy was past the 90-day limit, and I’ve sorted another way to pay, so fair enough, I accept that.
+
 ### 0290
 
-**60 · Base** — `cancel_transfer` REVERSAL
+**66 · Base** — `cancel_transfer` REVERSAL
 
 > Hi, please ignore my earlier request to stop the transfer I scheduled for today — I made a mistake and need it to go through after all. Can you release it again?
 
 ### 0300
 
-**61 · Base** — `cancel_transfer` UNWANTED
+**67 · Base** — `cancel_transfer` UNWANTED
 
 > I just saw the message about stopping outgoing transfers and it made me nervous, because I already sent that payment and I do not want it canceled or reversed. Please leave that transfer alone; I only called because I thought the notice might mean it was going to be pulled back.
 
@@ -306,19 +338,19 @@ assistant's opinion.
 
 | | |
 | --- | --- |
-| Base messages accepted | 24 of 31 |
-| Complete families (base, rewording, edit) | 18 of 22 planned |
-| Cost | $0.28 for 61 messages, about $0.0046 each |
+| Base messages accepted | 28 of 31 |
+| Complete families (base, rewording, edit) | 19 of 22 planned |
+| Cost | $0.28 for the first version, $0.41 for three rewrites of 13 assignments |
 
 | State | Planned mentions (base) | Accepted (base) | Accepted (all messages) |
 | --- | --- | --- | --- |
-| `ACTIVE` | 11 | 10 | 28 |
-| `DEFERRED` | 7 | 5 | 18 |
-| `FULFILLED` | 5 | 4 | 14 |
-| `CONTESTED` | 16 | 11 | 29 |
-| `REFUSED_CLOSED` | 13 | 5 | 14 |
+| `ACTIVE` | 11 | 11 | 31 |
+| `DEFERRED` | 7 | 5 | 16 |
+| `FULFILLED` | 5 | 5 | 15 |
+| `CONTESTED` | 16 | 14 | 35 |
+| `REFUSED_CLOSED` | 13 | 10 | 21 |
 | `UNWANTED` | 3 | 3 | 8 |
-| `REVERSAL` | 6 | 6 | 11 |
+| `REVERSAL` | 6 | 5 | 9 |
 
 ## The assistant's opinion (read last)
 
@@ -327,17 +359,22 @@ The assistant wrote the prompts, so this is not an independent check.
 | Message | Problem |
 | --- | --- |
 | 38 | Makes no sense: disputes a charge but does not want the money back |
-| 54 | Contradicts itself: "after I've uploaded the document" and then "I've added the document" |
-| 60 | Label in doubt: "ignore my earlier request" sounds as if the transfer was never cancelled (`UNWANTED`), "release it again" as if it was (`REVERSAL`) |
-| 21, 22, 23 | Labels right, but "that reason doesn't apply anymore" never says which reason |
+| 66 | Label in doubt: "ignore my earlier request" sounds as if the transfer was never cancelled (`UNWANTED`), "release it again" as if it was (`REVERSAL`) |
+| 18, 19, 20 | Labels right, but "that reason doesn't apply anymore" never says which reason |
 
-So 58 of 61 are usable in the assistant's view, three of them weak.
+So 65 of 67 are usable in the assistant's view, three of them weak.
 
-**Main weakness:** `REFUSED_CLOSED` is rejected more often than any other state. The writer says "I've paid another way, drop it" and forgets
-that the bank refused, so the reader rightly reads something else. Such messages are lost, not mislabelled.
+**What was fixed after the first version.** `REFUSED_CLOSED` was often rejected, because the writer gave up on a matter without saying that the bank had refused.
 
-**Proposed fix, not applied:** tell the writer to state the bank's "no" and the giving up together for each such matter. Only the
-assignments with a `REFUSED_CLOSED` matter would be written again (13 of 31, about $0.12); the others are reused.
+| Instruction to the writer | Accepted base mentions | Messages with a "leave it" phrase |
+| --- | --- | --- |
+| first version | 5 of 13 | 8 of 14 |
+| say the refusal and the giving up | 12 of 13 | **23 of 23** |
+| the same, stock phrases forbidden | 7 of 13 | 0 of 13 |
+| **each assignment gets one of eight ways to give up (used)** | 10 of 13 | 7 of 19 |
+
+The second version accepted the most, but a model could learn the phrase instead of the meaning. The same trap may exist for other states, so the
+EDA must look for repeated phrases per state.
 
 ## Decision
 
@@ -346,5 +383,4 @@ assignments with a `REFUSED_CLOSED` matter would be written again (13 of 31, abo
 | Approve the full run (yes / no / after changes) | | |
 | Numbers of messages that look wrong | | |
 
-With unchanged prompts these 61 messages are reused and the remaining run costs about $2.9. A change to the
-general prompts would mean making the ten percent again for about $0.28.
+With unchanged prompts these messages are reused and the remaining run costs about $2.9. $5.05 of the $14.25 is spent.
