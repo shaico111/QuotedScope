@@ -63,7 +63,7 @@ members must understand the whole project.
 
 | ID | Task | Owner | Needs | Output | Done when |
 | --- | --- | --- | --- | --- | --- |
-| T2.1 | Implement schema, prompts, reader, review sheets (D1–D14) | Shai + AI | G1 | code + tests | tests pass, old ones included |
+| T2.1 | Implement schema, prompts, reader, review sheets (D1–D17) | Shai + AI | G1 | code + tests | tests pass, old ones included |
 | T2.2 | 10 prompts by hand, then a 40-spec smoke run; read all of it | AI, Shai samples | T2.1, budget | notes, prompt v2 | **G2** |
 | T2.3 | Generate run2 train and dev | Shai | G2 | `data/pipeline/run2` | minimum sizes met; every state × type cell filled |
 | T2.4 | Read and label all dev messages blind, with a model family other than the writer and reader | AI | T2.3 | dev v2 | differences from the intended labels resolved and logged; described as AI-checked |

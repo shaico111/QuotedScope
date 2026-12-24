@@ -44,6 +44,9 @@ chosen first, attributes sampled, prompts and outputs logged.
 | D12 | New prompts mean a new `RUN` name (`run2`); run1 files are never overwritten | cache is keyed by item |
 | D13 | An `UNWANTED` intent needs a trigger in the message: an earlier request, an offer or notice from the bank, a similar action being taken, or a worry that it might happen. No refusals of things nobody raised | pilot comment P1, [file 08](08_label_pilot.md) |
 | D14 | At most a quarter of the messages with no intent may be pure small talk; the rest are thanks, a greeting, or a banking remark with no request | pilot comment P2 |
+| D15 | In a base message, at most one matter that needs no action (`UNWANTED`, `FULFILLED`, `REFUSED_CLOSED`) when k ≤ 2, and at most two when k = 3 | both pilot models called stacked side remarks artificial |
+| D16 | The matters in one message share a plausible situation (a trip, a new card, moving home), or one leads and the others are short additions. Topic pairs stay balanced (D9), so this guides the writer and does not filter pairs | pilot comment 4 |
+| D17 | Do not generate: impossible without a stated refusal (+1, −1, 0); a case closed with no result; information the customer found without the bank | unclear or borderline by rules 1 and 6 |
 
 **Contrast and CF edits** use eight transitions, balanced:
 

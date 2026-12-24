@@ -169,7 +169,7 @@ On dev during development and on the test after scoring:
 | File | Change |
 | --- | --- |
 | `scripts/qs/schema.py` | seven states, P/T/C mapping, allowed table, legacy mapping, next-step lookup |
-| `scripts/qs/pipeline.py` | D1–D14: specs, prompts, reader format, transitions |
+| `scripts/qs/pipeline.py` | D1–D17: specs, prompts, reader format, transitions |
 | `scripts/qs/review.py` | P/T/C columns, κ per dimension |
 | `scripts/evaluate.py` | tuples over P/T/C, next step, seeds, legacy view. **Remove the absolute path from reports** |
 | `scripts/qs/joint.py` (new) | the joint model, its decoding, save and load |

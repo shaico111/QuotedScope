@@ -1,6 +1,7 @@
-# Annotation guide v2 (draft for the labelling pilot)
+# Annotation guide v2
 
-**Status:** draft. It becomes final after the pilot (gate G1). Labels in run1 and the midterm results use
+**Status:** updated after the pilot on 24 December 2026. Final once Shai and Liza approve the four rule changes listed in
+[08_label_pilot.md](post_midterm/08_label_pilot.md). Labels in run1 and the midterm results use
 [guide v1](annotation_guide.md). The reasoning behind v2 is in
 [02_task_and_labels.md](post_midterm/02_task_and_labels.md).
 
@@ -62,6 +63,8 @@ We want to know which combinations we missed. Use `unclear` only when you cannot
 
 1. **Is it raised?** A banking word mentioned in passing, or as background to another request, is not an intent.
    *"I used my card in Oslo and it was lovely"* → no intent.
+   A matter the customer presents as settled does count, even if they settled it themselves: *"I checked that the card works in
+   Peru, so that's sorted"* → `country_support`, want / past / done. Without *"that's sorted"* or similar, it is only background.
 2. **Which intent?** If undoing one thing is a *different* intent on the list, use that intent. *"Stop the payment I sent to
    Dan"* is `cancel_transfer`, want / now / open. If the customer wants to go back on a change that was already made under the
    *same* intent, it is a `REVERSAL` of that intent, not a new request: a changed name, address or PIN put back as it was.
@@ -74,12 +77,21 @@ We want to know which combinations we missed. Use `unclear` only when you cannot
 5. **A past date is not past time.** *"I asked on Monday and I'm still waiting"* → now.
 6. **`refused` needs a stated refusal by the bank.** Silence, delay or a technical error is `open`. If the bank
    refused and the customer asks again, even for a new reason, it is still `refused` until the bank changes its answer.
+   **"Can't" counts as "won't":** if the bank told the customer that the action is impossible, that is `refused`. If it became
+   impossible and the message does not say that the bank told them, enter want / past / open and add a note.
+   **Judge the result, not the process:** if the bank investigated and rejected the claim, the completion is `refused`, although
+   the investigation is finished. It is `done` only if the problem was solved or the customer accepts the explanation as an answer.
+   A case closed with no stated result is `open`.
 7. **"Declined" in `declined_card_payment` is the event, not a refusal.** *"My card was declined at the till, why?"* → want /
    now / open. It is `refused` only if the bank refused to deal with the problem.
 8. **Not needed and never done** → not_want / now / open. It is not `done`.
 9. **`later` needs a stated later time, step or condition.** *"I'll deal with that later"* and *"I'll come back to it"* count,
    even if the customer plans to take the next step. A question asked now about a future event is `now`.
-10. **"Not yet", "for now", "at the moment"** without a later time, step or condition (a reason alone is not enough): mark the doubtful value `unclear`.
+10. **"At the moment", "for now", "not yet".** If a later time, step or condition is stated, use rule 9. Otherwise:
+    - *"I don't need to change my PIN at the moment"*, *"leave my address as it is for now"* → not_want / now / open. No wish for
+      the action is stated.
+    - *"Don't change my PIN yet"* → polarity `unclear`. "Yet" suggests that the customer may want it, without saying when. A reason
+      alone ("I'm not ready") does not settle it.
 11. **One row per intent.** If the same intent appears twice in different states, set `n_intents` to `unclear` and add a note.
 
 ## Filling the sheet

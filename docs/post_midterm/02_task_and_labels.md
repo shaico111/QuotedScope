@@ -1,6 +1,7 @@
 # 02 · Task, labels and research questions
 
-This is the proposed specification. It becomes final only after the labelling pilot (gate G1 in file 05).
+This is the proposed specification. The rules were updated after the pilot ([file 08](08_label_pilot.md))
+and become final when Shai and Liza approve them (gate G1).
 
 ## Problem
 
@@ -90,6 +91,7 @@ do not do, or nothing.
 
 1. **Is it raised?** The customer wants, wanted or refuses the action, or reports an open problem. A passing mention is not
    an intent.
+   A matter presented as settled counts, even if the customer settled it alone.
 2. **Which intent?** If undoing one thing is a *different* intent on the list, use that intent only. "Stop the transfer I
    sent" is `cancel_transfer` `ACTIVE`. Going back on a change already made under the *same* intent is its `REVERSAL`.
 3. **Current wish wins.** "I wanted to close my account but changed my mind" → `terminate_account` `UNWANTED`.
@@ -98,14 +100,16 @@ do not do, or nothing.
    lecturer's loan example consistent.
 5. **A past date is not past time.** "I asked last week and still have nothing" → `ACTIVE`.
 6. **Completion −1 needs a stated refusal** by the bank or its system. Silence, delay or an app error is 0. Asking again
-   after a refusal keeps −1 until the bank changes its answer.
+   after a refusal keeps −1 until the bank changes its answer. "We can't" from the bank is a refusal. A finished investigation
+   that rejects the claim is −1, not +1: judge the result, not the process.
 7. **A declined payment is an event, not completion −1.** "My card payment was declined, why?" → `ACTIVE`. It becomes
    `CONTESTED` only if the bank refused to deal with the problem.
 8. **Not needed and never done is `UNWANTED`, not `FULFILLED`.** "The transfer already went through, so no need to cancel
    it" → `cancel_transfer` `UNWANTED`. This was our main source of disagreement in December (status κ = 0.73).
 9. **Deferral needs a stated later time, step or condition.** "I'll deal with it later" counts. A present-tense request with "once X happens" is `DEFERRED`.
    A question asked now about a future event is `ACTIVE`.
-10. **"Not yet" or "for now"** without a later time, step or condition is `unclear`.
+10. **"At the moment" or "for now"** with no wish stated is `UNWANTED`. **"Not yet"** without a later time, step or condition is
+    `unclear`.
 11. **One state per intent per message.** Two events of the same intent in different states → reject the message.
 
 Rules 5, 9, 10 and 11 carry over from annotation guide v1.
