@@ -1,7 +1,7 @@
 # 08 · Labelling pilot: results
 
-**Status, 24 December 2026: both AI sheets are in and compared. Gate G1 waits for one thing: Shai and Liza approve the four rule
-changes below.**
+**Status, 24 December 2026: closed. Shai and Liza approved the rules below and the guide is frozen. Gate G1 passed as a check of
+the rules; agreement between people is measured on the test (G1b).**
 
 The messages, sheets and key stay in `data/pipeline/label_pilot/` (git-ignored). Where a message matters, it is described and not
 quoted.
@@ -32,17 +32,17 @@ every message (15 of 15 intents, both models).
 **Quality of the sheets.** GPT's notes name the rule and the reason, and state that its minutes are model time. Gemini's times
 were invented and its naturalness marks were inconsistent. Neither gives information about human annotation time.
 
-## Rule changes to approve
+## Approved rule changes
 
 | # | Question | Change | Why |
 | --- | --- | --- | --- |
 | R1 | The action became impossible, but nobody refused | If the bank **told** the customer it can't be done → refused. If the message does not say so → stays outside the seven states | the customer is in the same position after "can't" and "won't". The remaining case is 1 of 67 intents, below our 5% line, so no eighth state |
-| R2 | "At the moment" / "not yet" | "I don't need X at the moment" → `UNWANTED`. "Don't do X yet" → `unclear` | the first states no wish; the second hints at one. This is where the two models differed |
+| R2 | "At the moment", "not yet" | both → `UNWANTED`: not wanted now. `DEFERRED` only if the customer asks for the action at a later time, step or condition | Shai pointed out that the bank does the same thing today in both cases. Simpler than the first proposal, which marked "not yet" as unclear |
 | R3 | The bank finished investigating but rejected the claim | refused: judge the result, not the process | the customer wanted the problem solved. "Done" would tell the router that nothing is left |
 | R4 | The customer settled the matter alone, for example looked up a country | counts as `FULFILLED` if they say it is settled; otherwise background | GPT saw no intent and Gemini saw `FULFILLED`; the guide did not cover it. Keeps run1 labels valid |
 
-R1 and R3 already match how both models labelled the pilot, so they only write the practice down. In all four cases the borderline
-wording is also kept out of generation (D8, D17 in file 03).
+R1 and R3 already match how both models labelled the pilot, so they only write the practice down. The cases without a clear state
+are not generated (D17 in file 03).
 
 ## Comments on the messages
 
@@ -52,8 +52,3 @@ wording is also kept out of generation (D8, D17 in file 03).
 | Side remarks and unrelated matters stacked in one message | **Adopted** (D15, D16). Several matters in one message are the point of the project, so the fix is a shared situation and fewer side remarks, not fewer intents |
 | Pure small talk (Gemini only) | **Softened** (D14): limited, not banned |
 | "I'm on a call" (inconsistent) | **Not a rule.** The EDA counts it |
-
-## To close G1
-
-1. Shai and Liza approve or change R1–R4.
-2. The guide is frozen, and the schema, prompts and reader are implemented from it (T2.1).

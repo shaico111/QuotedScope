@@ -1,7 +1,7 @@
 # 02 · Task, labels and research questions
 
-This is the proposed specification. The rules were updated after the pilot ([file 08](08_label_pilot.md))
-and become final when Shai and Liza approve them (gate G1).
+This is the proposed specification. The rules are final since 24 December, after the pilot
+([file 08](08_label_pilot.md)).
 
 ## Problem
 
@@ -108,8 +108,7 @@ do not do, or nothing.
    it" → `cancel_transfer` `UNWANTED`. This was our main source of disagreement in December (status κ = 0.73).
 9. **Deferral needs a stated later time, step or condition.** "I'll deal with it later" counts. A present-tense request with "once X happens" is `DEFERRED`.
    A question asked now about a future event is `ACTIVE`.
-10. **"At the moment" or "for now"** with no wish stated is `UNWANTED`. **"Not yet"** without a later time, step or condition is
-    `unclear`.
+10. **"At the moment", "for now", "not yet"** without a requested later time, step or condition is `UNWANTED`: not wanted now.
 11. **One state per intent per message.** Two events of the same intent in different states → reject the message.
 
 Rules 5, 9, 10 and 11 carry over from annotation guide v1.
@@ -123,7 +122,7 @@ Rules 5, 9, 10 and 11 carry over from annotation guide v1.
 | "I changed my address last week but it was a mistake, put the old one back" | `edit_personal_details` `REVERSAL` | not a fresh `ACTIVE` edit |
 | "Support told me the double charge is correct. It isn't." | `transaction_charged_twice` `CONTESTED` | refusal of a problem intent |
 | "I asked for a refund two weeks ago. Nobody answered." | `request_refund` `ACTIVE` | silence is not refusal |
-| "Your agent wouldn't close my account without ID, so I'll come back with it next month" | `unclear` | (+1, +1, −1), excluded |
+| "Your agent wouldn't close my account without ID, so I'll come back with it next month" | outside the seven states | (+1, +1, −1), excluded |
 | "My payment was declined yesterday but it works now" | `declined_card_payment` `FULFILLED` | the event word "declined" has no effect on C |
 
 ## Migrating the existing labels

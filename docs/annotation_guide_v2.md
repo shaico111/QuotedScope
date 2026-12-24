@@ -1,7 +1,7 @@
 # Annotation guide v2
 
-**Status:** updated after the pilot on 24 December 2026. Final once Shai and Liza approve the four rule changes listed in
-[08_label_pilot.md](post_midterm/08_label_pilot.md). Labels in run1 and the midterm results use
+**Status: frozen on 24 December 2026**, approved by Shai and Liza after the [labelling pilot](post_midterm/08_label_pilot.md).
+Any later change needs an entry in the decision log and a check of the labels already made. Labels in run1 and the midterm results use
 [guide v1](annotation_guide.md). The reasoning behind v2 is in
 [02_task_and_labels.md](post_midterm/02_task_and_labels.md).
 
@@ -78,7 +78,8 @@ We want to know which combinations we missed. Use `unclear` only when you cannot
 6. **`refused` needs a stated refusal by the bank.** Silence, delay or a technical error is `open`. If the bank
    refused and the customer asks again, even for a new reason, it is still `refused` until the bank changes its answer.
    **"Can't" counts as "won't":** if the bank told the customer that the action is impossible, that is `refused`. If it became
-   impossible and the message does not say that the bank told them, enter want / past / open and add a note.
+   impossible and the message does not say that the bank told them (*"I missed the deadline, so there's nothing to do"*), no state
+   fits: enter want / past / open and add a note. Such messages are not generated and are removed from the test with a reason.
    **Judge the result, not the process:** if the bank investigated and rejected the claim, the completion is `refused`, although
    the investigation is finished. It is `done` only if the problem was solved or the customer accepts the explanation as an answer.
    A case closed with no stated result is `open`.
@@ -87,11 +88,9 @@ We want to know which combinations we missed. Use `unclear` only when you cannot
 8. **Not needed and never done** → not_want / now / open. It is not `done`.
 9. **`later` needs a stated later time, step or condition.** *"I'll deal with that later"* and *"I'll come back to it"* count,
    even if the customer plans to take the next step. A question asked now about a future event is `now`.
-10. **"At the moment", "for now", "not yet".** If a later time, step or condition is stated, use rule 9. Otherwise:
-    - *"I don't need to change my PIN at the moment"*, *"leave my address as it is for now"* → not_want / now / open. No wish for
-      the action is stated.
-    - *"Don't change my PIN yet"* → polarity `unclear`. "Yet" suggests that the customer may want it, without saying when. A reason
-      alone ("I'm not ready") does not settle it.
+10. **"At the moment", "for now", "not yet"** → not_want / now / open: the customer does not want it now. *"I don't need to change
+    my PIN at the moment"*, *"Don't activate the card yet, I'm not ready"*. It is `later` only if the customer asks for the action
+    at a later time, step or condition: *"Don't activate it yet, do it on Sunday when I'm back"*.
 11. **One row per intent.** If the same intent appears twice in different states, set `n_intents` to `unclear` and add a note.
 
 ## Filling the sheet

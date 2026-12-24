@@ -37,7 +37,7 @@ chosen first, attributes sampled, prompts and outputs logged.
 | D5 | New attribute `explicitness`: direct or indirect, 30% indirect | current detector misses are indirect phrasings; needed for C8 |
 | D6 | New attribute `opening`: greeting, straight to the point, context first; at most 35% greetings | 65% greetings in run1 |
 | D7 | Refused, finished and unwanted matters need a stated reason to be mentioned | main cause of unnatural text |
-| D8 | "For now" and "not yet" are not allowed in `UNWANTED` or `DEFERRED` | ambiguous by rule 10 |
+| D8 | "For now" and "not yet" may appear in `UNWANTED`, in at most a fifth of its cases, and never in `DEFERRED` without a stated time, step or condition | clear since rule 10 was simplified, but it must not become a cue |
 | D9 | Quotas over intent × state cells; no cell empty; topic pairs balanced | thin cells in run1 |
 | D10 | Local check: a `CONTESTED` or `REFUSED_CLOSED` quote must contain the refusal | keeps C = −1 observable |
 | D11 | Every message with k ≥ 1 still contains something that needs a reason to write | as in run1, with `CONTESTED`, `REVERSAL` and `UNWANTED` counted as reasons |
