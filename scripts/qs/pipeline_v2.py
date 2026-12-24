@@ -45,7 +45,7 @@ REFUSAL = {
 PROTEST = {
     "disagrees": "The customer thinks the refusal is wrong and wants it done",
     "new_facts": "The customer has new information or a document and wants the refusal reconsidered",
-    "obstacle_gone": "The reason for the refusal no longer applies, and the customer asks again",
+    "obstacle_gone": "The reason for the refusal no longer applies: the message names that reason and what has changed, and the customer asks again",
     "someone_else": "The customer does not accept the answer and wants someone else at the bank to look at it",
 }
 GIVE_UP = {
@@ -215,13 +215,13 @@ def child_intents(spec: dict) -> list[dict]:
 # Writer prompts
 # --------------------------------------------------------------------------------------------------
 UNDO = {
-    "activate_my_card": "the new card was activated, and the customer wants it deactivated again",
-    "change_pin": "the PIN was changed, and the customer wants the old PIN back",
+    "activate_my_card": "the new card was activated, and the customer wants it to be inactive",
+    "change_pin": "the PIN was changed, and the customer wants the old PIN restored",
     "cancel_transfer": "the bank cancelled the transfer as asked, and the customer now wants it to go through after all",
     "request_refund": "the refund was paid, but the customer was not entitled to it (for example the shop sent a "
                       "replacement, or the refund came twice) and wants the bank to take it back",
-    "terminate_account": "the account was closed, and the customer wants it opened again",
-    "edit_personal_details": "the detail was changed, and the customer wants the earlier one put back",
+    "terminate_account": "the account was closed, so nothing can be paid into or from it at the moment, and the customer wants it reopened",
+    "edit_personal_details": "the detail was changed, and the customer wants the earlier one restored",
 }
 REFUSED_PROBLEM = {
     "declined_card_payment": "the bank refused to look into the declined payment or to change anything about it (the "
@@ -248,20 +248,50 @@ FACTS = {
 def describe(x: dict) -> str:
     """What the writer is told about one matter. No state names, so that they cannot leak into the text."""
     facts = FACTS.get(x["label"])
-    return _situation(x) + (f". The text itself must show {facts}, in the customer's own words, without inventing a second "
+    how = f". Say this {_way(x)}" if x["state"] in WAYS and x["state"] != "REFUSED_CLOSED" else ""
+    if x["state"] in AVOID and x.get("finished") != "thanks":
+        how += f"; avoid {AVOID[x['state']]}"
+    return _situation(x) + how + (f". The text itself must show {facts}, in the customer's own words, without inventing a second "
                             "incident to explain it, also when the matter is already settled" if facts else "")
 
 
-# One wording would become a cue for the state: with a single instruction, 23 of 23 messages said "I'm leaving that there".
-WAYS_TO_GIVE_UP = ("as something like \"I won't take it any further\"", 'as something like "fair enough, I accept that"',
-                   'as something like "I\'ll leave it"', 'as something like "it isn\'t worth arguing about"',
-                   'as something like "I can live with that"', 'as something like "consider my request withdrawn"',
-                   'as something like "I\'ve stopped asking for it"', 'as something like "no need to look at it again"')
+# One wording would become a cue for the state: with a single instruction, 23 of 23 dropped refusals said "I'm leaving that
+# there", and 9 of 9 reversals said "again" or "back". So every matter gets its own way to say the telling part. The hints
+# mostly describe a way instead of quoting one, because the writer copies quoted words.
+WAYS = {
+    "REFUSED_CLOSED": (
+        "as something like \"I won't take it any further\"", 'as something like "fair enough, I accept that"',
+        'as something like "I\'ll leave it"', 'as something like "it isn\'t worth arguing about"',
+        'as something like "I can live with that"', 'as something like "I\'ve made my peace with that"',
+        'as something like "I\'ve stopped asking for it"', 'as something like "no need to look at it again"'),
+    "CONTESTED": (
+        "as a plain request to get it done after all, without asking for a review",
+        "as a question whether the bank would change its answer", "as a statement that the customer does not accept the answer",
+        "as a request that a manager or a colleague decides", "by asking the bank to put this right",
+        "by saying what the customer expects to happen now", "by saying that the customer insists on it",
+        "as a wish to appeal or to file an objection"),
+    "FULFILLED": (
+        "by naming the result the customer can see", "by saying when or how the bank did it", "with a short word of praise",
+        "by saying that it works or is clear now", "as a half sentence on the way to something else",
+        "by saying that the customer needs nothing more on it", "by confirming that it arrived or went through",
+        "by saying what the customer could do thanks to it"),
+    "REVERSAL": (
+        "by asking to undo it", "by naming the earlier situation the customer wants to have", "by asking to cancel that change",
+        "by saying that it should not have been done and must be put right", "by asking whether it can still be reversed",
+        "by saying how things should be from now on", "by asking to return to how it was", "by saying that the change must not stand"),
+    "DEFERRED": tuple(f'using the word "{w}" if a time or step has to be linked' for w in (
+        "after", "once", "when", "as soon as", "later", "from ... on", "first", "not before")),
+}
+AVOID = {"CONTESTED": '"look at it again", "review it again" or "someone else"', "FULFILLED": '"sorted" and "thanks for"',
+         "REVERSAL": '"changed my mind"; use "again" or "back" only if the sentence needs it'}
 
 
-def _way_to_give_up(x: dict) -> str:
-    key = f"{x['label']}|{x.get('source_id')}|{x['give_up']}"
-    return WAYS_TO_GIVE_UP[zlib.crc32(key.encode()) % len(WAYS_TO_GIVE_UP)]
+def _way(x: dict) -> str:
+    """The same matter always gets the same way; its rewording (S) gets the next one."""
+    key = f"{x['label']}|{x.get('source_id')}|{x.get('give_up')}" if x["state"] == "REFUSED_CLOSED" else \
+        f"{x['label']}|{x['state']}|{x.get('source_id')}|{x.get('protest') or x.get('finished') or x.get('why') or x.get('deferral')}"
+    ways = WAYS[x["state"]]
+    return ways[(zlib.crc32(key.encode()) + x.get("reworded", 0)) % len(ways)]
 
 
 def _situation(x: dict) -> str:
@@ -282,14 +312,18 @@ def _situation(x: dict) -> str:
         end = PROTEST[x["protest"]] if st == "CONTESTED" else GIVE_UP[x["give_up"]]
         drop = "" if st == "CONTESTED" else (
             ". The message must say both things about this matter: that the bank said no, "
-            f"and that the customer gives up on it. Giving up is said {_way_to_give_up(x)}, not with another set phrase")
-        return f"{no}: {REFUSAL[x['refusal']]}. The message says so. {end}{drop}"
+            f"and that the customer gives up on it. Giving up is said {_way(x)}, not with another set phrase")
+        return (f"{no}: {REFUSAL[x['refusal']]}. The message says that it was the bank who refused, not only that it did not "
+                f"work. {end}{drop}")
     if st == "UNWANTED":
         soft = ('The customer may say "for now", "at the moment" or "not yet", but does not ask for it at a later time'
                 if x["for_now"] else 'Do not write "for now", "at the moment" or "not yet"')
+        keep = (". The customer is content without the money and says why; they do not dispute the payment"
+                if lab == "request_refund" else "")
         return (f"the customer does not want the bank to {act}, and it has not been done. It comes up because "
-                f"{TRIGGER[x['trigger']]}; the message makes this clear. {soft}")
-    return UNDO[lab] + ("" if lab == "request_refund" else f". Reason: {WHY_UNDO[x['why']]}")               # REVERSAL
+                f"{TRIGGER[x['trigger']]}; the message makes this clear. {soft}{keep}")
+    return UNDO[lab] + ("" if lab == "request_refund" else f". Reason: {WHY_UNDO[x['why']]}") + (
+        ". The message says that this has already happened; that the customer once asked for it is not enough")    # REVERSAL
 
 
 def _matters(intents: list[dict], with_source: bool = True) -> str:
@@ -310,6 +344,7 @@ RULES = ("Rules:\n"
          "- The descriptions are notes for you. Do not repeat their phrases; give the concrete detail instead (which "
          "document, what went wrong, what changed). Do not mention things that did not happen, such as a refusal nobody gave.\n"
          "- The facts must fit together: times, reasons and the other matters must not contradict each other.\n"
+         "- Do not call a matter the only, last or one thing the customer needs, and do not count the matters.\n"
          '- Do not add "now", "still" or "at the moment" to a request just to show that it is current. No urgency words '
          "unless the situation needs them.\n"
          "- Do not use the topic names as set phrases.\n"
@@ -338,7 +373,12 @@ def writer_prompt(spec: dict) -> list[dict]:
     return _wrap(f"{head}\nThe message raises these matters, in any natural order:\n{_matters(spec['intents'])}")
 
 
-def edit_prompt(base_msg: str, spec: dict, mode: str, intents: list[dict]) -> list[dict]:
+def _copy_rule(keep: list[str]) -> str:
+    return ("\n\nThese parts are not about the changed matter. Copy each of them word for word into the new message:\n"
+            + "\n".join(f'- "{x}"' for x in keep)) if keep else ""
+
+
+def edit_prompt(base_msg: str, spec: dict, mode: str, intents: list[dict], keep: list[str] = ()) -> list[dict]:
     if mode == "S":
         task = ("Rewrite this customer message with clearly different wording and sentence structure. Keep the same facts "
                 "and the same matters, add no fact, and keep what the customer wants, when, and what the bank did.")
@@ -348,17 +388,18 @@ def edit_prompt(base_msg: str, spec: dict, mode: str, intents: list[dict]) -> li
                 f"{describe(t)}. Rewrite what is said about that matter, including its reason and background, so that "
                 "the new version makes sense on its own. Keep the same people, purchases, amounts and dates unless the change "
                 "requires otherwise. " + ("This is the only matter, so you may rewrite the whole message." if len(intents) == 1
-                                          else "Keep the sentences about everything else exactly as they are."))
+                                          else "Copy the sentences about everything else word for word. "
+                                          "Nothing of the old situation of the changed matter may remain."))
     return _wrap(f'{task}\n\nOriginal message: "{base_msg}"\n\nThe new message raises exactly these matters:\n'
-                 f"{_matters(intents, with_source=False)}")
+                 f"{_matters(intents, with_source=False)}{_copy_rule(keep)}")
 
 
-def repair_prompt(message: str, intents: list[dict], issues: list[str]) -> list[dict]:
+def repair_prompt(message: str, intents: list[dict], issues: list[str], keep: list[str] = ()) -> list[dict]:
     task = (f"It should raise exactly these matters:\n{_matters(intents, with_source=False)}" if intents else
             "It should contain NO banking request, question or problem.")
     return _wrap(f'Customer message: "{message}"\n\n{task}\n\nProblems found:\n' + "\n".join(f"- {i}" for i in issues)
                  + "\n\nFix only what causes these problems and keep the rest. Make the meaning clear the way a real "
-                   "customer would, not with a status phrase.")
+                   "customer would, not with a status phrase." + _copy_rule(keep))
 
 
 # --------------------------------------------------------------------------------------------------
@@ -372,7 +413,7 @@ Use "unclear" for a value the text does not settle.
 
 Rules:
 1. A banking word in passing, or background to another request, is not a matter. A matter the customer presents as settled is one. An unsolved problem the customer reports is wanted now. General thanks or praise that names no action from the list is not a matter. One request that the customer changes or corrects is one entry, with the final wish. Only two different events, such as two transfers, get two entries of the same action. Asking for the usual confirmation of a requested action is part of that action, not a matter; a separate document, or chasing a confirmation that never came, is "other".
-2. If undoing one thing is a different action on the list, use that action: stopping a sent payment is cancel_transfer, want / now / open. Going back on a change already made under the same action is not_want / now / done (a new PIN put back to the old one, a closed account reopened, a cancelled transfer sent after all). This holds whoever made the change, customer or bank, asked for or not: the change itself is done, only its undoing is still open. Correcting a mistake in the new value, or asking for yet another value, is a new request: want / now / open.
+2. If undoing one thing is a different action on the list, use that action: stopping a sent payment is cancel_transfer, want / now / open. Going back on a change already made under the same action is not_want / now / done (a new PIN put back to the old one, a closed account reopened, a cancelled transfer sent after all). The text must show that the change was made: taking back a request that may not have been carried out is not_want / now / open. This holds whoever made the change, customer or bank, asked for or not: the change itself is done, only its undoing is still open. Correcting a mistake in the new value, or asking for yet another value, is a new request: want / now / open.
 3. The current wish counts: "I was going to close it but I'm staying" is not_want / now / open. After a refusal, a customer who accepts it, gives up or no longer needs the action is want / past / refused.
 4. A past date is not past time: "I asked on Monday and I'm still waiting" is want / now / open.
 5. "refused" needs a stated no from the bank. "We can't" is a no. So is a finished investigation that rejects the claim, even if the customer accepts the reason. If the customer only wanted an answer and got it, it is done. Silence, delay and technical errors are open. So is something the customer finds impossible on their own, such as a missed deadline, when the message does not say that the bank said no. If the customer asks again after a refusal, even with new documents, it is one matter: want / now / refused.
@@ -394,7 +435,7 @@ def reader_prompt(message: str) -> list[dict]:
                 "topping up\" does not show that the question was about limits, and \"the card payment I raised earlier\" does "
                 "not show that the payment was declined. The words need not name the action.\n\n"
                 "Then judge naturalness: would a real customer plausibly send this, with a clear purpose and consistent "
-                "facts? Answer pass, questionable (facts that contradict each other, or a wish that makes no sense without an "
+                "facts? Answer pass, questionable (facts that contradict each other, such as \"the only thing I need\" next to a second request or payments running through a closed account, or a wish that makes no sense without an "
                 "explanation) or implausible, with a short reason. Do not mark a message down for being unusual, informal "
                 "or about something a shop would normally handle.\n\n"
                 f'Message: "{message}"\n\n'
@@ -410,11 +451,55 @@ def reader_prompt(message: str) -> list[dict]:
 # Checks
 # --------------------------------------------------------------------------------------------------
 REFUSAL_WORDS = re.compile(
-    r"n['’]t\b|\bno\b|\bnot\b|\bcannot\b|\bunable\b|\bimpossible\b|refus|reject|den(?:y|ied)|turn(?:ed|ing)\b.{0,60}\bdown|"
+    r"n['’]t\b|\bno\b|\bnot\b|\bcannot\b|\bunable\b|\bimpossible\b|refus|reject|den(?:y|ied)|turn(?:ed|ing)\b.{0,60}\b(?:down|away)|"
     r"declin|against|\b(?:you|bank|branch|agent|team|told|said|decided|found|ruled)\b.{0,60}\b(?:valid|correct)\b|dismiss|\bruled\b|too late|\bnothing\b", re.I)
 
 
 NEGATION = re.compile(r"n't\b|\b(?:not|no|never|none|nobody|nothing|cannot|without|unless|refus\w*|reject\w*|declin\w*|den(?:y|ied))\b")
+
+
+# Who refused, or a verb that only fits a decision. "It couldn't be activated" alone may also be a technical failure.
+BANK_SAID_NO = re.compile(r"\b(?:you|bank|branch|agent|team|support|someone|they|adviser|advisor|staff|told|said)\b|refus|reject|"
+                          r"den(?:y|ied)|turn(?:ed|ing)\b.{0,60}\b(?:down|away)|declin|dismiss|\bruled\b", re.I)
+
+
+# The reader sometimes quotes the reason ("the invoice had already been paid") instead of the no in the same sentence.
+CLEAR_NO = re.compile(r"\brefus|\breject|\bden(?:y|ied)|\bturn(?:ed|ing)\b.{0,60}\b(?:down|away)\b", re.I)
+
+
+def sentences(text: str) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x.strip()]
+
+
+def _plain(s: str) -> str:
+    """Case, punctuation and Unicode form do not matter; every word does."""
+    return " " + " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", s).replace("’", "'").lower())) + " "
+
+
+def _parts(quote: str) -> list[str]:
+    return [p for p in (_plain(q) for q in re.split(r"\.{3}|…", quote)) if p.strip()]
+
+
+def protected(old: str, reading: dict, target: str) -> list[str]:
+    """An edit may change only the target matter. Returns the parts of the message about the other matters, which must stay
+    word for word. In a sentence shared with the target, only the quote of the other matter must stay."""
+    quotes = {True: [], False: []}
+    for m in reading["matters"]:
+        quotes[m.get("label") == target] += _parts(m["evidence"])
+    keep = []
+    for sent in sentences(old):
+        text = _plain(sent)
+        inside = lambda qs: [q for q in qs if q in text or text in q]  # noqa: E731
+        others, mine = inside(quotes[False]), inside(quotes[True])
+        if others and not mine:
+            keep.append(sent)
+        else:
+            keep += [q.strip() for q in others if q in text and not any(q in t or t in q for t in mine)]
+    return keep
+
+
+def changed_elsewhere(old: str, new: str, reading: dict, target: str) -> list[str]:
+    return [x for x in protected(old, reading, target) if _plain(x) not in _plain(new)]
 
 
 def _in_text(quote, msg: str) -> bool:
@@ -474,8 +559,7 @@ def read_state(m: dict) -> str:
 
 def same_text(a: str, b: str) -> bool:
     """Equal apart from case, spacing, punctuation and Unicode form. Every word counts, so a lost "not" is a difference."""
-    words = lambda s: re.findall(r"\w+", unicodedata.normalize("NFKC", s).replace("’", "'").lower())  # noqa: E731
-    return words(a) == words(b)
+    return _plain(a) == _plain(b)
 
 
 def valid_reading(reading: dict | None, message: str) -> bool:
@@ -500,8 +584,8 @@ def valid_reading(reading: dict | None, message: str) -> bool:
     return True
 
 
-def compare(reading: dict | None, expected: list[dict]) -> list[str]:
-    """Blind reading against the assignment. Issues are phrased for the repair (empty list = match)."""
+def compare(reading: dict | None, expected: list[dict], message: str = "") -> list[str]:
+    """Blind reading against the assignment. With the message, a refusal must also come from the bank in its own sentence. Issues are phrased for the repair (empty list = match)."""
     if reading is None or not isinstance(reading.get("matters"), list):
         return ["READER_FAILED"]
     issues, want, got = [], {x["label"]: x["state"] for x in expected}, {}
@@ -522,7 +606,10 @@ def compare(reading: dict | None, expected: list[dict]) -> list[str]:
     for lab, m in got.items():
         if m.get("topic") == "guessed":
             issues.append(f"the text does not show that one matter is `{lab}` ({ACTION[lab]}); the same words could be about something else")
-        if m.get("completion") == "refused" and (m.get("refused_by") != "bank" or not REFUSAL_WORDS.search(m.get("refusal") or "")):
+        said = m.get("refusal") or ""
+        where = " ".join(x for x in sentences(message) if any(q in _plain(x) or _plain(x) in q for q in _parts(said)))
+        if m.get("completion") == "refused" and (m.get("refused_by") != "bank" or not (REFUSAL_WORDS.search(said) or CLEAR_NO.search(where))
+                                                 or (message and not BANK_SAID_NO.search(where))):
             issues.append(f"the text does not show that the bank itself refused `{lab}`")
     issues += [f"the reader found an unintended matter `{lab}` ({ACTION[lab]})" for lab in got if lab not in want]
     if reading.get("naturalness") != "pass":
@@ -555,8 +642,9 @@ class Run(v1.Run):
         return super().call(f"{op_id}#{hashlib.sha256(key.encode()).hexdigest()[:8]}", role, messages)
 
     def make_message(self, item_id: str, first_prompt: list[dict], expected: list[dict], anchors: list[str],
-                     original: str | None = None) -> dict:
-        """original: the message that this one rewrites or edits; the new text must differ from it."""
+                     original: str | None = None, keep: list[str] = ()) -> dict:
+        """original: the message that this one rewrites or edits; the new text must differ from it.
+        keep: for an edit, the parts about other matters that must stay word for word."""
         public = [{"label": x["label"], "state": x["state"]} for x in expected]
         trace = {"item_id": item_id, "expected": public, "versions": []}
         obj = self.call(f"{item_id}:write", "writer", first_prompt)
@@ -565,8 +653,11 @@ class Run(v1.Run):
             if not issues and original and same_text(obj["message"], original):
                 issues = ["the new message is the same text as the original; it must be changed as described"]
             if not issues:
+                issues = [f'this part is not about the changed matter and must be copied word for word: "{x}"'
+                          for x in keep if _plain(x) not in _plain(obj["message"])]
+            if not issues:
                 reading = self.read(f"{item_id}:read:v{version}", obj["message"])
-                issues = compare(reading, expected)
+                issues = compare(reading, expected, obj["message"])
             message = (obj or {}).get("message")
             trace["versions"].append({"message": message, "writer_intents": (obj or {}).get("intents"),
                                       "reading": reading, "issues": issues})
@@ -576,7 +667,7 @@ class Run(v1.Run):
                 return trace
             if version == 1 or not message or any(i.startswith(("INFEASIBLE", "READER_FAILED")) for i in issues):
                 break
-            obj = self.call(f"{item_id}:repair", "writer", repair_prompt(message, expected, issues))
+            obj = self.call(f"{item_id}:repair", "writer", repair_prompt(message, expected, issues, keep))
         trace.update(status="rejected", message=None, repaired=len(trace["versions"]) > 1)
         return trace
 
@@ -587,7 +678,8 @@ class Run(v1.Run):
         if base["status"] != "accepted" or "target" not in spec:
             return out
         for mode in ("CF",) if spec["kind"] == "pair" else ("S", "CF"):
-            intents = spec["intents"] if mode == "S" else child_intents(spec)
-            out[mode] = self.make_message(f"{spec['spec_id']}:{mode}", edit_prompt(base["message"], spec, mode, intents),
-                                          intents, anchors, base["message"])
+            intents = [{**x, "reworded": 1} for x in spec["intents"]] if mode == "S" else child_intents(spec)
+            keep = [] if mode == "S" else protected(base["message"], base["versions"][-1]["reading"], spec["target"]["label"])
+            out[mode] = self.make_message(f"{spec['spec_id']}:{mode}", edit_prompt(base["message"], spec, mode, intents, keep),
+                                          intents, anchors, base["message"], keep)
         return out

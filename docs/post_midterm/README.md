@@ -22,7 +22,7 @@ Read this file first. It is enough to understand the direction; the numbered fil
 | [10_review_for_liza.md](10_review_for_liza.md) | Review form for Liza: five examples to label, decisions and weak points to check |
 | [11_external_ai_review.md](11_external_ai_review.md) | ChatGPT review of the branch: bugs fixed, suggestions decided, four guide clarifications waiting for approval |
 | [12_second_external_review.md](12_second_external_review.md) | Second ChatGPT review, approved by Liza: stricter acceptance, clarifications G-e to G-g, ten percent first |
-| [13_first_ten_percent.md](13_first_ten_percent.md) | **To read now:** the first 67 messages of run2; Shai and Liza approve before the rest is generated |
+| [13_first_ten_percent.md](13_first_ten_percent.md) | **To read now:** the first 74 messages of run2; Shai and Liza approve before the rest is generated |
 
 ## The project in one minute
 
@@ -147,3 +147,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-24 | Shai raised the API cap from $10 to $15; the code stops at $14.25 |
 | 2026-12-24 | First ten percent of run2 generated: 24 of 31 base messages, 18 of 22 families, $0.28. Waiting for both approvals |
 | 2026-12-24 | Writer instruction for `REFUSED_CLOSED` fixed; eight ways to give up, so that no phrase marks the state. Now 28 of 31 base messages, 19 of 22 families |
+| 2026-12-25 | Third external AI review checked: edits must keep the other sentences word for word, the refusal must come from the bank, wordings vary for five states. Ten percent made again: 31 of 31 base messages, 21 of 22 families, 74 messages |

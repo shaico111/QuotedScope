@@ -102,9 +102,41 @@ def test_only_a_dropped_refusal_asks_for_both_facts():
     dropped = P.describe({"label": "change_pin", "state": "REFUSED_CLOSED", "refusal": "said_no", "give_up": "other_way"})
     contested = P.describe({"label": "change_pin", "state": "CONTESTED", "refusal": "said_no", "protest": "disagrees"})
     assert "must say both things" in dropped and "must say both things" not in contested
-    ways = Counter(P._way_to_give_up({**x, "give_up": x["give_up"]}) for spec in P.build_specs("train", 300, 31, SRC, families=200)
-                   for x in spec["intents"] if x["state"] == "REFUSED_CLOSED")
-    assert len(ways) == len(P.WAYS_TO_GIVE_UP) and max(ways.values()) < 0.3 * sum(ways.values())       # no wording dominates
+
+
+def test_no_wording_marks_a_state():
+    rows = [x for spec in P.build_specs("train", 300, 31, SRC, families=200) for x in spec["intents"]]
+    for state, ways in P.WAYS.items():
+        used = Counter(P._way(x) for x in rows if x["state"] == state)
+        assert len(used) == len(ways) and max(used.values()) < 0.35 * sum(used.values()), state
+    x = next(x for x in rows if x["state"] == "CONTESTED")
+    assert P._way(x) != P._way({**x, "reworded": 1})
+
+
+def test_an_edit_may_change_only_the_target():
+    old = "Hi there. My PIN was changed, thanks. You refused the refund, so please pay it."
+    reading = {"matters": [{"label": "change_pin", "evidence": "My PIN was changed"},
+                           {"label": "request_refund", "evidence": "You refused the refund"}]}
+    lost = lambda new, target="change_pin": P.changed_elsewhere(old, new, reading, target)  # noqa: E731
+    assert lost("Please change my PIN. You refused the refund, so please pay it.") == []
+    assert lost("Please change my PIN. You rejected the refund, so please pay it.") == ["You refused the refund, so please pay it."]
+    assert lost("My PIN was changed, thanks. Please refund me.", "request_refund") == []
+    shared = {"matters": [{"label": "change_pin", "evidence": "change my PIN"}, {"label": "request_refund", "evidence": "refund me"}]}
+    one = "Please change my PIN and refund me."
+    assert P.changed_elsewhere(one, "Don't touch my PIN, but refund me.", shared, "change_pin") == []
+    assert P.changed_elsewhere(one, "Don't touch my PIN, but pay me back.", shared, "change_pin") == ["refund me"]
+
+
+def test_a_failure_without_the_bank_is_not_a_refusal():
+    m = {**READ["matters"][0], "label": "activate_my_card", "time": "past"}
+    exp = [{"label": "activate_my_card", "state": "REFUSED_CLOSED"}]
+    for text, ok in (("The card couldn’t be activated because my passport had expired, fair enough.", False),
+                     ("You told me the card couldn’t be activated, fair enough.", True),
+                     ("You refused to activate it because it couldn’t be activated online, fair enough.", True),
+                     ("I asked for the card. My request was turned down, fair enough.", True)):
+        quote = "turned down" if "turned" in text else "couldn’t be activated"
+        r = {"matters": [{**m, "evidence": text, "refusal": quote}], "naturalness": "pass"}
+        assert (P.compare(r, exp, text) == []) is ok, text
 
 
 def test_quotes_keep_order_and_negation():
