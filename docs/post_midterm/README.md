@@ -58,7 +58,7 @@ The lecturer then suggested one model that outputs three values for every intent
 
 | Topic | Decision | Status |
 | --- | --- | --- |
-| Intents | Keep the 12, reworded as actions the bank can take | recommended; Q-S1 |
+| Intents | Keep the 12, reworded as actions the bank can take | working decision; results also shown for the 6 action intents alone (Q-S1) |
 | Labels | Polarity × Time × Completion, 7 allowed combinations | recommended; tested by a labelling pilot (gate G1) |
 | Architecture | Compare pipeline against one joint model on identical data | recommended |
 | Output form | Three classes per dimension; continuous numbers from −1 to +1 as a committed comparison | decided by Shai, 24 December |
@@ -132,3 +132,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-24 | R1–R4 approved and guide v2 frozen. "Not yet" without a later time is now `UNWANTED`, not unclear |
 | 2026-12-24 | Generation code for the seven states and two trial rounds. Run2 is set just above the minimum sizes, because a message now costs about $0.0052 |
 | 2026-12-24 | Continuous outputs from −1 to +1 (`U-reg`, E5) moved from optional to committed, scored on the test with 5 seeds (Shai). Classes stay the main joint model |
+| 2026-12-24 | The lecturer is contacted only if we are stuck. Q-S1 to Q-S4 are closed with our own working decisions; main results are also reported for the 6 action intents alone |

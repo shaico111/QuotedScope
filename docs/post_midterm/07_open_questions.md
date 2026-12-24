@@ -31,18 +31,27 @@ Every question has a default. If nobody answers by the date, continue with the d
 
 ## For the lecturer
 
-Three questions in order of value, and one about dates. We looked in the guides first and they do not answer them. None blocks the work.
+**Working decisions, 24 December.** Shai prefers to contact the lecturer only if we get really stuck. We therefore work by the
+decisions below. They are ours, not his: do not write or say that he approved them.
 
-| ID | Question | Default |
-| --- | --- | --- |
-| **Q-S1** | Is it acceptable to keep problem and information topics as intents, worded as an action ("investigate the declined payment")? | yes, keep all 12 |
-| **Q-S2** | In time and completion: is time "when the customer wants the action", and is completion −1 only an explicit refusal, with "no answer yet" as 0? | yes, as in file 02 |
-| **Q-S3** | Is comparing the joint model with the existing pipeline, both trained on the same data, the comparison you would like to see? | yes |
-| **Q-S4** | On which date do we present, how long is the talk, and when is the repository due? Best asked in class on 28 December | 11 January, 15 minutes, 25 January |
+| ID | Question | We decide | If he later disagrees |
+| --- | --- | --- | --- |
+| **Q-S1** | May problem and information topics stay as intents? | Keep all 12, worded as an action ("investigate the declined payment"). **Report every main result also for the 6 action intents alone**, fixed before scoring | the action-only table is already there; no new data |
+| **Q-S2** | What do time and completion mean? | Time = when the customer wants the bank to act. Completion −1 = only a stated refusal; no answer yet = 0. Say this on the definitions slide | relabel the affected cases if there is time, otherwise report it as a limitation |
+| **Q-S3** | Is joint model against pipeline the right comparison? | Yes, on the same data, plus the model with continuous numbers (E5) | he suggested the joint model himself, so the risk is low |
+| **Q-S4** | Dates and talk length | Talk 11 January, 15 minutes, repository ready 17 January | see "Deadlines" in file 05 |
+
+Q-S4 needs no special message: listen in the 28 December class, or ask another team.
+
+**Contact him only if** one of these happens:
+
+1. The date turns out to be before 11 January, or is still unknown after the 28 December class.
+2. Shai and Liza cannot agree on what a dimension means in the 60 shared test messages, and the guide does not settle it.
+3. Neither the joint model nor the pipeline learns the task (G3), so the research question itself must change.
 
 Not worth asking: 12 or 13 heads (he computed 12 × 3 = 36 himself), numbers or classes (he said it is not mandatory).
 
-**Draft message** (Hebrew, one paragraph as his guide recommends; not sent):
+**Draft message** (Hebrew, kept for the cases above; not sent):
 
 > שלום סשה, אנחנו שי וליזה מפרויקט QuotedScope (זיהוי כמה כוונות בהודעה אחת לבנק). בעקבות המשוב בהצגת האמצע הגדרנו לכל
 > כוונה Polarity, Time ו־Completion, ורצינו לוודא שהבנו נכון לפני שאנחנו מייצרים דאטה: (1) האם אפשר להשאיר גם נושאים כמו

@@ -135,6 +135,8 @@ a few hours.
 | Use | — | accuracy of the bank's next step |
 | Cost | — | parameters, milliseconds per message, price per 1,000 messages |
 
+**Two views, fixed in advance:** every main result is reported for all 12 intents (primary) and for the 6 action intents alone.
+
 "Given gold intents" works for both designs: read the joint model's T and C, and its P restricted to ±1, at the gold
 intents.
 

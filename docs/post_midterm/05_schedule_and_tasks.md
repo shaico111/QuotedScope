@@ -154,7 +154,7 @@ clean-clone run.
 | Presentation is earlier than 11 January | low | no buffer | ask on 28 December; cut as described under Deadlines |
 | Loss of the desktop's data | low | cannot reproduce anything | T0.1 first |
 | Budget runs out | low | generation halts | stop raised to $9.50; check the pair survival rate at G2 |
-| Lecturer disagrees with the 12-intent wording | medium | relabelling | Q-S1 now; action-only results can be reported from the same data |
+| Lecturer disagrees with the 12-intent wording | medium | weaker claims for 6 intents | every main result is also reported for the 6 action intents alone |
 | Joint model needs long debugging | medium | delays E1 | tiny-overfit test first; the pipeline result stands alone |
 
 ## Next three days
