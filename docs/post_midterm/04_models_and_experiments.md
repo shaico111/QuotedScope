@@ -39,7 +39,7 @@ p(+1) − p(−1). For polarity, "is it raised" is 1 − p(0), kept separate fro
 | Pipeline only | works today | ignores the main suggestion | comparator |
 | **`U-att`** | targets known errors, shares data | custom module, about 60 lines | **main joint model** |
 | `U-cls` | simplest | thin data per output | comparator |
-| Regression, 36 numbers with thresholds | literal M5, respects order | polarity not ordered (C2) | ablation |
+| **`U-reg`**: 36 numbers from −1 to +1 with thresholds | literal M5, respects order | polarity not ordered (C2) | **committed comparison (E5)** |
 | One 8-way output per intent (7 states + absent) | cannot contradict itself | hides the three dimensions | not run |
 | 13th "none" output | explicit empty case | all-zero polarity already says it | not run |
 | Larger encoder (RoBERTa, DeBERTa) | maybe better | confounds RQ1 | stretch, once, on the winner |
@@ -66,7 +66,7 @@ The heads are independent, so they can produce a combination that is not allowed
 | Seeds | 13, 21, 42, 87, 100 for final runs; 3 of them during selection |
 | Selection metric | tuple micro-F1 on `dev_tune`; ties go to the simpler model |
 
-**Tuning, equal for both designs:** 8 configurations each. Joint: λ ∈ {0.5, 1}, generated share ∈ {0.11, 0.3},
+**Tuning, equal for all designs:** 8 configurations each. Joint (`U-att` and `U-reg`): λ ∈ {0.5, 1}, generated share ∈ {0.11, 0.3},
 lr ∈ {3e-5, 5e-5}. Pipeline: generated share and lr for the detector, lr and epochs for the tagger. Use the same rule and
 the same `dev_tune`. Log every run, including poor ones.
 
@@ -100,7 +100,7 @@ This meets the course requirement to compare several models, both off-the-shelf 
 | **E2** | Baselines and LLMs on the same test | 6 systems | must |
 | **E3** | Does learning T and C help detection? Joint model with λ = 0 against λ > 0 | 5 seeds | must |
 | **E4** | `U-cls` against `U-att` | 3 seeds, dev only | must; selects the joint model |
-| **E5** | Classes against regression | 3 seeds, dev only | should |
+| **E5** | Classes (`U-att`) against continuous numbers from −1 to +1 (`U-reg`) | both arms × 5 seeds, scored on the test | must |
 | **E6** | Out-of-scope false activation on the challenge set | no training | should |
 | **E7** | Larger encoder or QLoRA for the winner | 1 configuration | stretch |
 
@@ -108,11 +108,18 @@ This meets the course requirement to compare several models, both off-the-shelf 
 over the two designs. Both come from the same 20 systems. We also show the four cells, since the effect of CF may differ by
 design; with this test size that is descriptive only.
 
-**E5 in detail.** Same `U-att` encoder and attention, but each dimension is one `tanh` output trained with squared error
-against −1, 0, +1, with T and C masked as usual. Two thresholds per dimension are tuned on `dev_tune`. Besides F1, count how
-often a true `UNWANTED` or `REVERSAL` is predicted as "not raised": that is the failure predicted in C2.
+**E5 in detail (`U-reg`).** This is the lecturer's version with continuous numbers. Same encoder and attention as `U-att`, but each
+dimension is one `tanh` output between −1 and +1, trained with squared error against −1, 0, +1; T and C are masked when the intent is
+not raised.
 
-**Order.** E4, E5 and tuning on dev → freeze → E1, E2, E3 on the test, **once**.
+- *Decoding:* an intent is raised if |P| ≥ τ, and the sign gives the direction. T and C each get two thresholds. All five thresholds
+  are tuned on `dev_tune`. If the result is not an allowed state, take the allowed state nearest to the three numbers.
+- *Tuning:* the same number of configurations as the other designs.
+- *Reported:* the same tuple F1 and pair accuracy as `U-att`, plus how often a true `UNWANTED` or `REVERSAL` is predicted as "not
+  raised", the failure predicted in C2. We also show the raw numbers for a few messages.
+- *Role:* a planned secondary comparison. It does not replace RQ1 or RQ2, and its interval is descriptive.
+
+**Order.** E4 and tuning of all designs, `U-reg` included, on dev → freeze → E1, E2, E3, E5 on the test, **once**.
 
 Compute: a detector run took 32–54 seconds and a tagger 9–13 seconds in run1. Even with twice the data and 100 runs this is
 a few hours.

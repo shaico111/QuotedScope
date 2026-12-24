@@ -148,7 +148,8 @@ two jobs.
 keep all states) on contrast pairs?
 *Directional:* CF − S > 0, unchanged from the midterm. No preset effect size.
 
-**Supporting questions**, reported as secondary: does learning time and completion improve detection? Classes or regression?
+**Supporting questions**, reported as secondary: does learning time and completion improve detection? Classes or
+continuous numbers from −1 to +1 (E5)?
 How do fine-tuned small models compare with prompted LLMs? Which states and intents are hardest?
 
 **Contribution as we would state it.** A dataset and label scheme that separates, for each intent in a message, what the

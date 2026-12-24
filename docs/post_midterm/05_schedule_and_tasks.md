@@ -16,7 +16,7 @@ project registry has a column for the interim date only. The calendar lists the 
 7 January, in our 5 December plan, is a Thursday with no class. 10 January, on the midterm deck, was our own estimate.
 
 **Working dates: deck ready on Fri 8 January, talk on Mon 11 January, repository ready on Sun 17 January.** Ask the lecturer in the
-28 December class (Q-S4). If the talk turns out to be on 4 January, cut E5–E7 and use the minimum sizes. Extra days are buffer, not
+28 December class (Q-S4). If the talk turns out to be on 4 January, cut E6–E7 and use the minimum sizes. Extra days are buffer, not
 extra scope.
 
 The midterm plan's tasks for 16–20 December (new data, audit, test sets) have not been done as far as the repository shows,
@@ -75,9 +75,9 @@ members must understand the whole project.
 | ID | Task | Owner | Needs | Output | Done when |
 | --- | --- | --- | --- | --- | --- |
 | T3.1 | Update the scorer; add the legacy view | Shai + AI | T2.1 | `scripts/evaluate.py` | reproduces run1's 0.905 from saved predictions |
-| T3.2 | Implement `U-att` and `U-cls` | Shai + AI | T2.1 | `scripts/qs/joint.py` | overfits 20 messages; masking and decoding tested |
+| T3.2 | Implement `U-att`, `U-cls` and `U-reg` | Shai + AI | T2.1 | `scripts/qs/joint.py` | overfits 20 messages; masking, decoding and thresholds tested |
 | T3.3 | Retrain the pipeline on the new labels | Shai | T2.3 | checkpoints | legacy score reported next to 0.905 |
-| T3.4 | Equal tuning; E4; E5 if time allows | Shai | T3.2, T3.3, T2.4 | run log | 8 configurations per design logged |
+| T3.4 | Equal tuning of all designs, `U-reg` included; E4 | Shai | T3.2, T3.3, T2.4 | run log | 8 configurations per design logged |
 | T3.5 | LLM baselines and cue rules | Liza + AI | T2.4 | prompts, dev scores | at most 5 prompt versions logged; prompt frozen |
 | T3.6 | Dev error analysis; one improvement round | both | T3.4 | error table | one change, measured before and after |
 
@@ -95,7 +95,7 @@ members must understand the whole project.
 | ID | Task | Owner | Needs | Output | Done when |
 | --- | --- | --- | --- | --- | --- |
 | T5.1 | Write and commit the experiment lock: configs, seeds, prompts, data hashes, primary metrics | both | G3, G4 | `results/run2/LOCK.md` | committed **before** scoring |
-| T5.2 | Train E1 and E3, 5 seeds | Shai | T5.1 | checkpoints, logs | all runs finished; failures listed |
+| T5.2 | Train E1, E3 and E5, 5 seeds | Shai | T5.1 | checkpoints, logs | all runs finished; failures listed |
 | T6.1 | Score every system once on the test | Shai | T5.2 | metrics, predictions | produced by one notebook run |
 | T6.2 | Statistics, tables, figures | Shai + AI | T6.1 | `results/run2/` | every number regenerable from saved predictions |
 
@@ -135,13 +135,12 @@ These numbers are quality checks for our process. They are not success criteria 
 ## What to cut, in order
 
 1. E7 (larger encoder, QLoRA)
-2. E5 (regression), described as future work
-3. E6 (challenge set)
-4. Test size down to the minimum
-5. Few-shot variant of the API model
-6. 3 seeds instead of 5
+2. E6 (challenge set)
+3. Test size down to the minimum
+4. Few-shot variant of the API model
+5. 3 seeds instead of 5
 
-**Never cut:** the pilot (G1), blind human labels on the test, one-time scoring, E1, at least one LLM baseline, the
+**Never cut:** the pilot (G1), blind human labels on the test, one-time scoring, E1, E5, at least one LLM baseline, the
 clean-clone run.
 
 ## Risks

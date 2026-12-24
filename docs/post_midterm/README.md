@@ -46,7 +46,8 @@ The lecturer then suggested one model that outputs three values for every intent
    states across all 12 intents. A naive 36-output model does not. The comparison becomes research question 1.
 3. **Predict classes, not regressed numbers.** On a −1…+1 regression scale, a model torn between "wants" and "does not
    want" outputs 0, which means "not raised", so the request disappears. We predict three classes per dimension and
-   derive the −1…+1 score from the probabilities. Regression stays as an ablation.
+   derive the −1…+1 score from the probabilities. A model with continuous outputs is
+   a committed comparison (E5).
 4. **The new labels need new data.** A keyword search over run1's 454 training messages found no case of the bank
    refusing a request. The four old states map onto four of the seven new ones; the other three have no examples.
 5. **The evaluation is the largest gap, not the model.** There is still no test set, every tagging number is from one
@@ -60,7 +61,7 @@ The lecturer then suggested one model that outputs three values for every intent
 | Intents | Keep the 12, reworded as actions the bank can take | recommended; Q-S1 |
 | Labels | Polarity × Time × Completion, 7 allowed combinations | recommended; tested by a labelling pilot (gate G1) |
 | Architecture | Compare pipeline against one joint model on identical data | recommended |
-| Output form | Three classes per dimension; regression as ablation | recommended |
+| Output form | Three classes per dimension; continuous numbers from −1 to +1 as a committed comparison | decided by Shai, 24 December |
 | Data | Reuse run1 after relabelling, generate a smaller targeted run2 | recommended; budget approved |
 | Test | One frozen generated test, labelled by hand, scored once. It is the team's only manual pass | required |
 | Fallback | If the labels or the data fail their gate, finish with the midterm task and a proper test | fixed in advance |
@@ -130,3 +131,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-24 | GPT's sheet compared with Gemini's: they differ on one message. Rules 1, 6 and 10 clarified (R1–R4, awaiting approval); D15–D17 added |
 | 2026-12-24 | R1–R4 approved and guide v2 frozen. "Not yet" without a later time is now `UNWANTED`, not unclear |
 | 2026-12-24 | Generation code for the seven states and two trial rounds. Run2 is set just above the minimum sizes, because a message now costs about $0.0052 |
+| 2026-12-24 | Continuous outputs from −1 to +1 (`U-reg`, E5) moved from optional to committed, scored on the test with 5 seeds (Shai). Classes stay the main joint model |

@@ -81,7 +81,7 @@ state is wrong, with examples) and F9 (no preset effect size) still apply.
 | M2, M6, M7, M8 | **Adopt with the rules in file 02** |
 | M4 | **Adopt** as the use case; adds a simple derived output, "what should the bank do" |
 | M3 | **Test** against the existing pipeline (RQ1) |
-| M5 | **Test** as an ablation; classification is the default |
+| M5 | **Test** as a committed comparison (`U-reg`, E5); classification is the default |
 | M9 | **Adopt** as the state `REVERSAL`, with a precedence rule |
 | M12 | **12 intents.** A 13th would need a definition nobody gave |
 

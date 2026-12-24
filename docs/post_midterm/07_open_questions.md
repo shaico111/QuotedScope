@@ -63,7 +63,7 @@ Not worth asking: 12 or 13 heads (he computed 12 × 3 = 36 himself), numbers or 
 | Decision | Where |
 | --- | --- |
 | Seven states out of 18 combinations | file 02 |
-| Classes instead of regression | file 04 |
+| Classes as the main output, continuous numbers as a committed comparison (E5) | file 04 |
 | Both arms train the whole system, not only the tagger | file 04 |
 | End-to-end pair accuracy as the primary RQ2 measure | file 04 |
 | Recording and transcripts stay out of the public repository | file 01 |

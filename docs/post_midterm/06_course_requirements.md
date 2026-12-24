@@ -54,7 +54,7 @@ talk, and most of its missing parts are documentation.
 | 10 | Repository and reproducibility | partly | see below |
 | 11 | Rigour and iteration | strong for the detector | tagger has one seed; no test set |
 | 12 | Response to feedback | strong so far | the RQ1 comparison is the direct answer |
-| 13 | Depth and critical thinking | strong | show the reasons for the seven states and for classes over regression |
+| 13 | Depth and critical thinking | strong | show the reasons for the seven states and for classes as the default, and what E5 shows about continuous numbers |
 
 ## Synthetic-data guide
 
