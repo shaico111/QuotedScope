@@ -136,7 +136,7 @@ a few hours.
 | Contrast pairs (RQ2) | **share of pairs with both messages fully correct** | by transition; both designs separately |
 | Detection | — | micro-F1, recall by state, direct against indirect wording, false activation |
 | States | — | macro-F1 over states and per dimension, given gold intents; confusion matrix |
-| Use | — | accuracy of the bank's next step |
+| Use | — | share of messages where everything the bank must do next is right; matters that need nothing are ignored |
 | Cost | — | parameters, milliseconds per message, price per 1,000 messages |
 
 **Two views, fixed in advance:** every main result is reported for all 12 intents (primary) and for the 6 action intents alone.
@@ -184,7 +184,8 @@ On dev during development and on the test after scoring:
 | `scripts/qs/schema.py` | seven states, P/T/C mapping, allowed table, legacy mapping, next-step lookup |
 | `scripts/qs/pipeline.py` | D1–D17: specs, prompts, reader format, transitions |
 | `scripts/qs/review.py` | P/T/C columns, κ per dimension |
-| `scripts/evaluate.py` | tuples over P/T/C, next step, seeds, legacy view. **Remove the absolute path from reports** |
+| `scripts/qs/score_v2.py` (**done**) | new scorer: tuples, next step, pairs, seeds, bootstrap, legacy view. `scripts/evaluate.py` stays for run1; it no longer writes local paths |
+| `scripts/qs/staged.py` (**done**) | the pipeline with P/T/C; same decoding and thresholds as the joint models |
 | `scripts/qs/joint.py` (**done**) | the three joint models, loss, decoding, thresholds, save and load |
 | `scripts/baselines.py` | 12 intents, new states, few-shot, API model |
 | Notebooks 01–07 | parameter `RUN = "run2"`; training loops stay visible in notebook 06 |

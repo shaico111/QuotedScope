@@ -89,4 +89,5 @@ state is wrong, with examples) and F9 (no preset effect size) still apply.
 
 They stay valid for the midterm task and the midterm deck. They cannot be placed in one table with results on the new
 labels as if the task were the same. The bridge is a legacy view: on the 56 dev messages, map new predictions back to
-the four old states and compare with the midterm's 0.905 end-to-end F1.
+the four old states and compare with the midterm's 0.905 end-to-end F1. The mapping: not wanted → `DECLINED`; otherwise by time,
+past → `DONE`, now → `NOW`, later → `LATER`.

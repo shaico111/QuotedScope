@@ -64,10 +64,11 @@ def new_model(kind: str, dropout: float = 0.1) -> Joint:
     return Joint(kind, AutoModel.from_pretrained(CHECKPOINT), dropout)
 
 
-def param_groups(model: Joint, lr: float, head_lr: float = 1e-3) -> list[dict]:
+def param_groups(model: nn.Module, lr: float, head_lr: float = 1e-3) -> list[dict]:
     """The encoder is already trained and gets a small learning rate; the new layers start from zero knowledge and need a
     larger one. With one small rate for both, "att" did not learn (notebook 10)."""
-    encoder = {id(p) for p in model.encoder.parameters()}
+    base = model.encoder if hasattr(model, "encoder") else model.base_model      # ours, or a Hugging Face classifier
+    encoder = {id(p) for p in base.parameters()}
     return [{"params": [p for p in model.parameters() if id(p) in encoder], "lr": lr},
             {"params": [p for p in model.parameters() if id(p) not in encoder], "lr": head_lr}]
 
@@ -149,6 +150,16 @@ def decode(kind: str, out: np.ndarray, th: dict, cap: int = 3) -> list[list[dict
             found.append({"label": LABELS[i], "state": state, "allowed": allowed})
         result.append(found)
     return result
+
+
+def rows(kind: str, out: np.ndarray, th: dict, records: list[dict], given: bool = False) -> list[dict]:
+    """Predictions for scripts/qs/score_v2.py. given=True: the states of the gold intents, whatever the raised score."""
+    if given:
+        found = [[{"label": x["label"], "state": state_at(kind, row[LABELS.index(x["label"])], x["label"], th)[0]}
+                  for x in r["intents"]] for row, r in zip(out, records, strict=True)]
+    else:
+        found = [[{"label": x["label"], "state": x["state"]} for x in p] for p in decode(kind, out, th)]
+    return [{"record_id": r["record_id"], "intents": f, "invalid": False} for r, f in zip(records, found, strict=True)]
 
 
 def tuple_f1(gold: list[list[dict]], pred: list[list[dict]]) -> float:
