@@ -17,6 +17,7 @@ Read this file first. It is enough to understand the direction; the numbered fil
 | [06_course_requirements.md](06_course_requirements.md) | Which course rules apply to us, and where we stand on each |
 | [07_open_questions.md](07_open_questions.md) | Questions for Shai, Liza and the lecturer, each with a default so that work can continue |
 | [08_label_pilot.md](08_label_pilot.md) | Pilot results and comments (AI check of the rules, not human annotation) |
+| [09_generation_trial.md](09_generation_trial.md) | Trial of the seven-state generation: results, prompt changes, size of run2 |
 
 ## The project in one minute
 
