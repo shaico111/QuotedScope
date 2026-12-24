@@ -19,6 +19,7 @@ import unicodedata
 import zlib
 from collections import Counter
 from itertools import combinations
+from pathlib import Path
 
 from scripts.qs import pipeline as v1
 from scripts.qs.labels_v2 import (ACTION, ALLOWED, CLOSED, COMPLETION, OUTSIDE, POLARITY, QUIET, STATES, TIME,
@@ -248,7 +249,7 @@ FACTS = {
 def describe(x: dict) -> str:
     """What the writer is told about one matter. No state names, so that they cannot leak into the text."""
     facts = FACTS.get(x["label"])
-    how = f". Say this {_way(x)}" if x["state"] in WAYS and x["state"] != "REFUSED_CLOSED" else ""
+    how = f". Say this {_way(x)}" if x["state"] in WAYS and x["state"] != "REFUSED_CLOSED" and not x.get("no_hint") else ""
     if x["state"] in AVOID and x.get("finished") != "thanks":
         how += f"; avoid {AVOID[x['state']]}"
     return _situation(x) + how + (f". The text itself must show {facts}, in the customer's own words, without inventing a second "
@@ -291,7 +292,10 @@ def _way(x: dict) -> str:
     key = f"{x['label']}|{x.get('source_id')}|{x.get('give_up')}" if x["state"] == "REFUSED_CLOSED" else \
         f"{x['label']}|{x['state']}|{x.get('source_id')}|{x.get('protest') or x.get('finished') or x.get('why') or x.get('deferral')}"
     ways = WAYS[x["state"]]
-    return ways[(zlib.crc32(key.encode()) + x.get("reworded", 0)) % len(ways)]
+    way = ways[(zlib.crc32(key.encode()) + x.get("reworded", 0)) % len(ways)]
+    if TYPE_OF[x["label"]] == "problem" and way.endswith("is clear now"):
+        return "by saying that the bank corrected it"                       # "that's clear now" does not say it was solved
+    return way
 
 
 def _situation(x: dict) -> str:
@@ -482,19 +486,27 @@ def _parts(quote: str) -> list[str]:
 
 def protected(old: str, reading: dict, target: str) -> list[str]:
     """An edit may change only the target matter. Returns the parts of the message about the other matters, which must stay
-    word for word. In a sentence shared with the target, only the quote of the other matter must stay."""
+    word for word. A sentence that no quote touches ("Please get that sorted anyway.") belongs to the matter before it, or
+    to the first matter if it opens the message. In a sentence shared with the target, only the quote of the other matter
+    must stay. Limit: a sentence after the target that is silently about another matter is not recognised."""
     quotes = {True: [], False: []}
     for m in reading["matters"]:
-        quotes[m.get("label") == target] += _parts(m["evidence"])
-    keep = []
+        quotes[m.get("label") == target] += [(q.strip(), _plain(q)) for q in re.split(r"\.{3}|…", m["evidence"]) if _plain(q).strip()]
+    if not quotes[False]:
+        return []
+    rows = []
     for sent in sentences(old):
         text = _plain(sent)
-        inside = lambda qs: [q for q in qs if q in text or text in q]  # noqa: E731
-        others, mine = inside(quotes[False]), inside(quotes[True])
-        if others and not mine:
+        others, mine = ([(q, w) for q, w in quotes[side] if w in text or text in w] for side in (False, True))
+        rows.append((sent, text, others, mine))
+    keep, owner = [], next((bool(mine) for *_, others, mine in rows if others or mine), True)
+    for sent, text, others, mine in rows:
+        if others or mine:
+            owner = bool(mine)
+        if not owner:
             keep.append(sent)
-        else:
-            keep += [q.strip() for q in others if q in text and not any(q in t or t in q for t in mine)]
+        elif others:
+            keep += [q for q, w in others if w in text and not any(w in t or t in w for _, t in mine)]
     return keep
 
 
@@ -584,6 +596,13 @@ def valid_reading(reading: dict | None, message: str) -> bool:
     return True
 
 
+# The quote must name the thing itself: "you said no to my new card" may be about issuing it, and "that's clear now" does
+# not say that a wrong cash amount was corrected or explained.
+NAMES_IT = {"activate_my_card": re.compile(r"activ|\bswitch|\bturn(?:ed|ing)?\b.{0,20}\b(?:on|off)\b|unlock|enabl", re.I)}
+SOLVED = re.compile(r"fix|sort|correct|solv|settled|refund|credit|return|paid back|repaid|remov|revers|put\b.{0,15}\bright|"
+                    r"dealt|taken care|explain|explanation|answer|clarif|help", re.I)
+
+
 def compare(reading: dict | None, expected: list[dict], message: str = "") -> list[str]:
     """Blind reading against the assignment. With the message, a refusal must also come from the bank in its own sentence. Issues are phrased for the repair (empty list = match)."""
     if reading is None or not isinstance(reading.get("matters"), list):
@@ -611,10 +630,23 @@ def compare(reading: dict | None, expected: list[dict], message: str = "") -> li
         if m.get("completion") == "refused" and (m.get("refused_by") != "bank" or not (REFUSAL_WORDS.search(said) or CLEAR_NO.search(where))
                                                  or (message and not BANK_SAID_NO.search(where))):
             issues.append(f"the text does not show that the bank itself refused `{lab}`")
+        if lab in want and lab in NAMES_IT and not NAMES_IT[lab].search(m.get("evidence") or ""):
+            issues.append(f"the text does not name the action of `{lab}` ({ACTION[lab]}); say it in plain words")
+        if want.get(lab) == "FULFILLED" and TYPE_OF[lab] == "problem" and not SOLVED.search(m.get("evidence") or ""):
+            issues.append(f"the text does not say that the bank solved `{lab}`; say what the bank did, for example that it corrected the amount")
     issues += [f"the reader found an unintended matter `{lab}` ({ACTION[lab]})" for lab in got if lab not in want]
     if reading.get("naturalness") != "pass":
         issues.append(f"the message reads as {reading.get('naturalness')}: {reading.get('naturalness_reason', '')}")
     return issues
+
+
+# Remarks of the people who read the messages. A remark belongs to one exact text, so it changes nothing else.
+NOTES_FILE = Path(__file__).with_name("review_notes.json")
+
+
+def review_note(item_id: str, message: str) -> str | None:
+    notes = json.loads(NOTES_FILE.read_text(encoding="utf-8")) if NOTES_FILE.exists() else []
+    return next((n["note"] for n in notes if n["item_id"] == item_id and same_text(n["message"], message)), None)
 
 
 # --------------------------------------------------------------------------------------------------
@@ -644,7 +676,22 @@ class Run(v1.Run):
     def make_message(self, item_id: str, first_prompt: list[dict], expected: list[dict], anchors: list[str],
                      original: str | None = None, keep: list[str] = ()) -> dict:
         """original: the message that this one rewrites or edits; the new text must differ from it.
-        keep: for an edit, the parts about other matters that must stay word for word."""
+        keep: for an edit, the parts about other matters that must stay word for word.
+        An accepted text with a remark from the review is written once more with that remark and checked in the same way."""
+        trace = self._attempt(item_id, first_prompt, expected, anchors, original, keep)
+        for n in range(1, 4):                                       # a rewritten text may get a remark of its own
+            note = review_note(item_id, trace["message"]) if trace["status"] == "accepted" else None
+            if not note:
+                break
+            # From the second remark on, the hint how to say it is left out, because it can cause the very problem.
+            plain = expected if n == 1 else [{**x, "no_hint": True} for x in expected]
+            again = self._attempt(f"{item_id}:review{n if n > 1 else ''}", repair_prompt(trace["message"], plain, [note], keep), plain,
+                                  anchors, original, keep)
+            trace = {**again, "item_id": item_id, "versions": trace["versions"] + again["versions"], "review_note": note}
+        return trace
+
+    def _attempt(self, item_id: str, first_prompt: list[dict], expected: list[dict], anchors: list[str],
+                 original: str | None, keep: list[str]) -> dict:
         public = [{"label": x["label"], "state": x["state"]} for x in expected]
         trace = {"item_id": item_id, "expected": public, "versions": []}
         obj = self.call(f"{item_id}:write", "writer", first_prompt)

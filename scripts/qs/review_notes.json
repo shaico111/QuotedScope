@@ -1,0 +1,65 @@
+[
+ {
+  "item_id": "r2-train-s0040:CF",
+  "message": "I sent a wire this morning for the rent deposit to the wrong landlord and was going to have it stopped, but I’ve changed my mind and want it to go through. Please don’t cancel that transfer.",
+  "note": "the customer sent the money to the wrong landlord and still wants it to go through, without a reason; give a believable reason, for example that the landlord turned out to be the right one",
+  "by": "Shai (message), assistant (wording)",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0050",
+  "message": "I’ll come back later with a question about which countries the card works in as soon as I’ve sorted the rest of my trip. My new card got activated, but I need it left inactive after that result. The ATM gave me €60 instead of the €100 I asked for, and your team said no because I didn’t have the receipt, so it isn’t worth arguing about.",
+  "note": "\"I need it left inactive after that result\" is unclear; say plainly that the new card was activated, what went wrong with it and that the customer wants it to be inactive",
+  "by": "Shai (message), assistant (wording)",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0080",
+  "message": "Since my circumstances changed, the card you activated yesterday must not stand; please make it inactive again. Also, you refused to cancel the wire I sent this morning because I had sent the landlord payment, but the lease was canceled this afternoon, so I insist on stopping it.",
+  "note": "\"must not stand\" is stiff, and \"because I had sent the landlord payment\" is not a reason; name one clear reason why the bank refused to cancel the transfer and what has changed since",
+  "by": "Shai (message), assistant (wording)",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0150:S",
+  "message": "I’m tired of having to keep following this up. Please don’t activate the new card, as I was going to use it but have changed my mind. I also need to know how much I can top up the account, or how often I’m allowed to do it. Once the CCTV from the cash machine has been checked, I’ll want you to look into it paying out less cash than I asked for later.",
+  "note": "\"later\" at the end of the last sentence is attached to the wrong thing; say clearly that the bank should look into the cash machine once the CCTV has been checked",
+  "by": "Shai (message), assistant (wording)",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0220:CF",
+  "message": "Thanks for sorting out the lunch card payment that was charged twice — now I can use that purchase without worrying about the extra charge. Once my transfer has cleared, I’ll need to ask how much I can top up the account and which exchange rate you use for it.",
+  "note": "\"use that purchase without worrying\" makes no sense; say simply that the bank solved the double charge",
+  "by": "Shai (message), assistant (wording)",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0300",
+  "message": "I noticed the transfer I sent this morning is showing up with a cancellation note on the app, and I don’t want that happening to it. It’s already gone through, so please leave that payment alone and don’t cancel it.",
+  "note": "a transfer that has already gone through cannot be shown as being cancelled; make the facts fit together, for example the app offers to cancel it or asks about it",
+  "by": "Shai (message), assistant (wording)",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0150:S",
+  "message": "Please don’t activate the new card — I was going to use it but I’ve changed my mind. Could you also tell me how much I can top up the account, or how often I’m allowed to do it? Once the CCTV from the cash machine has been checked, I’d like you to look into it paying out less cash than I asked for later.",
+  "note": "delete the word \"later\" at the end of the last sentence; it is attached to the wrong thing",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0220:CF",
+  "message": "Thanks for sorting out the lunch card payment that was charged twice — I can go ahead with that purchase without the extra charge. Once my transfer has cleared, I’ll need to ask how much I can top up the account and which exchange rate you use for it.",
+  "note": "\"I can go ahead with that purchase\" makes no sense, because the lunch is already paid; delete that remark and say only that the bank solved the double charge",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0080:CF",
+  "message": "The new card is active in my app, so that part is visible to me. You said you couldn’t cancel the wire this morning because the landlord payment had already gone out, but the lease was canceled this afternoon, so I insist on stopping it.",
+  "note": "\"so that part is visible to me\" is not how people talk; say simply that the bank activated the new card and that it works",
+  "by": "assistant",
+  "date": "2026-12-25"
+ }
+]

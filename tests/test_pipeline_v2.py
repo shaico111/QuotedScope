@@ -108,7 +108,7 @@ def test_no_wording_marks_a_state():
     rows = [x for spec in P.build_specs("train", 300, 31, SRC, families=200) for x in spec["intents"]]
     for state, ways in P.WAYS.items():
         used = Counter(P._way(x) for x in rows if x["state"] == state)
-        assert len(used) == len(ways) and max(used.values()) < 0.35 * sum(used.values()), state
+        assert len(used) >= len(ways) and max(used.values()) < 0.35 * sum(used.values()), state
     x = next(x for x in rows if x["state"] == "CONTESTED")
     assert P._way(x) != P._way({**x, "reworded": 1})
 
@@ -120,11 +120,51 @@ def test_an_edit_may_change_only_the_target():
     lost = lambda new, target="change_pin": P.changed_elsewhere(old, new, reading, target)  # noqa: E731
     assert lost("Please change my PIN. You refused the refund, so please pay it.") == []
     assert lost("Please change my PIN. You rejected the refund, so please pay it.") == ["You refused the refund, so please pay it."]
-    assert lost("My PIN was changed, thanks. Please refund me.", "request_refund") == []
+    assert lost("Hi there. My PIN was changed, thanks. Please refund me.", "request_refund") == []
+    assert lost("My PIN was changed, thanks. Please refund me.", "request_refund") == ["Hi there."]
     shared = {"matters": [{"label": "change_pin", "evidence": "change my PIN"}, {"label": "request_refund", "evidence": "refund me"}]}
     one = "Please change my PIN and refund me."
     assert P.changed_elsewhere(one, "Don't touch my PIN, but refund me.", shared, "change_pin") == []
     assert P.changed_elsewhere(one, "Don't touch my PIN, but pay me back.", shared, "change_pin") == ["refund me"]
+
+
+def test_an_unquoted_sentence_belongs_to_the_matter_before_it():
+    """Messages 58 and 60 of the first ten percent: the follow-on about the address was reworded and nobody noticed."""
+    old = "Hi, you won’t change my address. Please get that sorted anyway. Also, the ATM paid too little. It annoys me."
+    reading = {"matters": [{"label": "edit_personal_details", "evidence": "you won’t change my address"},
+                           {"label": "wrong_amount_of_cash_received", "evidence": "the ATM paid too little"}]}
+    assert P.protected(old, reading, "wrong_amount_of_cash_received") == ["Hi, you won’t change my address.", "Please get that sorted anyway."]
+    assert P.protected(old, reading, "edit_personal_details") == ["Also, the ATM paid too little.", "It annoys me."]
+    assert P.protected(old, {"matters": reading["matters"][:1]}, "edit_personal_details") == []
+
+
+def test_the_quote_names_the_action_and_the_solution():
+    def issues(label, state, text):
+        pol, time, done = STATES[state]
+        m = {"label": label, "evidence": text, "topic": "stated", "polarity": pol, "time": time, "completion": done,
+             "refusal": text if done == "refused" else "", "refused_by": "bank" if done == "refused" else ""}
+        return P.compare({"matters": [m], "naturalness": "pass"}, [{"label": label, "state": state}], text)
+    assert "does not name the action" in issues("activate_my_card", "REFUSED_CLOSED", "You said no to my new card, fair enough.")[0]
+    assert issues("activate_my_card", "REFUSED_CLOSED", "You said no to activating my new card, fair enough.") == []
+    assert "solved" in issues("wrong_amount_of_cash_received", "FULFILLED", "The ATM paid out too little, that's clear now.")[0]
+    assert issues("wrong_amount_of_cash_received", "FULFILLED", "The ATM paid out too little, but you fixed it.") == []
+
+
+def test_a_review_remark_rewrites_only_that_text(tmp_path, monkeypatch):
+    monkeypatch.setattr(v1, "OUT", tmp_path)
+    notes = tmp_path / "notes.json"
+    notes.write_text(json.dumps([{"item_id": "x", "message": MSG, "note": "too stiff"}]), encoding="utf-8")
+    monkeypatch.setattr(P, "NOTES_FILE", notes)
+    better, prompts = {**GOOD, "message": MSG + " Thank you."}, []
+
+    def fake(self, op, role, messages):
+        prompts.append(messages[-1]["content"])
+        return READ if role == "reader" else better if ":review" in op else GOOD
+
+    monkeypatch.setattr(P.Run, "call", fake)
+    t = P.Run("t").make_message("x", [{"content": "go"}], EXP, [])
+    assert t["message"].endswith("Thank you.") and len(t["versions"]) == 2 and any("too stiff" in p for p in prompts)
+    assert P.Run("t").make_message("y", [{"content": "go"}], EXP, [])["message"] == MSG
 
 
 def test_a_failure_without_the_bank_is_not_a_refusal():
@@ -133,7 +173,7 @@ def test_a_failure_without_the_bank_is_not_a_refusal():
     for text, ok in (("The card couldn’t be activated because my passport had expired, fair enough.", False),
                      ("You told me the card couldn’t be activated, fair enough.", True),
                      ("You refused to activate it because it couldn’t be activated online, fair enough.", True),
-                     ("I asked for the card. My request was turned down, fair enough.", True)):
+                     ("I asked for the card. My request to activate it was turned down, fair enough.", True)):
         quote = "turned down" if "turned" in text else "couldn’t be activated"
         r = {"matters": [{**m, "evidence": text, "refusal": quote}], "naturalness": "pass"}
         assert (P.compare(r, exp, text) == []) is ok, text

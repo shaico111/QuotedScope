@@ -20,9 +20,9 @@ assistant's opinion.
 
 > I’ve recently moved and received my replacement debit card, but I was told it can’t be activated because the 30-day deadline has passed. I don’t accept that answer. I also asked for a new PIN and was told the PIN can’t be changed, so please change it anyway.
 
-**3 · Edit** — **`change_pin` ACTIVE**; `activate_my_card` CONTESTED
+**3 · Edit · new** — **`change_pin` ACTIVE**; `activate_my_card` CONTESTED
 
-> I’ve just moved and received my new debit card, but you said you can’t activate it because I missed the 30-day deadline. Would you change that answer? I also asked to have the card PIN changed, but it hasn’t been done yet, and I’d like that sorted out.
+> I’ve just moved and received my new debit card, but you said you can’t activate it because I missed the 30-day deadline. Would you change that answer? I also need the PIN on the card changed because I set it wrong when I got the card, and it hasn’t been changed yet.
 
 ### 0010
 
@@ -48,9 +48,9 @@ assistant's opinion.
 
 > Hello, I need help with two things. My card payment for concert tickets didn’t go through, and once the venue confirms the booking, I’d like you to check it. Also, my home address has been set to the wrong one, and I want it put back to the earlier address.
 
-**9 · Edit** — `declined_card_payment` DEFERRED; **`edit_personal_details` UNWANTED**
+**9 · Edit · new** — `declined_card_payment` DEFERRED; **`edit_personal_details` UNWANTED**
 
-> Hi, I’m hoping you can help. My card payment for some concert tickets was declined, and once the venue has confirmed the booking from their side, I’d like that looked into. Please keep my home address as it is, since the tickets are being sent there and I don’t want that updated with this request.
+> Hi, I’m hoping you can help. My card payment for some concert tickets was declined, and once the venue has confirmed the booking from their side, I’d like that looked into. Please don’t change my home address as part of this, because the booking needs to stay matched to the address already on my account.
 
 ### 0030
 
@@ -76,23 +76,23 @@ assistant's opinion.
 
 > I checked my account and the wire I submitted this morning for the rent deposit is still pending. Please cancel it before it goes out, because I entered the wrong landlord by mistake.
 
-**15 · Edit** — **`cancel_transfer` UNWANTED**
+**15 · Edit · new** — **`cancel_transfer` UNWANTED**
 
-> I sent a wire this morning for the rent deposit to the wrong landlord and was going to have it stopped, but I’ve changed my mind and want it to go through. Please don’t cancel that transfer.
+> I sent a wire this morning for the rent deposit to what I thought was the wrong landlord, but I’ve checked and it’s actually the right account after all. I was going to have the transfer stopped, but please let it go through.
 
 ### 0050
 
-**16 · Base** — `country_support` DEFERRED; `activate_my_card` REVERSAL; `wrong_amount_of_cash_received` REFUSED_CLOSED
+**16 · Base · new** — `country_support` DEFERRED; `activate_my_card` REVERSAL; `wrong_amount_of_cash_received` REFUSED_CLOSED
 
-> I’ll come back later with a question about which countries the card works in as soon as I’ve sorted the rest of my trip. My new card got activated, but I need it left inactive after that result. The ATM gave me €60 instead of the €100 I asked for, and your team said no because I didn’t have the receipt, so it isn’t worth arguing about.
+> I’ll come back later with a question about which countries the card works in as soon as I’ve sorted the rest of my trip. My new card was activated, but I want it put back inactive because I’m unhappy with that. The ATM gave me €60 instead of the €100 I asked for, and your team said no because I didn’t have the receipt, so it isn’t worth arguing about.
 
-**17 · Rewording** — `country_support` DEFERRED; `activate_my_card` REVERSAL; `wrong_amount_of_cash_received` REFUSED_CLOSED
+**17 · Rewording · new** — `country_support` DEFERRED; `activate_my_card` REVERSAL; `wrong_amount_of_cash_received` REFUSED_CLOSED
 
-> I’ll come back later about which countries the card works in once I’ve sorted the rest of my trip. My new card has been activated, but I want that changed back to inactive because I’m unhappy with how it turned out. The ATM gave me €60 when I asked for €100, and since you said no without the receipt, I can live with that.
+> I’ll come back later about which countries the card works in once I’ve sorted the rest of my trip. My new card has been activated, but I want that put back to inactive because I’m unhappy with it. The cash machine gave me €60 when I asked for €100, and your team said no because I didn’t have the receipt, so I can live with that.
 
-**18 · Edit** — `country_support` DEFERRED; **`activate_my_card` FULFILLED**; `wrong_amount_of_cash_received` REFUSED_CLOSED
+**18 · Edit · new** — `country_support` DEFERRED; **`activate_my_card` FULFILLED**; `wrong_amount_of_cash_received` REFUSED_CLOSED
 
-> I’ll come back later with a question about which countries the card works in as soon as I’ve sorted the rest of my trip. Brilliant, my new card got activated and that’s exactly what I needed. The ATM gave me €60 instead of the €100 I asked for, and your team said no because I didn’t have the receipt, so it isn’t worth arguing about.
+> I’ll come back later with a question about which countries the card works in as soon as I’ve sorted the rest of my trip. Great, my new card is activated and everything looks fine. The ATM gave me €60 instead of the €100 I asked for, and your team said no because I didn’t have the receipt, so it isn’t worth arguing about.
 
 ### 0060
 
@@ -124,17 +124,17 @@ assistant's opinion.
 
 ### 0080
 
-**25 · Base** — `activate_my_card` REVERSAL; `cancel_transfer` CONTESTED
+**25 · Base · new** — `activate_my_card` REVERSAL; `cancel_transfer` CONTESTED
 
-> Since my circumstances changed, the card you activated yesterday must not stand; please make it inactive again. Also, you refused to cancel the wire I sent this morning because I had sent the landlord payment, but the lease was canceled this afternoon, so I insist on stopping it.
+> I need the card you activated yesterday made inactive again; my situation has changed. You said you couldn’t cancel the wire this morning because the landlord payment had already gone out, but the lease was canceled this afternoon, so I insist on stopping it.
 
-**26 · Rewording** — `activate_my_card` REVERSAL; `cancel_transfer` CONTESTED
+**26 · Rewording · new** — `activate_my_card` REVERSAL; `cancel_transfer` CONTESTED
 
-> After my situation changed, please make the card you activated yesterday inactive again. You also refused to stop the wire I sent this morning because it was for the landlord, but the lease was canceled this afternoon, so I’m objecting and asking you to cancel that transfer.
+> Please undo the card activation you set up yesterday and make it inactive again; my situation has changed. This morning I was told the wire could not be canceled because the landlord payment had already gone out, but the lease was canceled this afternoon, so I want to appeal that refusal and stop the transfer.
 
-**27 · Edit** — **`activate_my_card` FULFILLED**; `cancel_transfer` CONTESTED
+**27 · Edit · new** — **`activate_my_card` FULFILLED**; `cancel_transfer` CONTESTED
 
-> The new card is active, so that part is done. Also, you refused to cancel the wire I sent this morning because I had sent the landlord payment, but the lease was canceled this afternoon, so I insist on stopping it.
+> My new card is active and works in the app. You said you couldn’t cancel the wire this morning because the landlord payment had already gone out, but the lease was canceled this afternoon, so I insist on stopping it.
 
 ### 0090
 
@@ -226,13 +226,13 @@ assistant's opinion.
 
 > I’m fed up with having to chase this. I was going to have the new card activated, but please leave it inactive, and I need to know how much or how often I can top up the account. As soon as the CCTV from the cash machine is checked, I’ll need you to look into the machine giving me less cash than I asked for.
 
-**47 · Rewording** — `top_up_limits` ACTIVE; `activate_my_card` UNWANTED; `wrong_amount_of_cash_received` DEFERRED
+**47 · Rewording · new** — `top_up_limits` ACTIVE; `activate_my_card` UNWANTED; `wrong_amount_of_cash_received` DEFERRED
 
-> I’m tired of having to keep following this up. Please don’t activate the new card, as I was going to use it but have changed my mind. I also need to know how much I can top up the account, or how often I’m allowed to do it. Once the CCTV from the cash machine has been checked, I’ll want you to look into it paying out less cash than I asked for later.
+> Please don’t activate the new card — I was going to use it but I’ve changed my mind. Also, could you tell me how much I can top up the account, or how often I’m allowed to do it? Once the CCTV from the cash machine has been checked, I’d like you to look into it paying out less cash than I asked for.
 
-**48 · Edit** — `top_up_limits` ACTIVE; **`activate_my_card` ACTIVE**; `wrong_amount_of_cash_received` DEFERRED
+**48 · Edit · new** — `top_up_limits` ACTIVE; **`activate_my_card` ACTIVE**; `wrong_amount_of_cash_received` DEFERRED
 
-> I’m fed up with having to chase this. Please activate my new card, as it still hasn’t been done, and i need to know how much or how often i can top up the account. As soon as the CCTV from the cash machine is checked, I’ll need you to look into the machine giving me less cash than I asked for.
+> I’m fed up with having to chase this. Please activate the new card for me; I was expecting it to be ready by now, and I need to know how much or how often I can top up the account. As soon as the CCTV from the cash machine is checked, I’ll need you to look into the machine giving me less cash than I asked for.
 
 ### 0160
 
@@ -254,13 +254,13 @@ assistant's opinion.
 
 > After I moved house, I bought a train ticket online and the service was cancelled, so I claimed back the £86. Your team refused it because I sent it after the 120-day limit, and I’d like a manager to decide. You also said no to activating my new card because the address check didn’t match, and I won’t take it any further.
 
-**53 · Rewording** — `request_refund` CONTESTED; `activate_my_card` REFUSED_CLOSED
+**53 · Rewording · new** — `request_refund` CONTESTED; `activate_my_card` REFUSED_CLOSED
 
-> After I changed address, I booked a train ticket online and the journey was cancelled, so I asked for the £86 back. You turned that down because it was sent in after the 120-day limit, and I want you to put that right. You also said no to my new card because the address check didn’t match; fair enough, I accept that.
+> After I changed address, I booked a train ticket online and the journey was cancelled, so I asked for the £86 back. You refused the refund because it was sent in after the 120-day limit, and I want you to put that right. You also said no to activating my new card because the address check didn’t match; fair enough, I accept that.
 
-**54 · Edit** — `request_refund` CONTESTED; **`activate_my_card` CONTESTED**
+**54 · Edit · new** — `request_refund` CONTESTED; **`activate_my_card` CONTESTED**
 
-> After I moved house, I bought a train ticket online and the service was cancelled, so I claimed back the £86. Your team refused it because I sent it after the 120-day limit, and I’d like a manager to decide. You also refused to activate my new card because the address check didn’t match, and I expect it to be activated.
+> After I moved house, I bought a train ticket online and the service was cancelled, so I claimed back the £86. Your team refused it because I sent it after the 120-day limit, and I’d like a manager to decide. You refused to activate my new card because the address check didn’t match, but I expect it to be activated.
 
 ### 0180
 
@@ -286,9 +286,9 @@ assistant's opinion.
 
 > I tried to update my home address on file, but I was told the bank wouldn’t change it. Would you change your answer and sort that out? Also, the ATM gave me less cash than I asked for, and the branch said no to fixing it, so I’ve stopped asking for it.
 
-**60 · Edit** — **`wrong_amount_of_cash_received` FULFILLED**; `edit_personal_details` CONTESTED
+**60 · Edit · new** — **`wrong_amount_of_cash_received` FULFILLED**; `edit_personal_details` CONTESTED
 
-> Hi, I’m writing in a rush after trying to update my home address on file and being told the bank won’t change it. Please get that done. Also, when I used the ATM it paid out a different amount than I asked for, and that’s clear now, so I just wanted to separate it from the address issue.
+> Hi, I’m writing in a rush after trying to update my home address on file and being told the bank won’t change it. Please get that sorted anyway. The bank corrected the cash machine issue after it paid out £20 less than I asked for, so that part is done.
 
 ### 0200
 
@@ -316,9 +316,9 @@ assistant's opinion.
 
 > A lunch card payment has been put through twice, so please check it and remove the extra charge. When my transfer has gone through, I’ll need to ask how much I can add to the account and which exchange rate you use.
 
-**66 · Edit** — `top_up_limits` DEFERRED; `exchange_rate` DEFERRED; **`transaction_charged_twice` FULFILLED**
+**66 · Edit · new** — `top_up_limits` DEFERRED; `exchange_rate` DEFERRED; **`transaction_charged_twice` FULFILLED**
 
-> Thanks for sorting out the lunch card payment that was charged twice — now I can use that purchase without worrying about the extra charge. Once my transfer has cleared, I’ll need to ask how much I can top up the account and which exchange rate you use for it.
+> Thanks for sorting out the lunch card payment that was charged twice. Once my transfer has cleared, I’ll need to ask how much I can top up the account and which exchange rate you use for it.
 
 ### 0230
 
@@ -364,9 +364,9 @@ assistant's opinion.
 
 ### 0300
 
-**74 · Base** — `cancel_transfer` UNWANTED
+**74 · Base · new** — `cancel_transfer` UNWANTED
 
-> I noticed the transfer I sent this morning is showing up with a cancellation note on the app, and I don’t want that happening to it. It’s already gone through, so please leave that payment alone and don’t cancel it.
+> I sent a transfer this morning, and the app is showing a cancel option on it. Please leave that payment alone—I don’t want it canceled because it’s already gone through.
 
 ## Results
 
@@ -374,7 +374,7 @@ assistant's opinion.
 | --- | --- |
 | Base messages accepted | 31 of 31 |
 | Complete families (base, rewording, edit) | 21 of 22 planned |
-| Spent in the whole project so far | $5.67 of the $14.25 stop |
+| Spent in the whole project so far | $5.81 of the $14.25 stop |
 
 | State | Mentions in the plan (base) | Mentions in all accepted messages |
 | --- | --- | --- |
@@ -392,7 +392,7 @@ ChatGPT read the previous version (67 messages) and the code. Its points were ch
 
 | Point | Verdict | What was done |
 | --- | --- | --- |
-| Edits also reword sentences about other matters | Right: 3 of 19 edits, and it blurs RQ2 | The code now names the sentences that must stay and rejects an edit that changes one. Now 0 of 22 |
+| Edits also reword sentences about other matters | Right: 3 of 19 edits, and it blurs RQ2 | The code now names the sentences that must stay and rejects an edit that changes one (see the correction below) |
 | A message without a stated refusal by the bank passed as `REFUSED_CLOSED` | Right | "It couldn't be activated" alone no longer counts; the bank must be the one who refused |
 | Unclear whether a cancellation was already done | Right | Writer and reader: a `REVERSAL` needs a change that has happened |
 | Contradictions ("the only thing I need" next to a second request, pay running through a closed account) | Right, the labels were correct | New writer rules, and the reader is told to look for them |
@@ -402,27 +402,47 @@ ChatGPT read the previous version (67 messages) and the code. Its points were ch
 | State | Phrase | Before | Now |
 | --- | --- | --- | --- |
 | `CONTESTED` | "look at it again", "someone else" | 20 of 29 | 1 of 33 |
-| `FULFILLED` | "sorted" | 12 of 15 | 5 of 17 |
+| `FULFILLED` | "sorted" | 12 of 15 | 6 of 17 |
 | `FULFILLED` | "thank" | 8 of 15 | 2 of 17 |
-| `DEFERRED` | "after", "once" | 12 of 13 | 10 of 17 |
+| `DEFERRED` | "after", "once" | 12 of 13 | 9 of 17 |
 | `REFUSED_CLOSED` | "leave it" | 7 of 19 | 6 of 24 |
 | `REVERSAL` | "again", "back" | 9 of 9 | 10 of 11 |
 
 `REVERSAL` keeps its cue, partly because undoing is hard to say without "again" or "back". The words also appear with other states. The EDA must
 test how well a model does with such words alone. The reader was changed slightly, so its rule sentences were run again: 25 of 27 as expected.
 
+## Shai's remarks and what was fixed
+
+**Correction.** The earlier statement "0 of 22 edits change another sentence" was wrong. It was measured with `protected()`, the same
+function that decides what must stay. That function only knew sentences that the reader had quoted, so "Please get that sorted
+anyway" (messages 58 and 60) was free to change. Compared sentence by sentence, without that function, it was **1 of the 18 edits**
+with two or more matters; the other 4 edits have one matter, so everything in them may change. An unquoted sentence now belongs
+to the matter before it, and the same direct comparison gives **0 of 18**. Known limit: an unquoted sentence that follows the changed
+matter but is about another one is not recognised.
+
+| Message | Finding | Fix |
+| --- | --- | --- |
+| 53 | Label in doubt: "no to my new card" may be about issuing it | New check: the quote must name the activation |
+| 60 | Label in doubt: "that's clear now" does not say that the bank solved it | New check: a solved problem needs words that say so |
+| 15 | Sent to the wrong landlord and still wanted, without a reason | Remark, rewritten |
+| 16, 17 | "left inactive after that result" is unclear; 17 only follows 16 | Remark on 16, family rewritten |
+| 25-27 | The reason for the refusal is muddled, "must not stand" is stiff | Remark on 25, family rewritten |
+| 47 | "later" hangs on the wrong part of the sentence | Remark, rewritten |
+| 66 | "use that purchase without worrying" makes no sense | Remark, rewritten |
+| 74 | "Already gone through" next to a cancellation note | Remark, rewritten |
+
+A remark is stored in `scripts/qs/review_notes.json` with the exact text it is about, so it changes no other message. The general
+prompts stayed as they were; one of the hints for a solved problem was replaced, because it led to "that's clear now".
+16 of 74 messages are different from the previous version and are marked **new** above.
+
+**Words per state.** Notebook 13 tests every word and word pair automatically. Findings on this small sample: "appeal" appears in 6 of 15
+`CONTESTED` families and "stopped asking" in 5 of 12 `REFUSED_CLOSED` families, and with no other state. Both come from our own
+hints. The analysis is repeated on the full train part before any training.
+
 ## The assistant's opinion (read last)
 
-The assistant wrote the prompts, so this is not an independent check.
-
-| Message | Problem |
-| --- | --- |
-| 60 | Label in doubt: "that's clear now" does not say that the bank solved the wrong cash amount |
-| 25 | Labels right, but stiff ("must not stand") and the reason for the refusal is muddled |
-| 66 | Label right, but "I can use that purchase without worrying" is odd |
-| 74 | Label right, but a transfer that has "already gone through" with a cancellation note is slightly confusing |
-
-So 73 of 74 are usable in the assistant's view, three of them weak.
+The assistant wrote the prompts, so this is not an independent check. After the fixes it sees no wrong label. Message 74 is still a little
+odd (a cancel option on a transfer that has already gone through), but its label is clear.
 
 ## Decision
 
