@@ -2,7 +2,8 @@
 
 Written 22 December 2026 on branch `post-midterm`, created from `main` at `2c36335` (the midterm state).
 **Status, 24 December: guide v2 is frozen (G1) and the seven-state generation works on a 40-message trial (G2,
-[file 09](09_generation_trial.md)).** Next: the full run2, about $3.45. No training data or
+[file 09](09_generation_trial.md)).** Next: Liza's review
+([file 10](10_review_for_liza.md)), then the full run2, about $3.45. No training data or
 model has changed since the midterm.
 
 Read this file first. It is enough to understand the direction; the numbered files hold the details.
@@ -18,6 +19,7 @@ Read this file first. It is enough to understand the direction; the numbered fil
 | [07_open_questions.md](07_open_questions.md) | Questions for Shai, Liza and the lecturer, each with a default so that work can continue |
 | [08_label_pilot.md](08_label_pilot.md) | Pilot results and comments (AI check of the rules, not human annotation) |
 | [09_generation_trial.md](09_generation_trial.md) | Trial of the seven-state generation: results, prompt changes, size of run2 |
+| [10_review_for_liza.md](10_review_for_liza.md) | Review form for Liza: five examples to label, decisions and weak points to check |
 
 ## The project in one minute
 
@@ -133,3 +135,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-24 | Generation code for the seven states and two trial rounds. Run2 is set just above the minimum sizes, because a message now costs about $0.0052 |
 | 2026-12-24 | Continuous outputs from −1 to +1 (`U-reg`, E5) moved from optional to committed, scored on the test with 5 seeds (Shai). Classes stay the main joint model |
 | 2026-12-24 | The lecturer is contacted only if we are stuck. Q-S1 to Q-S4 are closed with our own working decisions; main results are also reported for the 6 action intents alone |
+| 2026-12-24 | Five examples generated (4 accepted, one reads well without reservation). The full run waits for Liza's review |
