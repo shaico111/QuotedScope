@@ -1,7 +1,8 @@
 # Annotation guide v2
 
 **Status: frozen on 24 December 2026**, approved by Shai and Liza after the [labelling pilot](post_midterm/08_label_pilot.md).
-Clarified the same day in rules 2, 6, 10 and 11 ([G-a to G-d](post_midterm/11_external_ai_review.md)).
+Clarified the same day in rules 2, 6, 10 and 11 ([G-a to G-d](post_midterm/11_external_ai_review.md))
+and in rules 1, 2 and 9 ([G-e to G-g](post_midterm/12_second_external_review.md)).
 Any later change needs an entry in the decision log and a check of the labels already made. Labels in run1 and the midterm results use
 [guide v1](annotation_guide.md). The reasoning behind v2 is in
 [02_task_and_labels.md](post_midterm/02_task_and_labels.md).
@@ -66,11 +67,15 @@ We want to know which combinations we missed. Use `unclear` only when you cannot
    *"I used my card in Oslo and it was lovely"* → no intent.
    A matter the customer presents as settled does count, even if they settled it themselves: *"I checked that the card works in
    Peru, so that's sorted"* → `country_support`, want / past / done. Without *"that's sorted"* or similar, it is only background.
+   Asking for the usual confirmation of a requested action (*"close my account and send me confirmation"*) is part of that
+   action. A separate document, or a confirmation that never came and is chased on its own, is a matter of its own (`other`).
 2. **Which intent?** If undoing one thing is a *different* intent on the list, use that intent. *"Stop the payment I sent to
    Dan"* is `cancel_transfer`, want / now / open. If the customer wants to go back on a change that was already made under the
    *same* intent, it is a `REVERSAL` of that intent, not a new request: a changed name, address or PIN put back as it was.
    It does not matter who made the change. *"You cancelled my transfer and I never asked for that. Put it back"* is also a
    `REVERSAL` of `cancel_transfer`.
+   Only going back to the earlier value is a `REVERSAL`. Correcting a mistake in the new value (*"you misspelt my new street,
+   please fix it"*) or asking for yet another value after a new event is a current request: want / now / open.
 3. **The current wish wins.** *"I was going to close the account but I'm staying"* → `terminate_account`, not_want / now / open.
    **After a refusal it is different:** a customer who accepts the refusal, gives up, or no longer needs the action is want /
    past / refused. They did want it, and nothing is asked of the bank now.
@@ -92,6 +97,9 @@ We want to know which combinations we missed. Use `unclear` only when you cannot
 8. **Not needed and never done** → not_want / now / open. It is not `done`.
 9. **`later` needs a stated later time, step or condition.** *"I'll deal with that later"* and *"I'll come back to it"* count,
    even if the customer plans to take the next step. A question asked now about a future event is `now`.
+   **An explicit "don't do it" wins over a promise to come back.** *"Please don't change my PIN yet. I'll come back to this on
+   Friday"* → not_want / now / open: the customer promises to write again but does not ask for the change. *"Don't change it yet,
+   do it on Friday"* is `later`.
 10. **"At the moment", "for now", "not yet"**, when they limit the customer's own wish → not_want / now / open: the customer does
     not want it now. *"I don't need to change my PIN at the moment"*, *"Don't activate the card yet, I'm not ready"*. It is `later` only if the customer asks for the action
     at a later time, step or condition: *"Don't activate it yet, do it on Sunday when I'm back"*.

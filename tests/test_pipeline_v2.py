@@ -20,7 +20,8 @@ EXP = [{"label": "request_refund", "state": "CONTESTED", "refusal": "said_no", "
 MSG = "You turned my refund down last week and I don't accept that. Please look at it again."
 GOOD = {"outcome": "ok", "message": MSG, "intents": [{"label": "request_refund", "evidence": MSG[:58]}]}
 READ = {"matters": [{"label": "request_refund", "polarity": "want", "time": "now", "completion": "refused",
-                     "evidence": MSG, "refusal": "You turned my refund down"}],
+                     "evidence": MSG, "refusal": "You turned my refund down",
+                     "topic": "stated", "refused_by": "bank"}],
         "naturalness": "pass"}
 
 
@@ -87,6 +88,16 @@ def test_families_count_only_messages_with_a_matter():
         assert sum("target" in s for s in specs) == min(wanted, eligible)
 
 
+def test_the_full_run_waits_for_both_approvals():
+    specs = [{"pool": "train", "spec_id": i} for i in range(305)] + [{"pool": "dev_eval", "spec_id": -1}]
+    tenth = P.gated(specs, "tenth", "")
+    assert len(tenth) == 31 and {s["pool"] for s in tenth} == {"train"}
+    for who in ("", "Shai", "Liza"):
+        with pytest.raises(PermissionError):
+            P.gated(specs, "all", who)
+    assert P.gated(specs, "all", "Shai and Liza") == specs
+
+
 def test_quotes_keep_order_and_negation():
     text = "I asked for a refund but it was never approved. My receipt is valid."
     assert P._in_text("I asked for a refund", text) and P._in_text("a refund ... it was never approved", text)
@@ -127,6 +138,36 @@ def test_changed_prompt_is_not_served_from_the_cache(tmp_path, monkeypatch):
     assert keys[0] == keys[1] != keys[2]
 
 
+def test_an_edit_that_changes_nothing_is_rejected(tmp_path, monkeypatch):
+    """The case from the second external review: the same text left the export with two different states."""
+    monkeypatch.setattr(v1, "OUT", tmp_path)
+    copy = {**GOOD, "message": "  " + MSG.upper().replace(".", " !")}
+    monkeypatch.setattr(P.Run, "call", lambda self, op, role, messages: copy if role == "writer" else READ)
+    monkeypatch.setattr(P, "local_checks", lambda *a: [])
+    t = P.Run("t").make_message("x:CF", [], EXP, [], original=MSG)
+    assert t["status"] == "rejected" and "same text" in t["versions"][0]["issues"][0]
+    assert not P.same_text("Please do cancel it", "Please do not cancel it")
+    assert not P.same_text("Please cancel it", "Please cancel it on Friday")
+
+
+def test_a_refusal_needs_words_that_refuse_and_the_bank_as_speaker():
+    m = READ["matters"][0]
+    receipt = {**READ, "matters": [{**m, "evidence": "Please refund the second order.", "refusal": "My receipt is valid."}]}
+    assert P.valid_reading(receipt, "My receipt is valid. Please refund the second order.")     # the quotes are real ...
+    assert "bank itself refused" in P.compare(receipt, EXP)[0]                                    # ... but nobody refused
+    assert "bank itself refused" in P.compare({**READ, "matters": [{**m, "refused_by": "other"}]}, EXP)[0]
+    assert not P.valid_reading({**READ, "matters": [{**m, "refused_by": ""}]}, MSG)
+    for words in ("you said the charge was valid", "the bank found the amount correct", "I was told it can’t be done", "your branch said no"):
+        assert P.REFUSAL_WORDS.search(words), words
+    assert not P.REFUSAL_WORDS.search("My receipt is valid")
+
+
+def test_a_guessed_topic_is_not_accepted():
+    m = READ["matters"][0]
+    assert "could be about something else" in P.compare({**READ, "matters": [{**m, "topic": "guessed"}]}, EXP)[0]
+    assert not P.valid_reading({**READ, "matters": [{**m, "topic": None}]}, MSG)
+
+
 def test_compare_maps_dimensions_to_states():
     assert P.compare(READ, EXP) == []
     for dim, value in (("completion", "open"), ("time", "past"), ("time", "unclear"), ("polarity", "maybe"),
@@ -149,11 +190,12 @@ def test_run_repairs_once_and_exports_pairs(tmp_path, monkeypatch):
             "target": {"label": "request_refund", "old": "CONTESTED", "new": "REFUSED_CLOSED",
                        "refusal": "said_no", "give_up": "accepts"}}
     ops = []
+    edited = {**GOOD, "message": MSG + " I will leave it there."}
 
     def fake(self, op_id, role, messages):
         ops.append(op_id)
         if role == "writer":
-            return GOOD
+            return edited if ":CF:" in op_id else GOOD
         time = "past" if ":CF:" in op_id else "later" if op_id.endswith("v0") else "now"
         return {**READ, "matters": [{**READ["matters"][0], "time": time}]}
 

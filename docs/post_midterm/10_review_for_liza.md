@@ -3,6 +3,8 @@
 **Purpose:** an independent check of the branch `post-midterm` before we pay for the full dataset (about $3.45). An AI assistant wrote
 most of this work and also judged its own examples. Please look for mistakes, not for confirmation.
 
+**Closed on 24 December:** Liza approved the AI review summarised in [file 12](12_second_external_review.md) instead of filling in this form.
+
 **Version:** the examples and this form describe commit `83e9c96`. Code fixes were made after it; they do not change Parts 1 to 3.
 Please read [file 11](11_external_ai_review.md), an AI review of the same work, only after you finish.
 

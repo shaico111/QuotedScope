@@ -21,6 +21,7 @@ Read this file first. It is enough to understand the direction; the numbered fil
 | [09_generation_trial.md](09_generation_trial.md) | Trial of the seven-state generation: results, prompt changes, size of run2 |
 | [10_review_for_liza.md](10_review_for_liza.md) | Review form for Liza: five examples to label, decisions and weak points to check |
 | [11_external_ai_review.md](11_external_ai_review.md) | ChatGPT review of the branch: bugs fixed, suggestions decided, four guide clarifications waiting for approval |
+| [12_second_external_review.md](12_second_external_review.md) | Second ChatGPT review, approved by Liza: stricter acceptance, clarifications G-e to G-g, ten percent first |
 
 ## The project in one minute
 
@@ -141,3 +142,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-24 | G-a to G-d approved and applied. Last small trial: 32 of 32 accepted, 31 usable by the assistant's reading. The full run still waits |
 | 2026-12-24 | Joint model code written (`att`, `cls`, `reg`); all three memorise 20 messages. New layers get their own learning rate, 1e-3, in every design. No result about quality yet: training needs run2 |
 | 2026-12-24 | New scorer reproduces the midterm (0.842 / 0.884 / 0.905; pairs 0/6 and 4/6). Pipeline code for the new labels written; it memorises 20 messages. Both designs share decoding, thresholds and learning-rate rule |
+| 2026-12-24 | Liza approved the second AI review. Stricter acceptance and G-e to G-g applied. The full run waits until Shai and Liza have read and approved the first ten percent |

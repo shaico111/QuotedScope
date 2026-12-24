@@ -15,6 +15,7 @@ import hashlib
 import json
 import random
 import re
+import unicodedata
 from collections import Counter
 from itertools import combinations
 
@@ -188,6 +189,19 @@ def build_specs(pool: str, n: int, seed: int, sources, n_pairs: int = 0, familie
     return specs + [one(f"{prefix}-{pool}-c{i:04d}", rng.choice([1, 2, 2, 3]), "pair") for i in range(n_pairs)]
 
 
+def gated(specs: list[dict], part: str, approved_by: str) -> list[dict]:
+    """The full run needs the approval of both team members after they read the first tenth. The tenth is spread over the
+    plan, because the first assignments have an untypical mix of states. Its calls are cached, so the full run reuses them
+    as long as the prompts do not change."""
+    if part == "tenth":
+        return [s for s in specs if s["pool"] == "train"][::10]
+    if part != "all":
+        raise ValueError(f"unknown part {part!r}")
+    if not all(name in approved_by for name in ("Shai", "Liza")):
+        raise PermissionError("the full run waits until Shai and Liza have approved the first tenth")
+    return specs
+
+
 def child_intents(spec: dict) -> list[dict]:
     """The spec's intents with the target state applied (CF child)."""
     t = spec["target"]
@@ -219,18 +233,22 @@ REFUSED_PROBLEM = {
 WRITER_ACTION = {**ACTION, "edit_personal_details": "change one personal detail, such as the surname, address or phone number"}
 
 
-PROBLEM_FACTS = {
+# What the text itself must show, so that the topic does not have to be guessed.
+FACTS = {
     "declined_card_payment": "that a card payment was attempted and did not go through",
     "transaction_charged_twice": "that one purchase was charged two times",
     "wrong_amount_of_cash_received": "that a cash machine paid out a different amount than requested",
+    "exchange_rate": "that the question is which exchange rate the bank uses",
+    "top_up_limits": "that the question is how much or how often the account can be topped up, not just something about topping up",
+    "country_support": "that the question is in which countries the bank or card works",
 }
 
 
 def describe(x: dict) -> str:
     """What the writer is told about one matter. No state names, so that they cannot leak into the text."""
-    facts = PROBLEM_FACTS.get(x["label"])
+    facts = FACTS.get(x["label"])
     return _situation(x) + (f". The text itself must show {facts}, in the customer's own words, without inventing a second "
-                            "incident to explain it" if facts else "")
+                            "incident to explain it, also when the matter is already settled" if facts else "")
 
 
 def _situation(x: dict) -> str:
@@ -308,7 +326,7 @@ def writer_prompt(spec: dict) -> list[dict]:
 def edit_prompt(base_msg: str, spec: dict, mode: str, intents: list[dict]) -> list[dict]:
     if mode == "S":
         task = ("Rewrite this customer message with clearly different wording and sentence structure. Keep the same facts "
-                "and the same matters, and keep what the customer wants, when, and what the bank did.")
+                "and the same matters, add no fact, and keep what the customer wants, when, and what the bank did.")
     else:
         t = next(x for x in intents if x["label"] == spec["target"]["label"])
         task = (f"Edit this customer message so that only the matter `{t['label']}` changes. In the new version, "
@@ -338,14 +356,14 @@ READER_RULES = """For each matter answer three questions:
 Use "unclear" for a value the text does not settle.
 
 Rules:
-1. A banking word in passing, or background to another request, is not a matter. A matter the customer presents as settled is one. An unsolved problem the customer reports is wanted now. General thanks or praise that names no action from the list is not a matter. One request that the customer changes or corrects is one entry, with the final wish. Only two different events, such as two transfers, get two entries of the same action.
-2. If undoing one thing is a different action on the list, use that action: stopping a sent payment is cancel_transfer, want / now / open. Going back on a change already made under the same action is not_want / now / done (a new PIN put back to the old one, a closed account reopened, a cancelled transfer sent after all). This holds whoever made the change, customer or bank, asked for or not: the change itself is done, only its undoing is still open.
+1. A banking word in passing, or background to another request, is not a matter. A matter the customer presents as settled is one. An unsolved problem the customer reports is wanted now. General thanks or praise that names no action from the list is not a matter. One request that the customer changes or corrects is one entry, with the final wish. Only two different events, such as two transfers, get two entries of the same action. Asking for the usual confirmation of a requested action is part of that action, not a matter; a separate document, or chasing a confirmation that never came, is "other".
+2. If undoing one thing is a different action on the list, use that action: stopping a sent payment is cancel_transfer, want / now / open. Going back on a change already made under the same action is not_want / now / done (a new PIN put back to the old one, a closed account reopened, a cancelled transfer sent after all). This holds whoever made the change, customer or bank, asked for or not: the change itself is done, only its undoing is still open. Correcting a mistake in the new value, or asking for yet another value, is a new request: want / now / open.
 3. The current wish counts: "I was going to close it but I'm staying" is not_want / now / open. After a refusal, a customer who accepts it, gives up or no longer needs the action is want / past / refused.
 4. A past date is not past time: "I asked on Monday and I'm still waiting" is want / now / open.
 5. "refused" needs a stated no from the bank. "We can't" is a no. So is a finished investigation that rejects the claim, even if the customer accepts the reason. If the customer only wanted an answer and got it, it is done. Silence, delay and technical errors are open. So is something the customer finds impossible on their own, such as a missed deadline, when the message does not say that the bank said no. If the customer asks again after a refusal, even with new documents, it is one matter: want / now / refused.
 6. In declined_card_payment the declined payment is the problem itself, not a refusal.
 7. Not needed and never done is not_want / now / open. Finished, with nothing more needed, is want / past / done.
-8. "later" needs a stated later time, step or condition for the action, or "I'll come back to it". A question asked now about a future event is now.
+8. "later" needs a stated later time, step or condition for the action, or "I'll come back to it". But an explicit "don't do it (yet)" wins over a promise to come back: unless the customer asks for the action at that later time, it is not_want / now / open. A question asked now about a future event is now.
 9. When "not yet", "for now" or "at the moment" limits the customer's own wish, and the action is not requested for a later time, step or condition, it is not_want / now / open. When the words describe progress ("you haven't changed it yet, please do"), the request is want / now / open."""
 
 
@@ -356,15 +374,20 @@ def reader_prompt(message: str) -> list[dict]:
                 "Read this customer message to a bank. A matter is an action or answer the customer wants, wanted, or "
                 "explicitly does not want from the bank. Find every matter (usually 0 to 3) and name it with the action "
                 f'from this list, or "other" for a real matter that is not in the list:\n{actions}\n\n{READER_RULES}\n\n'
+                "For each matter also judge the topic: \"stated\" if the words of the message alone show that it is this action; "
+                "\"guessed\" if the same words could just as well be about something else. \"You answered my question about "
+                "topping up\" does not show that the question was about limits, and \"the card payment I raised earlier\" does "
+                "not show that the payment was declined. The words need not name the action.\n\n"
                 "Then judge naturalness: would a real customer plausibly send this, with a clear purpose and consistent "
                 "facts? Answer pass, questionable (facts that contradict each other, or a wish that makes no sense without an "
                 "explanation) or implausible, with a short reason. Do not mark a message down for being unusual, informal "
                 "or about something a shop would normally handle.\n\n"
                 f'Message: "{message}"\n\n'
-                'Return JSON: {"matters": [{"label": "...", "evidence": "exact quote", '
+                'Return JSON: {"matters": [{"label": "...", "evidence": "exact quote", "topic": "stated|guessed", '
                 '"polarity": "want|not_want|unclear", "time": "past|now|later|unclear", '
                 '"completion": "refused|open|done|unclear", '
-                '"refusal": "exact words that report the bank saying no; empty unless completion is refused"}], '
+                '"refusal": "exact words that report the bank saying no; empty unless completion is refused", '
+                '"refused_by": "bank|other; empty unless completion is refused"}], '
                 '"naturalness": "pass|questionable|implausible", "naturalness_reason": "..."}'}]
 
 
@@ -373,7 +396,7 @@ def reader_prompt(message: str) -> list[dict]:
 # --------------------------------------------------------------------------------------------------
 REFUSAL_WORDS = re.compile(
     r"n['’]t\b|\bno\b|\bnot\b|\bcannot\b|\bunable\b|\bimpossible\b|refus|reject|den(?:y|ied)|turn(?:ed|ing)\b.{0,60}\bdown|"
-    r"declin|against|\bvalid\b|\bcorrect\b|dismiss|\bruled\b|too late|\bnothing\b", re.I)
+    r"declin|against|\b(?:you|bank|branch|agent|team|told|said|decided|found|ruled)\b.{0,60}\b(?:valid|correct)\b|dismiss|\bruled\b|too late|\bnothing\b", re.I)
 
 
 NEGATION = re.compile(r"n't\b|\b(?:not|no|never|none|nobody|nothing|cannot|without|unless|refus\w*|reject\w*|declin\w*|den(?:y|ied))\b")
@@ -434,6 +457,12 @@ def read_state(m: dict) -> str:
     return state_of(m["label"], *vals)
 
 
+def same_text(a: str, b: str) -> bool:
+    """Equal apart from case, spacing, punctuation and Unicode form. Every word counts, so a lost "not" is a difference."""
+    words = lambda s: re.findall(r"\w+", unicodedata.normalize("NFKC", s).replace("’", "'").lower())  # noqa: E731
+    return words(a) == words(b)
+
+
 def valid_reading(reading: dict | None, message: str) -> bool:
     """A usable answer: known values only, quotes that are really in the message, and a quoted refusal for 'refused'.
     Anything else is a fault of the reader, not of the message, and must never lead to acceptance."""
@@ -448,7 +477,10 @@ def valid_reading(reading: dict | None, message: str) -> bool:
             if any(m.get(d) not in (*known, UNCLEAR) for d, known in
                    (("polarity", POLARITY), ("time", TIME), ("completion", COMPLETION))):
                 return False
-            if m["completion"] == "refused" and not _in_text(m.get("refusal"), message):
+            if m.get("topic") not in ("stated", "guessed"):
+                return False
+            if m["completion"] == "refused" and (not _in_text(m.get("refusal"), message)
+                                                 or m.get("refused_by") not in ("bank", "other")):
                 return False
     return True
 
@@ -472,6 +504,11 @@ def compare(reading: dict | None, expected: list[dict]) -> list[str]:
         elif read_state(got[lab]) != state:
             read = " / ".join(str(got[lab].get(d)) for d in ("polarity", "time", "completion"))
             issues.append(f"the matter `{lab}` should be {' / '.join(STATES[state])} but was read as {read}")
+    for lab, m in got.items():
+        if m.get("topic") == "guessed":
+            issues.append(f"the text does not show that one matter is `{lab}` ({ACTION[lab]}); the same words could be about something else")
+        if m.get("completion") == "refused" and (m.get("refused_by") != "bank" or not REFUSAL_WORDS.search(m.get("refusal") or "")):
+            issues.append(f"the text does not show that the bank itself refused `{lab}`")
     issues += [f"the reader found an unintended matter `{lab}` ({ACTION[lab]})" for lab in got if lab not in want]
     if reading.get("naturalness") != "pass":
         issues.append(f"the message reads as {reading.get('naturalness')}: {reading.get('naturalness_reason', '')}")
@@ -502,12 +539,16 @@ class Run(v1.Run):
         key = json.dumps([messages, cfg["model"], cfg["params"]], sort_keys=True)
         return super().call(f"{op_id}#{hashlib.sha256(key.encode()).hexdigest()[:8]}", role, messages)
 
-    def make_message(self, item_id: str, first_prompt: list[dict], expected: list[dict], anchors: list[str]) -> dict:
+    def make_message(self, item_id: str, first_prompt: list[dict], expected: list[dict], anchors: list[str],
+                     original: str | None = None) -> dict:
+        """original: the message that this one rewrites or edits; the new text must differ from it."""
         public = [{"label": x["label"], "state": x["state"]} for x in expected]
         trace = {"item_id": item_id, "expected": public, "versions": []}
         obj = self.call(f"{item_id}:write", "writer", first_prompt)
         for version in range(2):
             issues, reading = local_checks(obj, expected, anchors), None
+            if not issues and original and same_text(obj["message"], original):
+                issues = ["the new message is the same text as the original; it must be changed as described"]
             if not issues:
                 reading = self.read(f"{item_id}:read:v{version}", obj["message"])
                 issues = compare(reading, expected)
@@ -533,5 +574,5 @@ class Run(v1.Run):
         for mode in ("CF",) if spec["kind"] == "pair" else ("S", "CF"):
             intents = spec["intents"] if mode == "S" else child_intents(spec)
             out[mode] = self.make_message(f"{spec['spec_id']}:{mode}", edit_prompt(base["message"], spec, mode, intents),
-                                          intents, anchors)
+                                          intents, anchors, base["message"])
         return out

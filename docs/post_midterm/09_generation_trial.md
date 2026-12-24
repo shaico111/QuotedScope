@@ -61,7 +61,8 @@ borderline readings can go either way.
 - "I missed the deadline, so there's nothing I can do now": fits none of the seven states and is not generated. After the correction
   the reader at least no longer calls it a refusal by the bank.
 - "Please don't change my PIN yet. I'll come back to this on Friday": the external review expected `DEFERRED`; the reader said
-  `UNWANTED`. By rule 10, `DEFERRED` needs a request for the action at a later time, so the reader's answer follows the guide.
+  `UNWANTED`. Rules 9 and 10 disagreed about this sentence; G-e in
+  [file 12](12_second_external_review.md) settles it as `UNWANTED`.
 
 ## Still to watch in run2
 

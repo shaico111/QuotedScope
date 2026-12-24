@@ -65,7 +65,8 @@ members must understand the whole project.
 | --- | --- | --- | --- | --- | --- |
 | T2.1 | Implement schema, prompts, reader, review sheets (D1–D17) | Shai + AI | G1 | code + tests | tests pass, old ones included |
 | T2.2 | 10 prompts by hand, then a 40-spec smoke run; read all of it | AI, Shai samples | T2.1, budget | notes, prompt v2 | **G2** |
-| T2.3 | Generate run2 train and dev | Shai | G2 | `data/pipeline/run2` | minimum sizes met; every state × type cell filled |
+| T2.3a | Generate every tenth train assignment and read all of it | Shai + Liza read | G2 | about 65 messages | both approve, or the prompts are fixed and it is repeated |
+| T2.3 | Generate the rest of run2 train and dev | Shai | T2.3a approved by both | `data/pipeline/run2` | minimum sizes met; every state × type cell filled |
 | T2.4 | Read and label all dev messages blind, with a model family other than the writer and reader | AI | T2.3 | dev v2 | differences from the intended labels resolved and logged; described as AI-checked |
 | T2.5 | Audit 30 training families | AI | T2.3 | audit table | label errors ≤ 10%, or fixed and re-audited |
 | T2.6 | Eight-point EDA | Shai + AI | T2.4 | notebook 04, figures | every row has a finding and an action |
