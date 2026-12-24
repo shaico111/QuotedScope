@@ -124,3 +124,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-24 | First pilot sheet analysed; it was filled with Gemini. One comment adopted (D13), one softened (D14), one dropped; two label questions wait for GPT's sheet |
 | 2026-12-24 | Team decision: one manual pass only. It goes to the test set; pilot, dev and training audit are checked by AI. Human-written messages become optional |
 | 2026-12-24 | API spending up to $9.50 approved. Private data and checkpoints backed up to a second drive |
+| 2026-12-24 | Moodle checked: no official final dates. Working dates from the class calendar: talk 11 January, repository 17 January |

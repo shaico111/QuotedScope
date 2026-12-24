@@ -2,17 +2,22 @@
 
 ## Deadlines
 
-**The final dates are not confirmed.** The sources disagree:
+**No official date is published in Moodle.** Checked on 24 December: the course has no announcements and no assignments, and the
+project registry has a column for the interim date only. The calendar lists the class meetings, which gives the best estimate:
 
-| Source | Final presentation | Repository |
-| --- | --- | --- |
-| Our work plan of 5 December (`midterm` branch) | Thu 7 January | Sun 17 January |
-| Midterm deck, slide 17 | by Sun 10 January | by Sun 10 January |
-| Syllabus and course slides | week 13 | two weeks after the last class |
-| Inferred: the midterm was on Mon 14 December; if that was week 9 and no week is skipped | Mon 11 January | about Mon 25 January |
+| Fact in Moodle | What follows |
+| --- | --- |
+| Meetings every Monday, 8:00–12:00 on the upcoming ones, since 19 October. 14 December was the 9th | matches the interim week in the syllabus |
+| 11 January is the 13th meeting | **most likely date of the final talk** (syllabus: week 13) |
+| 18 January is also listed, the 14th | second round of talks, or an extra class |
+| Interim talks were spread over more than one date | the final talks may be split too |
+| Course slides: repository due two weeks after the last class | **25 January**, or 1 February if 18 January counts |
 
-We plan for the earliest: **deck ready on 6 January, repository ready on 10 January.** Later dates become buffer, not extra
-scope. Confirm in Moodle (Q-T1).
+7 January, in our 5 December plan, is a Thursday with no class. 10 January, on the midterm deck, was our own estimate.
+
+**Working dates: deck ready on Fri 8 January, talk on Mon 11 January, repository ready on Sun 17 January.** Ask the lecturer in the
+28 December class (Q-S4). If the talk turns out to be on 4 January, cut E5–E7 and use the minimum sizes. Extra days are buffer, not
+extra scope.
 
 The midterm plan's tasks for 16–20 December (new data, audit, test sets) have not been done as far as the repository shows,
 so this plan starts about a week behind the old one and is cut accordingly.
@@ -25,10 +30,10 @@ so this plan starts about a week behind the old one and is cut accordingly.
 | 1 · Labels | 23–25 Dec | guide v2, labelling pilot | **G1**, 25 Dec |
 | 2 · Data | 25–28 Dec | code for seven states, run2 | **G2**, 27 Dec |
 | 3 · Models on dev | 27–30 Dec | both designs, baselines, selection | **G3**, 31 Dec |
-| 4 · Test sets | 28 Dec – 2 Jan | generated test, labelled by hand, frozen | **G4**, 2 Jan |
-| 5–6 · Final runs | 2–3 Jan | locked runs, one scoring | — |
-| 7 · Analysis and deck | 3–6 Jan | final deck | — |
-| 8 · Repository | 6–10 Jan | submission | **G5**, 10 Jan |
+| 4 · Test sets | 28 Dec – 4 Jan | generated test, labelled by hand, frozen | **G4**, 4 Jan |
+| 5–6 · Final runs | 4–5 Jan | locked runs, one scoring | — |
+| 7 · Analysis and deck | 5–8 Jan | final deck | — |
+| 8 · Repository | 11–17 Jan | submission | **G5**, 17 Jan |
 
 Phases 3 and 4 run in parallel: models are mostly computer time, the test is mostly human time.
 
@@ -143,11 +148,11 @@ clean-clone run.
 
 | Risk | Likelihood | Effect | Response |
 | --- | --- | --- | --- |
-| The manual pass is skipped or done with AI | medium | no independent evidence for the final results | one file, minimum size, about 6 hours each including discussion; reserve the time between 29 December and 2 January |
+| The manual pass is skipped or done with AI | medium | no independent evidence for the final results | one file, minimum size, about 6 hours each including discussion; reserve the time between 29 December and 4 January |
 | Shai and Liza read the rules differently, found only in the test | medium | noisy test labels | the 60 shared messages come first; if the first 20 differ a lot, stop and clarify the guide before going on |
 | Contrast pairs fail review, as before (6 of 25 survived) | high | weak RQ2 | better prompts, spare pairs, pre-filter |
 | New states sound artificial | medium | models learn a phrase | read the smoke run; shortcut check in the EDA |
-| Presentation is on 7 January | medium | no buffer | plan already assumes it |
+| Presentation is earlier than 11 January | low | no buffer | ask on 28 December; cut as described under Deadlines |
 | Loss of the desktop's data | low | cannot reproduce anything | T0.1 first |
 | Budget runs out | low | generation halts | stop raised to $9.50; check the pair survival rate at G2 |
 | Lecturer disagrees with the 12-intent wording | medium | relabelling | Q-S1 now; action-only results can be reported from the same data |

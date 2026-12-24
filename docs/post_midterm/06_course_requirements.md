@@ -21,7 +21,8 @@ semester. The site's offerings page labels it "2026, Fall"; it does not state ex
 | [What innovation is expected](https://www.apartsin.com/teaching/guides/course-expectations.html) | yes, names the LLM course | explains "novelty" |
 | Vision and medical-technology guides, GenAI bots, M.Sc. syllabi | **no** | ignore |
 
-**Not checked:** Moodle (needs a login). It may hold exact dates, talk length and the project registry.
+**Moodle**, checked on 24 December: no announcements, assignments, final date or talk length. The meeting calendar and the
+project registry are summarised in [file 05](05_schedule_and_tasks.md#deadlines).
 
 **Grade:** proposal 0%, midterm 20% (done), **final presentation 40%, repository 40%**. The repository counts as much as the
 talk, and most of its missing parts are documentation.

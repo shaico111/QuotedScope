@@ -7,7 +7,7 @@ Every question has a default. If nobody answers by the date, continue with the d
 
 | ID | Question | Why it matters | Default | By |
 | --- | --- | --- | --- | --- |
-| **Q-T1** | What are the exact dates of the final talk and the submission, and how long is the talk? (Moodle) | our sources give 7, 10 and 11 January | 7 January and 10 January; 15 minutes | 23 Dec |
+| **Q-T1** | Dates and talk length: not in Moodle, moved to Q-S4 | the plan depends on them | talk 11 January, repository 17 January, 15 minutes | 28 Dec |
 | **Q-T3** | May we publish the generated messages and labels, and the human-written ones, after scoring? | the course asks for data; a clean clone cannot train today | publish 50 samples only | 5 Jan |
 | **Q-T4** | Which licence for the code, and how do you want your contributions described? | both are missing | MIT for code; wording left empty for you to fill in | 5 Jan |
 
@@ -16,7 +16,7 @@ Every question has a default. If nobody answers by the date, continue with the d
 | ID | Question | Default |
 | --- | --- | --- |
 | Q-H1 | Can Liza get a private copy of the data and checkpoints (T0.1)? | yes, through a private shared folder |
-| Q-H2 | Can you reserve about 6 hours between 29 December and 2 January for the test file? | yes, minimum size |
+| Q-H2 | Can you reserve about 6 hours between 29 December and 4 January for the test file? | yes, minimum size |
 | Q-H3 | Should `main` stay at the midterm version until the end? | yes; one PR at the end |
 | Q-H4 | May we install `peft` and try a small fine-tuned LLM if time remains? | only after E1–E3 are done |
 
@@ -31,13 +31,14 @@ Every question has a default. If nobody answers by the date, continue with the d
 
 ## For the lecturer
 
-Three questions, in order of value. We looked in the guides first and they do not answer them. None blocks the work.
+Three questions in order of value, and one about dates. We looked in the guides first and they do not answer them. None blocks the work.
 
 | ID | Question | Default |
 | --- | --- | --- |
 | **Q-S1** | Is it acceptable to keep problem and information topics as intents, worded as an action ("investigate the declined payment")? | yes, keep all 12 |
 | **Q-S2** | In time and completion: is time "when the customer wants the action", and is completion −1 only an explicit refusal, with "no answer yet" as 0? | yes, as in file 02 |
 | **Q-S3** | Is comparing the joint model with the existing pipeline, both trained on the same data, the comparison you would like to see? | yes |
+| **Q-S4** | On which date do we present, how long is the talk, and when is the repository due? Best asked in class on 28 December | 11 January, 15 minutes, 25 January |
 
 Not worth asking: 12 or 13 heads (he computed 12 × 3 = 36 himself), numbers or classes (he said it is not mandatory).
 
@@ -47,7 +48,8 @@ Not worth asking: 12 or 13 heads (he computed 12 × 3 = 36 himself), numbers or 
 > כוונה Polarity, Time ו־Completion, ורצינו לוודא שהבנו נכון לפני שאנחנו מייצרים דאטה: (1) האם אפשר להשאיר גם נושאים כמו
 > "תשלום שנדחה" כשהם מנוסחים כפעולה שהלקוח רוצה מהבנק, למשל "לברר למה התשלום נדחה"? (2) אנחנו מגדירים Time לפי מתי הלקוח
 > רוצה שהבנק יפעל, ו־Completion ‎−1 רק כשהבנק סירב במפורש; בקשה שטרם נענתה היא 0. האם זו הכוונה? (3) אנחנו מתכננים להשוות
-> מודל מאוחד ל־Pipeline הקיים על אותו דאטה. האם זו ההשוואה שהיית רוצה לראות? תודה רבה, שי וליזה
+> מודל מאוחד ל־Pipeline הקיים על אותו דאטה. האם זו ההשוואה שהיית רוצה לראות? בנוסף, באיזה
+> תאריך נציג את הפרויקט הסופי, כמה זמן יש לכל הצגה, ומתי מועד הגשת הרפו? תודה רבה, שי וליזה
 
 ## Answered
 
