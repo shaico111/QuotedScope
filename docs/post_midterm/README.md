@@ -1,7 +1,8 @@
 # QuotedScope after the midterm: plan and entry point
 
 Written 22 December 2026 on branch `post-midterm`, created from `main` at `2c36335` (the midterm state).
-**Status: plan only.** No code, data or model has changed since the midterm.
+**Status, 24 December: labelling pilot ready** (tasks T1.1 and T1.2). Annotation and gate G1 are next. No training data or
+model has changed since the midterm.
 
 Read this file first. It is enough to understand the direction; the numbered files hold the details.
 
@@ -95,7 +96,7 @@ A new contributor without access to that desktop can read all results but cannot
 | [docs/model_a_scope_investigation.md](../model_a_scope_investigation.md), `results/run1-a12/`, `results/model_a_scope/` | current results |
 | [README.md](../../README.md) | accurate for the midterm system |
 | [docs/midterm_report.md](../midterm_report.md) | accurate history. Its §6 completion plan is **superseded** by file 05 |
-| [docs/annotation_guide.md](../annotation_guide.md) | valid for the four old states only; replaced by v2 in task T1.1 |
+| [docs/annotation_guide.md](../annotation_guide.md) | valid for the four old states only; [v2](../annotation_guide_v2.md) is a draft until G1 |
 | On `midterm`: `AGENTS.md`, `MIDTERM_PLAN.md`, `WORK_PLAN.md`, `TASKS.md`, `docs/HANDOFF.md`, `docs/PLAN_2026-12-10.md` | **outdated**. `AGENTS.md` there is the original proposal-stage request, not guidance |
 
 ## Rules for whoever continues
@@ -116,3 +117,5 @@ A new contributor without access to that desktop can read all results but cannot
 | Date | Change |
 | --- | --- |
 | 2026-12-22 | Plan created |
+| 2026-12-24 | Guide v2 drafted as a separate file. An assistant labelled the 40 pilot messages first: 34 matched the intended labels. The six differences led to clearer rules 2, 3, 6, 9 and 10 and one replaced message |
+| 2026-12-24 | The first 20 pilot messages form a core that can be used alone |

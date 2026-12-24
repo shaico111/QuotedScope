@@ -49,8 +49,8 @@ members must understand the whole project.
 
 | ID | Task | Owner | Needs | Output | Done when |
 | --- | --- | --- | --- | --- | --- |
-| T1.1 | Write annotation guide v2 from file 02 | Liza + AI | — | `docs/annotation_guide.md` v2 | covers all rules, with an example per state |
-| T1.2 | Build a 40-message pilot: 20 from run1 dev, 20 new ones for `CONTESTED`, `REFUSED_CLOSED`, `REVERSAL` and hard cases | Shai + AI | T1.1 | pilot sheets | each state appears at least 4 times |
+| T1.1 | Write annotation guide v2 from file 02 | Liza + AI | — | [annotation_guide_v2.md](../annotation_guide_v2.md); v1 stays for run1 | covers all rules, with an example per state |
+| T1.2 | Build a 40-message pilot: 20 from run1 dev, 20 new ones for `CONTESTED`, `REFUSED_CLOSED`, `REVERSAL` and hard cases | Shai + AI | T1.1 | sheets in `data/pipeline/label_pilot/`, code in `scripts/qs/pilot.py` | each state appears at least 4 times; the first 20 messages are enough for a short pilot |
 | T1.3 | Label it blind, compute agreement, discuss | both | T1.2 | agreement report | **G1** |
 | T1.4 | Freeze the guide; migrate run1 labels with manual checks | Liza + AI | G1 | relabelled run1 | mapping test passes; every changed label has a reason |
 
