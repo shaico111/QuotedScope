@@ -43,7 +43,7 @@ members must understand the whole project.
 | --- | --- | --- | --- | --- | --- |
 | T0.1 | Back up `data/pipeline/`, `data/api_ledger.jsonl`, `models/` outside the desktop; share with Liza privately | Shai | — | private copy + SHA-256 list | Liza can open it; dataset hashes match `items_manifest.json` |
 | T0.2 | Tag `2c36335` as the midterm version | Shai | approval | git tag | tag exists |
-| T0.3 | Answer Q-T1 to Q-T5; decide whether to write to the lecturer | both | — | decision log | each has an answer or uses its default |
+| T0.3 | Answer Q-T1 to Q-T4; decide whether to write to the lecturer | both | — | decision log | each has an answer or uses its default |
 
 ### Phase 1 · Labels
 
