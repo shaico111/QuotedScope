@@ -50,3 +50,4 @@ prompts stay the same, the full run reuses these messages at no extra cost.
 
 **Budget:** $4.36 of $9.50 is spent. The full run ($3.3 to $3.5), the test ($1.55) and the LLM baseline ($0.30) need about all of the
 remaining $5.14. After the ten percent we will know the real price, and may have to make the training set smaller.
+**Update, same day:** Shai added $5. The cap is $15 and the code stops at $14.25, so the training set need not shrink.

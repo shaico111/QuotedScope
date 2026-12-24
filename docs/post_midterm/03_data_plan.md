@@ -173,6 +173,8 @@ $0.0052 each, so run2 uses the smaller sizes in [file 09](09_generation_trial.md
 The test row covers about 150 standard messages and 110 pairs. It assumes about 55% of pairs survive review; in run1 only
 24% did, so check this rate at G2 before paying for the test. The minimum sizes cost about $4.10 on the same basis.
 
+**Later on 24 December Shai raised the cap to $15; the code stops at $14.25.** Before that:
+
 **Approved on 24 December:** spending up to $9.50 of the $10 cap. After the $3.50 already spent, that leaves $6.00, enough for the
 target sizes with a small reserve. The stop in `scripts/qs/openrouter.py` is set to this limit. The manual test file can still use
 the minimum size, because its limit is time and not money.

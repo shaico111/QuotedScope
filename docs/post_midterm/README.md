@@ -78,7 +78,7 @@ The lecturer then suggested one model that outputs three values for every intent
 | Tests | `pytest tests`: 30 passed on 22 December |
 | Midterm plan items due 16–20 December (new data, training audit, test sets) | no trace of them in any branch or in the local data folders |
 | run1 messages, API ledger, checkpoints | on Shai's desktop, with a backup on a second drive there (git-ignored: `data/pipeline/`, `data/api_ledger.jsonl`, `models/`) |
-| API spend | $3.50 of the $10 project cap; the code stops at $9.50 |
+| API spend | cap $15 (raised from $10 on 24 December); the code stops at $14.25 |
 | Hardware | RTX 4080, 16 GB. A detector trains in under a minute and a tagger in about 10–15 seconds |
 
 A new contributor without access to that desktop can read all results but cannot retrain. A copy outside that computer is still missing (T0.1).
@@ -143,3 +143,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-24 | Joint model code written (`att`, `cls`, `reg`); all three memorise 20 messages. New layers get their own learning rate, 1e-3, in every design. No result about quality yet: training needs run2 |
 | 2026-12-24 | New scorer reproduces the midterm (0.842 / 0.884 / 0.905; pairs 0/6 and 4/6). Pipeline code for the new labels written; it memorises 20 messages. Both designs share decoding, thresholds and learning-rate rule |
 | 2026-12-24 | Liza approved the second AI review. Stricter acceptance and G-e to G-g applied. The full run waits until Shai and Liza have read and approved the first ten percent |
+| 2026-12-24 | Shai raised the API cap from $10 to $15; the code stops at $14.25 |
