@@ -36,7 +36,29 @@ REFUSAL = {
     "said_no": "someone at the bank said no",
     "impossible": "the bank told the customer that it cannot be done",
     "after_review": "the bank looked into it and rejected the request or claim",
-    "rule": "the bank refused because of a rule, deadline or missing document",
+    "rule": "the bank refused because of a rule, deadline or missing document that makes sense for this matter",
+}
+PROTEST = {
+    "disagrees": "The customer thinks the refusal is wrong and wants it done",
+    "new_facts": "The customer has new information or a document and wants the refusal reconsidered",
+    "obstacle_gone": "The reason for the refusal no longer applies, and the customer asks again",
+    "someone_else": "The customer does not accept the answer and wants someone else at the bank to look at it",
+}
+GIVE_UP = {
+    "accepts": "The customer understands the reason and leaves it at that",
+    "other_way": "The customer has found another way and wants nothing more done about it",
+    "effort": "The customer does not agree but it is not worth more effort, so nothing more should be done about it",
+    "no_need": "The customer no longer needs it, so nothing more should be done about it",
+}
+FINISHED = {
+    "thanks": "The customer thanks the bank for it",
+    "contrast": "The customer mentions it only to separate it from what is still open",
+    "checked": "The customer has seen the result and is satisfied",
+}
+WHY_UNDO = {
+    "mistake": "making the change was a mistake",
+    "changed": "the customer's situation has changed since",
+    "result": "the customer is unhappy with the result",
 }
 TRIGGER = {
     "earlier_request": "the customer asked for it or considered it earlier and has changed their mind",
@@ -66,7 +88,12 @@ def _detail(state: str, rng: random.Random) -> dict:
     if state == "DEFERRED":
         return {"deferral": rng.choice(list(DEFERRAL))}
     if state in ("CONTESTED", "REFUSED_CLOSED"):
-        return {"refusal": rng.choice(list(REFUSAL))}
+        end = {"protest": rng.choice(list(PROTEST))} if state == "CONTESTED" else {"give_up": rng.choice(list(GIVE_UP))}
+        return {"refusal": rng.choice(list(REFUSAL)), **end}
+    if state == "FULFILLED":
+        return {"finished": rng.choice(list(FINISHED))}
+    if state == "REVERSAL":
+        return {"why": rng.choice(list(WHY_UNDO))}
     if state == "UNWANTED":
         return {"trigger": rng.choice(list(TRIGGER)), "for_now": rng.random() < 0.15}
     return {}
@@ -77,9 +104,16 @@ def has_reason(states: list[str]) -> bool:
     return not states or any(s not in CLOSED for s in states)
 
 
-def _base_ok(states: list[str]) -> bool:
+def contradicts(pairs: list[tuple[str, str]]) -> bool:
+    """Wanting the account closed while asking for something that only makes sense if it stays open."""
+    wanted = {lab for lab, st in pairs if st in ("ACTIVE", "DEFERRED", "CONTESTED")}
+    return "terminate_account" in wanted and bool(wanted & {"activate_my_card", "change_pin", "top_up_limits"})
+
+
+def _base_ok(pairs: list[tuple[str, str]]) -> bool:
+    states = [s for _, s in pairs]
     quiet = sum(s in QUIET for s in states)
-    return has_reason(states) and quiet <= (2 if len(states) == 3 else 1)      # D11, D15
+    return has_reason(states) and not contradicts(pairs) and quiet <= (2 if len(states) == 3 else 1)      # D11, D15
 
 
 def _neighbours(label: str, state: str) -> list[tuple[int, str]]:
@@ -110,7 +144,7 @@ def build_specs(pool: str, n: int, seed: int, sources, n_pairs: int = 0, familie
         for _ in range(200 if k else 0):
             labels = rng.sample(sorted(TYPE_OF), k)
             cand = [(lab, rng.choice(ALLOWED[TYPE_OF[lab]])) for lab in labels]
-            if not _base_ok([s for _, s in cand]):
+            if not _base_ok(cand):
                 continue
             cost = (sum((cells[c] + 1) / CELL_WEIGHT[c[1]] for c in cand) / k
                     + 0.5 * sum(pairs[p] for p in combinations(sorted(labels), 2)) + rng.random() * 0.1)
@@ -130,12 +164,19 @@ def build_specs(pool: str, n: int, seed: int, sources, n_pairs: int = 0, familie
                 "directness": "indirect" if k and rng.random() < 0.3 else "direct",
                 "link": rng.choice(list(LINK)) if k > 1 else None, "zero_kind": _pick(ZERO, rng) if k == 0 else None}
         if k and (families or kind == "pair"):
-            options = [(edges[e], rng.random(), e, x, new) for i, x in enumerate(intents)
-                       for e, new in _neighbours(x["label"], x["state"])
-                       if has_reason([y["state"] for j, y in enumerate(intents) if j != i] + [new])]
+            options = []
+            for x in intents:
+                rest = [(y["label"], y["state"]) for y in intents if y is not x]
+                for e, new in _neighbours(x["label"], x["state"]):
+                    child = [*rest, (x["label"], new)]
+                    if has_reason([st for _, st in child]) and not contradicts(child):
+                        options.append((edges[e], rng.random(), e, x, new))
             _, _, e, x, new = min(options, key=lambda o: o[:2])
             edges[e] += 1
-            spec["target"] = {"label": x["label"], "old": x["state"], "new": new, **_detail(new, rng)}
+            detail = _detail(new, rng)
+            if "refusal" in detail and "refusal" in x:
+                detail["refusal"] = x["refusal"]                       # same refusal, only the customer's answer changes
+            spec["target"] = {"label": x["label"], "old": x["state"], "new": new, **detail}
         return spec
 
     specs = [one(f"{prefix}-{pool}-s{i:04d}", k, "standard") for i, k in enumerate(ks)]
@@ -157,7 +198,8 @@ UNDO = {
     "activate_my_card": "the new card was activated, and the customer wants it deactivated again",
     "change_pin": "the PIN was changed, and the customer wants the old PIN back",
     "cancel_transfer": "the bank cancelled the transfer as asked, and the customer now wants it to go through after all",
-    "request_refund": "the refund was paid, and the customer now wants the bank to take it back",
+    "request_refund": "the refund was paid, but the customer was not entitled to it (for example the shop sent a "
+                      "replacement, or the refund came twice) and wants the bank to take it back",
     "terminate_account": "the account was closed, and the customer wants it opened again",
     "edit_personal_details": "the detail was changed, and the customer wants the earlier one put back",
 }
@@ -169,31 +211,33 @@ REFUSED_PROBLEM = {
 }
 
 
+WRITER_ACTION = {**ACTION, "edit_personal_details": "change one personal detail, such as the surname, address or phone number"}
+
+
 def describe(x: dict) -> str:
     """What the writer is told about one matter. No state names, so that they cannot leak into the text."""
     lab, st, kind = x["label"], x["state"], TYPE_OF[x["label"]]
-    act = ACTION[lab]
+    act = WRITER_ACTION[lab]
     if st == "ACTIVE":
-        return {"action": f"the customer wants the bank to {act} now; nobody has refused it",
-                "problem": f"the problem is unsolved and the customer wants the bank to {act} now; the bank has not refused",
-                "info": f"the customer wants the bank to {act} now"}[kind]
+        return {"action": f"the customer wants the bank to {act}; it has not been done and nobody has refused",
+                "problem": f"the problem is unsolved and the customer wants the bank to {act}; the bank has not refused",
+                "info": f"the customer wants the bank to {act}"}[kind]
     if st == "DEFERRED":
         return (f"the customer will want the bank to {act}, but explicitly not now: the customer {DEFERRAL[x['deferral']]}. "
                 "The matter itself is postponed; it is not a question asked now about the future")
     if st == "FULFILLED":
         did = {"action": "done it", "problem": "solved it", "info": "answered"}[kind]
-        return f"the customer had wanted the bank to {act}; the bank has {did} and nothing more is needed"
+        return f"the customer had wanted the bank to {act}; the bank has {did} and nothing more is needed. {FINISHED[x['finished']]}"
     if st in ("CONTESTED", "REFUSED_CLOSED"):
         no = REFUSED_PROBLEM.get(lab, f"the bank refused to {act}")
-        end = ("The customer does not accept this and still wants it now" if st == "CONTESTED" else
-               "The customer accepts this or gives up, and wants nothing more done about it")
+        end = PROTEST[x["protest"]] if st == "CONTESTED" else GIVE_UP[x["give_up"]]
         return f"{no}: {REFUSAL[x['refusal']]}. The message says so. {end}"
     if st == "UNWANTED":
         soft = ('The customer may say "for now", "at the moment" or "not yet", but does not ask for it at a later time'
                 if x["for_now"] else 'Do not write "for now", "at the moment" or "not yet"')
         return (f"the customer does not want the bank to {act}, and it has not been done. It comes up because "
                 f"{TRIGGER[x['trigger']]}; the message makes this clear. {soft}")
-    return UNDO[lab]                                                                                     # REVERSAL
+    return UNDO[lab] + ("" if lab == "request_refund" else f". Reason: {WHY_UNDO[x['why']]}")               # REVERSAL
 
 
 def _matters(intents: list[dict], with_source: bool = True) -> str:
@@ -211,7 +255,10 @@ RULES = ("Rules:\n"
          "- Raise exactly the listed matters. No other request, question, complaint or problem for the bank.\n"
          "- The reader must be able to tell from the text alone what the customer wants, when, and what the bank has "
          "already done or refused. Say it the way people do, not as a status report, and vary the wording.\n"
-         "- Do not use the topic names as set phrases. No urgency words unless the situation needs them.\n"
+         "- The facts must fit together: times, reasons and the other matters must not contradict each other.\n"
+         '- Do not add "now", "still" or "at the moment" to a request just to show that it is current. No urgency words '
+         "unless the situation needs them.\n"
+         "- Do not use the topic names as set phrases.\n"
          "- Do not mention being on a call or in a chat. 8 to 80 words.")
 FORMAT = ('Return JSON: {"outcome": "ok" or "infeasible", "message": "...", "intents": [{"label": "...", "evidence": '
           '"exact contiguous quote from the message"}], "reason": "..."}. List exactly the assigned matters (an empty '
@@ -244,8 +291,8 @@ def edit_prompt(base_msg: str, spec: dict, mode: str, intents: list[dict]) -> li
     else:
         t = next(x for x in intents if x["label"] == spec["target"]["label"])
         task = (f"Edit this customer message so that only the matter `{t['label']}` changes. In the new version, "
-                f"{describe(t)}. Change as few words as possible, only in the part about that matter, but the result must "
-                "still make sense as a whole. Everything else stays exactly as it is.")
+                f"{describe(t)}. Rewrite what is said about that matter, including its reason and background, so that "
+                "the new version makes sense on its own. Keep the sentences about everything else exactly as they are.")
     return _wrap(f'{task}\n\nOriginal message: "{base_msg}"\n\nThe new message raises exactly these matters:\n'
                  f"{_matters(intents, with_source=False)}")
 
@@ -269,7 +316,7 @@ Use "unclear" for a value the text does not settle.
 
 Rules:
 1. A banking word in passing, or background to another request, is not a matter. A matter the customer presents as settled is one. An unsolved problem the customer reports is wanted now.
-2. If undoing one thing is a different action on the list, use that action: stopping a sent payment is cancel_transfer, want / now / open. Going back on a change already made under the same action is not_want / now / done (a new PIN put back to the old one, a closed account reopened, a cancelled transfer sent after all).
+2. If undoing one thing is a different action on the list, use that action: stopping a sent payment is cancel_transfer, want / now / open. Going back on a change already made under the same action is not_want / now / done (a new PIN put back to the old one, a closed account reopened, a cancelled transfer sent after all). This holds whoever made the change, customer or bank: the change itself is done, only its undoing is still open.
 3. The current wish counts: "I was going to close it but I'm staying" is not_want / now / open. After a refusal, a customer who accepts it, gives up or no longer needs the action is want / past / refused.
 4. A past date is not past time: "I asked on Monday and I'm still waiting" is want / now / open.
 5. "refused" needs a stated no from the bank. "We can't" is a no. So is a finished investigation that rejects the claim. Silence, delay and technical errors are open. If the customer asks again after a refusal, it is still refused.
@@ -287,7 +334,9 @@ def reader_prompt(message: str) -> list[dict]:
                 "explicitly does not want from the bank. Find every matter (usually 0 to 3) and name it with the action "
                 f'from this list, or "other" for a real matter that is not in the list:\n{actions}\n\n{READER_RULES}\n\n'
                 "Then judge naturalness: would a real customer plausibly send this, with a clear purpose and consistent "
-                "facts? Answer pass, questionable or implausible, with a short reason.\n\n"
+                "facts? Answer pass, questionable (facts that contradict each other, or a wish that makes no sense without an "
+                "explanation) or implausible, with a short reason. Do not mark a message down for being unusual, informal "
+                "or about something a shop would normally handle.\n\n"
                 f'Message: "{message}"\n\n'
                 'Return JSON: {"matters": [{"label": "...", "evidence": "exact quote", '
                 '"polarity": "want|not_want|unclear", "time": "past|now|later|unclear", '
@@ -301,6 +350,13 @@ def reader_prompt(message: str) -> list[dict]:
 REFUSAL_WORDS = re.compile(
     r"n['’]t\b|\bno\b|\bnot\b|\bcannot\b|\bunable\b|\bimpossible\b|refus|reject|den(?:y|ied)|turn(?:ed|ing)\b.{0,60}\bdown|"
     r"declin|against|\bvalid\b|\bcorrect\b|dismiss|\bruled\b|too late|\bnothing\b", re.I)
+
+
+def _in_text(quote, msg: str) -> bool:
+    """Exact quote, except for curly quotes and parts joined with '...'."""
+    plain = lambda s: s.replace("’", "'").replace("“", '"').replace("”", '"').lower()  # noqa: E731
+    parts = [p.strip() for p in re.split(r"\.{3}|…", quote)] if isinstance(quote, str) else []
+    return any(parts) and all(plain(p) in plain(msg) for p in parts)
 
 
 def local_checks(obj: dict | None, expected: list[dict], anchors: list[str]) -> list[str]:
@@ -318,7 +374,7 @@ def local_checks(obj: dict | None, expected: list[dict], anchors: list[str]) -> 
         issues.append(f"the listed matters {[x.get('label') for x in listed]} differ from the assignment {list(state)}")
     for x in listed:
         ev = x.get("evidence")
-        if not isinstance(ev, str) or not ev.strip() or ev not in msg:
+        if not _in_text(ev, msg):
             issues.append(f"evidence for {x.get('label')} is not an exact quote")
         elif state.get(x.get("label")) in ("CONTESTED", "REFUSED_CLOSED") and not REFUSAL_WORDS.search(ev):
             issues.append(f"the quote for `{x['label']}` does not contain the bank's refusal")                    # D10
@@ -358,8 +414,8 @@ def compare(reading: dict | None, expected: list[dict]) -> list[str]:
             read = " / ".join(str(got[lab].get(d)) for d in ("polarity", "time", "completion"))
             issues.append(f"the matter `{lab}` should be {' / '.join(STATES[state])} but was read as {read}")
     issues += [f"the reader found an unintended matter `{lab}` ({ACTION[lab]})" for lab in got if lab not in want]
-    if reading.get("naturalness") == "implausible":
-        issues.append(f"the message reads as implausible: {reading.get('naturalness_reason', '')}")
+    if reading.get("naturalness") in ("questionable", "implausible"):
+        issues.append(f"the message reads as {reading['naturalness']}: {reading.get('naturalness_reason', '')}")
     return issues
 
 
@@ -368,6 +424,9 @@ def compare(reading: dict | None, expected: list[dict]) -> list[str]:
 # --------------------------------------------------------------------------------------------------
 class Run(v1.Run):
     """v1.Run (cache, caps, threads, results.jsonl) with the prompts and checks above."""
+
+    # the reader's hidden reasoning counts as output: 3 of 43 readings were cut off at 2,500 tokens in the first trial
+    READER_CFG = {**v1.READER, "params": {**v1.READER["params"], "max_tokens": 6000}}
 
     def make_message(self, item_id: str, first_prompt: list[dict], expected: list[dict], anchors: list[str]) -> dict:
         public = [{"label": x["label"], "state": x["state"]} for x in expected]

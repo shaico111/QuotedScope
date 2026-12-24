@@ -339,6 +339,7 @@ class RunStopped(RuntimeError):
 
 @dataclass
 class Run:
+    READER_CFG = READER                                  # class attribute: pipeline_v2 overrides it
     name: str
     run_cap_usd: float = 1.0
     workers: int = 8
@@ -364,7 +365,7 @@ class Run:
         """One cached LLM call. Returns the parsed JSON object or None."""
         if op_id in self.cache:
             return parse_json(self.cache[op_id]["content"])
-        cfg = WRITER if role == "writer" else READER
+        cfg = WRITER if role == "writer" else self.READER_CFG
         est = sum(len(m["content"]) for m in messages) / 3 * cfg["price"]["prompt"] + \
             cfg["params"]["max_tokens"] * cfg["price"]["completion"]
         with self.lock:

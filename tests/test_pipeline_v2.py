@@ -16,7 +16,7 @@ from scripts.qs.labels_v2 import ACTION, ALLOWED, QUIET, STATES, TRANSITIONS, TY
 
 SRC = pd.DataFrame([{"source_id": f"tr-{lab}-{i}", "pool": "train", "label": lab, "text": f"example {i} {lab}"}
                     for lab in TYPE_OF for i in range(5)])
-EXP = [{"label": "request_refund", "state": "CONTESTED", "refusal": "said_no"}]
+EXP = [{"label": "request_refund", "state": "CONTESTED", "refusal": "said_no", "protest": "disagrees"}]
 MSG = "You turned my refund down last week and I don't accept that. Please look at it again."
 GOOD = {"outcome": "ok", "message": MSG, "intents": [{"label": "request_refund", "evidence": MSG[:58]}]}
 READ = {"matters": [{"label": "request_refund", "polarity": "want", "time": "now", "completion": "refused"}],
@@ -51,6 +51,8 @@ def test_specs_have_a_reason_and_few_quiet_matters(specs):
             changed = [(a["state"], b["state"]) for a, b in zip(s["intents"], child) if a["state"] != b["state"]]
             assert changed == [(s["target"]["old"], s["target"]["new"])]
             assert P.has_reason([x["state"] for x in child])
+            assert not P.contradicts([(x["label"], x["state"]) for x in child])
+        assert not P.contradicts([(x["label"], x["state"]) for x in s["intents"]])
 
 
 def test_prompts_hide_state_names_and_the_reader_is_blind(specs):
@@ -69,6 +71,7 @@ def test_local_checks():
     quote = lambda q: {**GOOD, "intents": [{"label": "request_refund", "evidence": q}]}  # noqa: E731
     assert any("refusal" in i for i in P.local_checks(quote("Please look at it again."), EXP, []))
     assert any("exact quote" in i for i in P.local_checks(quote("not in the text"), EXP, []))
+    assert P.local_checks(quote("You turned my refund down ... I don’t accept that"), EXP, []) == []
     assert any("differ" in i for i in P.local_checks({**GOOD, "intents": []}, EXP, []))
     assert any("source example" in i for i in P.local_checks(GOOD, EXP, [MSG]))
     assert P.local_checks(None, EXP, []) == ["output was not valid JSON"]
@@ -84,7 +87,7 @@ def test_compare_maps_dimensions_to_states():
     assert "did not find" in P.compare({**READ, "matters": []}, EXP)[0]
     extra = [*READ["matters"], {"label": "other", "evidence": "x"}, {"label": "change_pin"}]
     assert len(P.compare({**READ, "matters": extra}, EXP)) == 2
-    assert P.compare({**READ, "naturalness": "implausible"}, EXP)
+    assert P.compare({**READ, "naturalness": "implausible"}, EXP) and P.compare({**READ, "naturalness": "questionable"}, EXP)
     assert P.compare(None, EXP) == ["READER_FAILED"]
 
 
@@ -94,7 +97,8 @@ def test_run_repairs_once_and_exports_pairs(tmp_path, monkeypatch):
     spec = {"spec_id": "r2-dev_eval-c0000", "pool": "dev_eval", "kind": "pair", "k": 1, "style": "short email",
             "tone": "neutral", "opening": "direct", "directness": "direct", "link": None, "zero_kind": None,
             "intents": [{**EXP[0], "source_id": "a", "source_text": "unrelated"}],
-            "target": {"label": "request_refund", "old": "CONTESTED", "new": "REFUSED_CLOSED", "refusal": "said_no"}}
+            "target": {"label": "request_refund", "old": "CONTESTED", "new": "REFUSED_CLOSED",
+                       "refusal": "said_no", "give_up": "accepts"}}
     ops = []
 
     def fake(self, op_id, role, messages):
