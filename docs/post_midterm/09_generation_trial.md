@@ -1,0 +1,60 @@
+# 09 · Generation trial for the seven states
+
+**Status, 24 December 2026: gate G2 passed after the second prompt round, by the count below. The full run (`run2`) has not started.**
+
+Code: `scripts/qs/pipeline_v2.py` (specs, prompts, blind reader, checks), notebooks 01 and 02, tests in
+`tests/test_pipeline_v2.py`. The midterm code in `pipeline.py` still reproduces run1.
+
+## Results
+
+Each trial planned 40 messages: 31 base messages and 9 one-state edits. The assistant that wrote the prompts read every message, so
+"usable" is its judgement and not an independent review.
+
+| | Round 1 | Round 2, new assignments |
+| --- | --- | --- |
+| Accepted by the pipeline | 34/40 | 33/40 |
+| Usable after reading, of the accepted | 26/34 (76%) | 29/33 (88%) |
+| Usable, of the 40 planned | 26 (65%) | 29 (73%) |
+| Contrast pairs usable | 3/9 | 7/9 |
+| Cost | $0.15 | $0.17 |
+
+Usable mentions of the new states in round 2, of those accepted: `CONTESTED` 6/8, `REFUSED_CLOSED` 6/9, `REVERSAL` 6/8.
+
+**How to read this.** The gate asks for 75% usable and no new state below 50%. We count accepted messages, because only those enter
+the data. Counted from all planned messages it would be 73%. The numbers are small: they show that the prompts work, not an exact
+error rate. In December only 6 of 25 accepted pairs survived a human review, so the pairs still need reading in run2.
+
+## What went wrong and what changed
+
+| Seen in round 1 | Change |
+| --- | --- |
+| "I need it changed **now**" in most open requests, "I'll leave that" in most dropped ones: words that would give the label away | descriptions no longer say "now"; the reason to protest, give up, undo or mention a finished matter is sampled |
+| Edits contradicted themselves ("wrong details, please don't cancel") | the edit may rewrite the reason for that matter; other sentences stay |
+| Closing the account while activating a new card | such combinations are not assigned |
+| Refund reversals without a motive | the customer was not entitled to it: a replacement came, or it was paid twice |
+| Doubtful messages passed because the reader only said "questionable" | "questionable" now triggers the repair, then rejection |
+| Three readings cut off by the reader's hidden reasoning | higher limit and one retry |
+
+After round 2 we fixed smaller problems: instructions repeated in the text ("no one has told me it can't be stopped"), a dropped matter
+that was not clearly dropped, one stray word in another language, and the reader splitting one request into two. The nine affected
+assignments were run again: 7 of 9 base messages were accepted, and all seven read well. This was a check of the fixes and is not part
+of the table.
+
+## Still to watch in run2
+
+- "I'm not going to push it further" and "I don't agree" repeat in dropped matters. The EDA's cue-word check will measure it.
+- `REVERSAL` of a refund is rare in real life. If it stays unnatural, drop that one cell.
+- All messages share the writer's even, polite style.
+
+## Proposed size of run2
+
+One accepted message costs about $0.0052, more than in run1 ($0.0041), because the reader's rules are longer. $3.85 is spent; $5.65 is
+left before the $9.50 stop. The target sizes in file 03 would leave nothing in reserve, so run2 is set just above the minimum:
+
+| Part | Assignments | Expected accepted | Cost |
+| --- | --- | --- | --- |
+| Train | 305, of which 230 with S and CF children | about 250 base messages, 120 or more full families | $3.00 |
+| Dev | 84 standard, 14 pairs | about 70 standard, 10 pairs | $0.45 |
+| Left for the test and the LLM baseline | | | $2.20 |
+
+The test needs about $1.55 and the baseline $0.30.

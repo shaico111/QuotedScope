@@ -1,7 +1,8 @@
 # QuotedScope after the midterm: plan and entry point
 
 Written 22 December 2026 on branch `post-midterm`, created from `main` at `2c36335` (the midterm state).
-**Status, 24 December: guide v2 is frozen and gate G1 is passed.** The generation code for the seven states (T2.1) is next. No training data or
+**Status, 24 December: guide v2 is frozen (G1) and the seven-state generation works on a 40-message trial (G2,
+[file 09](09_generation_trial.md)).** Next: the full run2, about $3.45. No training data or
 model has changed since the midterm.
 
 Read this file first. It is enough to understand the direction; the numbered files hold the details.
@@ -127,3 +128,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-24 | Moodle checked: no official final dates. Working dates from the class calendar: talk 11 January, repository 17 January |
 | 2026-12-24 | GPT's sheet compared with Gemini's: they differ on one message. Rules 1, 6 and 10 clarified (R1–R4, awaiting approval); D15–D17 added |
 | 2026-12-24 | R1–R4 approved and guide v2 frozen. "Not yet" without a later time is now `UNWANTED`, not unclear |
+| 2026-12-24 | Generation code for the seven states and two trial rounds. Run2 is set just above the minimum sizes, because a message now costs about $0.0052 |

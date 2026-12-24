@@ -25,7 +25,7 @@ READ = {"matters": [{"label": "request_refund", "polarity": "want", "time": "now
 
 @pytest.fixture(scope="module")
 def specs():
-    return P.build_specs("train", 360, 3, SRC, families=True)
+    return P.build_specs("train", 360, 3, SRC, families=360)
 
 
 def test_specs_follow_the_quotas(specs):
@@ -74,6 +74,7 @@ def test_local_checks():
     assert P.local_checks(quote("You turned my refund down ... I don’t accept that"), EXP, []) == []
     assert any("differ" in i for i in P.local_checks({**GOOD, "intents": []}, EXP, []))
     assert any("source example" in i for i in P.local_checks(GOOD, EXP, [MSG]))
+    assert any("not English" in i for i in P.local_checks({**GOOD, "message": MSG + " رفض"}, EXP, []))
     assert P.local_checks(None, EXP, []) == ["output was not valid JSON"]
     assert P.local_checks({"outcome": "infeasible"}, EXP, [])[0].startswith("INFEASIBLE")
 

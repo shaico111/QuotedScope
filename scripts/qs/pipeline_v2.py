@@ -127,10 +127,10 @@ def _neighbours(label: str, state: str) -> list[tuple[int, str]]:
     return out
 
 
-def build_specs(pool: str, n: int, seed: int, sources, n_pairs: int = 0, families: bool = False,
+def build_specs(pool: str, n: int, seed: int, sources, n_pairs: int = 0, families: int = 0,
                 prefix: str = "r2") -> list[dict]:
-    """n standard specs with k by v1.K_SHARES, then n_pairs contrast pairs. families=True: every k >= 1 spec also gets
-    an S and a CF child. Each draw takes the candidate that best fills the cells and topic pairs still behind quota."""
+    """n standard specs with k by v1.K_SHARES, then n_pairs contrast pairs. The first `families` standard specs with k >= 1
+    also get an S and a CF child. Each draw takes the candidate that best fills the cells and topic pairs still behind quota."""
     rng = random.Random(seed)
     by_label = {lab: g["source_id"].tolist() for lab, g in sources[sources["pool"] == pool].groupby("label")}
     text = dict(zip(sources["source_id"], sources["text"]))
@@ -152,7 +152,7 @@ def build_specs(pool: str, n: int, seed: int, sources, n_pairs: int = 0, familie
                 best, best_cost = cand, cost
         return best
 
-    def one(sid: str, k: int, kind: str) -> dict:
+    def one(sid: str, k: int, kind: str, family: bool = False) -> dict:
         intents = []
         for lab, st in draw(k):
             ref = rng.choice(by_label[lab])
@@ -163,7 +163,7 @@ def build_specs(pool: str, n: int, seed: int, sources, n_pairs: int = 0, familie
                 "style": rng.choice(v1.STYLES), "tone": rng.choice(v1.TONES), "opening": _pick(OPENING_WEIGHT, rng),
                 "directness": "indirect" if k and rng.random() < 0.3 else "direct",
                 "link": rng.choice(list(LINK)) if k > 1 else None, "zero_kind": _pick(ZERO, rng) if k == 0 else None}
-        if k and (families or kind == "pair"):
+        if k and (family or kind == "pair"):
             options = []
             for x in intents:
                 rest = [(y["label"], y["state"]) for y in intents if y is not x]
@@ -179,7 +179,7 @@ def build_specs(pool: str, n: int, seed: int, sources, n_pairs: int = 0, familie
             spec["target"] = {"label": x["label"], "old": x["state"], "new": new, **detail}
         return spec
 
-    specs = [one(f"{prefix}-{pool}-s{i:04d}", k, "standard") for i, k in enumerate(ks)]
+    specs = [one(f"{prefix}-{pool}-s{i:04d}", k, "standard", i < families) for i, k in enumerate(ks)]
     return specs + [one(f"{prefix}-{pool}-c{i:04d}", rng.choice([1, 2, 2, 3]), "pair") for i in range(n_pairs)]
 
 
@@ -219,8 +219,8 @@ def describe(x: dict) -> str:
     lab, st, kind = x["label"], x["state"], TYPE_OF[x["label"]]
     act = WRITER_ACTION[lab]
     if st == "ACTIVE":
-        return {"action": f"the customer wants the bank to {act}; it has not been done and nobody has refused",
-                "problem": f"the problem is unsolved and the customer wants the bank to {act}; the bank has not refused",
+        return {"action": f"the customer wants the bank to {act}, and it has not been done yet",
+                "problem": f"the problem is unsolved and the customer wants the bank to {act}",
                 "info": f"the customer wants the bank to {act}"}[kind]
     if st == "DEFERRED":
         return (f"the customer will want the bank to {act}, but explicitly not now: the customer {DEFERRAL[x['deferral']]}. "
@@ -231,7 +231,8 @@ def describe(x: dict) -> str:
     if st in ("CONTESTED", "REFUSED_CLOSED"):
         no = REFUSED_PROBLEM.get(lab, f"the bank refused to {act}")
         end = PROTEST[x["protest"]] if st == "CONTESTED" else GIVE_UP[x["give_up"]]
-        return f"{no}: {REFUSAL[x['refusal']]}. The message says so. {end}"
+        drop = "" if st == "CONTESTED" else ". The message makes clear that the customer is dropping it"
+        return f"{no}: {REFUSAL[x['refusal']]}. The message says so. {end}{drop}"
     if st == "UNWANTED":
         soft = ('The customer may say "for now", "at the moment" or "not yet", but does not ask for it at a later time'
                 if x["for_now"] else 'Do not write "for now", "at the moment" or "not yet"')
@@ -255,6 +256,8 @@ RULES = ("Rules:\n"
          "- Raise exactly the listed matters. No other request, question, complaint or problem for the bank.\n"
          "- The reader must be able to tell from the text alone what the customer wants, when, and what the bank has "
          "already done or refused. Say it the way people do, not as a status report, and vary the wording.\n"
+         "- The descriptions are notes for you. Do not repeat their phrases; give the concrete detail instead (which "
+         "document, what went wrong, what changed). Do not mention things that did not happen, such as a refusal nobody gave.\n"
          "- The facts must fit together: times, reasons and the other matters must not contradict each other.\n"
          '- Do not add "now", "still" or "at the moment" to a request just to show that it is current. No urgency words '
          "unless the situation needs them.\n"
@@ -315,11 +318,11 @@ READER_RULES = """For each matter answer three questions:
 Use "unclear" for a value the text does not settle.
 
 Rules:
-1. A banking word in passing, or background to another request, is not a matter. A matter the customer presents as settled is one. An unsolved problem the customer reports is wanted now.
+1. A banking word in passing, or background to another request, is not a matter. A matter the customer presents as settled is one. An unsolved problem the customer reports is wanted now. General thanks or praise that names no action from the list is not a matter. Give at most one entry per action, describing the situation at the end of the message.
 2. If undoing one thing is a different action on the list, use that action: stopping a sent payment is cancel_transfer, want / now / open. Going back on a change already made under the same action is not_want / now / done (a new PIN put back to the old one, a closed account reopened, a cancelled transfer sent after all). This holds whoever made the change, customer or bank: the change itself is done, only its undoing is still open.
 3. The current wish counts: "I was going to close it but I'm staying" is not_want / now / open. After a refusal, a customer who accepts it, gives up or no longer needs the action is want / past / refused.
 4. A past date is not past time: "I asked on Monday and I'm still waiting" is want / now / open.
-5. "refused" needs a stated no from the bank. "We can't" is a no. So is a finished investigation that rejects the claim. Silence, delay and technical errors are open. If the customer asks again after a refusal, it is still refused.
+5. "refused" needs a stated no from the bank. "We can't" is a no. So is a finished investigation that rejects the claim. Silence, delay and technical errors are open. If the customer asks again after a refusal, even with new documents, it is one matter: want / now / refused.
 6. In declined_card_payment the declined payment is the problem itself, not a refusal.
 7. Not needed and never done is not_want / now / open. Finished, with nothing more needed, is want / past / done.
 8. "later" needs a stated later time, step or condition for the action, or "I'll come back to it". A question asked now about a future event is now.
@@ -378,6 +381,8 @@ def local_checks(obj: dict | None, expected: list[dict], anchors: list[str]) -> 
             issues.append(f"evidence for {x.get('label')} is not an exact quote")
         elif state.get(x.get("label")) in ("CONTESTED", "REFUSED_CLOSED") and not REFUSAL_WORDS.search(ev):
             issues.append(f"the quote for `{x['label']}` does not contain the bank's refusal")                    # D10
+    if re.search(r"[^\u0000-\u024F\u2000-\u20CF]", msg):
+        issues.append("the message contains text that is not English")
     words = len(msg.split())
     if not 6 <= words <= 90:
         issues.append(f"length {words} words (allowed 6-90)")
@@ -425,8 +430,13 @@ def compare(reading: dict | None, expected: list[dict]) -> list[str]:
 class Run(v1.Run):
     """v1.Run (cache, caps, threads, results.jsonl) with the prompts and checks above."""
 
-    # the reader's hidden reasoning counts as output: 3 of 43 readings were cut off at 2,500 tokens in the first trial
-    READER_CFG = {**v1.READER, "params": {**v1.READER["params"], "max_tokens": 6000}}
+    # The reader's hidden reasoning counts as output and sometimes never ends (3 of 43 readings in the first trial, one
+    # even at 6,000 tokens), so a cut-off reading gets one new attempt with another seed.
+    READER_CFG = {**v1.READER, "params": {**v1.READER["params"], "max_tokens": 4000}}
+
+    def read(self, op_id: str, message: str) -> dict | None:
+        prompt = reader_prompt(message)
+        return self.call(op_id, "reader", prompt) or self.call(f"{op_id}:retry", "reader", prompt)
 
     def make_message(self, item_id: str, first_prompt: list[dict], expected: list[dict], anchors: list[str]) -> dict:
         public = [{"label": x["label"], "state": x["state"]} for x in expected]
@@ -435,7 +445,7 @@ class Run(v1.Run):
         for version in range(2):
             issues, reading = local_checks(obj, expected, anchors), None
             if not issues:
-                reading = self.call(f"{item_id}:read:v{version}", "reader", reader_prompt(obj["message"]))
+                reading = self.read(f"{item_id}:read:v{version}", obj["message"])
                 issues = compare(reading, expected)
             message = (obj or {}).get("message")
             trace["versions"].append({"message": message, "writer_intents": (obj or {}).get("intents"),

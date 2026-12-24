@@ -158,7 +158,8 @@ pattern, filter it, and audit another 15.
 
 ## Budget
 
-Based on run1: $2.62 for 636 accepted messages, about $0.0041 each.
+Based on run1: $2.62 for 636 accepted messages, about $0.0041 each. **Updated on 24 December:** the trial cost about
+$0.0052 each, so run2 uses the smaller sizes in [file 09](09_generation_trial.md). The table below is the earlier estimate.
 
 | Item | Accepted messages | Cost |
 | --- | --- | --- |
