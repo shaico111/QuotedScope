@@ -19,7 +19,8 @@ SRC = pd.DataFrame([{"source_id": f"tr-{lab}-{i}", "pool": "train", "label": lab
 EXP = [{"label": "request_refund", "state": "CONTESTED", "refusal": "said_no", "protest": "disagrees"}]
 MSG = "You turned my refund down last week and I don't accept that. Please look at it again."
 GOOD = {"outcome": "ok", "message": MSG, "intents": [{"label": "request_refund", "evidence": MSG[:58]}]}
-READ = {"matters": [{"label": "request_refund", "polarity": "want", "time": "now", "completion": "refused"}],
+READ = {"matters": [{"label": "request_refund", "polarity": "want", "time": "now", "completion": "refused",
+                     "evidence": MSG, "refusal": "You turned my refund down"}],
         "naturalness": "pass"}
 
 
@@ -74,9 +75,56 @@ def test_local_checks():
     assert P.local_checks(quote("You turned my refund down ... I don’t accept that"), EXP, []) == []
     assert any("differ" in i for i in P.local_checks({**GOOD, "intents": []}, EXP, []))
     assert any("source example" in i for i in P.local_checks(GOOD, EXP, [MSG]))
-    assert any("not English" in i for i in P.local_checks({**GOOD, "message": MSG + " رفض"}, EXP, []))
+    assert any("another script" in i for i in P.local_checks({**GOOD, "message": MSG + " رفض"}, EXP, []))
     assert P.local_checks(None, EXP, []) == ["output was not valid JSON"]
     assert P.local_checks({"outcome": "infeasible"}, EXP, [])[0].startswith("INFEASIBLE")
+
+
+def test_families_count_only_messages_with_a_matter():
+    for wanted in (20, 1000):
+        specs = P.build_specs("train", 60, 5, SRC, families=wanted)
+        eligible = sum(s["k"] > 0 for s in specs)
+        assert sum("target" in s for s in specs) == min(wanted, eligible)
+
+
+def test_quotes_keep_order_and_negation():
+    text = "I asked for a refund but it was never approved. My receipt is valid."
+    assert P._in_text("I asked for a refund", text) and P._in_text("a refund ... it was never approved", text)
+    assert not P._in_text("I asked for a refund ... approved", text)         # drops "never"
+    assert not P._in_text("My receipt ... a refund", text)                   # wrong order
+    assert not P._in_text("The bank said no.", text) and not P._in_text("", text) and not P._in_text(None, text)
+
+
+def test_emoji_is_allowed_and_other_scripts_are_not():
+    msg = "Could I top up twice a day please? 🤔"
+    assert P.local_checks({"message": msg, "intents": []}, [], []) == []
+    assert P.local_checks({"message": msg + " رفض", "intents": []}, [], [])
+
+
+def test_unusable_readings_are_never_accepted():
+    """The case from the external review: a refusal that nobody stated, with an invented quote."""
+    msg, m = "My receipt is valid. Please refund the second order.", READ["matters"][0]
+    fake = {**m, "evidence": "Please refund the second order.", "refusal": "The bank said no."}
+    assert not P.valid_reading({"matters": [fake], "naturalness": "pass"}, msg)
+    assert P.valid_reading(READ, MSG)
+    assert not P.valid_reading({"matters": READ["matters"]}, MSG)                                 # naturalness missing
+    assert not P.valid_reading({**READ, "naturalness": "great"}, MSG)
+    for change in ({"evidence": "invented"}, {"refusal": ""}, {"time": "soon"}):
+        assert not P.valid_reading({**READ, "matters": [{**m, **change}]}, MSG)
+    real = "The bank won’t reimburse me. Please reconsider."
+    ok = {**m, "evidence": "Please reconsider.", "refusal": "The bank won't reimburse me."}
+    assert P.valid_reading({"matters": [ok], "naturalness": "pass"}, real)
+    assert P.compare({"matters": READ["matters"]}, EXP)                    # compare alone does not accept it either
+
+
+def test_changed_prompt_is_not_served_from_the_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(v1, "OUT", tmp_path)
+    keys = []
+    monkeypatch.setattr(v1.Run, "call", lambda self, op, role, messages: keys.append(op))
+    run = P.Run("t")
+    for text in ("a", "a", "b"):
+        run.call("x:write", "writer", [{"role": "user", "content": text}])
+    assert keys[0] == keys[1] != keys[2]
 
 
 def test_compare_maps_dimensions_to_states():

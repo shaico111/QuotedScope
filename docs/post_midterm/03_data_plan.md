@@ -188,7 +188,7 @@ One section in notebook 04 per item of the course's eight-point EDA guide:
 | Realism | length and vocabulary against BANKING77; how often the channel is mentioned | reported |
 | Variability | openings, near-duplicates, embedding clusters | greetings ≤ 35% |
 | Label quality | agreement, audit error rate | reported; audit ≤ 10% |
-| Leakage | cross-split overlap; **state predicted from cue words alone and from message length alone** | overlap 0; shortcut scores reported |
+| Leakage | cross-split overlap; **state predicted from cue words, message length, the intent, or the number of matters alone** | overlap 0; shortcut scores reported |
 | Balance | states, k, style, tone, explicitness by split | S and CF compared side by side |
 | Difficulty | majority, cue rules and LLM against the trained model | room left between them |
 

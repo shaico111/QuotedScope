@@ -53,7 +53,7 @@ left before the $9.50 stop. The target sizes in file 03 would leave nothing in r
 
 | Part | Assignments | Expected accepted | Cost |
 | --- | --- | --- | --- |
-| Train | 305, of which 230 with S and CF children | about 250 base messages, 120 or more full families | $3.00 |
+| Train | 305, of which 207 with S and CF children | about 250 base messages, 120 or more full families | $3.00 |
 | Dev | 84 standard, 14 pairs | about 70 standard, 10 pairs | $0.45 |
 | Left for the test and the LLM baseline | | | $2.20 |
 

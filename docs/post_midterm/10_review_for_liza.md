@@ -3,6 +3,9 @@
 **Purpose:** an independent check of the branch `post-midterm` before we pay for the full dataset (about $3.45). An AI assistant wrote
 most of this work and also judged its own examples. Please look for mistakes, not for confirmation.
 
+**Version:** the examples and this form describe commit `83e9c96`. Code fixes were made after it; they do not change Parts 1 to 3.
+Please read [file 11](11_external_ai_review.md), an AI review of the same work, only after you finish.
+
 **Time:** about one hour. Parts 1 to 3 matter most; stop after them if you are short of time. Please do this without AI tools.
 
 **How to answer:** fill in the tables here and commit to this branch, or send Shai your notes. "I don't understand this" is a useful
@@ -151,9 +154,9 @@ Expected: no failures. On a clean clone 34 pass and 6 are skipped, because they 
 
 **Verdict** (choose one): start the full run / start after the "must fix" items / stop and rethink.
 
-## Fixes the assistant proposes before the full run
+## Fixes planned after the five examples
 
-Not applied yet, so that you review what the branch does today.
+The first two were applied after commit `83e9c96` and have not been tried with the real models yet.
 
 1. Require the problem itself (declined payment, double charge, wrong cash amount) to be named in the message.
 2. When a message has one matter, let the edit rewrite the whole message.

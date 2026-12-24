@@ -11,6 +11,8 @@ Reused from pipeline.py: models, prices, sources, call cache, run cap, funnel an
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import random
 import re
 from collections import Counter
@@ -179,7 +181,10 @@ def build_specs(pool: str, n: int, seed: int, sources, n_pairs: int = 0, familie
             spec["target"] = {"label": x["label"], "old": x["state"], "new": new, **detail}
         return spec
 
-    specs = [one(f"{prefix}-{pool}-s{i:04d}", k, "standard", i < families) for i, k in enumerate(ks)]
+    specs, left = [], families
+    for i, k in enumerate(ks):
+        specs.append(one(f"{prefix}-{pool}-s{i:04d}", k, "standard", k > 0 and left > 0))
+        left -= k > 0
     return specs + [one(f"{prefix}-{pool}-c{i:04d}", rng.choice([1, 2, 2, 3]), "pair") for i in range(n_pairs)]
 
 
@@ -214,8 +219,21 @@ REFUSED_PROBLEM = {
 WRITER_ACTION = {**ACTION, "edit_personal_details": "change one personal detail, such as the surname, address or phone number"}
 
 
+PROBLEM_FACTS = {
+    "declined_card_payment": "that a card payment was attempted and did not go through",
+    "transaction_charged_twice": "that one purchase was charged two times",
+    "wrong_amount_of_cash_received": "that a cash machine paid out a different amount than requested",
+}
+
+
 def describe(x: dict) -> str:
     """What the writer is told about one matter. No state names, so that they cannot leak into the text."""
+    facts = PROBLEM_FACTS.get(x["label"])
+    return _situation(x) + (f". The text itself must show {facts}, in the customer's own words, without inventing a second "
+                            "incident to explain it" if facts else "")
+
+
+def _situation(x: dict) -> str:
     lab, st, kind = x["label"], x["state"], TYPE_OF[x["label"]]
     act = WRITER_ACTION[lab]
     if st == "ACTIVE":
@@ -295,7 +313,9 @@ def edit_prompt(base_msg: str, spec: dict, mode: str, intents: list[dict]) -> li
         t = next(x for x in intents if x["label"] == spec["target"]["label"])
         task = (f"Edit this customer message so that only the matter `{t['label']}` changes. In the new version, "
                 f"{describe(t)}. Rewrite what is said about that matter, including its reason and background, so that "
-                "the new version makes sense on its own. Keep the sentences about everything else exactly as they are.")
+                "the new version makes sense on its own. Keep the same people, purchases, amounts and dates unless the change "
+                "requires otherwise. " + ("This is the only matter, so you may rewrite the whole message." if len(intents) == 1
+                                          else "Keep the sentences about everything else exactly as they are."))
     return _wrap(f'{task}\n\nOriginal message: "{base_msg}"\n\nThe new message raises exactly these matters:\n'
                  f"{_matters(intents, with_source=False)}")
 
@@ -343,7 +363,8 @@ def reader_prompt(message: str) -> list[dict]:
                 f'Message: "{message}"\n\n'
                 'Return JSON: {"matters": [{"label": "...", "evidence": "exact quote", '
                 '"polarity": "want|not_want|unclear", "time": "past|now|later|unclear", '
-                '"completion": "refused|open|done|unclear"}], '
+                '"completion": "refused|open|done|unclear", '
+                '"refusal": "exact words that report the bank saying no; empty unless completion is refused"}], '
                 '"naturalness": "pass|questionable|implausible", "naturalness_reason": "..."}'}]
 
 
@@ -355,11 +376,25 @@ REFUSAL_WORDS = re.compile(
     r"declin|against|\bvalid\b|\bcorrect\b|dismiss|\bruled\b|too late|\bnothing\b", re.I)
 
 
+NEGATION = re.compile(r"n't\b|\b(?:not|no|never|none|nobody|nothing|cannot|without|unless|refus\w*|reject\w*|declin\w*|den(?:y|ied))\b")
+
+
 def _in_text(quote, msg: str) -> bool:
-    """Exact quote, except for curly quotes and parts joined with '...'."""
+    """Exact quote, except for curly quotes. Parts joined with '...' must appear in order, and the words left out must
+    not contain a negation, because leaving one out reverses the meaning."""
+    if not isinstance(quote, str):
+        return False
     plain = lambda s: s.replace("’", "'").replace("“", '"').replace("”", '"').lower()  # noqa: E731
-    parts = [p.strip() for p in re.split(r"\.{3}|…", quote)] if isinstance(quote, str) else []
-    return any(parts) and all(plain(p) in plain(msg) for p in parts)
+    text, end = plain(msg), None
+    if plain(quote).strip() and plain(quote).strip() in text:
+        return True
+    parts = [p.strip() for p in re.split(r"\.{3}|…", plain(quote)) if p.strip()]
+    for part in parts:
+        start = text.find(part, end or 0)
+        if start < 0 or (end is not None and NEGATION.search(text[end:start])):
+            return False
+        end = start + len(part)
+    return bool(parts)
 
 
 def local_checks(obj: dict | None, expected: list[dict], anchors: list[str]) -> list[str]:
@@ -381,8 +416,8 @@ def local_checks(obj: dict | None, expected: list[dict], anchors: list[str]) -> 
             issues.append(f"evidence for {x.get('label')} is not an exact quote")
         elif state.get(x.get("label")) in ("CONTESTED", "REFUSED_CLOSED") and not REFUSAL_WORDS.search(ev):
             issues.append(f"the quote for `{x['label']}` does not contain the bank's refusal")                    # D10
-    if re.search(r"[^\u0000-\u024F\u2000-\u20CF]", msg):
-        issues.append("the message contains text that is not English")
+    if any(c.isalpha() and c > "\u024F" for c in msg):                       # emoji are fine; the language is not checked
+        issues.append("the message contains letters from another script")
     words = len(msg.split())
     if not 6 <= words <= 90:
         issues.append(f"length {words} words (allowed 6-90)")
@@ -397,6 +432,25 @@ def read_state(m: dict) -> str:
     if any(v not in (*allowed, UNCLEAR) for v, allowed in zip(vals, (POLARITY, TIME, COMPLETION))):
         return OUTSIDE
     return state_of(m["label"], *vals)
+
+
+def valid_reading(reading: dict | None, message: str) -> bool:
+    """A usable answer: known values only, quotes that are really in the message, and a quoted refusal for 'refused'.
+    Anything else is a fault of the reader, not of the message, and must never lead to acceptance."""
+    if not isinstance(reading, dict) or not isinstance(reading.get("matters"), list):
+        return False
+    if reading.get("naturalness") not in ("pass", "questionable", "implausible"):
+        return False
+    for m in reading["matters"]:
+        if not isinstance(m, dict) or not _in_text(m.get("evidence"), message):
+            return False
+        if m.get("label") in TYPE_OF:
+            if any(m.get(d) not in (*known, UNCLEAR) for d, known in
+                   (("polarity", POLARITY), ("time", TIME), ("completion", COMPLETION))):
+                return False
+            if m["completion"] == "refused" and not _in_text(m.get("refusal"), message):
+                return False
+    return True
 
 
 def compare(reading: dict | None, expected: list[dict]) -> list[str]:
@@ -419,8 +473,8 @@ def compare(reading: dict | None, expected: list[dict]) -> list[str]:
             read = " / ".join(str(got[lab].get(d)) for d in ("polarity", "time", "completion"))
             issues.append(f"the matter `{lab}` should be {' / '.join(STATES[state])} but was read as {read}")
     issues += [f"the reader found an unintended matter `{lab}` ({ACTION[lab]})" for lab in got if lab not in want]
-    if reading.get("naturalness") in ("questionable", "implausible"):
-        issues.append(f"the message reads as {reading['naturalness']}: {reading.get('naturalness_reason', '')}")
+    if reading.get("naturalness") != "pass":
+        issues.append(f"the message reads as {reading.get('naturalness')}: {reading.get('naturalness_reason', '')}")
     return issues
 
 
@@ -431,12 +485,22 @@ class Run(v1.Run):
     """v1.Run (cache, caps, threads, results.jsonl) with the prompts and checks above."""
 
     # The reader's hidden reasoning counts as output and sometimes never ends (3 of 43 readings in the first trial, one
-    # even at 6,000 tokens), so a cut-off reading gets one new attempt with another seed.
+    # even at 6,000 tokens), so an unusable reading gets one new attempt with another seed. It is not a content repair.
     READER_CFG = {**v1.READER, "params": {**v1.READER["params"], "max_tokens": 4000}}
 
     def read(self, op_id: str, message: str) -> dict | None:
         prompt = reader_prompt(message)
-        return self.call(op_id, "reader", prompt) or self.call(f"{op_id}:retry", "reader", prompt)
+        for op in (op_id, f"{op_id}:retry"):
+            reading = self.call(op, "reader", prompt)
+            if valid_reading(reading, message):
+                return reading
+        return None
+
+    def call(self, op_id: str, role: str, messages: list[dict]) -> dict | None:
+        """The cache key includes the prompt, model and settings, so a changed prompt never returns old text."""
+        cfg = v1.WRITER if role == "writer" else self.READER_CFG
+        key = json.dumps([messages, cfg["model"], cfg["params"]], sort_keys=True)
+        return super().call(f"{op_id}#{hashlib.sha256(key.encode()).hexdigest()[:8]}", role, messages)
 
     def make_message(self, item_id: str, first_prompt: list[dict], expected: list[dict], anchors: list[str]) -> dict:
         public = [{"label": x["label"], "state": x["state"]} for x in expected]

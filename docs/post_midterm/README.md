@@ -20,6 +20,7 @@ Read this file first. It is enough to understand the direction; the numbered fil
 | [08_label_pilot.md](08_label_pilot.md) | Pilot results and comments (AI check of the rules, not human annotation) |
 | [09_generation_trial.md](09_generation_trial.md) | Trial of the seven-state generation: results, prompt changes, size of run2 |
 | [10_review_for_liza.md](10_review_for_liza.md) | Review form for Liza: five examples to label, decisions and weak points to check |
+| [11_external_ai_review.md](11_external_ai_review.md) | ChatGPT review of the branch: bugs fixed, suggestions decided, four guide clarifications waiting for approval |
 
 ## The project in one minute
 
@@ -136,3 +137,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-24 | Continuous outputs from −1 to +1 (`U-reg`, E5) moved from optional to committed, scored on the test with 5 seeds (Shai). Classes stay the main joint model |
 | 2026-12-24 | The lecturer is contacted only if we are stuck. Q-S1 to Q-S4 are closed with our own working decisions; main results are also reported for the 6 action intents alone |
 | 2026-12-24 | Five examples generated (4 accepted, one reads well without reservation). The full run waits for Liza's review |
+| 2026-12-24 | External AI review checked against the code. Four acceptance, counting and cache bugs fixed; four guide clarifications (G-a to G-d) proposed, not applied |
