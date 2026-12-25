@@ -1,7 +1,7 @@
 # Experiment lock: DRAFT, not in force
 
 Written on 25 December 2026 by the assistant from the approved plan ([file 04](../../docs/post_midterm/04_models_and_experiments.md)).
-It takes effect when Shai and Liza approve it, the open points are filled in and it is committed as `LOCK.md`. **No system may be scored on the test before that.**
+No open points are left. It takes effect when the test answers are fixed, Shai and Liza approve the whole text and it is committed as `LOCK.md`. **No system may be scored on the test before that.**
 
 ## Data
 
@@ -48,8 +48,8 @@ reported as inconclusive. Everything else is secondary or descriptive: changed m
 
 | Point | Status |
 | --- | --- |
-| 1. `other` is not scored | proposed by Liza on 25 December, written above; **waits for Shai** |
-| 2. Which pairs count | proposed by Liza on 25 December, written above; **waits for Shai** |
+| 1. `other` is not scored | **settled**: proposed by Liza, approved by Shai on 25 December |
+| 2. Which pairs count | **settled**: proposed by Liza, approved by Shai on 25 December |
 | 3. The API model | **settled**: Shai chose Claude Haiku 5.5 on 25 December, next to the local Qwen |
 
 Haiku on the test: 2 x 221 calls (197 test messages and 24 written by us), about $0.10 at the measured token counts. $10.38 is spent; the code stops at $14.25.
