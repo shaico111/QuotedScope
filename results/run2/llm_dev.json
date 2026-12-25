@@ -1,0 +1,220 @@
+{
+ "note": "development data, not a test result",
+ "models": {
+  "haiku": "anthropic/claude-haiku-5.5",
+  "qwen": "Qwen/Qwen2.5-1.5B-Instruct"
+ },
+ "sha256_prompts_and_examples": "91f58138ec60c5bb8c18eefbda97d163eefe032e8f8226fafc9804144f39f6ce",
+ "examples": [
+  "r2-train-s0255",
+  "r2-train-s0293",
+  "r2-train-s0085",
+  "r2-train-s0044",
+  "r2-train-s0108",
+  "r2-train-s0248",
+  "r2-train-s0038",
+  "r2-train-s0177"
+ ],
+ "chosen": {
+  "haiku zero-shot": {
+   "model": "haiku",
+   "prompt": "states",
+   "examples": 0,
+   "reasoning": "medium"
+  },
+  "haiku few-shot": {
+   "model": "haiku",
+   "prompt": "states",
+   "examples": 8,
+   "reasoning": "medium"
+  },
+  "qwen zero-shot": {
+   "model": "qwen",
+   "prompt": "states",
+   "examples": 0,
+   "reasoning": "off"
+  },
+  "qwen few-shot": {
+   "model": "qwen",
+   "prompt": "states",
+   "examples": 8,
+   "reasoning": "off"
+  }
+ },
+ "dev_tune": [
+  {
+   "model": "haiku",
+   "prompt": "states",
+   "examples": 0,
+   "reasoning": "off",
+   "tuple F1": 0.9466666666666667,
+   "whole message": 0.875,
+   "invalid": 1,
+   "tokens in": 683,
+   "tokens out": 68,
+   "cut off": 0,
+   "cost $": 0.0041
+  },
+  {
+   "model": "haiku",
+   "prompt": "states",
+   "examples": 0,
+   "reasoning": "medium",
+   "tuple F1": 0.9866666666666667,
+   "whole message": 0.95,
+   "invalid": 0,
+   "tokens in": 684,
+   "tokens out": 183,
+   "cut off": 0,
+   "cost $": 0.0064
+  },
+  {
+   "model": "haiku",
+   "prompt": "guide",
+   "examples": 0,
+   "reasoning": "off",
+   "tuple F1": 0.8611111111111112,
+   "whole message": 0.725,
+   "invalid": 3,
+   "tokens in": 1599,
+   "tokens out": 85,
+   "cut off": 0,
+   "cost $": 0.0081
+  },
+  {
+   "model": "haiku",
+   "prompt": "guide",
+   "examples": 0,
+   "reasoning": "medium",
+   "tuple F1": 0.9473684210526315,
+   "whole message": 0.9,
+   "invalid": 0,
+   "tokens in": 1600,
+   "tokens out": 291,
+   "cut off": 0,
+   "cost $": 0.0122
+  },
+  {
+   "model": "haiku",
+   "prompt": "states",
+   "examples": 8,
+   "reasoning": "off",
+   "tuple F1": 0.9733333333333334,
+   "whole message": 0.9,
+   "invalid": 0,
+   "tokens in": 1845,
+   "tokens out": 58,
+   "cut off": 0,
+   "cost $": 0.0085
+  },
+  {
+   "model": "haiku",
+   "prompt": "states",
+   "examples": 8,
+   "reasoning": "medium",
+   "tuple F1": 0.9933774834437086,
+   "whole message": 0.975,
+   "invalid": 0,
+   "tokens in": 1830,
+   "tokens out": 163,
+   "cut off": 0,
+   "cost $": 0.0106
+  },
+  {
+   "model": "haiku",
+   "prompt": "guide",
+   "examples": 8,
+   "reasoning": "off",
+   "tuple F1": 0.918918918918919,
+   "whole message": 0.8,
+   "invalid": 0,
+   "tokens in": 2900,
+   "tokens out": 74,
+   "cut off": 0,
+   "cost $": 0.0131
+  },
+  {
+   "model": "haiku",
+   "prompt": "guide",
+   "examples": 8,
+   "reasoning": "medium",
+   "tuple F1": 0.9473684210526315,
+   "whole message": 0.925,
+   "invalid": 0,
+   "tokens in": 2885,
+   "tokens out": 263,
+   "cut off": 0,
+   "cost $": 0.0168
+  },
+  {
+   "model": "qwen",
+   "prompt": "states",
+   "examples": 0,
+   "reasoning": "off",
+   "tuple F1": 0.3137254901960784,
+   "whole message": 0.15,
+   "invalid": 5
+  },
+  {
+   "model": "qwen",
+   "prompt": "guide",
+   "examples": 0,
+   "reasoning": "off",
+   "tuple F1": 0.0,
+   "whole message": 0.025,
+   "invalid": 37
+  },
+  {
+   "model": "qwen",
+   "prompt": "states",
+   "examples": 8,
+   "reasoning": "off",
+   "tuple F1": 0.44285714285714284,
+   "whole message": 0.3,
+   "invalid": 3
+  },
+  {
+   "model": "qwen",
+   "prompt": "guide",
+   "examples": 8,
+   "reasoning": "off",
+   "tuple F1": 0.27906976744186046,
+   "whole message": 0.2,
+   "invalid": 10
+  }
+ ],
+ "dev_eval": [
+  {
+   "system": "haiku zero-shot",
+   "tuple F1": 0.9814814814814815,
+   "whole message": 0.9655172413793104,
+   "changed matter right": 1.0,
+   "both messages right": 0.9166666666666666,
+   "invalid of 53": 0
+  },
+  {
+   "system": "haiku few-shot",
+   "tuple F1": 0.9814814814814815,
+   "whole message": 0.9655172413793104,
+   "changed matter right": 1.0,
+   "both messages right": 0.9166666666666666,
+   "invalid of 53": 0
+  },
+  {
+   "system": "qwen zero-shot",
+   "tuple F1": 0.3448275862068966,
+   "whole message": 0.1724137931034483,
+   "changed matter right": 0.08333333333333333,
+   "both messages right": 0.0,
+   "invalid of 53": 2
+  },
+  {
+   "system": "qwen few-shot",
+   "tuple F1": 0.4,
+   "whole message": 0.3103448275862069,
+   "changed matter right": 0.16666666666666666,
+   "both messages right": 0.08333333333333333,
+   "invalid of 53": 3
+  }
+ ]
+}

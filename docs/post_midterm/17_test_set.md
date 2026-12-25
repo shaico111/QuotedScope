@@ -56,4 +56,4 @@ number of matters is unclear. The readings are shown without saying whose they a
 stops and names the messages. When the answers are fixed, a run with different answers stops too and changes neither file. Liza's review found that the first version did
 none of this; it was corrected on 25 December, before anyone had labelled.
 
-Before any system is scored, [LOCK_DRAFT.md](../../results/run2/LOCK_DRAFT.md) needs your approval. Liza has proposed an answer to its three open points; the version and cost of the API model are still open.
+Before any system is scored, [LOCK_DRAFT.md](../../results/run2/LOCK_DRAFT.md) needs your approval. Shai still has to approve two points that Liza proposed.

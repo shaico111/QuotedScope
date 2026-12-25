@@ -27,6 +27,7 @@ Read this file first. It is enough to understand the direction; the numbered fil
 | [15_first_training.md](15_first_training.md) | First training on run2, all systems under equal conditions (development data) |
 | [16_error_analysis.md](16_error_analysis.md) | The hardest errors, no label problem found, one sentence added to the guide |
 | [17_test_set.md](17_test_set.md) | **To read now:** the fixed test set and what Shai and Liza do with it |
+| [18_llm_baselines.md](18_llm_baselines.md) | LLM baselines on development data: Haiku 5.5 is above our trained systems, Qwen far below |
 
 ## The project in one minute
 
@@ -163,3 +164,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-25 | E3 on development data: learning time and completion does not help to find topics (−0.006 [−0.010, −0.002]). Settings stay frozen |
 | 2026-12-25 | Draft of the experiment lock written; not in force until Shai and Liza approve it |
 | 2026-12-25 | Liza's review of notebook 17: three real faults fixed (an unclear number of matters passed unseen, the gold was written before it was checked, a decision number could change its meaning). She proposes answers to the three open points of the lock; Shai still has to approve them, and the Haiku version and cost are open |
+| 2026-12-25 | Shai chose Claude Haiku 5.5 as the API model. Prompts chosen on `dev_tune` and frozen, $0.10. On `dev_eval` Haiku reaches 0.981 tuple F1 without training, `att` with CF 0.931, Qwen2.5-1.5B 0.400 at best. Small set, and the data may favour an LLM |
