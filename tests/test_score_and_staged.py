@@ -41,6 +41,14 @@ def test_one_wrong_state_one_missed_and_one_extra():
     assert m["false_activation"] == {"n": 1, "messages": 1} and m["topic_recall_by_state"]["ACTIVE"] == {"n": 1, "found": 0}
 
 
+def test_naming_a_matter_people_called_other_is_a_false_positive():
+    gold = [rec("only other"), rec("other and one", ("change_pin", "ACTIVE"))]          # 'other' is not in the gold, the messages stay
+    right = [rec("only other"), rec("other and one", ("change_pin", "ACTIVE"))]
+    named = [rec("only other", ("request_refund", "ACTIVE")), rec("other and one", ("change_pin", "ACTIVE"), ("exchange_rate", "ACTIVE"))]
+    assert S.ratio(S.f1_units(gold, right)) == 1.0
+    assert S.ratio(S.f1_units(gold, named)) == pytest.approx(2 * 1 / (3 + 1)) and S.message_units(gold, named)[0].sum() == 0
+
+
 def test_next_step_ignores_matters_that_need_nothing():
     gold, pred = [rec("a", ("exchange_rate", "FULFILLED"), ("change_pin", "ACTIVE"))], [rec("a", ("change_pin", "ACTIVE"))]
     m = S.whole_system(gold, pred)

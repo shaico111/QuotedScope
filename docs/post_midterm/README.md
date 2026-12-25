@@ -162,3 +162,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-25 | Test set generated and fixed: 101 standard messages and 48 pairs, $1.25. Three pairs removed after reading without labels. A rerun replays the recorded calls, so it cannot change the test |
 | 2026-12-25 | E3 on development data: learning time and completion does not help to find topics (−0.006 [−0.010, −0.002]). Settings stay frozen |
 | 2026-12-25 | Draft of the experiment lock written; not in force until Shai and Liza approve it |
+| 2026-12-25 | Liza's review of notebook 17: three real faults fixed (an unclear number of matters passed unseen, the gold was written before it was checked, a decision number could change its meaning). She proposes answers to the three open points of the lock; Shai still has to approve them, and the Haiku version and cost are open |

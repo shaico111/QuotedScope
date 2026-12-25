@@ -49,6 +49,11 @@ Everything is in `data/pipeline/test1/review/` on Shai's computer. It is not in 
 Run [notebook 17](../../notebooks/17_test_answers.ipynb) at any time: it does the next possible step and says what is missing. It makes the sheets for each other's 12 messages, measures agreement
 on the 60 shared messages, lists the messages to discuss, and writes the final answers. The whole path was tried on a copy with made-up answers.
 
-The list to discuss also contains messages where you agree with each other but not with the assignment. The readings are shown without saying whose they are.
+The list to discuss also contains messages where you agree with each other but not with the assignment, and every message where one of you wrote `unclear`, also if only the
+number of matters is unclear. The readings are shown without saying whose they are.
 
-Before any system is scored, [LOCK_DRAFT.md](../../results/run2/LOCK_DRAFT.md) needs your approval and has three open points.
+**Do not change a labelling sheet once you have written decisions in `discuss.xlsx`.** A number there means the reading printed in that file. If the labels change, the notebook
+stops and names the messages. When the answers are fixed, a run with different answers stops too and changes neither file. Liza's review found that the first version did
+none of this; it was corrected on 25 December, before anyone had labelled.
+
+Before any system is scored, [LOCK_DRAFT.md](../../results/run2/LOCK_DRAFT.md) needs your approval. Liza has proposed an answer to its three open points; the version and cost of the API model are still open.
