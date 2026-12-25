@@ -133,16 +133,17 @@ def _neighbours(label: str, state: str) -> list[tuple[int, str]]:
 
 
 def build_specs(pool: str, n: int, seed: int, sources, n_pairs: int = 0, families: int = 0,
-                prefix: str = "r2") -> list[dict]:
+                prefix: str = "r2", spread: bool = False) -> list[dict]:
     """n standard specs with k by v1.K_SHARES, then n_pairs contrast pairs. The first `families` standard specs with k >= 1
-    also get an S and a CF child. Each draw takes the candidate that best fills the cells and topic pairs still behind quota."""
+    also get an S and a CF child. Each draw takes the candidate that best fills the cells and topic pairs still behind quota.
+    spread (used for the test): take the least used source of a topic, so that repeats are as few as possible."""
     rng = random.Random(seed)
     by_label = {lab: g["source_id"].tolist() for lab, g in sources[sources["pool"] == pool].groupby("label")}
     text = dict(zip(sources["source_id"], sources["text"]))
     ks = [k for k, share in v1.K_SHARES.items() for _ in range(round(share * n))]
     ks = (ks + [2] * n)[:n]
     rng.shuffle(ks)
-    cells, pairs, edges = Counter(), Counter(), Counter()
+    cells, pairs, edges, used = Counter(), Counter(), Counter(), Counter()
 
     def draw(k: int) -> list[tuple[str, str]]:
         best, best_cost = [], None
@@ -160,7 +161,9 @@ def build_specs(pool: str, n: int, seed: int, sources, n_pairs: int = 0, familie
     def one(sid: str, k: int, kind: str, family: bool = False) -> dict:
         intents = []
         for lab, st in draw(k):
-            ref = rng.choice(by_label[lab])
+            fewest = min(used[s] for s in by_label[lab]) if spread else 0
+            ref = rng.choice([s for s in by_label[lab] if used[s] == fewest] if spread else by_label[lab])
+            used[ref] += 1
             intents.append({"label": lab, "state": st, "source_id": ref, "source_text": text[ref], **_detail(st, rng)})
             cells[(lab, st)] += 1
         pairs.update(combinations(sorted(x["label"] for x in intents), 2))

@@ -95,11 +95,15 @@ def refusable_actions() -> dict:
 # --------------------------------------------------------------------------------------------------
 # Specs
 # --------------------------------------------------------------------------------------------------
-def load_sources() -> pd.DataFrame:
+def load_sources(split: str = "train") -> pd.DataFrame:
+    """Eligible BANKING77 sources. The official test split needs an explicit split="test": it may only seed the generated
+    test set. Its pools are then the families of the partition (standard, contrast, human, reserve)."""
     src = pd.read_csv(ROOT / "data" / "manifests" / "sources.csv")
-    src = src[src["generation_eligible"] & (src["official_split"] == "train") & src["label"].isin(TOPICS)].copy()
-    train = pd.read_parquet(ROOT / "data" / "raw" / "data" / "train-00000-of-00001.parquet")
-    src["text"] = train.loc[src["official_index"].to_numpy(), "text"].to_numpy()
+    src = src[src["generation_eligible"] & (src["official_split"] == split) & src["label"].isin(TOPICS)].copy()
+    if split == "test":
+        src["pool"] = src["test_family"]
+    texts = pd.read_parquet(ROOT / "data" / "raw" / "data" / f"{split}-00000-of-00001.parquet")
+    src["text"] = texts.loc[src["official_index"].to_numpy(), "text"].to_numpy()
     return src[["source_id", "pool", "label", "text"]].reset_index(drop=True)
 
 

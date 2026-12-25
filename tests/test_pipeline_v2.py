@@ -288,3 +288,14 @@ def test_run_repairs_once_and_exports_pairs(tmp_path, monkeypatch):
     assert man["dev_eval"]["roles"] == {"contrast_a": 1, "contrast_b": 1}
     rows = [json.loads(line) for line in open(tmp_path / "data" / "dev_eval.jsonl", encoding="utf-8")]
     assert [r["intents"][0]["state"] for r in rows] == ["CONTESTED", "REFUSED_CLOSED"]
+
+
+def test_test_sources_need_an_explicit_request_and_are_spread():
+    if not (v1.ROOT / "data" / "raw" / "data" / "test-00000-of-00001.parquet").exists():
+        pytest.skip("BANKING77 is not downloaded")
+    train, test = v1.load_sources(), v1.load_sources(split="test")
+    assert not set(train["source_id"]) & set(test["source_id"])
+    assert set(test["pool"]) == {"standard", "contrast", "human", "reserve"}
+    specs = P.build_specs("test", 60, 5, test.assign(pool="test"), spread=True)
+    used = [x["source_id"] for s in specs for x in s["intents"]]
+    assert len(used) == len(set(used)) and set(used) <= set(test["source_id"])

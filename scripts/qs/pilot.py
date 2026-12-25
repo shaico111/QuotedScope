@@ -60,11 +60,52 @@ HELP = [
 
 # ---------------------------------------------------------------- build
 
-def build(pilot_dir: Path = PILOT, reviewers=("shai", "liza"), seed: int = 24) -> list[Path]:
+def write_sheet(path: Path, items: list[dict], help_rows: list[list]) -> None:
+    """One blind sheet: numbered messages, empty label columns with value lists, and the short rules."""
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.worksheet.datavalidation import DataValidation
 
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "annotate"
+    ws.append(COLS)
+    for no, it in enumerate(items, 1):
+        ws.append([no, it["message"]])
+    lists = wb.create_sheet("lists")
+    lists.sheet_state = "hidden"
+    for j, (name, values) in enumerate(CHOICES.items(), 1):
+        letter = lists.cell(row=1, column=j, value=name).column_letter
+        for r, v in enumerate(values, 2):
+            lists.cell(row=r, column=j, value=v)
+        dv = DataValidation(type="list", formula1=f"=lists!${letter}$2:${letter}${len(values) + 1}",
+                            allow_blank=True, showErrorMessage=True, errorTitle="Use the list",
+                            error=f"Pick a value from the list for {name}")
+        ws.add_data_validation(dv)
+        for c, head in enumerate(COLS, 1):
+            if head == name or (head[0] == "i" and head.split("_", 1)[1] == name):
+                col = ws.cell(row=1, column=c).column_letter
+                dv.add(f"{col}2:{col}{len(items) + 1}")
+    fills = {"i1": "DDEBF7", "i2": "E2EFDA", "i3": "FFF2CC"}
+    for cell in ws[1]:
+        cell.font = Font(bold=True)
+        cell.fill = PatternFill("solid", fgColor=fills.get(cell.value[:2], "EDEDED"))
+        width = {"message": 70, "notes": 40, "item_no": 8, "n_intents": 10}.get(
+            cell.value, 28 if cell.value.endswith(("label", "evidence")) else 13)
+        ws.column_dimensions[cell.column_letter].width = width
+    for row in ws.iter_rows(min_row=2):
+        for cell in row:
+            cell.alignment = Alignment(wrap_text=True, vertical="top")
+    ws.freeze_panes = "C2"
+    info = wb.create_sheet("instructions")
+    for line in help_rows:
+        info.append(line)
+    for letter, width in (("A", 14), ("B", 36), ("C", 80)):
+        info.column_dimensions[letter].width = width
+    wb.save(path)
+
+
+def build(pilot_dir: Path = PILOT, reviewers=("shai", "liza"), seed: int = 24) -> list[Path]:
     review = pilot_dir / "review"
     paths = [review / f"label_pilot_{who}.xlsx" for who in reviewers]
     if any(p.exists() for p in paths):
@@ -75,43 +116,7 @@ def build(pilot_dir: Path = PILOT, reviewers=("shai", "liza"), seed: int = 24) -
     review.mkdir(parents=True, exist_ok=True)
 
     for path in paths:
-        wb = Workbook()
-        ws = wb.active
-        ws.title = "annotate"
-        ws.append(COLS)
-        for no, it in enumerate(items, 1):
-            ws.append([no, it["message"]])
-        lists = wb.create_sheet("lists")
-        lists.sheet_state = "hidden"
-        for j, (name, values) in enumerate(CHOICES.items(), 1):
-            letter = lists.cell(row=1, column=j, value=name).column_letter
-            for r, v in enumerate(values, 2):
-                lists.cell(row=r, column=j, value=v)
-            dv = DataValidation(type="list", formula1=f"=lists!${letter}$2:${letter}${len(values) + 1}",
-                                allow_blank=True, showErrorMessage=True, errorTitle="Use the list",
-                                error=f"Pick a value from the list for {name}")
-            ws.add_data_validation(dv)
-            for c, head in enumerate(COLS, 1):
-                if head == name or (head[0] == "i" and head.split("_", 1)[1] == name):
-                    col = ws.cell(row=1, column=c).column_letter
-                    dv.add(f"{col}2:{col}{len(items) + 1}")
-        fills = {"i1": "DDEBF7", "i2": "E2EFDA", "i3": "FFF2CC"}
-        for cell in ws[1]:
-            cell.font = Font(bold=True)
-            cell.fill = PatternFill("solid", fgColor=fills.get(cell.value[:2], "EDEDED"))
-            width = {"message": 70, "notes": 40, "item_no": 8, "n_intents": 10}.get(
-                cell.value, 28 if cell.value.endswith(("label", "evidence")) else 13)
-            ws.column_dimensions[cell.column_letter].width = width
-        for row in ws.iter_rows(min_row=2):
-            for cell in row:
-                cell.alignment = Alignment(wrap_text=True, vertical="top")
-        ws.freeze_panes = "C2"
-        info = wb.create_sheet("instructions")
-        for line in HELP:
-            info.append(line)
-        for letter, width in (("A", 14), ("B", 36), ("C", 80)):
-            info.column_dimensions[letter].width = width
-        wb.save(path)
+        write_sheet(path, items, HELP)
 
     key = {str(no): {k: it[k] for k in ("id", "intents")} for no, it in enumerate(items, 1)}
     (pilot_dir / "PRIVATE_key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")

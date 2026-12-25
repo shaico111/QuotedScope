@@ -5,7 +5,7 @@ their family. Models and settings are frozen; nothing was changed because of thi
 
 ## Result
 
-**No systematic label problem was found, so the test set can be generated. One rule in the guide needs a sentence first.**
+**No systematic label problem was found, so the test set can be generated. One rule in the guide needed a sentence first.**
 
 - 468 messages, 12 runs each (`att` and pipeline, both arms, 3 seeds): 173 are never wrong, 111 are wrong in at least half of the runs, 39 in at least ten.
 - The assistant read all 111 and gave each of the 39 hardest a main cause. It found no wrong label. This is not independent: the assistant also wrote the
@@ -22,15 +22,15 @@ their family. Models and settings are frozen; nothing was changed because of thi
 | Refund of a double charge: one matter or two? | 3 | **guide** |
 | The message itself is unclear or odd | 3 | data |
 
-## The gap in the guide (needs approval)
+## The gap in the guide (approved)
 
 *"You refused to refund the duplicate charge"*: is that only `transaction_charged_twice`, or also `request_refund`? The guide does not say. In our data it is always
 one matter (10 train messages), but the models add a second one in about a third of the cases, and two people could disagree here as well.
 
-**Proposed addition to rule 2 (G-h):** *Getting the money back for a double charge or a wrong cash payout is part of that problem, not a separate
+**Addition to rule 2 (G-h):** *Getting the money back for a double charge or a wrong cash payout is part of that problem, not a separate
 `request_refund`. `request_refund` is a second matter only when it is about another purchase or payment.*
 
-It changes no existing label. The guide is frozen, so it is not applied until Shai and Liza approve.
+It changes no existing label. Shai approved it on 25 December, before the test was generated, and it is now in the guide.
 
 ## Patterns worth telling in the talk
 
@@ -54,4 +54,4 @@ The groups were chosen after reading the errors and some are small. They are des
 
 - The mix of the test follows the plan and the coverage of states. It is **not** tuned to these errors.
 - The three odd messages stay in train. No new generation.
-- Test messages of the refund type are labelled by the new sentence, if it is approved before the labelling starts.
+- Test messages of the refund type are labelled by the new sentence.

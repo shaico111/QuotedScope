@@ -2,7 +2,8 @@
 
 **Status: frozen on 24 December 2026**, approved by Shai and Liza after the [labelling pilot](post_midterm/08_label_pilot.md).
 Clarified the same day in rules 2, 6, 10 and 11 ([G-a to G-d](post_midterm/11_external_ai_review.md))
-and in rules 1, 2 and 9 ([G-e to G-g](post_midterm/12_second_external_review.md)).
+and in rules 1, 2 and 9 ([G-e to G-g](post_midterm/12_second_external_review.md)). On 25 December rule 2 got one more
+sentence ([G-h](post_midterm/16_error_analysis.md)), before the test was generated; it changes no existing label.
 Any later change needs an entry in the decision log and a check of the labels already made. Labels in run1 and the midterm results use
 [guide v1](annotation_guide.md). The reasoning behind v2 is in
 [02_task_and_labels.md](post_midterm/02_task_and_labels.md).
@@ -76,6 +77,9 @@ We want to know which combinations we missed. Use `unclear` only when you cannot
    `REVERSAL` of `cancel_transfer`.
    Only going back to the earlier value is a `REVERSAL`. Correcting a mistake in the new value (*"you misspelt my new street,
    please fix it"*) or asking for yet another value after a new event is a current request: want / now / open.
+   Getting the money back for a double charge or a wrong cash payout is part of that problem, not a separate `request_refund`:
+   *"You refused to refund the duplicate charge"* is only `transaction_charged_twice`. `request_refund` is a second matter only
+   when it is about another purchase or payment.
 3. **The current wish wins.** *"I was going to close the account but I'm staying"* → `terminate_account`, not_want / now / open.
    **After a refusal it is different:** a customer who accepts the refusal, gives up, or no longer needs the action is want /
    past / refused. They did want it, and nothing is asked of the bank now.
