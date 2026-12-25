@@ -149,3 +149,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-24 | Writer instruction for `REFUSED_CLOSED` fixed; eight ways to give up, so that no phrase marks the state. Now 28 of 31 base messages, 19 of 22 families |
 | 2026-12-25 | Third external AI review checked: edits must keep the other sentences word for word, the refusal must come from the bank, wordings vary for five states. Ten percent made again: 31 of 31 base messages, 21 of 22 families, 74 messages |
 | 2026-12-25 | Shai approves the full run after point fixes; Liza's approval is open. Flagged messages fixed, gap in `protected()` closed, the report of 0 of 22 corrected, notebook 13 added (words per state) |
+| 2026-12-25 | Shai: no more polishing of the sample. Before training on the full data: count the hints in the generated text, and a words-only baseline (TF-IDF + logistic regression) as the bar for our models. Both are in notebook 13 |
