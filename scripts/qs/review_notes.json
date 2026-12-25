@@ -61,5 +61,124 @@
   "note": "\"so that part is visible to me\" is not how people talk; say simply that the bank activated the new card and that it works",
   "by": "assistant",
   "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0049",
+  "message": "On my trip I tried to pay at the hotel with my card and it was declined; your colleague said you can't look into it or change anything, so no need to look at it again. The transfer I asked you to cancel has gone through and I can see it landed. When the hotel has confirmed the final bill, from then on I want to know which exchange rate you use.",
+  "note": "\"the transfer I asked you to cancel has gone through\" says the opposite of cancelled; say plainly that the bank cancelled the transfer and the money is back",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0097",
+  "message": "I’ve got a trip coming up and the card cancellation on that transfer was brilliant, so that part’s all done. Could you tell me which countries the card works in? I also want to come back to the question of how much I can top up, or how often, as soon as I’ve finished sorting the rest of my travel stuff.",
+  "note": "\"the card cancellation on that transfer was brilliant\" is garbled; say plainly that the bank cancelled the transfer as asked",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0157:CF",
+  "message": "Hi, thanks for your help. I had asked about changing my card PIN, but I’ve changed my mind, so please leave that as it is. I also asked about cancelling a transfer I’d already sent, and that’s clear now, so nothing more is needed there. Once my move is finished, I’d like to ask which countries the card works in from then on.",
+  "note": "\"that's clear now\" does not show that the transfer was cancelled; say plainly that the bank cancelled it",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0209:CF",
+  "message": "Hi, can you please stop the transfer I sent this morning to the wrong account? My card purchase for £24.80 was taken twice, and thanks to you I could get on with sorting it out. The cash machine that gave me £40 instead of the £60 I asked for has been fixed on your end and the balance looks right.",
+  "note": "\"thanks to you I could get on with sorting it out\" does not show that the double charge was corrected; say plainly that the bank corrected it",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0141:CF",
+  "message": "I’m trying to book a trip and I need to know which countries your card actually works in, because I can’t plan around guesswork. Also, I put £100 into the cash machine and it only paid out £40, so please check what happened and sort out the missing £60.",
+  "note": "the customer cannot put £100 into the machine here; they asked for £100 and got only £40",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0063",
+  "message": "The account closure is clear now, so that part is done. What I need next is the transfer I already sent moved back after I finish uploading the missing invoice, because I can’t afford that payment going through before then. And your answer on which countries the card works in is clear too, so I don’t need anything else on that.",
+  "note": "\"The account closure is clear now\" does not show that the account was closed; say plainly that the bank closed it. Also remove the reason about not affording the payment, because it does not fit cancelling it only later",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0071",
+  "message": "The ATM gave me €60 instead of the €100 I asked for, so please look into that for me as soon as I come back to it. And thanks for changing my card PIN, I need nothing more on that.",
+  "note": "\"look into that as soon as I come back to it\" makes no sense; name a real later moment, for example when the customer is home and has the receipt",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0217",
+  "message": "I asked to close my account after moving all my payments, but you reviewed it and said no, so I've stopped asking for it. After that, first I'd like to change my card PIN, but I'll come back to that later.",
+  "note": "\"After that, first I'd like ... but I'll come back to that later\" is confusing; say simply that the customer will come back to the PIN change later",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0214:CF",
+  "message": "I’m sending the tenancy move-out letter I received yesterday, as the bank refused to close my account, and I do not accept that answer. Your reply on which exchange rate you use for card purchases in euros has gone through. My card PIN was changed last week, and I want the old PIN restored because the new one does not work for me.",
+  "note": "\"Your reply ... has gone through\" is not how people talk; say simply that the bank explained the exchange rate and it was enough",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0043:CF",
+  "message": "Great job closing my old account after I moved out. You already confirmed which countries the card works in by email last week, so that part is fine. I also need to know how much I can top up the account, or how many top ups I’m allowed in a day, as I’m trying to pay my rent deposit.",
+  "note": "the closed account cannot be the one to top up; make clear that the old account was closed and that the top-up question is about the account the customer still has, without changing the copied sentences",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0002",
+  "message": "I phoned earlier and had you cancel that transfer to my savings, but I’m not happy with how that’s worked out, so please let it go through after all. It’s the payment to my old builder account.",
+  "note": "the transfer cannot go both to the savings and to the old builder; keep one recipient",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0114",
+  "message": "I’d like the £48 card payment for the coffee machine order refunded on 5 March, once my payroll deposit has landed.",
+  "note": "the payroll deposit is no reason to wait with a refund; give a believable reason for the later date, for example that the item is returned on that day",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0043:CF",
+  "message": "Thanks for closing my old account after I moved out. You already confirmed which countries the card works in by email last week, so that part is fine. I mean the account I still have, not the old one. I also need to know how much I can top up the account, or how many top ups I’m allowed in a day, as I’m trying to pay my rent deposit.",
+  "note": "remove \"I mean the account I still have, not the old one\"; instead let the sentence about the closed account say that the customer now uses only the newer account",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0221:CF",
+  "message": "You said you could refund the train ticket card payment, but I don't need that since the trip was fine and I'd rather leave it. my home address needs putting back to the old one because that update must not stand On Friday, I’ll need to ask which countries the card works in, as soon as I can.",
+  "note": "the sentence about the home address lost its capital letter and its full stop; write normal sentences",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0118:CF",
+  "message": "Please cancel the card PIN change you made and restore my old PIN, as my circumstances have changed since I asked for it. please do not cancel the transfer I sent yesterday to my landlord — that payment needs to go through. Also, the £48 refund from the shop’s duplicate credit has been paid into my account, and it was never due, so please take that back.",
+  "note": "the sentence about the transfer must start with a capital letter",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0106:CF",
+  "message": "I sent over my marriage certificate and the bank said they can’t change my surname, which is frustrating because the document shows the new name. Would you change your answer on that? Also, please keep my new card inactive because activating it was a mistake.",
+  "note": "\"keep my new card inactive\" sounds as if it was never activated; say that it was activated, that this was a mistake, and ask to make it inactive again",
+  "by": "assistant",
+  "date": "2026-12-25"
+ },
+ {
+  "item_id": "r2-train-s0154:CF",
+  "message": "The hotel card payment for the same booking went through twice, but the bank corrected it and that’s all fine now. When my tax refund comes in, I’ll need to ask how much I can top up the account. I need to know the limit on that top-up amount. I’ve also moved, so please update my address.",
+  "note": "remove the sentence \"I need to know the limit on that top-up amount\"; it was added to another matter",
+  "by": "assistant",
+  "date": "2026-12-25"
  }
 ]

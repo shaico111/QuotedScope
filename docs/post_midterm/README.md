@@ -22,7 +22,8 @@ Read this file first. It is enough to understand the direction; the numbered fil
 | [10_review_for_liza.md](10_review_for_liza.md) | Review form for Liza: five examples to label, decisions and weak points to check |
 | [11_external_ai_review.md](11_external_ai_review.md) | ChatGPT review of the branch: bugs fixed, suggestions decided, four guide clarifications waiting for approval |
 | [12_second_external_review.md](12_second_external_review.md) | Second ChatGPT review, approved by Liza: stricter acceptance, clarifications G-e to G-g, ten percent first |
-| [13_first_ten_percent.md](13_first_ten_percent.md) | **To read now:** the first 74 messages of run2; Shai and Liza approve before the rest is generated |
+| [13_first_ten_percent.md](13_first_ten_percent.md) | The first 74 messages of run2, approved by Shai and Liza |
+| [14_full_run.md](14_full_run.md) | **To read now:** the full run2, what was fixed, and how far words alone get |
 
 ## The project in one minute
 
@@ -150,3 +151,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-25 | Third external AI review checked: edits must keep the other sentences word for word, the refusal must come from the bank, wordings vary for five states. Ten percent made again: 31 of 31 base messages, 21 of 22 families, 74 messages |
 | 2026-12-25 | Shai approves the full run after point fixes; Liza's approval is open. Flagged messages fixed, gap in `protected()` closed, the report of 0 of 22 corrected, notebook 13 added (words per state) |
 | 2026-12-25 | Shai: no more polishing of the sample. Before training on the full data: count the hints in the generated text, and a words-only baseline (TF-IDF + logistic regression) as the bar for our models. Both are in notebook 13 |
+| 2026-12-25 | Liza approved the first ten percent as well. Full run2 generated: 752 of 818 messages accepted (658 train), $4.60. All were read; 18 written again. Words alone reach 0.92 on the right sentences and 0.58 on the whole message; no leak found. No training before Shai and Liza have seen this |

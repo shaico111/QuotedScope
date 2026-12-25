@@ -642,10 +642,11 @@ def compare(reading: dict | None, expected: list[dict], message: str = "") -> li
 
 # Remarks of the people who read the messages. A remark belongs to one exact text, so it changes nothing else.
 NOTES_FILE = Path(__file__).with_name("review_notes.json")
+DEV_NOTES_FILE = v1.OUT / "review_notes_dev.json"      # git-ignored: remarks quote the message, and dev stays unseen
 
 
 def review_note(item_id: str, message: str) -> str | None:
-    notes = json.loads(NOTES_FILE.read_text(encoding="utf-8")) if NOTES_FILE.exists() else []
+    notes = [n for f in (NOTES_FILE, DEV_NOTES_FILE) if f.exists() for n in json.loads(f.read_text(encoding="utf-8"))]
     return next((n["note"] for n in notes if n["item_id"] == item_id and same_text(n["message"], message)), None)
 
 
@@ -656,12 +657,12 @@ class Run(v1.Run):
     """v1.Run (cache, caps, threads, results.jsonl) with the prompts and checks above."""
 
     # The reader's hidden reasoning counts as output and sometimes never ends (3 of 43 readings in the first trial, one
-    # even at 6,000 tokens), so an unusable reading gets one new attempt with another seed. It is not a content repair.
+    # even at 6,000 tokens), so an unusable reading gets up to two new attempts with other seeds. It is not a content repair.
     READER_CFG = {**v1.READER, "params": {**v1.READER["params"], "max_tokens": 4000}}
 
     def read(self, op_id: str, message: str) -> dict | None:
         prompt = reader_prompt(message)
-        for op in (op_id, f"{op_id}:retry"):
+        for op in (op_id, f"{op_id}:retry", f"{op_id}:retry2"):
             reading = self.call(op, "reader", prompt)
             if valid_reading(reading, message):
                 return reading
