@@ -70,6 +70,9 @@ The heads are independent, so they can produce a combination that is not allowed
 lr ∈ {3e-5, 5e-5}. Pipeline: generated share and lr for the detector, lr and epochs for the tagger. Use the same rule and
 the same `dev_tune`. Log every run, including poor ones.
 
+**Changed on 25 December after a pilot on `dev_tune`:** generated share ∈ {0.3, 0.6}, 800 steps, last checkpoint instead of the best one, and eight
+settings for `U-cls` too. Reasons and results: [file 15](15_first_training.md).
+
 **The second learning rate matters.** With 5e-5 for every layer, `U-att` could not even memorise 20 messages (tuple F1 0.30), while
 `U-cls` could. With 1e-3 for the new layers it reaches 1.00 without a change of design. Other changes tried on dev (starting values of
 the queries, two extra terms) did not solve it. See [notebook 10](../../notebooks/10_joint_model_check.ipynb).

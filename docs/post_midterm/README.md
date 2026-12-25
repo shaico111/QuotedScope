@@ -23,7 +23,8 @@ Read this file first. It is enough to understand the direction; the numbered fil
 | [11_external_ai_review.md](11_external_ai_review.md) | ChatGPT review of the branch: bugs fixed, suggestions decided, four guide clarifications waiting for approval |
 | [12_second_external_review.md](12_second_external_review.md) | Second ChatGPT review, approved by Liza: stricter acceptance, clarifications G-e to G-g, ten percent first |
 | [13_first_ten_percent.md](13_first_ten_percent.md) | The first 74 messages of run2, approved by Shai and Liza |
-| [14_full_run.md](14_full_run.md) | **To read now:** the full run2, what was fixed, and how far words alone get |
+| [14_full_run.md](14_full_run.md) | The full run2, what was fixed, and how far words alone get |
+| [15_first_training.md](15_first_training.md) | **To read now:** first training on run2, all systems under equal conditions (development data) |
 
 ## The project in one minute
 
@@ -153,3 +154,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-25 | Shai: no more polishing of the sample. Before training on the full data: count the hints in the generated text, and a words-only baseline (TF-IDF + logistic regression) as the bar for our models. Both are in notebook 13 |
 | 2026-12-25 | Liza approved the first ten percent as well. Full run2 generated: 752 of 818 messages accepted (658 train), $4.60. All were read; 18 written again. Words alone reach 0.92 on the right sentences and 0.58 on the whole message (0.63 with topic x word interactions); no leak found. No training before Shai and Liza have seen this |
 | 2026-12-25 | Shai approves training on run2 with the phrases as they are, no more generation. Words-only baseline with topic x word interactions added; the two pair measures (changed matter / both messages fully right) are reported separately. The 24 human-written messages are now a fixed part of the evaluation |
+| 2026-12-25 | First training on run2 (notebook 14). On held-out train families: `att` with CF 0.892 tuple F1 and 0.692 of pairs fully right; words x topic 0.588 and 0.220. `att` against the pipeline is undecided; CF is better than S; `reg` loses 14-21% of unwanted matters; `cls` fails. Development data only |

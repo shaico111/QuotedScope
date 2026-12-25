@@ -149,7 +149,7 @@ The 2 minutes are an assumption: no reliable times exist. The minimum size is th
 | Show the intended label and only confirm it | faster, but people tend to accept what they see |
 | AI labels only | no manual work, and no independent evidence for any result |
 
-**Human-written messages** are now optional, because they are work outside the one file. If there is time, each person writes 12;
+**Human-written messages** are a fixed part of the evaluation (Shai, 25 December): the only text that no language model wrote. Each person writes 12;
 they are added to the other person's file. Without them, the report says that the test is fully synthetic.
 
 **Training audit.** An assistant reads 30 families (15 from run1, 15 from run2) as base + S + CF, marks unnatural messages, and
