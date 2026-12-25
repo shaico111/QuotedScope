@@ -160,3 +160,5 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-25 | Models and settings frozen. Error analysis on train: 111 hard messages read, no wrong label found. Proposed G-h: the money back for a double charge or wrong payout is part of that problem, not a separate `request_refund`. Not applied until approved |
 | 2026-12-25 | G-h approved by Shai and added to rule 2 of the guide, before the test was generated |
 | 2026-12-25 | Test set generated and fixed: 101 standard messages and 48 pairs, $1.25. Three pairs removed after reading without labels. A rerun replays the recorded calls, so it cannot change the test |
+| 2026-12-25 | E3 on development data: learning time and completion does not help to find topics (−0.006 [−0.010, −0.002]). Settings stay frozen |
+| 2026-12-25 | Draft of the experiment lock written; not in force until Shai and Liza approve it |

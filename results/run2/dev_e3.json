@@ -1,0 +1,64 @@
+{
+ "note": "development data, not a test result",
+ "table": [
+  {
+   "system": "att",
+   "arm": "S",
+   "topic F1": 0.9794,
+   "sd": 0.0024
+  },
+  {
+   "system": "att",
+   "arm": "CF",
+   "topic F1": 0.9807,
+   "sd": 0.0045
+  },
+  {
+   "system": "att, lambda 0",
+   "arm": "S",
+   "topic F1": 0.9855,
+   "sd": 0.003
+  },
+  {
+   "system": "att, lambda 0",
+   "arm": "CF",
+   "topic F1": 0.9861,
+   "sd": 0.0014
+  },
+  {
+   "system": "detector of the pipeline",
+   "arm": "S",
+   "topic F1": 0.9679,
+   "sd": 0.0018
+  },
+  {
+   "system": "detector of the pipeline",
+   "arm": "CF",
+   "topic F1": 0.9646,
+   "sd": 0.008
+  }
+ ],
+ "difference": {
+  "both arms": {
+   "difference": -0.0058,
+   "low": -0.0099,
+   "high": -0.0016,
+   "units": 468,
+   "conclusive": true
+  },
+  "S": {
+   "difference": -0.0062,
+   "low": -0.0115,
+   "high": -0.0008,
+   "units": 468,
+   "conclusive": true
+  },
+  "CF": {
+   "difference": -0.0054,
+   "low": -0.0099,
+   "high": -0.001,
+   "units": 468,
+   "conclusive": true
+  }
+ }
+}

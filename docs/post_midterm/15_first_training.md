@@ -69,3 +69,21 @@ pipeline 0.896), and the pipeline the best pairs (0.683, `att` 0.633). With 12 p
 2. Generate the test set, then the team's single manual labelling pass. Shai and Liza write 12 messages each.
 3. LLM baselines, prompts written on `dev_tune`.
 4. Error analysis of `att` and the pipeline (30 errors) and the run2 EDA in notebook 04.
+
+## Added later on 25 December: E3
+
+**Does learning time and completion help to find the topics? No.** `att` was trained again with λ = 0, so it learned only polarity. Same folds, seeds and
+settings; topic F1 on the 468 held-out messages (base and edits), mean of 3 seeds:
+
+| System | Arm S | Arm CF |
+| --- | --- | --- |
+| `att` (λ = 0.5) | 0.979 | 0.981 |
+| `att`, λ = 0 | **0.986** | **0.986** |
+| Detector of the pipeline | 0.968 | 0.965 |
+
+- `att` minus `att` with λ = 0, both arms: −0.006, interval [−0.010, −0.002]. Learning time and completion costs a very small amount of topic quality.
+- So the higher topic F1 of the joint model over the pipeline's detector **cannot be explained by learning time and completion**. Other differences remain: attention per topic,
+  polarity as a target, and the share of generated messages (0.6 against 0.3). This experiment does not tell them apart.
+- We do not switch to λ = 0: that model gives no usable time or completion. The settings stay frozen. E3 is repeated on the test, as planned.
+
+Code: notebook 14, section E3. Numbers: `results/run2/dev_e3.json`.

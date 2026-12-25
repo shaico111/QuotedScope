@@ -43,3 +43,12 @@ Everything is in `data/pipeline/test1/review/` on Shai's computer. It is not in 
 ```powershell
 .venv\Scripts\python.exe -m scripts.qs.pilot check data/pipeline/test1/review/test_shai.xlsx
 ```
+
+## After the labelling
+
+Run [notebook 17](../../notebooks/17_test_answers.ipynb) at any time: it does the next possible step and says what is missing. It makes the sheets for each other's 12 messages, measures agreement
+on the 60 shared messages, lists the messages to discuss, and writes the final answers. The whole path was tried on a copy with made-up answers.
+
+The list to discuss also contains messages where you agree with each other but not with the assignment. The readings are shown without saying whose they are.
+
+Before any system is scored, [LOCK_DRAFT.md](../../results/run2/LOCK_DRAFT.md) needs your approval and has three open points.
