@@ -58,30 +58,37 @@ marks the state.
 
 TF-IDF + logistic regression on train, five folds split by family, mean of three seeds:
 
-| Input | Accuracy | Macro-F1 | Edit pairs right |
-| --- | --- | --- | --- |
-| Most frequent state | 0.25 | 0.06 | 0 of 182 |
-| Topic only | 0.14 | 0.13 | 0 of 182 |
-| Whole message + topic | 0.58 | 0.57 | 78 of 182 |
-| Only the sentences about the matter | 0.92 | 0.91 | 143 of 182 |
+| Input (the topic is given) | Accuracy | Macro-F1 | Changed matter right in both | Both messages fully right |
+| --- | --- | --- | --- | --- |
+| Most frequent state | 0.25 | 0.06 | 0 | 0 |
+| Topic only | 0.14 | 0.13 | 0 | 0 |
+| Whole message + topic | 0.58 | 0.57 | 78 | 48 |
+| **Whole message x topic** (interactions) | **0.63** | **0.62** | **85** | **52** |
+| Only the sentences about the matter | 0.92 | 0.91 | 143 | 133 |
+
+Pairs are out of 182. The two pair columns are different measures. The first looks only at the matter the edit changed. The second needs every
+matter of both messages to be right; it is the project's official measure (`pair_units`). An earlier version of this file showed only the
+first one without saying so.
+
+The interaction row was added after Shai's remark: with message and topic side by side, a linear model has one weight per word for all topics. With
+interactions "refused" can weigh differently for each topic, so this row is the fair words-only opponent.
 
 On the first ten percent the last row was 0.61, so the jump was checked for a leak. None was found: no family is in two folds, shuffled labels
 give 0.17, and the score grows step by step with the training families (10: 0.46, 40: 0.73, 80: 0.83, 212: 0.90). The same classifier
-gives 0.92 on the 76 matters of dev for tuning.
+gives 0.92 on the 76 matters of dev for tuning (last cell of notebook 13; interactions give 0.74 there).
 
 What this means:
 
 - **Naming the state is mostly a matter of words here.** One language model wrote all messages, and the blind reader removed the unclear
   ones. Real customers would be less regular, so 0.92 must not be read as "the task is solved".
-- **The hard part is which words belong to which matter.** The same method falls to 0.58 on the whole message. This is the project's
+- **The hard part is which words belong to which matter.** The same method falls to 0.63 on the whole message, even with interactions. This is the project's
   question, scope, and it is where our models have to show an advantage.
 - The 0.92 is not a fair competitor: the sentences were found with the blind reader's quotes. A model does not get them.
-- In the talk we should show both rows. If our model does not clearly beat 0.58 and 78 of 182, it has not learned scope.
+- In the talk we should show both rows. A model that does not clearly beat the interaction row has not learned scope. The comparison
+  under equal conditions is in notebook 14.
 
-## Open decisions for Shai and Liza
+## Decisions (Shai, 25 December)
 
-1. Keep the four phrases and go on to training (recommended).
-2. Write the optional small human test (24 messages, 12 each, see [03_data_plan.md](03_data_plan.md)). It was optional; after the 0.92 it is
-   worth much more, because it is the only text that the generator did not write.
-
-Before the models are compared, the words-only baseline is trained on all of train and scored on dev with the same scorer.
+1. The four phrases stay, no more generation, training may start.
+2. The small human-written test (24 messages) stays in the evaluation plan. It does not hold up training.
+3. The words-only baseline gets topic x word interactions, and both pair measures are reported separately.

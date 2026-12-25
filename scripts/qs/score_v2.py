@@ -94,6 +94,23 @@ def pair_units(gold: list[dict], rows: list[dict]) -> tuple[np.ndarray, np.ndarr
     return np.array(both, float), np.ones(len(both)), names
 
 
+def changed_units(gold: list[dict], rows: list[dict]) -> tuple[np.ndarray, np.ndarray]:
+    """Per contrast pair (the matter that changed is right in both messages, 1). Easier than pair_units, which also needs
+    every other matter of both messages to be right. Pairs come in the same order as in pair_units."""
+    found = {r["record_id"]: p or {} for r, p in zip(gold, align(gold, rows))}
+    pairs = defaultdict(list)
+    for r in gold:
+        if r.get("role") in ("contrast_a", "contrast_b"):
+            pairs[r["group_id"]].append(r)
+    if any(len(g) != 2 for g in pairs.values()):
+        raise ValueError("a pair is incomplete")
+    ok = []
+    for a, b in pairs.values():
+        label = a.get("changed_label") or b.get("changed_label")
+        ok.append(all(found[r["record_id"]].get(label) == _truth(r)[label] for r in (a, b)))
+    return np.array(ok, float), np.ones(len(ok))
+
+
 def ratio(units) -> float | None:
     return float(units[0].sum() / units[1].sum()) if units[1].sum() else None
 

@@ -84,7 +84,7 @@ No transition may exceed 20% of the edits. "One change" means one intent's state
 | run2 `dev_eval` | dev_eval | 40 + 10 pairs | 30 + 10 | none; AI check |
 | **Generated test**, standard | **official test** | **120** | 90 | **blind; 60 messages shared, the rest split** |
 | **Generated test**, pairs | **official test** | **60 valid** | 40 | **same file** |
-| Human-written test (optional) | none | 24 (12 each) | 0 | written by one, labelled blind by the other |
+| Human-written test | none | 24 (12 each) | 0 | written by one, labelled blind by the other |
 
 With run1 included, training has up to 315 families (135 + 180) and 544 distinct base messages (184 + 360). Each of the 24
 new intent–state cells gets at least 10 base mentions.
