@@ -2,7 +2,7 @@
 
 25 December 2026. Code: [notebook 16](../../notebooks/16_build_test.ipynb). Fingerprint: [test_manifest.json](../../results/run2/test_manifest.json).
 
-**The test is generated and fixed. The labelling is finished, the answers are not fixed yet, and no evaluated system has been run on it.** This file gives counts only, so Shai and Liza can read it.
+**The test is generated and fixed. The labelling is finished, the answers are fixed, and no evaluated system has been run on it.** This file gives counts only, so Shai and Liza can read it.
 
 | Step | Standard messages | Pairs |
 | --- | --- | --- |
@@ -51,7 +51,9 @@ Everything is in `data/pipeline/test1/review/` on Shai's computer. It is not in 
 - Shai has labelled all 129 test messages and Liza's 12. Notebook 17 accepts an empty `minutes` cell.
 - On the 60 shared messages the two sheets agree on every intent and every state (112 intents, κ = 1.0). The accepted messages were already filtered for clarity by the blind
   reader, so expect less agreement on real text.
-- 3 of the 221 messages are in `discuss.xlsx` and wait for a decision by both.
+- 3 of the 221 messages were discussed and decided. No message was removed, and 219 of 221 final answers equal the assignment.
+- The answers are fixed ([manifest](../../results/run2/test_answers_manifest.json)): 101 standard messages, 47 valid pairs and 24 human-written messages. One pair is out because the
+  changed matter has the same state in both messages. **Gate G4 passed** (minimum 90 and 40).
 
 ## After the labelling
 

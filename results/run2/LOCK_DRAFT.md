@@ -1,7 +1,7 @@
 # Experiment lock: DRAFT, not in force
 
 Written on 25 December 2026 by the assistant from the approved plan ([file 04](../../docs/post_midterm/04_models_and_experiments.md)).
-No open points are left. It takes effect when the test answers are fixed, Shai and Liza approve the whole text and it is committed as `LOCK.md`. **No system may be scored on the test before that.**
+The test answers were fixed on 29 December and no open points are left. It takes effect when Shai and Liza approve the whole text and it is committed as `LOCK.md`. **No system may be scored on the test before that.**
 
 ## Data
 
@@ -10,7 +10,7 @@ No open points are left. It takes effect when the test answers are fixed, Shai a
 | Training, run2 | 286 base messages; arm S adds 173 rewordings, arm CF 173 edits of the same families; 9,005 BANKING77 questions in both | data id `b8a2b6adef` (notebook 14) |
 | `dev_tune` | 40 messages: settings and thresholds, nothing else | in the same id |
 | Test messages | 101 standard, 48 pairs | [test_manifest.json](test_manifest.json) |
-| Test answers | after the manual labelling | `test_answers_manifest.json`, **open** |
+| Test answers | 101 standard, 47 valid pairs, 24 written by people; labelled by hand, 3 messages decided together | [test_answers_manifest.json](test_answers_manifest.json), answers `1c61d2b7de3e` |
 
 ## Systems on the test
 
