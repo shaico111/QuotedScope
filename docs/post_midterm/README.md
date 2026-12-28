@@ -1,10 +1,7 @@
 # QuotedScope after the midterm: plan and entry point
 
 Written 22 December 2026 on branch `post-midterm`, created from `main` at `2c36335` (the midterm state).
-**Status, 24 December: guide v2 is frozen (G1) and the seven-state generation works on a 40-message trial (G2,
-[file 09](09_generation_trial.md)).** Next: Liza's review
-([file 10](10_review_for_liza.md)), then the full run2, about $3.45. No training data or
-model has changed since the midterm.
+**Status, 29 December: the test was scored once ([file 19](19_test_results.md)).** Next: the talk, the script and the final repository.
 
 Read this file first. It is enough to understand the direction; the numbered files hold the details.
 
@@ -26,8 +23,9 @@ Read this file first. It is enough to understand the direction; the numbered fil
 | [14_full_run.md](14_full_run.md) | The full run2, what was fixed, and how far words alone get |
 | [15_first_training.md](15_first_training.md) | First training on run2, all systems under equal conditions (development data) |
 | [16_error_analysis.md](16_error_analysis.md) | The hardest errors, no label problem found, one sentence added to the guide |
-| [17_test_set.md](17_test_set.md) | **To read now:** the fixed test set and what Shai and Liza do with it |
+| [17_test_set.md](17_test_set.md) | The fixed test set and what Shai and Liza do with it |
 | [18_llm_baselines.md](18_llm_baselines.md) | LLM baselines on development data: Haiku 5.5 is above our trained systems, Qwen far below |
+| [19_test_results.md](19_test_results.md) | **The test results**: no clear winner in RQ1, edited pairs help (RQ2), and a large drop on messages written by people |
 
 ## The project in one minute
 
@@ -168,3 +166,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-25 | Shai approved Liza's two rules for the lock: `other` is not scored but its message stays; a pair counts only if just the changed matter differs. No open points are left; the lock waits for the test answers and the approval of the whole text |
 | 2026-12-28 | The 24 human-written messages exist. Shai's two labelling sheets are full; Liza has done 20 of 128 and still has Shai's 12 |
 | 2026-12-29 | Liza's test sheet is full (128 of 128, no format problem). She then labelled Shai's 12, so all sheets are full. Full agreement on the 60 shared messages; 3 of 221 messages were discussed and decided. Test answers fixed: 101 standard, 47 pairs, 24 human-written; gate G4 passed. Both approved the experiment lock; it is in force |
+| 2026-12-29 | Final models trained and frozen, test scored once. RQ1 inconclusive (-0.002), RQ2 +0.085 [+0.023, +0.147]. The fine-tuned models drop to about 0.5 tuple F1 on the 24 human-written messages; Haiku stays at 0.947 |

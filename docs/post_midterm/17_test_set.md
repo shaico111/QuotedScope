@@ -2,7 +2,7 @@
 
 25 December 2026. Code: [notebook 16](../../notebooks/16_build_test.ipynb). Fingerprint: [test_manifest.json](../../results/run2/test_manifest.json).
 
-**The test is generated and fixed. The labelling is finished, the answers are fixed, and no evaluated system has been run on it.** This file gives counts only, so Shai and Liza can read it.
+**The test is generated and fixed. The labelling is finished, the answers are fixed, and it was scored once on 29 December ([results](19_test_results.md)).** This file gives counts only, so Shai and Liza can read it.
 
 | Step | Standard messages | Pairs |
 | --- | --- | --- |
