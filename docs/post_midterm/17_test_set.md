@@ -2,7 +2,7 @@
 
 25 December 2026. Code: [notebook 16](../../notebooks/16_build_test.ipynb). Fingerprint: [test_manifest.json](../../results/run2/test_manifest.json).
 
-**The test is generated and fixed. It has no human labels yet, and no model has seen it.** This file gives counts only, so Shai and Liza can read it.
+**The test is generated and fixed. The labelling is almost finished, and no evaluated system has been run on it.** This file gives counts only, so Shai and Liza can read it.
 
 | Step | Standard messages | Pairs |
 | --- | --- | --- |
@@ -44,9 +44,10 @@ Everything is in `data/pipeline/test1/review/` on Shai's computer. It is not in 
 .venv\Scripts\python.exe -m scripts.qs.pilot check data/pipeline/test1/review/test_shai.xlsx
 ```
 
-### Status, 28 December
+### Status, 29 December
 
-- Both have written their 12 messages, and the sheets to label each other's messages exist. Liza has labelled her first 20 test messages and had no question about the rules.
+- Both have written their 12 messages, and the sheets to label each other's messages exist.
+- Liza has labelled all 128 test messages. Shai's 12 are the only sheet still open.
 - Shai has labelled all 129 test messages and Liza's 12. Notebook 17 accepts an empty `minutes` cell.
 
 ## After the labelling
