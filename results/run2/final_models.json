@@ -1,0 +1,376 @@
+{
+ "note": "trained and frozen before the test was opened",
+ "data_id": "b8a2b6adef",
+ "models": {
+  "pipeline_S_13": {
+   "thresholds": {
+    "tau": 0.15
+   },
+   "sha256": [
+    "e90090fdcedb1b2a",
+    "39a3e8d459ed246c"
+   ]
+  },
+  "pipeline_S_21": {
+   "thresholds": {
+    "tau": 0.2
+   },
+   "sha256": [
+    "fff54cd79bea2334",
+    "ae02dc657b9d4e7c"
+   ]
+  },
+  "pipeline_S_42": {
+   "thresholds": {
+    "tau": 0.25
+   },
+   "sha256": [
+    "014ba5f1fc60b01f",
+    "6283da94cba8c4bc"
+   ]
+  },
+  "pipeline_S_87": {
+   "thresholds": {
+    "tau": 0.15
+   },
+   "sha256": [
+    "29ccd5eb18b9d2f1",
+    "e6d303e27e6219dd"
+   ]
+  },
+  "pipeline_S_100": {
+   "thresholds": {
+    "tau": 0.1
+   },
+   "sha256": [
+    "63f5f8726bc86a4b",
+    "41c06110ebe8e648"
+   ]
+  },
+  "pipeline_CF_13": {
+   "thresholds": {
+    "tau": 0.05
+   },
+   "sha256": [
+    "2d72c769574f6fbd",
+    "9acb8ba547560bed"
+   ]
+  },
+  "pipeline_CF_21": {
+   "thresholds": {
+    "tau": 0.5
+   },
+   "sha256": [
+    "debd4ebbf80fbbd1",
+    "61c4347cc577f68b"
+   ]
+  },
+  "pipeline_CF_42": {
+   "thresholds": {
+    "tau": 0.3
+   },
+   "sha256": [
+    "f567947a37031761",
+    "7a789da2aaf82f3a"
+   ]
+  },
+  "pipeline_CF_87": {
+   "thresholds": {
+    "tau": 0.25
+   },
+   "sha256": [
+    "e2c518bc07086c4a",
+    "4db5319e7866cac4"
+   ]
+  },
+  "pipeline_CF_100": {
+   "thresholds": {
+    "tau": 0.05
+   },
+   "sha256": [
+    "6647215262cde43c",
+    "883e7e76f488841b"
+   ]
+  },
+  "att_S_13": {
+   "thresholds": {
+    "tau": 0.5
+   },
+   "sha256": [
+    "2913c720d4cfd9fa"
+   ]
+  },
+  "att_S_21": {
+   "thresholds": {
+    "tau": 0.15
+   },
+   "sha256": [
+    "39e9e0faac153922"
+   ]
+  },
+  "att_S_42": {
+   "thresholds": {
+    "tau": 0.2
+   },
+   "sha256": [
+    "28a5ebc4c60690aa"
+   ]
+  },
+  "att_S_87": {
+   "thresholds": {
+    "tau": 0.05
+   },
+   "sha256": [
+    "8a514b24147b253e"
+   ]
+  },
+  "att_S_100": {
+   "thresholds": {
+    "tau": 0.5
+   },
+   "sha256": [
+    "a927fb2b6ea42b0c"
+   ]
+  },
+  "att_CF_13": {
+   "thresholds": {
+    "tau": 0.2
+   },
+   "sha256": [
+    "bff4b7140940ce4c"
+   ]
+  },
+  "att_CF_21": {
+   "thresholds": {
+    "tau": 0.5
+   },
+   "sha256": [
+    "b08f9e913a30cc4f"
+   ]
+  },
+  "att_CF_42": {
+   "thresholds": {
+    "tau": 0.3
+   },
+   "sha256": [
+    "228b95d5d36037d2"
+   ]
+  },
+  "att_CF_87": {
+   "thresholds": {
+    "tau": 0.7
+   },
+   "sha256": [
+    "8011588d358486eb"
+   ]
+  },
+  "att_CF_100": {
+   "thresholds": {
+    "tau": 0.2
+   },
+   "sha256": [
+    "45d7c4444702f0f8"
+   ]
+  },
+  "reg_S_13": {
+   "thresholds": {
+    "tau": 0.35,
+    "t_low": -0.5,
+    "t_high": 0.3,
+    "c_low": -0.5,
+    "c_high": 0.5
+   },
+   "sha256": [
+    "12a25df282d4399e"
+   ]
+  },
+  "reg_S_21": {
+   "thresholds": {
+    "tau": 0.5,
+    "t_low": -0.25,
+    "t_high": 0.5,
+    "c_low": -0.75,
+    "c_high": 0.5
+   },
+   "sha256": [
+    "766172e67687db1e"
+   ]
+  },
+  "reg_S_42": {
+   "thresholds": {
+    "tau": 0.25,
+    "t_low": -0.35,
+    "t_high": 0.45,
+    "c_low": -0.65,
+    "c_high": 0.5
+   },
+   "sha256": [
+    "d1f661588f30d56d"
+   ]
+  },
+  "reg_S_87": {
+   "thresholds": {
+    "tau": 0.3,
+    "t_low": -0.5,
+    "t_high": 0.2,
+    "c_low": -0.85,
+    "c_high": 0.5
+   },
+   "sha256": [
+    "6ceca04c526a12f3"
+   ]
+  },
+  "reg_S_100": {
+   "thresholds": {
+    "tau": 0.2,
+    "t_low": -0.5,
+    "t_high": 0.4,
+    "c_low": -0.9,
+    "c_high": 0.5
+   },
+   "sha256": [
+    "77724b2831accc4e"
+   ]
+  },
+  "reg_CF_13": {
+   "thresholds": {
+    "tau": 0.2,
+    "t_low": -0.5,
+    "t_high": 0.4,
+    "c_low": -0.6,
+    "c_high": 0.5
+   },
+   "sha256": [
+    "b834241e3016b8af"
+   ]
+  },
+  "reg_CF_21": {
+   "thresholds": {
+    "tau": 0.2,
+    "t_low": -0.5,
+    "t_high": 0.5,
+    "c_low": -0.55,
+    "c_high": 0.5
+   },
+   "sha256": [
+    "f3b4e70ca99bffd4"
+   ]
+  },
+  "reg_CF_42": {
+   "thresholds": {
+    "tau": 0.35,
+    "t_low": -0.5,
+    "t_high": 0.5,
+    "c_low": -0.5,
+    "c_high": 0.5
+   },
+   "sha256": [
+    "7abbd42b40c8fc39"
+   ]
+  },
+  "reg_CF_87": {
+   "thresholds": {
+    "tau": 0.15,
+    "t_low": -0.55,
+    "t_high": 0.5,
+    "c_low": -0.55,
+    "c_high": 0.5
+   },
+   "sha256": [
+    "d3e7b01e28fae09f"
+   ]
+  },
+  "reg_CF_100": {
+   "thresholds": {
+    "tau": 0.2,
+    "t_low": -0.5,
+    "t_high": 0.5,
+    "c_low": -0.75,
+    "c_high": 0.5
+   },
+   "sha256": [
+    "e93c2e11be753ef4"
+   ]
+  },
+  "att0_S_13": {
+   "thresholds": {
+    "tau": 0.75
+   },
+   "sha256": [
+    "1c9a5d5f6dbd9436"
+   ]
+  },
+  "att0_S_21": {
+   "thresholds": {
+    "tau": 0.25
+   },
+   "sha256": [
+    "a60be15af38eac72"
+   ]
+  },
+  "att0_S_42": {
+   "thresholds": {
+    "tau": 0.95
+   },
+   "sha256": [
+    "9bb1200d3a21e443"
+   ]
+  },
+  "att0_S_87": {
+   "thresholds": {
+    "tau": 0.9
+   },
+   "sha256": [
+    "21b2211084abd586"
+   ]
+  },
+  "att0_S_100": {
+   "thresholds": {
+    "tau": 0.9
+   },
+   "sha256": [
+    "1c570a6ad2d94241"
+   ]
+  },
+  "att0_CF_13": {
+   "thresholds": {
+    "tau": 0.95
+   },
+   "sha256": [
+    "577db8cea46334e5"
+   ]
+  },
+  "att0_CF_21": {
+   "thresholds": {
+    "tau": 0.5
+   },
+   "sha256": [
+    "c4e1928859bc99f3"
+   ]
+  },
+  "att0_CF_42": {
+   "thresholds": {
+    "tau": 0.85
+   },
+   "sha256": [
+    "138d410de4bac24b"
+   ]
+  },
+  "att0_CF_87": {
+   "thresholds": {
+    "tau": 0.9
+   },
+   "sha256": [
+    "197248ab591d34ee"
+   ]
+  },
+  "att0_CF_100": {
+   "thresholds": {
+    "tau": 0.5
+   },
+   "sha256": [
+    "29dc39022e108d8b"
+   ]
+  }
+ }
+}
