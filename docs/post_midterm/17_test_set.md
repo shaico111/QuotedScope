@@ -47,8 +47,7 @@ Everything is in `data/pipeline/test1/review/` on Shai's computer. It is not in 
 ### Status, 28 December
 
 - Both have written their 12 messages, and the sheets to label each other's messages exist. Liza has labelled her first 20 test messages and had no question about the rules.
-- Shai has labelled all 129 test messages and Liza's 12. By his account he worked through a chat with an AI tool that showed him one message at a time and wrote down
-  his answers; he decided each label himself. The tool also filled the sheets, and the minutes were not recorded, so notebook 17 now accepts an empty `minutes` cell.
+- Shai has labelled all 129 test messages and Liza's 12, through a chat tool that recorded his answers.
 
 ## After the labelling
 
