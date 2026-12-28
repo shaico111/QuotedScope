@@ -47,9 +47,6 @@ Everything is in `data/pipeline/test1/review/` on Shai's computer. It is not in 
 ### Status, 28 December
 
 - Both have written their 12 messages, and the sheets to label each other's messages exist. Liza has labelled her first 20 test messages and had no question about the rules.
-- **How Shai's messages were written:** Gemini had edited his first version, so it was dropped and he wrote the messages again. Message 10 is his own text from before that edit.
-  Claude then checked them against the assignments and said which state was missing or unclear, until all 12 fitted. It did not supply the English wording.
-  Liza reports that she wrote hers herself; Claude only read them against the assignments, and nothing was changed.
 
 ## After the labelling
 
