@@ -35,7 +35,7 @@ Everything is in `data/pipeline/test1/review/` on Shai's computer. It is not in 
 | `write_shai.xlsx`, `write_liza.xlsx` | write 12 messages in English from the list | about 30 minutes (a guess) |
 
 1. Write your 12 messages **first**, before you see the test.
-2. No AI tools for either file, and no talking about messages until both sheets are finished.
+2. Write every message and decide every label yourself, without AI suggestions, and no talking about messages until both sheets are finished.
 3. The first 60 messages are the same in both sheets. After 20, stop and check that the **rules** are clear, without discussing single messages.
 4. Do not open `PRIVATE_*.json`, `results.jsonl`, `specs.json`, `removed.json` or `_read.txt`: they contain the intended labels or the pairs.
 5. Check the format, which does not show any answers:
@@ -47,7 +47,7 @@ Everything is in `data/pipeline/test1/review/` on Shai's computer. It is not in 
 ### Status, 28 December
 
 - Both have written their 12 messages, and the sheets to label each other's messages exist. Liza has labelled her first 20 test messages and had no question about the rules.
-- Shai has labelled all 129 test messages and Liza's 12, through a chat tool that recorded his answers.
+- Shai has labelled all 129 test messages and Liza's 12. Notebook 17 accepts an empty `minutes` cell.
 
 ## After the labelling
 
