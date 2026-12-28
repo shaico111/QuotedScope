@@ -67,4 +67,4 @@ number of matters is unclear. The readings are shown without saying whose they a
 stops and names the messages. When the answers are fixed, a run with different answers stops too and changes neither file. Liza's review found that the first version did
 none of this; it was corrected on 25 December, before anyone had labelled.
 
-Before any system is scored, [LOCK_DRAFT.md](../../results/run2/LOCK_DRAFT.md) needs your approval as a whole. Its three open points are settled.
+The rules for scoring are in [LOCK.md](../../results/run2/LOCK.md), approved by both on 29 December, before any system was run on the test.

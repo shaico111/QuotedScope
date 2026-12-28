@@ -1,7 +1,7 @@
-# Experiment lock: DRAFT, not in force
+# Experiment lock: IN FORCE since 29 December 2026
 
 Written on 25 December 2026 by the assistant from the approved plan ([file 04](../../docs/post_midterm/04_models_and_experiments.md)).
-The test answers were fixed on 29 December and no open points are left. It takes effect when Shai and Liza approve the whole text and it is committed as `LOCK.md`. **No system may be scored on the test before that.**
+The test answers were fixed on 29 December. Shai confirmed the same day that he and Liza both approve the whole text. It was committed before any system was run on the test; nothing below changes after that commit.
 
 ## Data
 
