@@ -143,3 +143,18 @@ def test_every_parameter_is_trained_once(kind):
 
 def test_all_states_have_values():
     assert set(J.VALUES) == set(STATES) and len(set(J.VALUES.values())) == 7
+
+
+def test_topic_calibration_uses_dev_labels_and_caps_tied_predictions():
+    gold = [{"intents": [{"label": J.LABELS[0]}]}, {"intents": []}]
+    prob = np.zeros((2, len(J.LABELS)))
+    prob[:, 0] = [0.31, 0.29]
+    assert J.tune_topic_tau(prob, gold) == 0.30
+    # At 0.5 the first three tied labels win. The fourth cannot be selected.
+    prob[0, :4] = 0.60
+    prob[1, 0] = 0
+    assert J.tune_topic_tau(prob, gold) == 0.5
+    with pytest.raises(ValueError):
+        J.tune_topic_tau(prob[:1], gold)
+    with pytest.raises(ValueError):
+        J.tune_topic_tau(prob, [{"intents": []}] * 2)

@@ -97,3 +97,25 @@ def test_reject_corrupt_nonprimary_fields(release, scores, change):
         altered["unexpected"] = True
     with pytest.raises(ValueError):
         audit.compare(scores[0], altered)
+
+
+@pytest.mark.parametrize("model,field", [
+    ("reg_CF_13", "tau"), ("att0_CF_13", "tau"), ("att_CF_13", "sha256"),
+])
+def test_recorded_model_settings_are_pinned(tmp_path, model, field):
+    import json
+    path = tmp_path / "final_models.json"
+    source = audit.ROOT / "results/run2/final_models.json"
+    # A Windows checkout may normalize newlines in this text file.
+    raw = source.read_bytes().replace(b"\r\n", b"\n")
+    path.write_bytes(raw.replace(b"\n", b"\r\n"))
+    manifest = json.loads(raw)
+    assert audit.read_model_manifest(path) == manifest["models"]
+    entry = manifest["models"][model]
+    if field == "tau":
+        entry["thresholds"]["tau"] += 0.01
+    else:
+        entry["sha256"][0] = "0" * 16
+    path.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="Model manifest"):
+        audit.read_model_manifest(path)
