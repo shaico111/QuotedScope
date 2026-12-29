@@ -84,10 +84,10 @@ What this means:
 - **The hard part is which words belong to which matter.** The same method falls to 0.63 on the whole message, even with interactions. This is the project's
   question, scope, and it is where our models have to show an advantage.
 - The 0.92 is not a fair competitor: the sentences were found with the blind reader's quotes. A model does not get them.
-- In the talk we should show both rows. A model that does not clearly beat the interaction row has not learned scope. The comparison
+- A model that does not clearly beat the interaction row has not learned scope. The comparison
   under equal conditions is in notebook 14.
 
-## Decisions (Shai, 25 December)
+## Decisions (25 December)
 
 1. The four phrases stay, no more generation, training may start.
 2. The small human-written test (24 messages) stays in the evaluation plan. It does not hold up training.

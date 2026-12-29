@@ -56,7 +56,7 @@ The two successes written by us are not typical: `att` CF gets only 7 of the 24 
 
 `r2-test-s0112` is labelled `ACTIVE`; `att` CF, pipeline CF and Haiku all say `CONTESTED` ("not ready yet" can be read as a refusal). The answer stays as locked. It is one of 101 messages.
 
-## For the talk
+## Summary
 
 1. A high score on generated text did not carry over to real writing. We found this only because we wrote 24 messages ourselves.
 2. The error is dangerous in practice: "wait" or "don't" becomes "do it now". Such a model should not act without a check.

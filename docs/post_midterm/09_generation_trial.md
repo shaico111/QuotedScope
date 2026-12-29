@@ -1,6 +1,6 @@
 # 09 · Generation trial for the seven states
 
-**Status, 24 December 2026: gate G2 passed after the second prompt round, by the count below. The full run (`run2`) has not started.**
+**Status, 24 December 2026: gate G2 passed after the second prompt round, by the count below. The full run came later: [file 14](14_full_run.md).**
 
 Code: `scripts/qs/pipeline_v2.py` (specs, prompts, blind reader, checks), notebooks 01 and 02, tests in
 `tests/test_pipeline_v2.py`. The midterm code in `pipeline.py` still reproduces run1.
@@ -42,7 +42,7 @@ of the table.
 
 ## Last small trial, after the fixes of file 11
 
-[Notebook 09](../../notebooks/09_reader_check_and_trial.ipynb), 24 December. Twelve assignments in a row from a run2-sized plan, each
+[Notebook 09](../../notebooks/checks/09_reader_check_and_trial.ipynb), 24 December. Twelve assignments in a row from a run2-sized plan, each
 with a rewording and a one-state edit where there is a matter.
 
 | | Result |
@@ -62,7 +62,7 @@ borderline readings can go either way.
   the reader at least no longer calls it a refusal by the bank.
 - "Please don't change my PIN yet. I'll come back to this on Friday": the external review expected `DEFERRED`; the reader said
   `UNWANTED`. Rules 9 and 10 disagreed about this sentence; G-e in
-  [file 12](12_second_external_review.md) settles it as `UNWANTED`.
+  [file 11](11_label_clarifications.md) settles it as `UNWANTED`.
 
 ## Still to watch in run2
 

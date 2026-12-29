@@ -13,7 +13,7 @@ cases, ignores a complaint, or cancels a transfer the customer wanted to keep.
 **Output.** 0–3 intents from a fixed set of 12. For each: polarity, time, completion.
 **Not covered.** Other languages, multi-turn dialogue, amounts and dates, more than one event of the same intent.
 
-**Definition of intent (from M1).** *An action or answer the customer wants, wanted, or explicitly does not want from the
+**Definition of intent (from the midterm feedback).** *An action or answer the customer wants, wanted, or explicitly does not want from the
 bank.* An event alone is not an intent. An unresolved problem reported to support counts as a request to handle it, even
 without a question.
 
@@ -41,8 +41,8 @@ action wording.
 
 | Option | Verdict |
 | --- | --- |
-| **Keep 12, reword as actions** | **Recommended.** Satisfies M1 and reuses all data |
-| Keep only the 6 action intents | Cleanest reading of M1, but loses half the data and the most common real complaints. Fallback if the lecturer rejects the rewording |
+| **Keep 12, reword as actions** | **Recommended.** Fits this definition and reuses all data |
+| Keep only the 6 action intents | Cleanest reading of the definition, but loses half the data and the most common real complaints. Fallback if the lecturer rejects the rewording |
 | New intent list (loans, card orders) | New sources, new detector, no time |
 | All 77 | Rejected earlier because of label noise; nothing has changed |
 
@@ -80,11 +80,11 @@ With P = ±1 there are 18 combinations. Seven are allowed:
 
 **Why not the other combinations.** Most are contradictions, for example (+1, +1, +1), wanted later and already done. A few
 are possible but rare or ambiguous, such as (+1, +1, −1), refused and will try again later, and (−1, +1, 0), don't do it
-yet. F4 told us to avoid exotic cases. In the pilot, annotators enter such combinations as they
+yet. The feedback on the proposal told us to avoid exotic cases ([F4](../changes_since_proposal.md)). In the pilot, annotators enter such combinations as they
 are and we count them. If one exceeds 5% of the pilot
 mentions, we reconsider.
 
-**Derived output.** The "next step" column is a fixed lookup, not a fourth model output. It answers M4: act now, schedule,
+**Derived output.** The "next step" column is a fixed lookup, not a fourth model output. It says what the bank should do: act now, schedule,
 do not do, or nothing.
 
 ## Annotation rules, in order
@@ -122,7 +122,7 @@ Rules 5, 9, 10 and 11 carry over from annotation guide v1.
 | Message | Label | Point |
 | --- | --- | --- |
 | "I just got my new card. What do I need to do to get it working? Please don't change the PIN." | `activate_my_card` `ACTIVE`; `change_pin` `UNWANTED` | The lecturer's example. Receiving a card is not one of our 12 intents |
-| "I took the loan and now want to cancel it" | outside our 12; pattern = `REVERSAL` | M9 |
+| "I took the loan and now want to cancel it" | outside our 12; pattern = `REVERSAL` | example from the midterm feedback |
 | "I changed my address last week but it was a mistake, put the old one back" | `edit_personal_details` `REVERSAL` | not a fresh `ACTIVE` edit |
 | "Support told me the double charge is correct. It isn't." | `transaction_charged_twice` `CONTESTED` | refusal of a problem intent |
 | "I asked for a refund two weeks ago. Nobody answered." | `request_refund` `ACTIVE` | silence is not refusal |
@@ -159,5 +159,4 @@ How do fine-tuned small models compare with prompted LLMs? Which states and inte
 **Contribution as we would state it.** A dataset and label scheme that separates, for each intent in a message, what the
 customer wants, when, and what the bank has done; and a controlled comparison of joint against staged models, and of
 counterfactual against reworded training data. Detection, joint aspect models, contrast sets and counterfactual
-augmentation all exist already, and we cite them. Before calling anything new, task T7.1 runs a logged literature search,
-including aspect-based sentiment analysis, event factuality and dialogue-state tracking.
+augmentation all exist already, and we cite them ([references](../references.md)). We did not run a systematic literature search, so we do not claim to be the first.

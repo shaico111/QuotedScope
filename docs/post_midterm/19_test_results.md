@@ -33,7 +33,7 @@ End to end; mean over five seeds for the trained neural models.
 ## What it means
 
 1. **Our models learned the generated messages, not yet the way people write.** On generated messages `att` CF reaches 0.949, on the 24 messages we wrote ourselves 0.527. The set
-   is small, but the drop is large and appears in every fine-tuned model. Haiku drops only from 0.986 to 0.947. This is the main limit of the project and must be in the talk.
+   is small, but the drop is large and appears in every fine-tuned model. Haiku drops only from 0.986 to 0.947. This is the main limit of the project.
 2. **Edited pairs are worth making.** The same number of extra messages teaches more when one matter changes its state than when only the wording changes.
 3. **One model or two makes no measurable difference here.** The joint model needs one encoder instead of two; we did not measure speed.
 4. **Fine-tuning is far better than counting words** on generated messages: `att` against words x topic, +0.279 [+0.216, +0.341].

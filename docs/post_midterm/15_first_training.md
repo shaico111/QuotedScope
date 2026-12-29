@@ -59,16 +59,9 @@ pipeline 0.896), and the pipeline the best pairs (0.683, `att` 0.633). With 12 p
 ## Limits
 
 - One language model wrote all texts and a second one filtered them. Real messages will be harder.
-- The folds share the generator's habits. The human-written 24 messages and the hand-labelled test are the real check.
+- The folds share the generator's habits. The human-written 24 messages and the test that we labelled are the real check.
 - The intervals do not include the variation from drawing other folds. They are descriptive; the planned RQ1 and RQ2 tests happen once, on the test set.
 - Changes from file 04 after a pilot on `dev_tune`: share of generated messages 0.3 / 0.6 instead of 0.11 / 0.3, 800 steps, last checkpoint.
-
-## Next
-
-1. Freeze the settings above.
-2. Generate the test set, then the team's single manual labelling pass. Shai and Liza write 12 messages each.
-3. LLM baselines, prompts written on `dev_tune`.
-4. Error analysis of `att` and the pipeline (30 errors) and the run2 EDA in notebook 04.
 
 ## Added later on 25 December: E3
 

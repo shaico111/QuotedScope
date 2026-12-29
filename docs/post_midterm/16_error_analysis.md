@@ -32,7 +32,7 @@ one matter (10 train messages), but the models add a second one in about a third
 
 It changes no existing label. Shai approved it on 25 December, before the test was generated, and it is now in the guide.
 
-## Patterns worth telling in the talk
+## Patterns
 
 | Group | Matters | `att` CF | Pipeline CF |
 | --- | --- | --- | --- |

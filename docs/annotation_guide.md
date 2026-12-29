@@ -1,4 +1,4 @@
-# QuotedScope — Annotation Guide
+# QuotedScope: annotation guide v1 (midterm, four states)
 
 > Labelling rules used for the blind annotation of the development set. The label set is the 12-topic scope (§1a).
 

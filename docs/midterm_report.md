@@ -493,6 +493,8 @@ Model A also adds `wrong_exchange_rate_for_cash_withdrawal`. The arms fail in op
 
 ## 6. Completion plan
 
+*This was the plan at the midterm. It was replaced after the feedback: [from the midterm to the final system](post_midterm/README.md).*
+
 | # | Task | Scope | Owner | Due | Output | Risk | Fallback |
 |---|---|---|---|---|---|---|---|
 | 1 | Human validation of dev_eval (**done 10 Dec**, §5.1) | Blind double annotation of 85 items. Report: items and pairs annotated; agreement before adjudication (intent-set agreement and label F1 per message; κ for status / polarity / timing / state on intents both annotators labelled the same); corrected labels, rejected messages and invalidated pairs; final set size and state distribution. Then re-score **all** systems on the adjudicated labels. Annotation is frozen before any model prediction is shown, and items are never removed because a model gets them wrong. | Shai, Liza | 12-11 | `adjudication/report.md`, adjudicated dev_eval, updated tables | low agreement on LATER | Narrow the LATER rule, document it, and apply it to all items regardless of model output |

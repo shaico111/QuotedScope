@@ -55,8 +55,9 @@ They are a quick first look at the training set.
 Prompts: [pipeline_v2.py](../scripts/qs/pipeline_v2.py). Cost: $4.60 for training and development, $1.25 for the test.
 
 **Test labels.** Liza and Shai labelled the 221 messages by the guide. The assigned states were not in the labelling sheets.
-On the 60 messages that both labelled, they agreed on everything (κ = 1.0). These messages had already been filtered for clarity.
+They labelled 60 messages both, separately and without discussing them, and agreed on everything (κ = 1.0). These messages had already been filtered for clarity.
 Three messages were discussed and decided together. Each author's 12 own messages were labelled by the other.
+Shai recorded the answers through an AI tool; the decisions were Shai's ([details](../docs/post_midterm/17_test_set.md)).
 
 **Leakage.** Training and development use the BANKING77 training split, the test uses its test split. A base message and its versions stay in one part.
 
@@ -64,6 +65,7 @@ Three messages were discussed and decided together. Each author's 12 own message
 
 - English, single messages, 12 intents, at most three matters.
 - The text is synthetic, except 24 test messages. It does not represent real customers of a bank. Names and places in it are invented.
+- The number of matters gives a hint about the state: `FULFILLED` and `REFUSED_CLOSED` never stand alone (0 of the 89 training messages with one matter).
 - Unclear messages were removed (15.8% of the standard test assignments), so scores are optimistic.
 - Eight ways of wording each state were too narrow: models trained on this data drop from 0.95 to 0.53 on messages written by us.
 - Do not use it to act on real requests without a person checking.

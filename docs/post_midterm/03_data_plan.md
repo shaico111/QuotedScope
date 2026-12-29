@@ -73,6 +73,16 @@ No transition may exceed 20% of the edits. "One change" means one intent's state
 | Real customer data | None public with these labels. Optional human-written messages would partly cover this |
 | Templates | Cheap and exact, but teaches the template. Not used |
 
+## Limits set in advance
+
+| Gate | Question | Limit | If it fails |
+| --- | --- | --- | --- |
+| G1 | Are the label rules clear? | differences between the two AI pilot sheets come from messages or models, not from the rules | fix the rule, or drop the unclear state |
+| G1b | Do the two people agree? | κ of at least 0.7 per dimension, as a guide | report it as it is; no relabelling after seeing model results |
+| G2 | Are the new states written naturally? | at least 75% usable, no new state below 50% | two prompt rounds at most, then write by hand or drop the state |
+| G3 | Do both designs learn the task on development data? | both beat the cue rules and predict all states | report a negative result |
+| G4 | Is the test large enough? | at least 90 standard messages and 40 pairs | report wider intervals; no new messages after seeing results |
+
 ## Target sizes
 
 | Set | Source pool | Accepted target | Minimum | Human review |
@@ -98,8 +108,8 @@ effect and cannot settle a small one. We report the interval either way.
 - A source utterance, a family and all its edits stay in one split. Test sources come only from the official test split.
 - The partition already divides eligible test sources for our 12 intents: 205 `standard`, 116 `contrast`, 48 `human`,
   95 `reserve`. The planned test needs about 260 standard and 220 contrast slots, so a source may be used at most twice
-  within its family, and `reserve` covers any shortfall. `load_sources()` currently refuses the test split on purpose; T4.1
-  adds an explicit opt-in.
+  within its family, and `reserve` covers any shortfall. `load_sources()` currently refuses the test split on purpose; building
+  the test needs an explicit opt-in.
 - Test messages are generated only after the prompts are frozen, and are never used to change a prompt.
 - Neither model selection nor thresholds may use `dev_eval` or any test set. Use `dev_tune`.
 - Human test authors do not look at generated messages while writing. They get an intent–state list, not examples.
@@ -118,7 +128,7 @@ same families that wrote and filtered the data.
 | Pilot, run1 relabelling | AI; the team decides rule questions | AI-assisted rule check |
 | run2 train | blind reader, plus an AI audit of 30 families | synthetic, AI-checked |
 | run2 `dev_tune`, `dev_eval` | AI, from a different model family than the writer and reader | AI-checked development data |
-| **Test** | **Shai and Liza, blind** | human-labelled |
+| **Test** | **Shai and Liza, blind** | labelled by us ([how](17_test_set.md)) |
 
 **The test file**
 
@@ -128,6 +138,7 @@ same families that wrote and filtered the data.
 3. **60 messages are the same in both files** and come first. Agreement (κ) is computed on these. The rest is split; both
    messages of a pair go to the same person.
 4. **No AI tools for this file.** If a tool is used anyway, we say so and do not call the test human-labelled.
+   This was the plan. What was done: [file 17](17_test_set.md).
 5. After both files are frozen, compare with the intended labels and discuss only the differences.
 
 **Estimated time per person**
@@ -181,7 +192,7 @@ the minimum size, because its limit is time and not money.
 
 ## EDA to run before training
 
-One section in notebook 04 per item of the course's eight-point EDA guide:
+The midterm data is analysed in notebook 04 and the final data in [notebook 23](../../notebooks/23_eda_run2.ipynb). The plan was one section per item of the course's eight-point EDA guide:
 
 | Check | What we compute | Pass |
 | --- | --- | --- |
@@ -196,12 +207,5 @@ One section in notebook 04 per item of the course's eight-point EDA guide:
 
 ## Publishing the data
 
-The course asks for data or samples in the repository, and today a clean clone cannot train. Recommendation: after the final
-scoring, publish the generated messages with labels, split and run, plus a data card. Before that:
-
-- keep the BANKING77 attribution (CC-BY-4.0) and check the terms of the writer and reader providers;
-- mark everything as synthetic;
-- if there are human-written messages, ask their authors;
-- publish test messages only after T6.1.
-
-If this is not approved, publish about 50 samples and exact regeneration steps.
+The training and development messages are published with labels and splits ([data card](../../data/README.md)). They are synthetic, and the BANKING77
+attribution (CC-BY-4.0) is kept. The test messages are not published, except for six examples.

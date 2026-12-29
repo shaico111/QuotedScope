@@ -1,8 +1,8 @@
 # Annotation guide v2
 
 **Status: frozen on 24 December 2026**, approved by Shai and Liza after the [labelling pilot](post_midterm/08_label_pilot.md).
-Clarified the same day in rules 2, 6, 10 and 11 ([G-a to G-d](post_midterm/11_external_ai_review.md))
-and in rules 1, 2 and 9 ([G-e to G-g](post_midterm/12_second_external_review.md)). On 25 December rule 2 got one more
+Clarified the same day in rules 2, 6, 10 and 11 ([G-a to G-d](post_midterm/11_label_clarifications.md))
+and in rules 1, 2 and 9 ([G-e to G-g](post_midterm/11_label_clarifications.md)). On 25 December rule 2 got one more
 sentence ([G-h](post_midterm/16_error_analysis.md)), before the test was generated; it changes no existing label.
 Any later change needs an entry in the decision log and a check of the labels already made. Labels in run1 and the midterm results use
 [guide v1](annotation_guide.md). The reasoning behind v2 is in

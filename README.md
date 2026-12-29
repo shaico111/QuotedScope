@@ -10,7 +10,7 @@ HIT B.Sc. course project, *Large Language Models for NLP*. Liza and Shai.
 
 | Presentation | PowerPoint | PDF |
 | --- | --- | --- |
-| Final (January 2027): 17 slides and 5 Q&A, Hebrew speaker notes | [final.pptx](slides/final.pptx) | [final.pdf](slides/final.pdf) |
+| Final (January 2027): 17 slides and 5 for questions | [final.pptx](slides/final.pptx) | [final.pdf](slides/final.pdf) |
 | Midterm (December 2026): the earlier task with four states | [midterm.pptx](slides/midterm.pptx) | [midterm.pdf](slides/midterm.pdf) |
 | Proposal (November 2026): the original single-intent design | [proposal.pptx](slides/proposal.pptx) | [proposal.pdf](slides/proposal.pdf) |
 
@@ -95,7 +95,7 @@ A disagreement gets one repair; after that the message is rejected. Of 938 train
 
 *Every allowed combination of intent and state occurs (a dash is excluded by the rules), and the edits are spread evenly over eight kinds of change. 66% of the training messages have two or three matters, and in 94% of these the states differ. More: [notebook 23](notebooks/23_eda_run2.ipynb).*
 
-**Test labels:** we labelled all 221 messages by the written guide, 60 of them both of us, with full agreement (κ = 1.0). Those messages had been filtered for clarity first.
+**Test labels:** we labelled all 221 messages by the written guide, 60 of them both of us, separately and without discussing them, with full agreement (κ = 1.0). Those messages had been filtered for clarity first. Shai recorded the answers through an AI tool; the decisions were Shai's ([details](docs/post_midterm/17_test_set.md)).
 
 All training and development messages are in [data/processed/run2](data/processed/run2/); 50 of them to read first are in [data/samples](data/samples/train_samples.jsonl). Fields, counts, filters and limits: [data card](data/README.md).
 Prompts: [pipeline_v2.py](scripts/qs/pipeline_v2.py).
@@ -160,9 +160,9 @@ that contains 0 counts as inconclusive. One of the 48 pairs is not scored, becau
 Trained neural models: mean of five seeds. All 14 rows, deviations and intervals: [test_results.json](results/run2/test_results.json), [discussion](docs/post_midterm/19_test_results.md).
 
 1. **One model or two: no clear winner.** Difference −0.002 [−0.028, +0.023].
-2. **Edited pairs help:** +0.085 pairs right [+0.023, +0.147]. This is clear for the joint model and inconclusive for the pipeline alone.
+2. **Edited pairs help on generated messages:** +0.085 pairs right [+0.023, +0.147]. This is clear for the joint model and inconclusive for the pipeline alone. For the six action intents alone the interval touches 0 (+0.071 [−0.000, +0.147]).
 3. **Haiku is better than our models, without training.** Ours run locally, so no message leaves the bank.
-4. **Our models drop on messages written by people,** from 0.95 to 0.53. Haiku drops from 0.99 to 0.95. These are only 24 messages, so the direction is clearer than the size.
+4. **Our models drop on messages written by us,** from 0.95 to 0.53. Haiku drops from 0.99 to 0.95. These are only 24 messages, so the direction is clearer than the size.
 
 ## Errors
 
@@ -201,9 +201,10 @@ On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware
 | Final models | the same with `notebooks/19_final_models.ipynb` | training data, GPU |
 | One message | `.venv\Scripts\python -m scripts.predict "your message"` | a trained model |
 | Test | `notebooks/20_test_once.ipynb` | trained models, unpublished test data |
-| New data (optional) | notebooks 01, 02 and 03 with a new `RUN` name | API key, about $5 |
+| New data (optional) | notebooks 01 and 02 with a new `RUN` name | API key, about $5 |
 
 For paid steps copy `.env.example` to `.env` and fill in `OPENROUTER_API_KEY` (never commit `.env`). Paid calls are refused unless you also set this in the terminal: `$env:QS_ALLOW_PAID_API = "1"`.
+Notebooks 14 and 19 save over `results/run2/dev_comparison.json` and `results/run2/final_models.json`, which describe the models that we tested. To train the final models with our settings, run 19 without 14. Afterwards `git restore results/run2` brings our files back.
 `scripts.task2_partition` and notebook 01 write the date into two tracked files in `data/manifests/`; the split itself stays the same.
 
 **Inference example.** `python -m scripts.predict` with the message in the figure prints the three matters above, each with its values:
@@ -221,7 +222,7 @@ scripts/        code shared by the notebooks; scripts/qs/ holds generation, mode
 data/           data card, training and development messages, samples, BANKING77 split
 results/        run2/ is the final test; run1*/, interim/ and model_a_scope/ belong to the midterm
 visuals/        figures
-docs/           annotation guides, references, midterm report; post_midterm/ has the plan and the result files
+docs/           annotation guides, references, midterm report; post_midterm/ shows how the final system was built
 configs/        settings of the midterm detector and cue rules
 tests/          offline tests
 ```
@@ -229,8 +230,8 @@ tests/          offline tests
 | Notebooks | Stage |
 | --- | --- |
 | 01–02 | assignments and generation |
-| 03–07 | midterm system: export, analysis, review, models, demo |
-| 08–13 | small checks before the full run: examples, reader, models, scorer, acceptance rules, telling words |
+| [midterm/](notebooks/midterm/) 03–07 | midterm system: export, analysis, review, models, demo |
+| [checks/](notebooks/checks/) 09–13 | small checks before the full run: reader, models, scorer, acceptance rules, telling words |
 | 14–15 | training, tuning and errors on development data |
 | 16–17 | building the test and its answers |
 | 18–20 | language-model baselines, final models, the one-time test |
@@ -251,7 +252,11 @@ How the project changed after feedback: [since the proposal](docs/changes_since_
 ## Team
 
 Liza and Shai worked on every part together, in meetings and on Discord: the task and label rules, the data, the models, the experiments, the slides and the documents.
-We wrote the code together, mostly on Shai's computer, so most commits carry Shai's name. They do not show who did what.
+We worked on the code together, mostly on Shai's computer, so most commits carry Shai's name. They do not show who did what.
+
+We chose the task, set the label rules, made the decisions, wrote and labelled test messages, and checked the work. We are responsible for all of it.
+
+**AI assistance.** Under our direction, an AI assistant (Claude) wrote much of the code and first drafts of the documents.
 
 | | Liza | Shai |
 | --- | --- | --- |
@@ -260,7 +265,7 @@ We wrote the code together, mostly on Shai's computer, so most commits carry Sha
 | Test messages written | 12 | 12 |
 | Messages of the other author labelled | 12 | 12 |
 
-Language models wrote and checked the generated messages, as described above. AI assistants also helped with code, analysis and documents.
+Language models wrote and checked the generated messages, as described above.
 
 ## Licences of what we use
 

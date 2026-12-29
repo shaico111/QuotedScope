@@ -196,6 +196,6 @@ def test_rq2_oracle_tags_are_unchanged():
 
 
 def test_demo_notebook_loads_the_active_detector():
-    nb = json.loads((_ROOT / "notebooks" / "07_demo.ipynb").read_text("utf-8"))
+    nb = json.loads((_ROOT / "notebooks" / "midterm" / "07_demo.ipynb").read_text("utf-8"))
     code = "".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
     assert "D.Detector(" in code and '"model_a"' not in code

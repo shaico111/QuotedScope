@@ -39,7 +39,7 @@ p(+1) − p(−1). For polarity, "is it raised" is 1 − p(0), kept separate fro
 | Pipeline only | works today | ignores the main suggestion | comparator |
 | **`U-att`** | targets known errors, shares data | custom module, about 60 lines | **main joint model** |
 | `U-cls` | simplest | thin data per output | comparator |
-| **`U-reg`**: 36 numbers from −1 to +1 with thresholds | literal M5, respects order | polarity not ordered (C2) | **committed comparison (E5)** |
+| **`U-reg`**: 36 numbers from −1 to +1 with thresholds | the idea from the midterm feedback, respects order | polarity not ordered (C2) | **committed comparison (E5)** |
 | One 8-way output per intent (7 states + absent) | cannot contradict itself | hides the three dimensions | not run |
 | 13th "none" output | explicit empty case | all-zero polarity already says it | not run |
 | Larger encoder (RoBERTa, DeBERTa) | maybe better | confounds RQ1 | stretch, once, on the winner |
@@ -75,7 +75,7 @@ settings for `U-cls` too. Reasons and results: [file 15](15_first_training.md).
 
 **The second learning rate matters.** With 5e-5 for every layer, `U-att` could not even memorise 20 messages (tuple F1 0.30), while
 `U-cls` could. With 1e-3 for the new layers it reaches 1.00 without a change of design. Other changes tried on dev (starting values of
-the queries, two extra terms) did not solve it. See [notebook 10](../../notebooks/10_joint_model_check.ipynb).
+the queries, two extra terms) did not solve it. See [notebook 10](../../notebooks/checks/10_joint_model_check.ipynb).
 
 **Known trap:** with 5 epochs and patience 1, Model B predicted `NOW` for everything on this small corpus. Check the
 prediction distribution after every first run.
