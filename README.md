@@ -4,7 +4,7 @@
 
 HIT B.Sc. course project, *Large Language Models for NLP*. Liza and Shai.
 
-**Start here** · [Nine-slide presentation](slides/final.pdf) · [Offline demo and verification](#run-it) · [All 14 systems](docs/post_midterm/19_test_results.md) · [Supplementary checks](results/supplementary/analysis.md)
+**Start here** · [Final presentation](slides/final.pdf) · [Offline demo and verification](#run-it) · [All 14 systems](docs/post_midterm/19_test_results.md) · [Supplementary checks](results/supplementary/analysis.md)
 
 On 47 generated pairs, training with state edits raised the fraction of fully correct pairs from 59.8% to 68.3%. On 24 messages we wrote ourselves, the joint model trained on edits got only 31.7% of whole messages right on average. A person must check each proposed action.
 
@@ -14,7 +14,7 @@ On 47 generated pairs, training with state edits raised the fraction of fully co
 
 | Presentation | PowerPoint | PDF |
 | --- | --- | --- |
-| Final (January 2027): 9 English slides | [final.pptx](slides/final.pptx) | [final.pdf](slides/final.pdf) |
+| Final (January 2027): 17 slides and 5 for questions | [final.pptx](slides/final.pptx) | [final.pdf](slides/final.pdf) |
 | Midterm (December 2026): the earlier task with four states | [midterm.pptx](slides/midterm.pptx) | [midterm.pdf](slides/midterm.pdf) |
 | Proposal (November 2026): the original single-intent design | [proposal.pptx](slides/proposal.pptx) | [proposal.pdf](slides/proposal.pdf) |
 
@@ -247,6 +247,12 @@ New-Item -ItemType Directory -Force exports | Out-Null
 | New message | After 19, run `python -m scripts.predict --model models/repeats/trial-01/final/att_CF_13 "Please cancel my transfer."`. Weights are private. Topic-only `att0` checkpoints cannot supply full states. |
 | Historical evaluation | Notebooks 16–20 document the original workflow. Keep test construction, prompt selection and notebook 20 closed for the archived test. Use the CPU checks above for its results. |
 | New synthetic data | Optional and paid. Follow [the separate workflow](docs/post_midterm/21_reproducibility.md#new-synthetic-data) for notebooks 01 and 02. The default is a training sample with no approval recorded. |
+
+**Inference example.** With a trained checkpoint, `python -m scripts.predict` on the message in the figure prints its three matters. The one that needs action:
+
+```json
+{"intent": "wrong_amount_of_cash_received", "state": "ACTIVE", "polarity": "want", "time": "now", "completion": "open"}
+```
 
 ## Repository
 
