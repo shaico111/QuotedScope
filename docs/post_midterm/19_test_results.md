@@ -1,56 +1,56 @@
-# 19 · Test results
+# 19 · Held-out test results
 
-29 December 2026. Rules: [LOCK.md](../../results/run2/LOCK.md), committed before any system was run on the test. Models: [notebook 19](../../notebooks/19_final_models.ipynb).
-Scoring, once: [notebook 20](../../notebooks/20_test_once.ipynb). All numbers: [test_results.json](../../results/run2/test_results.json).
+The [locked protocol](../../results/run2/LOCK.md) specifies two primary comparisons. [Notebook 20](../../notebooks/20_test_once.ipynb) records the original evaluation on 29 December 2026. This report uses the [frozen results](../../results/run2/test_results.json) and [saved predictions](../../data/processed/test1/). No parameters, labels or predictions changed during the additional checks.
 
 ## The two research questions
 
-| Question | Difference, 95% interval | Answer |
-| --- | --- | --- |
-| **RQ1.** Is the joint model (`att`) better than the pipeline? Tuple F1, 101 standard messages | −0.002 [−0.028, +0.023] | **Inconclusive.** We found no difference; this does not prove that they are equal |
-| **RQ2.** Do edited pairs (CF) help more than rewordings (S)? Both messages right, 47 pairs | **+0.085 [+0.023, +0.147]** | **Yes**, on generated messages |
+**RQ1 · Does Joint outperform Pipeline?** The joint model scored 0.949 with edits (CF) and 0.925 with rewordings (S). Pipeline scored about 0.939 in each condition. The primary comparison pools the per-message counts over seeds and averages the two conditions. The difference in tuple micro-F1 over 101 standard messages was **−0.0017 [−0.0285, +0.0226]**. The interval includes zero. The experiment establishes neither a winner nor equivalence.
 
-The gain in RQ2 is clear for `att` alone (+0.132 [+0.055, +0.217]) and not for the pipeline alone (+0.038 [−0.038, +0.115]). These two are secondary. With only the
-six action intents the RQ2 interval just touches 0 (+0.071 [−0.000, +0.147]).
+**RQ2 · Do state edits help more than rewordings?** Both members of a pair must have exactly the right intents and states. On 47 generated pairs, mean accuracy across Joint and Pipeline rose from **59.79% to 68.30%**, a gain of **8.51 percentage points [2.34, 14.68]**. The metric gives no partial credit for getting the edited intent alone right. The difference was +13.2 points [5.5, 21.7] for Joint and +3.8 points [−3.8, 11.5] for Pipeline. Those two comparisons are secondary.
+
+Both primary intervals use 10,000 paired bootstrap draws with seed 13 over messages or intact pairs. The five training runs stay fixed. Displayed scores are rounded once from the recomputation. Subtraction of rounded cells can change the last decimal.
 
 ## All systems
 
-End to end; mean over five seeds for the trained neural models.
+The first two metric columns use the 101 standard generated messages. Pair accuracy uses 47 generated pairs. The last two columns use 24 author messages. A tuple requires the intent and all three values. A whole message allows no extras or omissions.
 
-| System | Tuple F1 | Whole message | Both messages of a pair | Written by us (24): tuple F1 | Written by us: whole message |
-| --- | --- | --- | --- | --- | --- |
-| Haiku 5.5, zero-shot | 0.986 | 0.970 | 0.915 | **0.947** | **0.917** |
-| Haiku 5.5, few-shot | 0.983 | 0.960 | 0.957 | 0.947 | 0.917 |
-| `att`, CF | 0.949 | 0.897 | 0.711 | 0.527 | 0.317 |
-| pipeline, CF | 0.939 | 0.869 | 0.655 | 0.521 | 0.375 |
-| pipeline, S | 0.939 | 0.859 | 0.617 | 0.435 | 0.283 |
-| `reg`, CF | 0.935 | 0.850 | 0.715 | 0.474 | 0.233 |
-| `att`, S | 0.925 | 0.853 | 0.579 | 0.440 | 0.233 |
-| `reg`, S | 0.919 | 0.808 | 0.613 | 0.452 | 0.208 |
-| words x topic, CF | 0.696 | 0.515 | 0.170 | 0.438 | 0.333 |
-| Qwen2.5-1.5B, few-shot | 0.439 | 0.238 | 0.043 | 0.269 | 0.208 |
+| End-to-end system | Arm | Standard F1 (101) | Whole (101) | Both (47 pairs) | Authors F1 (24) | Authors whole (24) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Haiku 5.5 · zero-shot | - | 0.986 | 0.970 | 0.915 | 0.947 | 0.917 |
+| Haiku 5.5 · 8 examples | - | 0.983 | 0.960 | 0.957 | 0.947 | 0.917 |
+| Joint (`att`) | CF | 0.949 ± 0.007 | 0.897 | 0.711 | 0.527 | 0.317 |
+| Pipeline | S | 0.939 ± 0.011 | 0.859 | 0.617 | 0.435 | 0.283 |
+| Pipeline | CF | 0.939 ± 0.013 | 0.869 | 0.655 | 0.521 | 0.375 |
+| Joint regression (`reg`) | CF | 0.935 ± 0.009 | 0.850 | 0.715 | 0.474 | 0.233 |
+| Joint (`att`) | S | 0.925 ± 0.016 | 0.853 | 0.579 | 0.440 | 0.233 |
+| Joint regression (`reg`) | S | 0.919 ± 0.018 | 0.808 | 0.613 | 0.452 | 0.208 |
+| TF-IDF × intent | CF | 0.696 | 0.515 | 0.170 | 0.438 | 0.333 |
+| TF-IDF + intent | CF | 0.651 | 0.485 | 0.191 | 0.317 | 0.333 |
+| TF-IDF + intent | S | 0.635 | 0.455 | 0.106 | 0.286 | 0.292 |
+| TF-IDF × intent | S | 0.619 | 0.446 | 0.128 | 0.295 | 0.292 |
+| Qwen2.5-1.5B · 8 examples | - | 0.439 | 0.238 | 0.043 | 0.269 | 0.208 |
+| Qwen2.5-1.5B · zero-shot | - | 0.262 | 0.099 | 0.043 | 0.177 | 0.125 |
 
-## What it means
+Fine-tuned rows show means across five seeds. The ± value gives the sample standard deviation of standard tuple F1. Each linear configuration and prompt ran once. The additive TF-IDF model uses words, bigrams and a topic indicator. The interaction model also permits a different weight per feature for each topic. Haiku zero-shot led on standard tuple F1. Eight examples led on full pairs (45/47 versus 43/47). Both got 22 of 24 author messages entirely right.
 
-1. **Our models learned the generated messages, not yet the way people write.** On generated messages `att` CF reaches 0.949, on the 24 messages we wrote ourselves 0.527. The set
-   is small, but the drop is large and appears in every fine-tuned model. Haiku drops only from 0.986 to 0.947. This is the main limit of the project.
-2. **Edited pairs are worth making.** The same number of extra messages teaches more when one matter changes its state than when only the wording changes.
-3. **One model or two makes no measurable difference here.** The joint model needs one encoder instead of two; we did not measure speed.
-4. **Fine-tuning is far better than counting words** on generated messages: `att` against words x topic, +0.279 [+0.216, +0.341].
-5. **Learning time and completion did not help to find the topics (E3).** With λ = 0 the topic F1 is slightly higher (0.991 against 0.984; difference −0.006 [−0.014, −0.000]).
-6. **Numbers from −1 to +1 (`reg`) work about as well as classes:** `att` − `reg` is +0.010 [−0.018, +0.037] in tuple F1.
+## Planned secondary analyses
 
-## Looked at afterwards (post-hoc)
+- **Six direct actions.** The team included six actions, three problems and three questions to model what a support agent must do about each. Keeping only the six actions in both predictions and references on all 101 messages gave an RQ1 difference of −0.0113 [−0.0442, +0.0202]. For the 28 pairs where an action changed, full accuracy on those labels rose from 63.57% to 70.71%. The gain of 7.14 points [0.00, 14.65] is inconclusive. No model was retrained.
+- **Linear and regression baselines.** Across conditions, Joint exceeded TF-IDF × intent by 0.279 [0.216, 0.341] on standard tuple F1. Joint minus regression was +0.010 [−0.018, +0.037].
+- **Topic detection (E3).** The joint loss showed no clear practical benefit for finding topics. Joint minus a model without time and completion loss was −0.00632. The locked upper bound was −0.00000147, just below zero. Topic-specific development thresholds differed from full-tuple thresholds in eight of ten `att0` runs. A retrospective sensitivity check with the full-tuple thresholds gave −0.00315 [−0.01334, +0.00612]. This is weak evidence for a general claim that auxiliary training hurts.
 
-- The drop is not caused by length: the human-written messages have a median of 53 tokens, the generated ones 59, and none is cut.
-- It is mostly the **state**, not the topic. For `att` CF the topic F1 on our 24 messages is 0.92; with the true topics given, only 0.57 of the states are right.
-- It appears in the messages of both authors.
+## Additional checks after scoring
+
+The [reproducible appendix](../../results/supplementary/analysis.md) includes per-seed effects, subgroup intervals, dimension scores, topic omissions, next steps and the Qwen sensitivity check.
+
+- **Several topics.** On 38 multi-intent pairs, CF gained 5.53 points [−0.26, +11.32]. Nine single-intent pairs account for 19 of 40 additional correct model–pair decisions (47.5%). The pooled gain alone cannot establish a benefit on complex cases.
+- **Mixed states.** The 28 pairs with multiple states in each message gained 6.07 points [−1.43, +13.21]. Only 18 of these are in the 28-pair action analysis.
+- **Negative requests.** The gain was 14.62 points on the 13 pairs with `UNWANTED` and 6.18 on the remaining 34. These small groups cannot establish a difference between effects.
+- **Author writing.** Joint CF fell from 0.949 to 0.527 tuple F1 and from 0.897 to 0.317 whole-message accuracy. Its author intent F1 was 0.922. Even with the correct intents, state accuracy was only about 57%. [Examples and error counts](20_test_errors.md) show why a human must review proposed actions.
+- **Qwen.** The historical parser accepted overlong predictions. Treating those outputs as invalid changes standard zero-shot F1 from 0.262 to 0.245. Eight-example F1 stays at 0.439 because those two affected rows were in the pairs. Neither primary question uses Qwen.
 
 ## Limits
 
-- 47 pairs and 24 human-written messages are few. The 24 have no interval, and each was labelled by one person (the other author).
-- The writer and reader models are the same for training and test, and unclear messages were filtered out. So 0.949 describes this kind of text, not real customers.
-- That Haiku did well may be partly due to LLM-written data, but its score on our own messages speaks against this as the full explanation.
-- Edits also change the mix of states: 65 `UNWANTED` matters in the CF training set against 44 in S. The same generator made the training edits and the test pairs. Part of the gain from edited pairs may come from this. Looked at afterwards: +0.146 [+0.046, +0.269] on the 13 pairs with `UNWANTED`, +0.062 [−0.012, +0.138] on the other 34. Both groups are small.
-- The secondary intervals are not adjusted for the number of comparisons. The intervals cover the choice of messages, not new training data.
-- The labels do not change any more, and no model is tuned again on this test.
+The training conditions had equal numbers of messages but different distributions. CF contained 65 `UNWANTED` mentions versus 44 in S. Median character 5-gram similarity to the base was 0.539 for CF and 0.382 for S. One changed label can accompany changes in the surrounding facts. The same generator wrote the training edits and the test pairs. This comparison estimates the effect of those two data preparation procedures together.
+
+Selection for clarity can increase scores. The only alternative writing sample comes from the two project authors, each labelling the other's 12 messages. The exploratory intervals do not cover new authors, training corpora or bank traffic. There was no correction for multiple secondary comparisons. A separate future test is needed for any model changes.

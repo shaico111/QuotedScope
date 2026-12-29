@@ -5,9 +5,9 @@
 
 ## Conditions
 
-- Every system learns from the same messages (286 base + 173 rewordings `S` or 173 edits `CF`) and the same 9,005 BANKING77 questions.
+- Each condition uses 286 base messages plus 173 rewordings (`S`) or edits (`CF`). Joint and the detector also use 9,005 BANKING77 questions. The pipeline tagger sees only generated mentions. See [training exposures](21_reproducibility.md#training-exposure).
 - Up to eight settings per system, chosen on `dev_tune` only. One scorer, the same limits on topics and states.
-- Main evaluation: five folds of train, split by family, 3 seeds: 286 base messages, 182 pairs. No model saw the family it is scored on.
+- Main evaluation: five folds of train, split by family, 3 seeds: 286 base messages, 182 pairs. All variants of a held-out family stay together. A [source question can recur across folds](21_reproducibility.md#source-questions).
 - run1 is not used; its labels were never converted to the seven states.
 
 ## End to end: the system finds the topics itself
@@ -44,7 +44,7 @@ The notebook has all twelve rows, the standard deviations, and the table with th
    the same generator with the same kinds of change, so this may be smaller on other text.
 4. **Continuous numbers lose matters the customer does not want.** `reg` misses 21% (S) and 14% (CF) of `UNWANTED` and `REVERSAL` completely; `att` and the
    pipeline miss about 1%. This is the danger written down before training: a doubt between +1 and -1 lands on 0, "not raised".
-5. **One message vector is not enough.** `cls` stays near 0.41, also with three times the steps on `dev_tune` (0.52). Attention per topic and shared classifiers differ
+5. **The single-vector configuration scored lower.** `cls` stays near 0.41, also with three times the steps on `dev_tune` (0.52). Attention per topic and shared classifiers differ
    together between `cls` and `att`, so we cannot say which of the two matters.
 6. **The two pair measures tell different stories.** On the changed matter, `att` and the pipeline are equal with CF (0.793, 0.789). On both messages, `att` is ahead
    (0.692, 0.630); over both arms this lead is not conclusive.
