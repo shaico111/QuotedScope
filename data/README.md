@@ -22,7 +22,9 @@ What exists, what is published, and what the data can and cannot be used for.
 | `families.jsonl` | 752 accepted messages in 368 assignments | source of the files above; also has 26 training messages from incomplete families and one development message |
 
 Each message has `record_id`, `message`, `intents`, `group_id` (its family), `role` (`standard`, or `contrast_a` and `contrast_b` for the two halves of a pair) and `changed_label`.
-`python -m scripts.run2_data restore` puts them where the notebooks read them.
+Each arm file repeats 173 bases already in `train_main`. Adding only the 173 children gives 459 training messages per condition. Across the two conditions, 286 + 173 + 173 = 632 distinct messages. The 26 unused training variants and one unused development message explain the gap between 752 accepted and 725 used before testing.
+
+`python -m scripts.run2_data restore` creates a separate legacy layout with gold fold records only. The revised training notebooks read the published files directly.
 
 ## Files in `processed/test1/`
 
@@ -31,7 +33,7 @@ Each message has `record_id`, `message`, `intents`, `group_id` (its family), `ro
 | `messages_and_answers.json` | `standard` (101 messages), `pairs` (47 pairs, 94 messages) and `human` (24 messages written by us), with our answers |
 | `predictions.json` | one list per training seed: `end_to_end` (all 14 systems), `topics_given` (the 10 trained systems, with the true intents given) and `topics` (intent scores, 6 entries) |
 
-These are the exact files that were scored; their fingerprints were fixed in [results/run2](../results/run2/). `python -m scripts.run2_test` scores them again. The pair that is not scored (`r2-test-c0017`) is not in the file.
+The answer digest was recorded before scoring. The saved prediction digest identifies the output afterwards. See [the manifests](../results/run2/), `python -m scripts.run2_test` and `python -m scripts.verify_release`. The pair that is not scored (`r2-test-c0017`) is not in the file.
 Please do not train on them. The test is used up for us: a new model needs new test messages.
 
 ## Fields of a sample
@@ -65,18 +67,17 @@ They are a quick first look at the training set.
 Prompts: [pipeline_v2.py](../scripts/qs/pipeline_v2.py). Cost: $4.60 for training and development, $1.25 for the test.
 
 **Test labels.** Liza and Shai labelled the 221 messages by the guide. The assigned states were not in the labelling sheets.
-They labelled 60 messages both, separately and without discussing them, and agreed on everything (κ = 1.0). These messages had already been filtered for clarity.
-Three messages were discussed and decided together. Each author's 12 own messages were labelled by the other.
-Shai recorded the answers through an AI tool; the decisions were Shai's ([details](../docs/post_midterm/17_test_set.md)). This differs from our plan.
-An AI assistant checked our 24 messages against their assigned states; the wording is ours.
+The two submissions matched on scored intents in 60 shared, prefiltered messages and on the labels for all 112 common mentions (reported κ = 1.0). Three cases went to discussion. Each author labelled the other author's 12 messages. The workflow included assistance with preparation, review and entry. [The annotation record](../docs/post_midterm/17_test_set.md) describes the roles and the limits of this figure.
 
-**Leakage.** Training and development use the BANKING77 training split, the test uses its test split. A base message and its versions stay in one part.
+219 of the 221 final labels matched their assignments. Separately, the equal-state pair `r2-test-c0017` failed the contrast rule. This left 219 messages for scoring. Only the training and development files should be used for model selection.
+
+**Leakage.** Training and development use the BANKING77 training split, the test uses its test split. A base message and its versions stay in one part. [Split reconstruction](../docs/post_midterm/21_reproducibility.md#source-questions) found reused source questions across training folds and inside the test set.
 
 ## Limits
 
 - English, single messages, 12 intents, at most three matters.
 - The text is synthetic, except 24 test messages. It does not represent real customers of a bank. All personal names in the messages are invented, also in the 24 that we wrote.
-- The number of matters gives a hint about the state: `FULFILLED` and `REFUSED_CLOSED` never stand alone (0 of the 89 training messages with one matter).
-- Unclear messages were removed (15.8% of the standard test assignments), so scores are optimistic.
-- Eight ways of wording each state were too narrow: models trained on this data drop from 0.95 to 0.53 on messages written by us.
+- The number of matters gives a hint about the state: `FULFILLED` and `REFUSED_CLOSED` never stand alone (0 of 89 one-matter bases, 0 of 195 one-matter texts across the training pool and 0 of 142 per arm).
+- 19 of 120 standard assignments failed the combined checks. Filtering may favour easier messages.
+- Five of seven states have eight writing hints each. `ACTIVE` and `UNWANTED` have no such eight-item list. The joint CF model scored 0.949 tuple F1 on generated standard messages and 0.527 on the 24 messages written by us. The comparison does not isolate the cause of the gap.
 - Do not use it to act on real requests without a person checking.
