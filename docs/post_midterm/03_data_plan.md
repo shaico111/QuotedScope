@@ -208,4 +208,4 @@ The midterm data is analysed in notebook 04 and the final data in [notebook 23](
 ## Publishing the data
 
 The training and development messages are published with labels and splits ([data card](../../data/README.md)). They are synthetic, and the BANKING77
-attribution (CC-BY-4.0) is kept. The test messages are not published, except for six examples.
+attribution (CC-BY-4.0) is kept. The test messages were published after the test was scored: [data/processed/test1](../../data/processed/test1/).

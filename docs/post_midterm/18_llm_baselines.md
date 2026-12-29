@@ -24,8 +24,8 @@ few-shot. The long prompt with the rules of our guide was worse in all six compa
 
 ## How to read this
 
-- **The data may favour an LLM.** Other LLMs wrote the messages, and another LLM rejected those it did not read as intended. So hard or ambiguous messages are missing. The human
-  labels and the 24 human-written messages of the test are the first check of this.
+- **The data may favour an LLM.** Other LLMs wrote the messages, and another LLM rejected those it did not read as intended. So hard or ambiguous messages are missing. Our
+  labels and the 24 messages that we wrote for the test are the first check of this.
 - **The research questions do not change.** RQ1 compares two ways to build a small model on the same data, RQ2 two kinds of training data. Neither claims to beat a large LLM.
 - **What we can no longer say** is that a trained model is needed to solve this task. A small model still runs locally: no message leaves the bank and there is no price per
   message. We have not measured speed.

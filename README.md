@@ -95,9 +95,9 @@ A disagreement gets one repair; after that the message is rejected. Of 938 train
 
 *Every allowed combination of intent and state occurs (a dash is excluded by the rules), and the edits are spread evenly over eight kinds of change. 66% of the training messages have two or three matters, and in 94% of these the states differ. More: [notebook 23](notebooks/23_eda_run2.ipynb).*
 
-**Test labels:** we labelled all 221 messages by the written guide, 60 of them both of us, separately and without discussing them, with full agreement (κ = 1.0). Those messages had been filtered for clarity first. Shai recorded the answers through an AI tool; the decisions were Shai's ([details](docs/post_midterm/17_test_set.md)).
+**Test labels:** we labelled all 221 messages by the written guide, 60 of them both of us, separately and without discussing them, with full agreement (κ = 1.0). Those messages had been filtered for clarity first. Shai recorded the answers through an AI tool; the decisions were Shai's ([details](docs/post_midterm/17_test_set.md)). This differs from our plan. An AI assistant checked our 24 messages against their assigned states; the wording is ours.
 
-All training and development messages are in [data/processed/run2](data/processed/run2/); 50 of them to read first are in [data/samples](data/samples/train_samples.jsonl). Fields, counts, filters and limits: [data card](data/README.md).
+All training and development messages are in [data/processed/run2](data/processed/run2/); 50 of them to read first are in [data/samples](data/samples/train_samples.jsonl). The test messages, our answers and all predictions are in [data/processed/test1](data/processed/test1/). Fields, counts, filters and limits: [data card](data/README.md).
 Prompts: [pipeline_v2.py](scripts/qs/pipeline_v2.py).
 
 ## Models
@@ -191,7 +191,8 @@ In a clean clone 8 tests are skipped, because they need private data or trained 
 On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware.
 
 **From a clean clone** you can run the tests, make the figures, and tune and train every model on the same data as we did. Notebook 19 stops if the data differs from the locked experiment.
-**Not published:** the test messages and their answers, so the test itself cannot be scored again, and the checkpoints. The predictions are fixed by a fingerprint in the result file.
+The test can be scored again from the saved predictions of every system: `python -m scripts.run2_test` checks the fingerprints, computes the main results and compares them with ours.
+**Not published:** the trained models.
 
 | Step | Command | Needs |
 | --- | --- | --- |
@@ -200,7 +201,8 @@ On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware
 | Tuning | the nbconvert command with `notebooks/14_train_compare.ipynb` | training data, GPU |
 | Final models | the same with `notebooks/19_final_models.ipynb` | training data, GPU |
 | One message | `.venv\Scripts\python -m scripts.predict "your message"` | a trained model |
-| Test | `notebooks/20_test_once.ipynb` | trained models, unpublished test data |
+| **Test scores** | `.venv\Scripts\python -m scripts.run2_test` | nothing |
+| Test, the original run | `notebooks/20_test_once.ipynb` | our trained models and local files |
 | New data (optional) | notebooks 01 and 02 with a new `RUN` name | API key, about $5 |
 
 For paid steps copy `.env.example` to `.env` and fill in `OPENROUTER_API_KEY` (never commit `.env`). Paid calls are refused unless you also set this in the terminal: `$env:QS_ALLOW_PAID_API = "1"`.
@@ -219,7 +221,7 @@ Notebooks 14 and 19 save over `results/run2/dev_comparison.json` and `results/ru
 slides/         proposal, midterm and final presentation, each as .pptx and .pdf
 notebooks/      every step, numbered (table below)
 scripts/        code shared by the notebooks; scripts/qs/ holds generation, models and scoring
-data/           data card, training and development messages, samples, BANKING77 split
+data/           data card, all messages, test answers and predictions, samples, BANKING77 split
 results/        run2/ is the final test; run1*/, interim/ and model_a_scope/ belong to the midterm
 visuals/        figures
 docs/           annotation guides, references, midterm report; post_midterm/ shows how the final system was built
@@ -265,8 +267,15 @@ We chose the task, set the label rules, made the decisions, wrote and labelled t
 | Test messages written | 12 | 12 |
 | Messages of the other author labelled | 12 | 12 |
 
+Parts that one of us led:
+
+- **Liza:** the first README and work plan, the check of our label types for all 77 BANKING77 intents, separate experiments with generation and annotation in December, two scoring rules of the test lock, and a review of the answers notebook that led to three fixes.
+- **Shai:** running the generation, the training and the final test, the rule for “not yet” messages, and making messages that we wrote ourselves a fixed part of the test.
+
 Language models wrote and checked the generated messages, as described above.
 
-## Licences of what we use
+## Licence
 
-BANKING77 is CC-BY-4.0 (PolyAI). DistilBERT and Qwen2.5-1.5B are Apache-2.0. BANKING77 is downloaded by notebook 01 and its text is not copied here.
+Our code, our documents and the data we made are under the [MIT licence](LICENSE). The BANKING77 material in `data/manifests` stays under CC-BY-4.0.
+
+What we use: BANKING77 ([PolyAI](https://huggingface.co/datasets/PolyAI/banking77)) is [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). DistilBERT and Qwen2.5-1.5B are Apache-2.0. [data/manifests](data/manifests/) contains its labels, our split and a few quoted questions; the full text is downloaded by notebook 01 and not copied here.

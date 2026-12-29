@@ -3,7 +3,7 @@
 29 December 2026. Code and all numbers: [notebook 21](../../notebooks/21_test_errors.ipynb). Results: [file 19](19_test_results.md).
 
 **Everything here was looked at after the results (post-hoc).** It describes the errors; it does not prove their cause. No label, model or setting changed.
-The test messages are not published, so this file names ids only.
+This file names ids; the messages are in [data/processed/test1](../../data/processed/test1/).
 
 ## Result
 

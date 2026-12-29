@@ -9,7 +9,7 @@ their family. Models and settings are frozen; nothing was changed because of thi
 
 - 468 messages, 12 runs each (`att` and pipeline, both arms, 3 seeds): 173 are never wrong, 111 are wrong in at least half of the runs, 39 in at least ten.
 - The assistant read all 111 and gave each of the 39 hardest a main cause. It found no wrong label. This is not independent: the assistant also wrote the
-  generation prompts and read the data before. The human labels of the test are the independent check.
+  generation prompts and read the data before. Our labels of the test are the independent check.
 
 | Main cause of the 39 hardest | Messages | Whose problem |
 | --- | --- | --- |
