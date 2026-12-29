@@ -101,7 +101,9 @@ A disagreement gets one repair; after that the message is rejected. Of 938 train
 
 **Test labels.** We labelled 221 messages. One pair no longer changed state after labelling, leaving 101 standard messages, 47 intact pairs and 24 author messages for scoring (219 total). Separately, 219 of 221 final answers matched their original assignments. These counts measure different things.
 
-On 60 shared, prefiltered messages, the authors agreed on the intents and the labels of all 112 common mentions before discussion (reported κ = 1.0). [Labelling and assistance](docs/post_midterm/17_test_set.md) explains the limited scope of this agreement and the use of tools. The public archive contains the final answers and the agreement summary.
+On 60 shared, prefiltered messages, the authors agreed on the intents and the labels of all 112 common mentions before discussion (reported κ = 1.0). The public archive contains the final answers and the agreement summary.
+
+Shai recorded the answers through an AI tool; the decisions were Shai's ([details](docs/post_midterm/17_test_set.md)). This differs from our plan. An AI assistant checked our 24 messages against their assigned states; the wording is ours.
 
 All training and development messages are in [data/processed/run2](data/processed/run2/); 50 of them to read first are in [data/samples](data/samples/train_samples.jsonl). The 219 scored test messages, our answers and all predictions are in [data/processed/test1](data/processed/test1/). Fields, counts, filters and limits: [data card](data/README.md).
 Prompts: [pipeline_v2.py](scripts/qs/pipeline_v2.py).
@@ -120,7 +122,7 @@ Prompts: [pipeline_v2.py](scripts/qs/pipeline_v2.py).
 | Linear model | TF-IDF and logistic regression, with and without word × intent features | shows what words and bigrams can predict |
 | Claude Haiku 5.5, Qwen2.5-1.5B | prompted, with no examples or 8 examples; Haiku with medium reasoning effort | models that we did not train |
 
-DistilBERT is small enough to train every design five times on one GPU. The task allows only valid states for each intent and up to three intents. The original LLM parser accepted four in-scope intents in 9 of 219 Qwen zero-shot outputs and 2 of 219 Qwen eight-example outputs. The published scores retain those rows. Neither primary comparison uses Qwen.
+DistilBERT is small enough to train every design five times on one GPU. The task allows only valid states for each intent and up to three intents. The original LLM parser accepted four in-scope intents in 9 of 219 Qwen zero-shot outputs and 2 of 219 Qwen eight-example outputs. The published scores retain those rows. Qwen had 25 invalid zero-shot replies and 14 invalid eight-example replies. [Counting over-limit replies as invalid](results/supplementary/analysis.md#qwen-and-the-three-topic-limit) raises those counts to 34 and 16. Neither primary comparison uses Qwen.
 Code: [joint.py](scripts/qs/joint.py), [staged.py](scripts/qs/staged.py), [words.py](scripts/qs/words.py), [llm.py](scripts/qs/llm.py). Designs that we tried and dropped: [file 04](docs/post_midterm/04_models_and_experiments.md).
 
 ## Training
@@ -290,7 +292,7 @@ We worked on the code together, mostly on Shai's computer, so most commits carry
 
 We chose the task, set the label rules, made the decisions, wrote and labelled test messages, and checked the work. We are responsible for all of it.
 
-**AI assistance.** Claude helped write code and initial documentation. ChatGPT helped review the work, revise software and prepare the presentation. [The annotation record](docs/post_midterm/17_test_set.md) covers assistance with the labelling workflow.
+**AI assistance.** Under our direction, an AI assistant (Claude) wrote much of the code and first drafts of the documents.
 
 | | Liza | Shai |
 | --- | --- | --- |
