@@ -6,6 +6,7 @@ HIT course project, *Large Language Models for NLP* (LLM Course 5). Liza and Sha
 
 | Presentation | PowerPoint | PDF |
 | --- | --- | --- |
+| Final (Jan 2027): 17 slides + 5 Q&A, Hebrew speaker notes | [slides/final.pptx](slides/final.pptx) | [slides/final.pdf](slides/final.pdf) |
 | Midterm (Dec 2026): 16 slides + 3 Q&A, Hebrew speaker notes | [slides/midterm.pptx](slides/midterm.pptx) | [slides/midterm.pdf](slides/midterm.pdf) |
 | Proposal (Nov 2026): original single-intent design | [slides/proposal.pptx](slides/proposal.pptx) | [slides/proposal.pdf](slides/proposal.pdf) |
 
