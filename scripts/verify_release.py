@@ -18,6 +18,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 GOLD_HASH = "1c61d2b7de3eb3826e779747135a0dce8ad79f57f6098944ca4396728d85ef8a"
 PRED_HASH = "63125b39e8e4b4ed01071b3797eece3dc5768069302dfea9029ccf8db47c79f5"
+# Reference from PR 5, with LF line endings, for every recorded threshold and weight ID.
+MODELS_HASH = "5e8329f3314ffd1e5cdfb6df2587d8f6fe77069fa44d43a1b5b6d57a9098e382"
 # Post-hoc fingerprint of the ordered gold IDs and every anonymous topic array in PR 5.
 ORDERED_TOPICS_HASH = "ad42f4e7ba5046de31a99bdd4df374c9773276fef379b6171fd71f15c90e7ef1"
 SEEDS = (13, 21, 42, 87, 100)
@@ -206,6 +208,14 @@ def prepare(gold, saved, models):
     return Release(std, pairs, own, truth, preds, saved["topics"], thresholds)
 
 
+def read_model_manifest(path):
+    """Check the recorded settings and identifiers, including those unused in scoring."""
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    require(hashlib.sha256(raw).hexdigest() == MODELS_HASH,
+            f"Model manifest differs from PR 5 in {path}")
+    return json.loads(raw)["models"]
+
+
 def read_release(root=ROOT):
     data, out = root / "data/processed/test1", root / "results/run2"
     results = load(out / "test_results.json")
@@ -214,7 +224,7 @@ def read_release(root=ROOT):
     require(results["sha256_predictions"] == PRED_HASH, "Unexpected predictions fingerprint")
     gold = load(data / "messages_and_answers.json", GOLD_HASH)
     saved = load(data / "predictions.json", PRED_HASH)
-    models = load(out / "final_models.json")["models"]
+    models = read_model_manifest(out / "final_models.json")
     return prepare(gold, saved, models), results
 
 
@@ -574,7 +584,7 @@ def main():
         require(count == 924, f"Unexpected scalar count {count}")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(1, f"Verification failed. {exc}\n")
-    print(f"Verified {count} scalar fields including flags, metadata and nulls at published precision.\n"
+    print(f"Verified the recorded model manifest and {count} scalar fields including flags, metadata and nulls at published precision.\n"
           "Checked 219 IDs in every run, all 30 topic arrays and 4,380 keyed topic selections.\n"
           "The archive cannot establish how many private test runs occurred or independently "
           "identify anonymous rows in the original inference process.",
