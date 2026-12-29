@@ -169,6 +169,27 @@ def tuple_f1(gold: list[list[dict]], pred: list[list[dict]]) -> float:
     return 2 * tp / total if total else 0.0
 
 
+def tune_topic_tau(prob: np.ndarray, dev_tune: list[dict]) -> float:
+    """Reproduce the E3 topic micro-F1 objective and tie breaks on development data."""
+    if prob.shape != (len(dev_tune), len(LABELS)) or not np.isfinite(prob).all():
+        raise ValueError("Expected one finite score per development row and topic.")
+    gold = [{x["label"] for x in row["intents"]} for row in dev_tune]
+    positives = sum(map(len, gold))
+    if not positives:
+        raise ValueError("Topic calibration needs labelled development examples.")
+    top = np.argsort(-prob, axis=1, kind="stable")[:, :3]
+
+    def objective(tau):
+        hits = found = 0
+        for scores, indices, truth in zip(prob, top, gold, strict=True):
+            predicted = {LABELS[i] for i in indices if scores[i] >= tau}
+            hits += len(predicted & truth)
+            found += len(predicted)
+        return 2 * hits / (positives + found), -abs(tau - 0.5), tau
+
+    return max(TAUS, key=objective)
+
+
 def tune(kind: str, out: np.ndarray, gold: list[list[dict]]) -> tuple[dict, float]:
     """Thresholds from dev_tune, and their tuple micro-F1. "reg" has five. First the two cuts of T and the two of C, each
     pair by its accuracy on the gold intents; then tau by tuple micro-F1. (Improving one threshold at a time on tuple F1
