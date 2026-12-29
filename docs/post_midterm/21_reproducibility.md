@@ -27,6 +27,10 @@ Run these from the project root with Python 3.12. Only the last command requires
 
 The independent check validates 219 record IDs in each keyed run, 30 topic probability arrays, and the selected intent sets for 4,380 Joint and Pipeline outputs. It uses fixed fingerprints of the PR files. The topic arrays have no individual row IDs. A digest of their order pins this copy, and matching the corresponding end-to-end topics checks the identifiable systems. The topic-only `att0` ablation has no keyed full-state output. The files cannot authenticate its original ordering independently, establish how many private runs took place or prove which private weights produced every prediction.
 
+The independent verifier also checks the archived `final_models.json` against a fingerprint taken from PR 5 after the experiment. It normalizes Windows line endings for this file. The check detects edits to the recorded thresholds and weight identifiers. Verifying the actual weights requires the checkpoints.
+
+For future reruns, notebook 19 records the topic F1 threshold in `topic_tau` for Joint, Pipeline and the topic-only ablation. It keeps the original tuple threshold in `thresholds.tau`. Both use the development tuning split. The historical manifest stays unchanged.
+
 The [lock](../../results/run2/LOCK.md) records the decisions before scoring. The answer manifest identifies the reference file. The prediction hash identifies the outputs after scoring. Neither a replay nor an independent recalculation is a new test.
 
 ## Source questions
