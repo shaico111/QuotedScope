@@ -25,11 +25,9 @@ import torch  # must be imported before pandas/pyarrow on Windows (otherwise c10
 import numpy as np
 import pandas as pd
 from torch.utils.data import DataLoader
-from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.task2_partition import label_names  # noqa: E402
 
 CFG = {"checkpoint": "distilbert/distilbert-base-uncased", "max_length": 128, "batch_size": 32, "lr": 5e-5,
        "weight_decay": 0.01, "warmup_ratio": 0.1, "max_epochs": 5, "patience": 1, "seed": 13}
@@ -82,6 +80,9 @@ def evaluate(model, tok, df, device) -> dict:
 def main(labels=None, seed=None, out_model=OUT_MODEL, out_res=OUT_RES) -> None:
     """Defaults reproduce the historical 77-way baseline. `labels` restricts the classifier (and every split) to
     those labels, with contiguous output ids in the given order."""
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
+    from scripts.task2_partition import label_names
+
     cfg = dict(CFG, seed=CFG["seed"] if seed is None else seed)
     set_seed(cfg["seed"])
     device = "cuda" if torch.cuda.is_available() else "cpu"

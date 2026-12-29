@@ -1,7 +1,7 @@
 """The published training and development messages (data/processed/run2/).
 
     python -m scripts.run2_data restore    puts them where the notebooks look (data/pipeline/run2/); never overwrites a run
-    python -m scripts.run2_data publish    writes the published files from a finished local run
+    python -m scripts.run2_data publish    exports a local run into a fresh ignored directory
 
 `families.jsonl` has one line per assignment with its accepted messages (base, S, CF). The other files are the datasets
 that `pipeline.export` makes from it.
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import tempfile
 from pathlib import Path
 
 from scripts.qs import pipeline as P
@@ -57,20 +58,27 @@ def write(path: Path, rows: list[dict]) -> None:
 
 def publish() -> None:
     families = [c for c in map(compact, read(RUN / "results.jsonl")) if c]
-    write(PUBLIC / "families.jsonl", families)
-    print(json.dumps(P.export(families, PUBLIC)))
+    target = ROOT / "exports" / "run2"
+    target.mkdir(parents=True, exist_ok=False)
+    write(target / "families.jsonl", families)
+    print(json.dumps(P.export(families, target)))
+    print(f"Local export under {target}. The published data is unchanged.")
 
 
 def restore() -> None:
-    if (RUN / "results.jsonl").exists():
-        raise SystemExit(f"{RUN.relative_to(ROOT)} already holds a run; nothing was changed")
+    if RUN.exists() or RUN.is_symlink():
+        raise SystemExit(f"{RUN.relative_to(ROOT)} already exists. Nothing was changed.")
     families = read(PUBLIC / "families.jsonl")
-    write(RUN / "results.jsonl", families)
-    P.export(families, RUN / "datasets")
-    held = RUN / "training" / "held_predictions.json"          # notebook 14 replaces it with the full file
-    held.parent.mkdir(parents=True, exist_ok=True)
-    held.write_text(json.dumps({"gold": fold_gold(families), "predictions": {}}, ensure_ascii=False), encoding="utf-8")
-    print(f"{len(families)} assignments restored to {RUN.relative_to(ROOT).as_posix()}")
+    RUN.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=RUN.parent) as parent:
+        stage = Path(parent) / "restore"
+        write(stage / "results.jsonl", families)
+        P.export(families, stage / "datasets")
+        held = stage / "training" / "held_predictions.json"
+        held.parent.mkdir()
+        held.write_text(json.dumps({"gold": fold_gold(families), "predictions": {}}, ensure_ascii=False), encoding="utf-8")
+        stage.rename(RUN)
+    print(f"{len(families)} assignments restored to {RUN.relative_to(ROOT).as_posix()} (gold only)")
 
 
 if __name__ == "__main__":
