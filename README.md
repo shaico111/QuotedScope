@@ -97,7 +97,7 @@ A disagreement gets one repair; after that the message is rejected. Of 938 train
 
 **Test labels:** we labelled all 221 messages by the written guide, 60 of them both of us, separately and without discussing them, with full agreement (κ = 1.0). Those messages had been filtered for clarity first. Shai recorded the answers through an AI tool; the decisions were Shai's ([details](docs/post_midterm/17_test_set.md)). This differs from our plan. An AI assistant checked our 24 messages against their assigned states; the wording is ours.
 
-All training and development messages are in [data/processed/run2](data/processed/run2/); 50 of them to read first are in [data/samples](data/samples/train_samples.jsonl). The test messages, our answers and all predictions are in [data/processed/test1](data/processed/test1/). Fields, counts, filters and limits: [data card](data/README.md).
+All training and development messages are in [data/processed/run2](data/processed/run2/); 50 of them to read first are in [data/samples](data/samples/train_samples.jsonl). The 219 scored test messages, our answers and all predictions are in [data/processed/test1](data/processed/test1/). Fields, counts, filters and limits: [data card](data/README.md).
 Prompts: [pipeline_v2.py](scripts/qs/pipeline_v2.py).
 
 ## Models
@@ -166,8 +166,8 @@ Trained neural models: mean of five seeds. All 14 rows, deviations and intervals
 
 ## Errors
 
-On our own messages the joint model usually finds the intent and misses the state: 79% of its wrong states are `ACTIVE`. The wording fits as an explanation: 24% of
-our three-word phrases occur in the training data, against 53% for the generated test. Details, looked at after the test: [error analysis](docs/post_midterm/20_test_errors.md).
+On our own messages the joint model usually finds the intent and misses the state: 79% of its wrong states are `ACTIVE`. The wording fits as an explanation: in a typical (median) message of ours, 24% of
+the three-word phrases occur in the training data, against 53% for the generated test. Details, looked at after the test: [error analysis](docs/post_midterm/20_test_errors.md).
 
 | Message (written by us) | Right answer | Joint model | Likely cause |
 | --- | --- | --- | --- |
@@ -202,6 +202,7 @@ The test can be scored again from the saved predictions of every system: `python
 | Final models | the same with `notebooks/19_final_models.ipynb` | training data, GPU |
 | One message | `.venv\Scripts\python -m scripts.predict "your message"` | a trained model |
 | **Test scores** | `.venv\Scripts\python -m scripts.run2_test` | nothing |
+| Test errors | the nbconvert command with `notebooks/21_test_errors.ipynb` | training data (`restore`), no GPU |
 | Test, the original run | `notebooks/20_test_once.ipynb` | our trained models and local files |
 | New data (optional) | notebooks 01 and 02 with a new `RUN` name | API key, about $5 |
 
@@ -247,6 +248,7 @@ How the project changed after feedback: [since the proposal](docs/changes_since_
 - English, single messages, 12 intents and at most three matters.
 - Almost all text is generated, and unclear messages were removed (15.8% of the standard test messages), so the scores are optimistic.
 - 47 pairs and 24 messages written by us are small samples.
+- Edits also change the mix of states: 65 `UNWANTED` matters in the CF training set against 44 in S. The same generator made the training edits and the test pairs. Part of the gain from edited pairs may come from this ([details](docs/post_midterm/19_test_results.md#limits)).
 - The system is not ready for customers. A person should check every action.
 
 **Next:** collect about 20 messages written by people for each state, train on them, and score 100 new ones.

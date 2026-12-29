@@ -25,7 +25,7 @@ This file names ids; the messages are in [data/processed/test1](../../data/proce
 | Our messages hold more hard states | With the same mix of states, the generated messages would still give 0.96 | Not the reason |
 | Our messages are longer | Median 53 tokens against 59 (file 19) | Not the reason |
 | Our messages are unclear | Haiku gets 22 of the 24 fully right | Unlikely as the main reason |
-| **Our messages are worded differently** | 24% of their three-word phrases occur in the training data, against 53% for the generated standard messages | Fits |
+| **Our messages are worded differently** | in the median message 24% of the three-word phrases occur in the training data, against 53% for the generated standard messages | Fits |
 
 The clearest case is a refusal the customer accepts (`REFUSED_CLOSED`). The writer model was given eight ways to say it, such as "it isn't worth arguing about".
 

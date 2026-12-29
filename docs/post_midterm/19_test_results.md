@@ -51,5 +51,6 @@ End to end; mean over five seeds for the trained neural models.
 - 47 pairs and 24 human-written messages are few. The 24 have no interval, and each was labelled by one person (the other author).
 - The writer and reader models are the same for training and test, and unclear messages were filtered out. So 0.949 describes this kind of text, not real customers.
 - That Haiku did well may be partly due to LLM-written data, but its score on our own messages speaks against this as the full explanation.
+- Edits also change the mix of states: 65 `UNWANTED` matters in the CF training set against 44 in S. The same generator made the training edits and the test pairs. Part of the gain from edited pairs may come from this. Looked at afterwards: +0.146 [+0.046, +0.269] on the 13 pairs with `UNWANTED`, +0.062 [−0.012, +0.138] on the other 34. Both groups are small.
 - The secondary intervals are not adjusted for the number of comparisons. The intervals cover the choice of messages, not new training data.
 - The labels do not change any more, and no model is tuned again on this test.
