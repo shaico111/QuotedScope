@@ -26,6 +26,7 @@ Read this file first. It is enough to understand the direction; the numbered fil
 | [17_test_set.md](17_test_set.md) | The fixed test set and what Shai and Liza do with it |
 | [18_llm_baselines.md](18_llm_baselines.md) | LLM baselines on development data: Haiku 5.5 is above our trained systems, Qwen far below |
 | [19_test_results.md](19_test_results.md) | **The test results**: no clear winner in RQ1, edited pairs help (RQ2), and a large drop on messages written by people |
+| [20_test_errors.md](20_test_errors.md) | **Error analysis of the test** (post-hoc): on our own messages the models fall back to `ACTIVE`; three successes and three failures |
 
 ## The project in one minute
 
@@ -167,3 +168,4 @@ A new contributor without access to that desktop can read all results but cannot
 | 2026-12-28 | The 24 human-written messages exist. Shai's two labelling sheets are full; Liza has done 20 of 128 and still has Shai's 12 |
 | 2026-12-29 | Liza's test sheet is full (128 of 128, no format problem). She then labelled Shai's 12, so all sheets are full. Full agreement on the 60 shared messages; 3 of 221 messages were discussed and decided. Test answers fixed: 101 standard, 47 pairs, 24 human-written; gate G4 passed. Both approved the experiment lock; it is in force |
 | 2026-12-29 | Final models trained and frozen, test scored once. RQ1 inconclusive (-0.002), RQ2 +0.085 [+0.023, +0.147]. The fine-tuned models drop to about 0.5 tuple F1 on the 24 human-written messages; Haiku stays at 0.947 |
+| 2026-12-29 | Error analysis of the test, post-hoc (notebook 21, file 20): on our own messages 79% of the wrong states of `att` CF say `ACTIVE`; unfamiliar wording fits as the reason. Three successes and three failures picked. No label or model changed |
