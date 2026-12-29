@@ -75,7 +75,7 @@ An AI assistant checked our 24 messages against their assigned states; the wordi
 ## Limits
 
 - English, single messages, 12 intents, at most three matters.
-- The text is synthetic, except 24 test messages. It does not represent real customers of a bank. Names in the generated messages are invented.
+- The text is synthetic, except 24 test messages. It does not represent real customers of a bank. All personal names in the messages are invented, also in the 24 that we wrote.
 - The number of matters gives a hint about the state: `FULFILLED` and `REFUSED_CLOSED` never stand alone (0 of the 89 training messages with one matter).
 - Unclear messages were removed (15.8% of the standard test assignments), so scores are optimistic.
 - Eight ways of wording each state were too narrow: models trained on this data drop from 0.95 to 0.53 on messages written by us.
