@@ -1,112 +1,161 @@
 # QuotedScope
 
-**Which banking requests appear in one customer message, and what state is each one in?**
+**One bank customer message can raise several matters. Which ones, and what does the customer want for each?**
 
-HIT course project, *Large Language Models for NLP* (LLM Course 5). Liza and Shai.
+HIT B.Sc. course project, *Large Language Models for NLP*. Liza and Shai.
+
+![Visual abstract: message, joint model, matters with states, data and results](visuals/visual_abstract.png)
+
+*A message goes in; every matter comes out with its state, which tells the bank what to do. Below: how the data was made, and the result on a test that was scored once.*
 
 | Presentation | PowerPoint | PDF |
 | --- | --- | --- |
-| Final (Jan 2027): 17 slides + 5 Q&A, Hebrew speaker notes | [slides/final.pptx](slides/final.pptx) | [slides/final.pdf](slides/final.pdf) |
-| Midterm (Dec 2026): 16 slides + 3 Q&A, Hebrew speaker notes | [slides/midterm.pptx](slides/midterm.pptx) | [slides/midterm.pdf](slides/midterm.pdf) |
-| Proposal (Nov 2026): original single-intent design | [slides/proposal.pptx](slides/proposal.pptx) | [slides/proposal.pdf](slides/proposal.pdf) |
+| Final (January 2027): 17 slides and 5 Q&A, Hebrew speaker notes | [final.pptx](slides/final.pptx) | [final.pdf](slides/final.pdf) |
+| Midterm (December 2026): the earlier task with four states | [midterm.pptx](slides/midterm.pptx) | [midterm.pdf](slides/midterm.pdf) |
+| Proposal (November 2026): the original single-intent design | [proposal.pptx](slides/proposal.pptx) | [proposal.pdf](slides/proposal.pdf) |
 
-Full write-up: [docs/midterm_report.md](docs/midterm_report.md). Detector study (77 or 12 outputs): [docs/model_a_scope_investigation.md](docs/model_a_scope_investigation.md).
+**Contents:** [Motivation](#motivation) · [Problem](#problem) · [Data](#data) · [Models](#models) · [Training](#training) · [Evaluation](#evaluation) · [Results](#results) · [Errors](#errors) · [Run it](#run-it) · [Repository](#repository) · [Limits](#limits) · [Team](#team)
 
-The speaker notes cite `HANDOFF_SUMMARY.md` and `tables/…`; both are in [results/model_a_scope/handoff/](results/model_a_scope/handoff/). The `predictions/…` files hold message text and are not published. Earlier versions of the midterm deck are in the git history: the run1 version with the 77-output detector (commit `22b5fe0`) and the 19-slide draft from the detector study (commit `f245e10`).
+## Motivation
 
----
+A support team has to know what the customer wants done, not only what the message is about. A customer may ask for one thing now, mention another that is
+already solved, and accept a refusal on a third. A topic detector finds all three, and staff would work on two closed matters.
 
-## The problem
+Common intent datasets do not help here. [BANKING77](https://arxiv.org/abs/2003.04807) gives each message one intent. [NLU++](https://aclanthology.org/2022.findings-naacl.154) gives several, but without
+a state for each. We found no public dataset with a state for every intent, so we built one. More related work: [references](docs/references.md).
 
-Intent classifiers are usually trained as if every message has one intent (BANKING77 does this). Real customer messages often mention several matters, each in a different state. A router has to know **which** topics are present **and** what the customer wants for each one.
+## Problem
 
-**Input:** one English customer message (chat, email or phone style).
-**Output:** 0–3 topics from 12 BANKING77 labels, each with one state.
+**Input:** one English customer message. **Output:** zero to three of 12 intents, each with three values:
 
-| State | Meaning |
-| --- | --- |
-| `NOW` | wanted now: a question, a request or an unresolved problem |
-| `LATER` | wanted, but at a later time, step or condition |
-| `DONE` | already resolved; nothing more needed |
-| `DECLINED` | the customer explicitly refuses an action the bank could take (action topics only) |
+| Dimension | Question | Values |
+| --- | --- | --- |
+| Polarity | Does the customer want it? | wanted, not wanted |
+| Time | When? | past, now, later |
+| Completion | What has the bank done? | refused, open, done |
 
-**Example** (generated training message `train-s0031`):
+Seven combinations are used. Each one means a different action:
 
-> "Hey, I got my new card activated already, so that part's sorted. I also sent a transfer this morning, but if it hasn't gone through by later today I may want to cancel it. The bigger issue is my card payment just got declined at checkout even though I thought everything should be fine — can you tell me why?"
+| State | Polarity, time, completion | Meaning |
+| --- | --- | --- |
+| `ACTIVE` | wanted, now, open | handle it now |
+| `DEFERRED` | wanted, later, open | wanted, but later or after a condition |
+| `FULFILLED` | wanted, past, done | already done |
+| `CONTESTED` | wanted, now, refused | the bank refused and the customer disagrees |
+| `REFUSED_CLOSED` | wanted, past, refused | the bank refused and the customer accepts it |
+| `UNWANTED` | not wanted, now, open | the customer does not want it done |
+| `REVERSAL` | not wanted, now, done | it was done and the customer wants it undone |
+
+The 12 intents are six actions (activate card, change PIN, cancel transfer, refund, close account, edit details), three problems (declined payment, double charge, wrong cash amount) and
+three questions (exchange rate, top-up limits, country support). The rules for borderline cases are in the [annotation guide](docs/annotation_guide_v2.md).
+
+**Example**, the message in the figure above:
 
 ```json
-{"intents": [{"label": "activate_my_card",      "state": "DONE"},
-             {"label": "cancel_transfer",       "state": "LATER"},
-             {"label": "declined_card_payment", "state": "NOW"}]}
+[{"intent": "exchange_rate",                "state": "FULFILLED"},
+ {"intent": "wrong_amount_of_cash_received", "state": "ACTIVE"},
+ {"intent": "edit_personal_details",         "state": "REFUSED_CLOSED"}]
 ```
 
-**What changed since the proposal.** The proposal asked a model to choose the one active request out of two. After the lecturer's feedback, the task became detecting every topic and tagging the state of each. [docs/changes_since_proposal.md](docs/changes_since_proposal.md) lists each piece of feedback and what changed.
+**Research questions**
 
-## How it works
+1. Is one joint model better than a pipeline of two models?
+2. Do edited pairs, where one state changes, teach more than the same number of rewordings?
 
-![Inference pipeline](visuals/pipeline_inference_a12.png)
+## Data
 
-- **Model A (detector):** DistilBERT multi-label classifier with 12 sigmoid outputs, one per topic. BANKING77 utterances of other topics train it to output nothing. It keeps at most 3 labels above a threshold tuned on the tuning split (0.15). Why it changed from 77 outputs: [docs/model_a_scope_investigation.md](docs/model_a_scope_investigation.md).
-- **Model B (tagger):** DistilBERT cross-encoder on `topic [SEP] message`, with three heads (status, polarity, timing) decoded into the four states.
-- **Research question 2:** two training sets of equal size are built from the same 135 base messages. **S** rewords each message and keeps every state; **CF** flips exactly one state. Does CF teach Model B to follow the state change?
-
-**Data.** No public dataset labels several intents with a state for each, so we generate one:
-
-![Data generation](visuals/pipeline_generation.png)
-
-1. A script draws topics, states, style and tone, seeded by BANKING77 utterances.
-2. GPT-5.4 Mini writes the message; local checks confirm each label is supported by a quote.
-3. Gemini 3 Flash reads it **blind** (message + topic definitions only). On a mismatch the writer gets one repair; otherwise the message is rejected.
-4. Every evaluation message is read by a person, then annotated blind by both of us and adjudicated jointly (state κ = 0.89 before adjudication).
-
-| Split | Messages |
-| --- | --- |
-| Train | 454 = 184 base + 135 paraphrases (S) + 135 state flips (CF) |
-| Dev, tuning | 35 |
-| Dev, evaluation (after human review) | 68 = 56 standard + 6 contrast pairs |
-
-## Results (development data, training seed 13, preliminary)
-
-Evaluated on the 56 adjudicated standard dev messages (96 topic mentions) and 6 contrast pairs. Source files: [results/run1-a12/](results/run1-a12/) (current detector), [results/run1/](results/run1/) (run1: taggers, and the earlier 77-output detector).
-
-| What | Baseline | Ours |
+| Part | Messages | Source |
 | --- | --- | --- |
-| Topic detection, micro-F1 | single-intent DistilBERT (12 topics) 0.632 | **Model A 0.989** (5-seed mean 0.979) · run1 77-output 0.830 |
-| State tagging with correct topics, accuracy | majority 0.552 · cue rules 0.740 | **Model B** 0.854 · S 0.896 · CF **0.906** |
-| End to end, (topic, state) micro-F1 | — | A + B 0.842 · S 0.884 · CF **0.905** |
-| Contrast pairs fully correct (RQ2) | S 0/6 | **CF 4/6** (sign test p = 0.125) |
+| Training | 632 = 286 base + 173 rewordings (S) + 173 edits (CF) | generated |
+| Development | 93 = 40 for tuning + 53 for evaluation | generated |
+| Test | 221 = 101 standard + 48 pairs + 24 written by us | labelled by us |
 
-The detector configuration was chosen using these development messages, so the detection and end-to-end numbers are optimistic. The project's test sets are not built yet, and the official BANKING77 test split is not used.
+**Why generated:** no public data has these labels, and we have no access to real bank messages.
 
-The RQ2 direction favours CF, but with 6 pairs and one seed this is not yet a confirmed effect. The final round uses three seeds and a larger sealed test, including human-written messages.
+**How:** a script draws the intents, states and style. GPT-5.4 Mini writes the message. Local checks test format, quotes and length. Gemini 3 Flash then reads it without seeing the assignment.
+A disagreement gets one repair; after that the message is rejected. Of 938 training, development and standard test messages, 853 were accepted; of 65 test pairs, 51.
 
-## Repository structure
+**Two kinds of extra training data**, made from the same base messages. Example `r2-train-s0229`:
 
-```
-QuotedScope/
-├── slides/          presentations, each as .pptx and .pdf
-├── notebooks/       the whole pipeline, run in order 01 → 07
-├── scripts/         shared code the notebooks call
-│   ├── qs/          generation loop and writer/reader prompts (pipeline.py), detector, annotation agreement, schema, API client, plot style
-│   ├── model_a_scope*.py   the 77-vs-12 detector study
-│   ├── baselines.py, train_single_intent.py, evaluate.py, task2_partition.py
-├── configs/         refusable actions and cue-word pools
-├── data/manifests/  BANKING77 source partition and leakage audit (no message text)
-├── results/         run1 metrics and EDA (run1/), current detector on run1 (run1-a12/), detector study (model_a_scope/)
-├── visuals/         pipeline diagrams
-├── docs/            midterm report, detector study, changes since the proposal, annotation guide, references, literature review
-└── tests/           offline tests
-```
+| Version | Message | State |
+| --- | --- | --- |
+| base | Please change my surname from Patel to Shah on my account. I uploaded my marriage certificate and updated ID last week, but the profile still shows the old name on statements and online banking. | `ACTIVE` |
+| S: new wording | Please change the name on my account from Patel to Shah. I sent my marriage certificate and new ID last week, but my statements and online banking are still under Patel. | `ACTIVE` |
+| CF: one state changed | Thanks for offering to update my surname after my marriage, but I’d like it to stay as Patel on my account and statements. Please ignore the marriage certificate and updated ID I sent last week, as I don’t want it changed to Shah. | `UNWANTED` |
 
-| Notebook | Does |
+**Test labels:** we labelled all 221 messages by the written guide, 60 of them both of us, with full agreement (κ = 1.0). Those messages had been filtered for clarity first.
+
+Fields, counts, filters, licence of the source and limits: [data card](data/README.md). Fifty training messages: [data/samples](data/samples/train_samples.jsonl).
+Prompts: [pipeline_v2.py](scripts/qs/pipeline_v2.py).
+
+## Models
+
+| System | What it does | Why it is here |
+| --- | --- | --- |
+| **Joint model** (`att`) | One DistilBERT. Each intent has its own attention over the message; shared layers give the three values | main proposal: one pass, and states learned for one intent help the others |
+| Pipeline | DistilBERT finds the intents; a second DistilBERT reads one intent and the message and gives its state | the midterm design, for question 1 |
+| Joint, −1…+1 (`reg`) | as `att`, with one number for each dimension | tests numbers against classes |
+| Word counts | TF-IDF and logistic regression, with and without word × intent features | shows how far single words get |
+| Claude Haiku 5.5, Qwen2.5-1.5B | prompted, with no examples or 8 examples | models that we did not train |
+
+DistilBERT is small enough to train every design five times on one GPU. The output is limited to the state combinations that an intent allows, and to three intents.
+Code: [joint.py](scripts/qs/joint.py), [staged.py](scripts/qs/staged.py), [words.py](scripts/qs/words.py), [llm.py](scripts/qs/llm.py). Designs that we tried and dropped: [file 04](docs/post_midterm/04_models_and_experiments.md).
+
+## Training
+
+| Setting | Value |
 | --- | --- |
-| [01_build_specs](notebooks/01_build_specs.ipynb) | downloads BANKING77, partitions sources, writes the private assignments for every split |
-| [02_generate](notebooks/02_generate.ipynb) | write → local checks → blind read → one repair; funnel and spend (needs an API key) |
-| [03_export_review](notebooks/03_export_review.ipynb) | datasets, S/CF arms, data audit, curation, blind annotation sheets |
-| [04_eda](notebooks/04_eda.ipynb) | exploratory analysis: figures with what each shows and what it changed |
-| [05_review_agreement](notebooks/05_review_agreement.ipynb) | annotation checks, inter-annotator agreement, adjudication list |
-| [06_train_evaluate](notebooks/06_train_evaluate.ipynb) | baselines, Model A, Model B (main / S / CF), scoring, per-topic results, RQ2 |
-| [07_demo](notebooks/07_demo.ipynb) | one message through Model A and Model B, step by step |
+| Encoder | `distilbert-base-uncased`, at most 128 tokens |
+| Data | base + S or base + CF (459 messages each), plus 9,005 single BANKING77 questions |
+| Steps, batch | 800 steps, 32 messages; the last checkpoint is used |
+| Optimizer | AdamW; 1e-3 for new layers; encoder 5e-5 (joint model, tagger) or 3e-5 (detector) |
+| Loss | cross-entropy for polarity, plus 0.5 × time and completion where an intent is raised (joint model) |
+| Threshold | chosen on the 40 tuning messages |
+| Seeds | 13, 21, 42, 87, 100 |
+| Hardware | one RTX 4080, 16 GB |
+
+Every design had the same data and the same tuning budget. Selected settings: [LOCK.md](results/run2/LOCK.md). Training: [notebook 19](notebooks/19_final_models.ipynb).
+
+## Evaluation
+
+- **Tuple F1:** a matter is right only if the intent and all three values are right.
+- **Whole message:** every matter is right and none is added.
+- **Both messages of a pair:** two messages that differ in one state are both completely right.
+
+The answers, models and rules were [locked](results/run2/LOCK.md) before the test was scored, once, in [notebook 20](notebooks/20_test_once.ipynb). Differences have 95% intervals from a paired bootstrap; an interval
+that contains 0 counts as inconclusive. One of the 48 pairs is not scored, because its changed matter has the same state in both messages.
+
+## Results
+
+![Tuple F1 by system on generated messages and on messages written by us](visuals/test_results.png)
+
+| System | Trained with | Tuple F1 | Whole message | Both of a pair | Our 24 messages, tuple F1 |
+| --- | --- | --- | --- | --- | --- |
+| Haiku 5.5, no examples | – | 0.986 | 0.970 | 0.915 | 0.947 |
+| **Joint model** | CF | 0.949 | 0.897 | 0.711 | 0.527 |
+| Joint model | S | 0.925 | 0.854 | 0.579 | 0.440 |
+| Pipeline | CF | 0.939 | 0.869 | 0.655 | 0.521 |
+| Pipeline | S | 0.939 | 0.859 | 0.617 | 0.435 |
+| Joint, −1…+1 | CF | 0.935 | 0.850 | 0.715 | 0.474 |
+| Word counts × intent | CF | 0.696 | 0.515 | 0.170 | 0.438 |
+| Qwen2.5-1.5B, 8 examples | – | 0.439 | 0.238 | 0.043 | 0.269 |
+
+Trained neural models: mean of five seeds. All 14 rows, deviations and intervals: [test_results.json](results/run2/test_results.json), [discussion](docs/post_midterm/19_test_results.md).
+
+1. **One model or two: no clear winner.** Difference −0.002 [−0.028, +0.023].
+2. **Edited pairs help:** +0.085 pairs right [+0.023, +0.147]. This is clear for the joint model and inconclusive for the pipeline alone.
+3. **Haiku is better than our models, without training.** Ours run locally, so no message leaves the bank.
+4. **Our models drop on messages written by people,** from 0.95 to 0.53. Haiku drops from 0.99 to 0.95. These are only 24 messages, so the direction is clearer than the size.
+
+## Errors
+
+On our own messages the joint model usually finds the intent and misses the state: 79% of its wrong states are `ACTIVE`. The wording fits as an explanation: 24% of
+our three-word phrases occur in the training data, against 53% for the generated test. Details, looked at after the test: [error analysis](docs/post_midterm/20_test_errors.md).
+
+| Message (written by us) | Right answer | Joint model | Likely cause |
+| --- | --- | --- | --- |
+| “I got an SMS about you trying to cancel my transfer to my landlord. Don't cancel it!” | cancel transfer = `UNWANTED` | `ACTIVE`, 5 of 5 runs | “cancel” outweighs “don't” |
+| “I’ve already received my new card, but my old one is still valid. Could you please wait until my old card expires before activating the new one?” | activate card = `DEFERRED` | `ACTIVE`, 5 of 5 runs | in training, “later” often came with “once” |
 
 ## Run it
 
@@ -120,39 +169,70 @@ python -m venv .venv
 .venv\Scripts\python -m pytest tests
 ```
 
-On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware. Notebook 02 needs an OpenRouter key: copy `.env.example` to `.env` and fill in `OPENROUTER_API_KEY` (never commit `.env`). Paid calls are also refused unless the environment variable `QS_ALLOW_PAID_API=1` is set.
+On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware.
 
-Run the notebooks in order with the *QuotedScope (.venv)* kernel. Run outputs go to the git-ignored `data/pipeline/<RUN>/`; use a new `RUN` name whenever prompts or settings change.
+**What works from a clean clone:** the tests, the figures and every published result file. **What needs more:** the full training data and the checkpoints are not published, so
+training needs a new generation run (about $5, an OpenRouter key). New messages will differ, so expect similar numbers, not the same ones.
 
-<details>
-<summary>Two manual steps between notebooks 03 and 06</summary>
+| Step | Command | Needs |
+| --- | --- | --- |
+| Figures of this page | `.venv\Scripts\python -m nbconvert --to notebook --execute --inplace notebooks/22_figures.ipynb` | nothing |
+| Assignments | the same with `notebooks/01_build_specs.ipynb` | internet |
+| Messages | `notebooks/02_generate.ipynb`, then `notebooks/03_export_review.ipynb` with `RUN = "run2"` | API key, paid |
+| Tuning | `notebooks/14_train_compare.ipynb` | training data, GPU |
+| Final models | `notebooks/19_final_models.ipynb` | training data, GPU |
+| Test | `notebooks/20_test_once.ipynb` | checkpoints, test data |
+| One message | `.venv\Scripts\python -m scripts.predict "your message"` | a checkpoint |
 
-**Curation.** Notebook 03 writes `data/pipeline/<RUN>/datasets/dev_eval_all.jsonl`. Read every message and create `data/pipeline/<RUN>/curation.json`:
+For paid steps copy `.env.example` to `.env`, fill in `OPENROUTER_API_KEY` and set `QS_ALLOW_PAID_API=1`. Without it, paid calls are refused. Never commit `.env`.
+
+**Inference example.** `python -m scripts.predict` with the message in the figure prints the three matters above, each with its values:
 
 ```json
-{"reviewed": ["dev_eval-s0000", "..."], "rejected": {"dev_eval-s0007": "reason"}}
+{"intent": "wrong_amount_of_cash_received", "state": "ACTIVE", "polarity": "want", "time": "now", "completion": "open"}
 ```
 
-Rejecting either half of a contrast pair drops the pair. Re-run notebook 03. Unread messages stay out of dev, and no annotation sheets are written while any message is unread.
+## Repository
 
-**Blind annotation.** Each annotator fills `review/dev_eval_annotation_<name>.xlsx` alone, following [docs/annotation_guide.md](docs/annotation_guide.md). Notebook 05 checks the sheets, computes agreement and lists items for joint adjudication. Then re-run notebooks 03, 04 and 06.
+```
+slides/         proposal, midterm and final presentation, each as .pptx and .pdf
+notebooks/      every step, numbered (table below)
+scripts/        code shared by the notebooks; scripts/qs/ holds generation, models and scoring
+data/           data card, samples, BANKING77 split
+results/        run2/ is the final test; run1*/, interim/ and model_a_scope/ belong to the midterm
+visuals/        figures
+docs/           annotation guides, references, midterm report; post_midterm/ has the plan and the result files
+configs/        settings of the midterm detector and cue rules
+tests/          offline tests
+```
 
-</details>
-
-## Data and licences
-
-- **BANKING77**, CC-BY-4.0. Downloaded by notebook 01, not committed.
-- **Generated messages** are synthetic: `openai/gpt-5.4-mini` (writer) and `google/gemini-3-flash-preview` (blind reader) through OpenRouter, with data collection denied. Exact settings: [results/run1/generation_summary.json](results/run1/generation_summary.json). Only aggregates are published here.
-- **Limitations:** English only, single turns, 0–3 topics; dev is generated the same way as training data. A human-written test set is planned.
-
-## Branches
-
-`main` holds only what the project needs today. The working history stays on the other branches:
-
-| Branch | Contents |
+| Notebooks | Stage |
 | --- | --- |
-| [`midterm`](https://github.com/shaico111/QuotedScope/tree/midterm) | full development history: the closed Dec 5–7 Llama generation pilots and their annotation sheets, earlier plans and working notes, the Hebrew script and Q&A sheet, the earlier 28-slide deck |
-| [`proposal-kit`](https://github.com/shaico111/QuotedScope/tree/proposal-kit) | proposal-stage planning material |
-| [`model-a-scope`](https://github.com/shaico111/QuotedScope/tree/model-a-scope) | the detector study as it was developed (merged into `main`) |
+| 01–05 | assignments, generation, export, exploratory analysis, review |
+| 06–07 | midterm models and demo |
+| 08–13 | small checks before the full run: examples, reader, models, scorer, acceptance rules, telling words |
+| 14–15 | training, tuning and errors on development data |
+| 16–17 | building the test and its answers |
+| 18–20 | language-model baselines, final models, the one-time test |
+| 21–22 | error analysis of the test, figures |
 
-**Still to add before the final submission** (course [GitHub submission guide](https://www.apartsin.com/teaching/guides/github-submission.html)): a visual abstract, team members and contributions, a `LICENSE` file, sample data files, and the final slides.
+How the project changed after feedback: [since the proposal](docs/changes_since_proposal.md), [after the midterm](docs/post_midterm/README.md).
+
+## Limits
+
+- English, single messages, 12 intents and at most three matters.
+- Almost all text is generated, and unclear messages were removed (15.8% of the standard test messages), so the scores are optimistic.
+- 47 pairs and 24 messages written by us are small samples.
+- The system is not ready for customers. A person should check every action.
+
+**Next:** collect about 20 messages written by people for each state, train on them, and score 100 new ones.
+
+## Team
+
+Liza and Shai planned the project and approved the label rules together. Each labelled almost 130 of the 197 generated test messages, 60 of them the same ones, wrote 12 test messages and labelled the other's 12.
+
+Language models wrote and checked the generated messages, as described above. AI assistants also helped with code, analysis and documents.
+
+## Licences of what we use
+
+BANKING77 is CC-BY-4.0 (PolyAI). DistilBERT and Qwen2.5-1.5B are Apache-2.0. BANKING77 is downloaded by notebook 01 and its text is not copied here.
