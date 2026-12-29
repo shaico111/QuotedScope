@@ -6,7 +6,7 @@ What exists, what is published, and what the data can and cannot be used for.
 | --- | --- | --- |
 | Training, run2 | 632 = 286 base + 173 rewordings (S) + 173 edits (CF) | all: [processed/run2/](processed/run2/); 50 to read first: [samples/](samples/train_samples.jsonl) |
 | Development, run2 | 93 = 40 for tuning + 53 for evaluation (29 single, 12 pairs) | all: [processed/run2/](processed/run2/) |
-| Test | 221 = 101 standard + 48 pairs + 24 written by us; 47 pairs are scored | six examples in the final slides, counts and [fingerprints](../results/run2/test_answers_manifest.json) |
+| Test | 221 = 101 standard + 96 in 48 pairs + 24 written by us; 47 pairs are scored | six examples in the final slides, counts and [fingerprints](../results/run2/test_answers_manifest.json) |
 | BANKING77 source questions | 77 intents, [CC-BY-4.0](https://huggingface.co/datasets/PolyAI/banking77) | downloaded by notebook 01, not copied here; split in [manifests/](manifests/) |
 | run1 (midterm) | 454 training messages with the older four states | counts only, see the [midterm report](../docs/midterm_report.md) |
 

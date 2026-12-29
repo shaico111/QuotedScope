@@ -57,6 +57,14 @@ three questions (exchange rate, top-up limits, country support). The rules for b
  {"intent": "edit_personal_details",         "state": "REFUSED_CLOSED"}]
 ```
 
+**What is new, and what we reuse**
+
+| | |
+| --- | --- |
+| New | a state for each of several intents in one message; a dataset with these labels; a controlled test of whether edited pairs teach the states |
+| Adapted | [contrast sets](https://aclanthology.org/2020.findings-emnlp.117/), scored as pairs; [counterfactual training data](https://arxiv.org/abs/1909.12434), written here by a language model and not by people |
+| Reused | BANKING77 questions, DistilBERT, commercial language models for writing and checking |
+
 **Research questions**
 
 1. Is one joint model better than a pipeline of two models?
@@ -68,7 +76,7 @@ three questions (exchange rate, top-up limits, country support). The rules for b
 | --- | --- | --- |
 | Training | 632 = 286 base + 173 rewordings (S) + 173 edits (CF) | generated |
 | Development | 93 = 40 for tuning + 53 for evaluation | generated |
-| Test | 221 = 101 standard + 48 pairs + 24 written by us | labelled by us |
+| Test | 221 = 101 standard + 96 in 48 pairs + 24 written by us | labelled by us |
 
 **Why generated:** no public data has these labels, and we have no access to real bank messages.
 
@@ -83,6 +91,10 @@ A disagreement gets one repair; after that the message is rejected. Of 938 train
 | S: new wording | Please change the name on my account from Patel to Shah. I sent my marriage certificate and new ID last week, but my statements and online banking are still under Patel. | `ACTIVE` |
 | CF: one state changed | Thanks for offering to update my surname after my marriage, but I’d like it to stay as Patel on my account and statements. Please ignore the marriage certificate and updated ID I sent last week, as I don’t want it changed to Shah. | `UNWANTED` |
 
+![Training matters per intent and state, and the state changes in the edited messages](visuals/data_overview.png)
+
+*Every allowed combination of intent and state occurs (a dash is excluded by the rules), and the edits are spread evenly over eight kinds of change. 66% of the training messages have two or three matters, and in 94% of these the states differ. More: [notebook 23](notebooks/23_eda_run2.ipynb).*
+
 **Test labels:** we labelled all 221 messages by the written guide, 60 of them both of us, with full agreement (κ = 1.0). Those messages had been filtered for clarity first.
 
 All training and development messages are in [data/processed/run2](data/processed/run2/); 50 of them to read first are in [data/samples](data/samples/train_samples.jsonl). Fields, counts, filters and limits: [data card](data/README.md).
@@ -90,13 +102,17 @@ Prompts: [pipeline_v2.py](scripts/qs/pipeline_v2.py).
 
 ## Models
 
+![How the data is made, the joint model, and the pipeline](visuals/system.png)
+
+*Top: a message is kept only if a second model reads it as intended. Bottom: the two designs that we compare.*
+
 | System | What it does | Why it is here |
 | --- | --- | --- |
 | **Joint model** (`att`) | One DistilBERT. Each intent has its own attention over the message; shared layers give the three values | main proposal: one pass, and states learned for one intent help the others |
 | Pipeline | DistilBERT finds the intents; a second DistilBERT reads one intent and the message and gives its state | the midterm design, for question 1 |
 | Joint, −1…+1 (`reg`) | as `att`, with one number for each dimension | tests numbers against classes |
 | Word counts | TF-IDF and logistic regression, with and without word × intent features | shows how far single words get |
-| Claude Haiku 5.5, Qwen2.5-1.5B | prompted, with no examples or 8 examples | models that we did not train |
+| Claude Haiku 5.5, Qwen2.5-1.5B | prompted, with no examples or 8 examples; Haiku with medium reasoning effort | models that we did not train |
 
 DistilBERT is small enough to train every design five times on one GPU. The output is limited to the state combinations that an intent allows, and to three intents.
 Code: [joint.py](scripts/qs/joint.py), [staged.py](scripts/qs/staged.py), [words.py](scripts/qs/words.py), [llm.py](scripts/qs/llm.py). Designs that we tried and dropped: [file 04](docs/post_midterm/04_models_and_experiments.md).
@@ -107,14 +123,15 @@ Code: [joint.py](scripts/qs/joint.py), [staged.py](scripts/qs/staged.py), [words
 | --- | --- |
 | Encoder | `distilbert-base-uncased`, at most 128 tokens |
 | Data | base + S or base + CF (459 messages each), plus 9,005 single BANKING77 questions |
-| Steps, batch | 800 steps, 32 messages; the last checkpoint is used |
-| Optimizer | AdamW; 1e-3 for new layers; encoder 5e-5 (joint model, tagger) or 3e-5 (detector) |
-| Loss | cross-entropy for polarity, plus 0.5 × time and completion where an intent is raised (joint model) |
+| Steps, batch | 800 steps, 32 examples; the last checkpoint is used |
+| Share of generated messages in a batch | 60% (joint model), 30% (detector); the rest are BANKING77 questions. The tagger sees only generated messages |
+| Optimizer | AdamW; 1e-3 for new layers; encoder 5e-5 (joint model, tagger) or 3e-5 (detector); weight decay 0.01; 10% warm-up, then linear decay |
+| Loss | cross-entropy for polarity, plus 0.5 × time and completion where an intent is raised (joint model); binary cross-entropy for each intent (detector); cross-entropy for the three values (tagger) |
 | Threshold | chosen on the 40 tuning messages |
 | Seeds | 13, 21, 42, 87, 100 |
 | Hardware | one RTX 4080, 16 GB |
 
-Every design had the same data and the same tuning budget. Selected settings: [LOCK.md](results/run2/LOCK.md). Training: [notebook 19](notebooks/19_final_models.ipynb).
+Every design had the same data and the same tuning budget: up to eight settings, chosen on the tuning messages ([file 15](docs/post_midterm/15_first_training.md)). Selected settings: [LOCK.md](results/run2/LOCK.md). Training: [notebook 19](notebooks/19_final_models.ipynb).
 
 ## Evaluation
 
@@ -133,7 +150,7 @@ that contains 0 counts as inconclusive. One of the 48 pairs is not scored, becau
 | --- | --- | --- | --- | --- | --- |
 | Haiku 5.5, no examples | – | 0.986 | 0.970 | 0.915 | 0.947 |
 | **Joint model** | CF | 0.949 | 0.897 | 0.711 | 0.527 |
-| Joint model | S | 0.925 | 0.854 | 0.579 | 0.440 |
+| Joint model | S | 0.925 | 0.853 | 0.579 | 0.440 |
 | Pipeline | CF | 0.939 | 0.869 | 0.655 | 0.521 |
 | Pipeline | S | 0.939 | 0.859 | 0.617 | 0.435 |
 | Joint, −1…+1 | CF | 0.935 | 0.850 | 0.715 | 0.474 |
@@ -169,6 +186,8 @@ python -m venv .venv
 .venv\Scripts\python -m pytest tests
 ```
 
+In a clean clone 8 tests are skipped, because they need private data or trained models.
+
 On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware.
 
 **From a clean clone** you can run the tests, make the figures, and tune and train every model on the same data as we did. Notebook 19 stops if the data differs from the locked experiment.
@@ -184,7 +203,8 @@ On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware
 | Test | `notebooks/20_test_once.ipynb` | trained models, unpublished test data |
 | New data (optional) | notebooks 01, 02 and 03 with a new `RUN` name | API key, about $5 |
 
-For paid steps copy `.env.example` to `.env`, fill in `OPENROUTER_API_KEY` and set `QS_ALLOW_PAID_API=1`. Without it, paid calls are refused. Never commit `.env`.
+For paid steps copy `.env.example` to `.env` and fill in `OPENROUTER_API_KEY` (never commit `.env`). Paid calls are refused unless you also set this in the terminal: `$env:QS_ALLOW_PAID_API = "1"`.
+`scripts.task2_partition` and notebook 01 write the date into two tracked files in `data/manifests/`; the split itself stays the same.
 
 **Inference example.** `python -m scripts.predict` with the message in the figure prints the three matters above, each with its values:
 
@@ -208,13 +228,14 @@ tests/          offline tests
 
 | Notebooks | Stage |
 | --- | --- |
-| 01–05 | assignments, generation, export, exploratory analysis, review |
-| 06–07 | midterm models and demo |
+| 01–02 | assignments and generation |
+| 03–07 | midterm system: export, analysis, review, models, demo |
 | 08–13 | small checks before the full run: examples, reader, models, scorer, acceptance rules, telling words |
 | 14–15 | training, tuning and errors on development data |
 | 16–17 | building the test and its answers |
 | 18–20 | language-model baselines, final models, the one-time test |
-| 21–22 | error analysis of the test, figures |
+| 21 | error analysis of the test |
+| 22–23 | figures; exploratory analysis of the final data |
 
 How the project changed after feedback: [since the proposal](docs/changes_since_proposal.md), [after the midterm](docs/post_midterm/README.md).
 

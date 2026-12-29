@@ -799,7 +799,7 @@ def preflight(*needs: str) -> None:
         if not all(f.exists() for f in files):
             missing.append(f"{need}: run  {fix}")
     if missing:
-        raise RuntimeError("Missing prerequisites (see README, 'Run it from a clean clone'):\n  " + "\n  ".join(missing))
+        raise RuntimeError("Missing prerequisites (see README, 'Run it'):\n  " + "\n  ".join(missing))
     print("preflight ok:", ", ".join(needs))
 
 
