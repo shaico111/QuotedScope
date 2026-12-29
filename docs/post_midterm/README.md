@@ -20,16 +20,18 @@ so an early file can describe a plan that a later one changed. The final numbers
 | [18](18_llm_baselines.md) | Language-model baselines: prompts and development results |
 | [19](19_test_results.md) | **Test results** |
 | [20](20_test_errors.md) | **Error analysis of the test** |
+| [21](21_reproducibility.md) | Scope of verification, experiment limits and new runs |
+| [Supplement](../../results/supplementary/analysis.md) | Recomputed secondary measures and exploratory analyses |
 
 ## Decisions that shaped the method
 
 | Date | Decision | Reason |
 | --- | --- | --- |
 | 24 December | Three values and seven states replace the four midterm states | the old states could not say that the bank refused |
-| 24 December | Compare a joint model with the pipeline on equal terms | feedback after the midterm; no reason to assume that one wins |
+| 24 December | Compare the same data sources under a common tuning cap | feedback after the midterm; no reason to assume that one wins |
 | 24 December | Classes are the main output, numbers from −1 to +1 a full comparison | a number between "wants" and "does not want" would mean "not raised" |
 | 24 December | People label one file, the test. Pilot, training and development data are checked by language models and an AI assistant | time goes where it matters most |
-| 24–25 December | Eight ways to express a state | one of two phrases appeared in 20 of 29 contested refusals |
+| 24–25 December | Eight hints each for five states | one of two phrases appeared in 20 of 29 contested refusals |
 | 25 December | A word-count baseline with word × intent features | the fair opponent for "the model only learned words" |
 | 25 December | 24 messages written by us are a fixed part of the test | the only text that no language model wrote |
 | 25 December | Settings of the systems we train frozen before the test was generated; prompts of the language models chosen on development data | no tuning on the test |

@@ -84,8 +84,8 @@ yet. The feedback on the proposal told us to avoid exotic cases ([F4](../changes
 are and we count them. If one exceeds 5% of the pilot
 mentions, we reconsider.
 
-**Derived output.** The "next step" column is a fixed lookup, not a fourth model output. It says what the bank should do: act now, schedule,
-do not do, or nothing.
+**Derived output.** The "next step" column is a fixed lookup, not a fourth model output. The [scoring code](../../scripts/qs/score_v2.py) maps ACTIVE to act, DEFERRED to schedule,
+CONTESTED to review again, UNWANTED to do not do and REVERSAL to undo. FULFILLED and REFUSED_CLOSED have no pending step.
 
 ## Annotation rules, in order
 
