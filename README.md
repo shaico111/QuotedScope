@@ -172,7 +172,7 @@ Trained neural models: mean of five seeds. All 14 rows, deviations and intervals
 
 1. **No clear winner between Joint and Pipeline.** Over both training conditions the difference in tuple micro-F1 on 101 standard messages was −0.002 [−0.028, +0.023]. The higher Joint CF score alone does not settle this comparison.
 2. **Fully correct pairs rose by 8.5 percentage points** [2.3, 14.7] across two architectures and five seeds on 47 generated pairs. On the 28 pairs whose edited intent was a direct action, the planned six-action analysis gained 7.1 points [0.0, 14.7]. Its interval includes zero. The exploratory analysis of the 38 multi-intent pairs also includes zero.
-3. **Haiku led on these data.** Zero-shot gave the highest standard tuple F1 (0.986). Eight examples gave the highest full-pair accuracy (45/47 vs 43/47). Both scored 0.947 tuple F1 on the 24 author messages.
+3. **Haiku led on these data.** Zero-shot gave the highest standard tuple F1 (0.986). Eight examples gave the highest full-pair accuracy (45/47 vs 43/47). Both scored 0.947 tuple F1 on the 24 author messages. Our models run locally, so no message leaves the bank.
 4. **Joint CF fell from 0.949 to 0.527 tuple F1** between generated standard and author messages. The 24 messages come from two authors working to assignments. They cannot establish performance on bank customers.
 
 ## Errors
@@ -248,7 +248,7 @@ New-Item -ItemType Directory -Force exports | Out-Null
 | Historical evaluation | Notebooks 16–20 document the original workflow. Keep test construction, prompt selection and notebook 20 closed for the archived test. Use the CPU checks above for its results. |
 | New synthetic data | Optional and paid. Follow [the separate workflow](docs/post_midterm/21_reproducibility.md#new-synthetic-data) for notebooks 01 and 02. The default is a training sample with no approval recorded. |
 
-**Inference example.** With a trained checkpoint, `python -m scripts.predict` on the message in the figure prints its three matters. The one that needs action:
+**Inference example.** With a trained checkpoint, the command in the row “New message” on the message in the figure prints its three matters. The one that needs action:
 
 ```json
 {"intent": "wrong_amount_of_cash_received", "state": "ACTIVE", "polarity": "want", "time": "now", "completion": "open"}
@@ -284,7 +284,7 @@ How the project changed after feedback: [since the proposal](docs/changes_since_
 ## Limits
 
 - English, single messages, 12 intents and at most three matters.
-- Of 120 standard assignments, 19 did not pass the combined generation and review process. Selection for clear, recognisable language may raise the measured scores.
+- Almost all text is generated. Of 120 standard assignments, 19 did not pass the combined generation and review process. Selection for clear, recognisable language may raise the measured scores.
 - 47 pairs and 24 messages written by us are small samples.
 - Edits also change the mix of states: 65 `UNWANTED` matters in the CF training set against 44 in S. The same generator made the training edits and the test pairs. Part of the gain from edited pairs may come from this ([details](docs/post_midterm/19_test_results.md#limits)).
 - The system is not ready for customers. A person should check every action.

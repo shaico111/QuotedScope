@@ -57,7 +57,7 @@ def main() -> None:
     p.add_argument("--model", type=Path, default=ROOT / "models" / "final" / "att_CF_13")
     a = p.parse_args()
     if not (a.model / "joint.json").exists():
-        p.error(f"no checkpoint in {a.model}; train it with notebook 19")
+        p.error(f"no checkpoint in {a.model}; train it with notebook 19 and pass its folder with --model")
     try:
         found = read(a.message, a.model)
     except (ValueError, FileNotFoundError) as e:
