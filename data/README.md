@@ -4,11 +4,25 @@ What exists, what is published, and what the data can and cannot be used for.
 
 | Part | Messages | Published |
 | --- | --- | --- |
-| Training, run2 | 632 = 286 base + 173 rewordings (S) + 173 edits (CF) | 50 samples: [samples/train_samples.jsonl](samples/train_samples.jsonl) |
-| Development, run2 | 93 = 40 for tuning + 53 for evaluation (29 single, 12 pairs) | counts only |
+| Training, run2 | 632 = 286 base + 173 rewordings (S) + 173 edits (CF) | all: [processed/run2/](processed/run2/); 50 to read first: [samples/](samples/train_samples.jsonl) |
+| Development, run2 | 93 = 40 for tuning + 53 for evaluation (29 single, 12 pairs) | all: [processed/run2/](processed/run2/) |
 | Test | 221 = 101 standard + 48 pairs + 24 written by us; 47 pairs are scored | six examples in the final slides, counts and [fingerprints](../results/run2/test_answers_manifest.json) |
 | BANKING77 source questions | 77 intents, [CC-BY-4.0](https://huggingface.co/datasets/PolyAI/banking77) | downloaded by notebook 01, not copied here; split in [manifests/](manifests/) |
 | run1 (midterm) | 454 training messages with the older four states | counts only, see the [midterm report](../docs/midterm_report.md) |
+
+## Files in `processed/run2/`
+
+| File | Messages | Use |
+| --- | --- | --- |
+| `train_main.jsonl` | 286 | base messages, in both training sets |
+| `arm_S.jsonl` | 346 = 173 base + 173 rewordings | the S training set adds the rewordings |
+| `arm_CF.jsonl` | 346 = the same 173 base + 173 edits | the CF training set adds the edits |
+| `dev_tune.jsonl` | 40 | settings and thresholds |
+| `dev_eval.jsonl` | 53 | checks before the test |
+| `families.jsonl` | 752 accepted messages in 368 assignments | source of the files above; also has 26 training messages from incomplete families and one development message |
+
+Each message has `record_id`, `message`, `intents`, `group_id` (its family), `role` (`standard`, or `contrast_a` and `contrast_b` for the two halves of a pair) and `changed_label`.
+`python -m scripts.run2_data restore` puts them where the notebooks read them.
 
 ## Fields of a sample
 
@@ -22,7 +36,7 @@ What exists, what is published, and what the data can and cannot be used for.
 
 The states and the rules for borderline cases are in the [annotation guide](../docs/annotation_guide_v2.md).
 The samples are ten complete families and 20 other base messages, taken at even steps through the training set.
-They are for reading; 50 messages are not enough to train on.
+They are a quick first look at the training set.
 
 ## How it was made
 

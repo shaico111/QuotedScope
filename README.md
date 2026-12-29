@@ -85,7 +85,7 @@ A disagreement gets one repair; after that the message is rejected. Of 938 train
 
 **Test labels:** we labelled all 221 messages by the written guide, 60 of them both of us, with full agreement (κ = 1.0). Those messages had been filtered for clarity first.
 
-Fields, counts, filters, licence of the source and limits: [data card](data/README.md). Fifty training messages: [data/samples](data/samples/train_samples.jsonl).
+All training and development messages are in [data/processed/run2](data/processed/run2/); 50 of them to read first are in [data/samples](data/samples/train_samples.jsonl). Fields, counts, filters and limits: [data card](data/README.md).
 Prompts: [pipeline_v2.py](scripts/qs/pipeline_v2.py).
 
 ## Models
@@ -171,18 +171,18 @@ python -m venv .venv
 
 On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware.
 
-**What works from a clean clone:** the tests, the figures and every published result file. **What needs more:** the full training data and the checkpoints are not published, so
-training needs a new generation run (about $5, an OpenRouter key). New messages will differ, so expect similar numbers, not the same ones.
+**From a clean clone** you can run the tests, make the figures, and tune and train every model on the same data as we did. Notebook 19 stops if the data differs from the locked experiment.
+**Not published:** the test messages and their answers, so the test itself cannot be scored again, and the checkpoints. The predictions are fixed by a fingerprint in the result file.
 
 | Step | Command | Needs |
 | --- | --- | --- |
 | Figures of this page | `.venv\Scripts\python -m nbconvert --to notebook --execute --inplace notebooks/22_figures.ipynb` | nothing |
-| Assignments | the same with `notebooks/01_build_specs.ipynb` | internet |
-| Messages | `notebooks/02_generate.ipynb`, then `notebooks/03_export_review.ipynb` with `RUN = "run2"` | API key, paid |
-| Tuning | `notebooks/14_train_compare.ipynb` | training data, GPU |
-| Final models | `notebooks/19_final_models.ipynb` | training data, GPU |
-| Test | `notebooks/20_test_once.ipynb` | checkpoints, test data |
-| One message | `.venv\Scripts\python -m scripts.predict "your message"` | a checkpoint |
+| **Training data** | `.venv\Scripts\python -m scripts.task2_partition` (downloads BANKING77), then `.venv\Scripts\python -m scripts.run2_data restore` | internet |
+| Tuning | the nbconvert command with `notebooks/14_train_compare.ipynb` | training data, GPU |
+| Final models | the same with `notebooks/19_final_models.ipynb` | training data, GPU |
+| One message | `.venv\Scripts\python -m scripts.predict "your message"` | a trained model |
+| Test | `notebooks/20_test_once.ipynb` | trained models, unpublished test data |
+| New data (optional) | notebooks 01, 02 and 03 with a new `RUN` name | API key, about $5 |
 
 For paid steps copy `.env.example` to `.env`, fill in `OPENROUTER_API_KEY` and set `QS_ALLOW_PAID_API=1`. Without it, paid calls are refused. Never commit `.env`.
 
@@ -198,7 +198,7 @@ For paid steps copy `.env.example` to `.env`, fill in `OPENROUTER_API_KEY` and s
 slides/         proposal, midterm and final presentation, each as .pptx and .pdf
 notebooks/      every step, numbered (table below)
 scripts/        code shared by the notebooks; scripts/qs/ holds generation, models and scoring
-data/           data card, samples, BANKING77 split
+data/           data card, training and development messages, samples, BANKING77 split
 results/        run2/ is the final test; run1*/, interim/ and model_a_scope/ belong to the midterm
 visuals/        figures
 docs/           annotation guides, references, midterm report; post_midterm/ has the plan and the result files
@@ -229,7 +229,15 @@ How the project changed after feedback: [since the proposal](docs/changes_since_
 
 ## Team
 
-Liza and Shai planned the project and approved the label rules together. Each labelled almost 130 of the 197 generated test messages, 60 of them the same ones, wrote 12 test messages and labelled the other's 12.
+Liza and Shai worked on every part together, in meetings and on Discord: the task and label rules, the data, the models, the experiments, the slides and the documents.
+We wrote the code together, mostly on Shai's computer, so most commits carry Shai's name. They do not show who did what.
+
+| | Liza | Shai |
+| --- | --- | --- |
+| Generated test messages labelled | 128 | 129 |
+| ... of which the same 60, to measure agreement | 60 | 60 |
+| Test messages written | 12 | 12 |
+| Messages of the other author labelled | 12 | 12 |
 
 Language models wrote and checked the generated messages, as described above. AI assistants also helped with code, analysis and documents.
 
