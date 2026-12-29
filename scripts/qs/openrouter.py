@@ -120,7 +120,7 @@ class Result:
 def chat(messages: list[dict], *, record_id: str, attempt: int, purpose: str,
          response_format: dict | None = None, seed: int | None = None,
          extra_provider: dict | None = None, model: str | None = None, provider: dict | None = None,
-         price: dict | None = None, **params) -> Result:
+         price: dict | None = None, retry_transient: bool = True, **params) -> Result:
     """One chat completion with all project guarantees. `seed` overrides seed_for() (repeatability tests only).
     `model` / `provider` / `price` replace the generator defaults (used by the label-support verifier, qs/verifier.py);
     the budget cap and the ledger are shared."""
@@ -149,7 +149,7 @@ def chat(messages: list[dict], *, record_id: str, attempt: int, purpose: str,
                                           "Content-Type": "application/json",
                                           "X-Title": "QuotedScope course project"})
     raw, err = {}, None
-    for backoff in (0, 2, 5, 15):  # temporary errors: retry the SAME endpoint
+    for backoff in ((0, 2, 5, 15) if retry_transient else (0,)):  # temporary errors: retry the SAME endpoint
         if backoff:
             time.sleep(backoff)
         try:

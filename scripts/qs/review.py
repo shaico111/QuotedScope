@@ -418,7 +418,7 @@ def _report(m: dict, a: str, b: str) -> str:
 # Apply adjudication decisions
 
 def apply(run_dir: Path) -> list[str]:
-    adj = pd.read_excel(run_dir / "adjudication" / "adjudication.xlsx").fillna("")
+    adj = pd.read_excel(run_dir / "adjudication" / "adjudication.xlsx", keep_default_na=False)
     dec = adj["decision"].astype(str).str.strip().str.lower()
     missing = adj.loc[dec == "", "item_no"].tolist()
     if missing:
