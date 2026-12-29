@@ -4,13 +4,17 @@
 
 HIT B.Sc. course project, *Large Language Models for NLP*. Liza and Shai.
 
+**Start here** · [Nine-slide presentation](slides/final.pdf) · [Offline demo and verification](#run-it) · [All 14 systems](docs/post_midterm/19_test_results.md) · [Supplementary checks](results/supplementary/analysis.md)
+
+On 47 generated pairs, training with state edits raised the fraction of fully correct pairs from 59.8% to 68.3%. On 24 messages we wrote ourselves, the joint model trained on edits got only 31.7% of whole messages right on average. A person must check each proposed action.
+
 ![Visual abstract: message, joint model, matters with states, data and results](visuals/visual_abstract.png)
 
 *A message goes in; every matter comes out with its state, which tells the bank what to do. Below: how the data was made, and the result on a test that was scored once.*
 
 | Presentation | PowerPoint | PDF |
 | --- | --- | --- |
-| Final (January 2027): 17 slides and 5 for questions | [final.pptx](slides/final.pptx) | [final.pdf](slides/final.pdf) |
+| Final (January 2027): 9 English slides | [final.pptx](slides/final.pptx) | [final.pdf](slides/final.pdf) |
 | Midterm (December 2026): the earlier task with four states | [midterm.pptx](slides/midterm.pptx) | [midterm.pdf](slides/midterm.pdf) |
 | Proposal (November 2026): the original single-intent design | [proposal.pptx](slides/proposal.pptx) | [proposal.pdf](slides/proposal.pdf) |
 
@@ -34,7 +38,7 @@ a state for each. We found no public dataset with a state for every intent, so w
 | Time | When? | past, now, later |
 | Completion | What has the bank done? | refused, open, done |
 
-Seven combinations are used. Each one means a different action:
+Seven combinations describe the state of each intent. Both closed states require no further action.
 
 | State | Polarity, time, completion | Meaning |
 | --- | --- | --- |
@@ -61,7 +65,7 @@ three questions (exchange rate, top-up limits, country support). The rules for b
 
 | | |
 | --- | --- |
-| New | a state for each of several intents in one message; a dataset with these labels; a controlled test of whether edited pairs teach the states |
+| New | a state for each of several intents in one message; a dataset with these labels; a comparison of edited pairs and rewordings with matching family counts |
 | Adapted | [contrast sets](https://aclanthology.org/2020.findings-emnlp.117/), scored as pairs; [counterfactual training data](https://arxiv.org/abs/1909.12434), written here by a language model and not by people |
 | Reused | BANKING77 questions, DistilBERT, commercial language models for writing and checking |
 
@@ -95,7 +99,9 @@ A disagreement gets one repair; after that the message is rejected. Of 938 train
 
 *Every allowed combination of intent and state occurs (a dash is excluded by the rules), and the edits are spread evenly over eight kinds of change. 66% of the training messages have two or three matters, and in 94% of these the states differ. More: [notebook 23](notebooks/23_eda_run2.ipynb).*
 
-**Test labels:** we labelled all 221 messages by the written guide, 60 of them both of us, separately and without discussing them, with full agreement (κ = 1.0). Those messages had been filtered for clarity first. Shai recorded the answers through an AI tool; the decisions were Shai's ([details](docs/post_midterm/17_test_set.md)). This differs from our plan. An AI assistant checked our 24 messages against their assigned states; the wording is ours.
+**Test labels.** We labelled 221 messages. One pair no longer changed state after labelling, leaving 101 standard messages, 47 intact pairs and 24 author messages for scoring (219 total). Separately, 219 of 221 final answers matched their original assignments. These counts measure different things.
+
+On 60 shared, prefiltered messages, the authors agreed on the intents and the labels of all 112 common mentions before discussion (reported κ = 1.0). [Labelling and assistance](docs/post_midterm/17_test_set.md) explains the limited scope of this agreement and the use of tools. The public archive contains the final answers and the agreement summary.
 
 All training and development messages are in [data/processed/run2](data/processed/run2/); 50 of them to read first are in [data/samples](data/samples/train_samples.jsonl). The 219 scored test messages, our answers and all predictions are in [data/processed/test1](data/processed/test1/). Fields, counts, filters and limits: [data card](data/README.md).
 Prompts: [pipeline_v2.py](scripts/qs/pipeline_v2.py).
@@ -111,10 +117,10 @@ Prompts: [pipeline_v2.py](scripts/qs/pipeline_v2.py).
 | **Joint model** (`att`) | One DistilBERT. Each intent has its own attention over the message; shared layers give the three values | main proposal: one pass, and states learned for one intent help the others |
 | Pipeline | DistilBERT finds the intents; a second DistilBERT reads one intent and the message and gives its state | the midterm design, for question 1 |
 | Joint, −1…+1 (`reg`) | as `att`, with one number for each dimension | tests numbers against classes |
-| Word counts | TF-IDF and logistic regression, with and without word × intent features | shows how far single words get |
+| Linear model | TF-IDF and logistic regression, with and without word × intent features | shows what words and bigrams can predict |
 | Claude Haiku 5.5, Qwen2.5-1.5B | prompted, with no examples or 8 examples; Haiku with medium reasoning effort | models that we did not train |
 
-DistilBERT is small enough to train every design five times on one GPU. The output is limited to the state combinations that an intent allows, and to three intents.
+DistilBERT is small enough to train every design five times on one GPU. The task allows only valid states for each intent and up to three intents. The original LLM parser accepted four in-scope intents in 9 of 219 Qwen zero-shot outputs and 2 of 219 Qwen eight-example outputs. The published scores retain those rows. Neither primary comparison uses Qwen.
 Code: [joint.py](scripts/qs/joint.py), [staged.py](scripts/qs/staged.py), [words.py](scripts/qs/words.py), [llm.py](scripts/qs/llm.py). Designs that we tried and dropped: [file 04](docs/post_midterm/04_models_and_experiments.md).
 
 ## Training
@@ -124,14 +130,14 @@ Code: [joint.py](scripts/qs/joint.py), [staged.py](scripts/qs/staged.py), [words
 | Encoder | `distilbert-base-uncased`, at most 128 tokens |
 | Data | base + S or base + CF (459 messages each), plus 9,005 single BANKING77 questions |
 | Steps, batch | 800 steps, 32 examples; the last checkpoint is used |
-| Share of generated messages in a batch | 60% (joint model), 30% (detector); the rest are BANKING77 questions. The tagger sees only generated messages |
+| Share of generated messages in a batch | 19 of 32 for Joint and 10 of 32 for the detector (target shares 60% and 30%). The rest are BANKING77 questions. The tagger sees only generated messages |
 | Optimizer | AdamW; 1e-3 for new layers; encoder 5e-5 (joint model, tagger) or 3e-5 (detector); weight decay 0.01; 10% warm-up, then linear decay |
 | Loss | cross-entropy for polarity, plus 0.5 × time and completion where an intent is raised (joint model); binary cross-entropy for each intent (detector); cross-entropy for the three values (tagger) |
 | Threshold | chosen on the 40 tuning messages |
 | Seeds | 13, 21, 42, 87, 100 |
 | Hardware | one RTX 4080, 16 GB |
 
-Every design had the same data and the same tuning budget: up to eight settings, chosen on the tuning messages ([file 15](docs/post_midterm/15_first_training.md)). Selected settings: [LOCK.md](results/run2/LOCK.md). Training: [notebook 19](notebooks/19_final_models.ipynb).
+The main designs used the same source pools and a cap of eight tuning settings per design. Their exposure to examples and computation differed. We chose settings on tuning messages ([file 15](docs/post_midterm/15_first_training.md)). Selected settings: [LOCK.md](results/run2/LOCK.md). Training: [notebook 19](notebooks/19_final_models.ipynb).
 
 ## Evaluation
 
@@ -139,35 +145,38 @@ Every design had the same data and the same tuning budget: up to eight settings,
 - **Whole message:** every matter is right and none is added.
 - **Both messages of a pair:** two messages that differ in one state are both completely right.
 
-The answers, models and rules were [locked](results/run2/LOCK.md) before the test was scored, once, in [notebook 20](notebooks/20_test_once.ipynb). Differences have 95% intervals from a paired bootstrap; an interval
+The team [locked](results/run2/LOCK.md) the answers, system choices and scoring rules before the recorded evaluation in [notebook 20](notebooks/20_test_once.ipynb). The public files let readers check saved predictions and scores. Model weights and the complete history of private runs are unavailable. Differences have 95% intervals from a paired bootstrap; an interval
 that contains 0 counts as inconclusive. One of the 48 pairs is not scored, because its changed matter has the same state in both messages.
 
 ## Results
 
 ![Tuple F1 by system on generated messages and on messages written by us](visuals/test_results.png)
 
-| System | Trained with | Tuple F1 | Whole message | Both of a pair | Our 24 messages, tuple F1 |
+[Scoring protocol](results/run2/LOCK.md) · [Reference answers](data/processed/test1/messages_and_answers.json) · [Saved predictions](data/processed/test1/predictions.json)
+
+| System | Trained with | Tuple F1 (101) | Whole message (101) | Both of a pair (47 pairs) | Our 24 messages, tuple F1 |
 | --- | --- | --- | --- | --- | --- |
 | Haiku 5.5, no examples | – | 0.986 | 0.970 | 0.915 | 0.947 |
+| Haiku 5.5, 8 examples | – | 0.983 | 0.960 | 0.957 | 0.947 |
 | **Joint model** | CF | 0.949 | 0.897 | 0.711 | 0.527 |
 | Joint model | S | 0.925 | 0.853 | 0.579 | 0.440 |
 | Pipeline | CF | 0.939 | 0.869 | 0.655 | 0.521 |
 | Pipeline | S | 0.939 | 0.859 | 0.617 | 0.435 |
 | Joint, −1…+1 | CF | 0.935 | 0.850 | 0.715 | 0.474 |
-| Word counts × intent | CF | 0.696 | 0.515 | 0.170 | 0.438 |
+| TF-IDF × intent | CF | 0.696 | 0.515 | 0.170 | 0.438 |
 | Qwen2.5-1.5B, 8 examples | – | 0.439 | 0.238 | 0.043 | 0.269 |
 
 Trained neural models: mean of five seeds. All 14 rows, deviations and intervals: [test_results.json](results/run2/test_results.json), [discussion](docs/post_midterm/19_test_results.md).
 
-1. **One model or two: no clear winner.** Difference −0.002 [−0.028, +0.023].
-2. **Edited pairs help on generated messages:** +0.085 pairs right [+0.023, +0.147]. This is clear for the joint model and inconclusive for the pipeline alone. For the six action intents alone the interval touches 0 (+0.071 [−0.000, +0.147]).
-3. **Haiku is better than our models, without training.** Ours run locally, so no message leaves the bank.
-4. **Our models drop on messages written by us,** from 0.95 to 0.53. Haiku drops from 0.99 to 0.95. These are only 24 messages, so the direction is clearer than the size.
+1. **No clear winner between Joint and Pipeline.** Over both training conditions the difference in tuple micro-F1 on 101 standard messages was −0.002 [−0.028, +0.023]. The higher Joint CF score alone does not settle this comparison.
+2. **Fully correct pairs rose by 8.5 percentage points** [2.3, 14.7] across two architectures and five seeds on 47 generated pairs. On the 28 pairs whose edited intent was a direct action, the planned six-action analysis gained 7.1 points [0.0, 14.7]. Its interval includes zero. The exploratory analysis of the 38 multi-intent pairs also includes zero.
+3. **Haiku led on these data.** Zero-shot gave the highest standard tuple F1 (0.986). Eight examples gave the highest full-pair accuracy (45/47 vs 43/47). Both scored 0.947 tuple F1 on the 24 author messages.
+4. **Joint CF fell from 0.949 to 0.527 tuple F1** between generated standard and author messages. The 24 messages come from two authors working to assignments. They cannot establish performance on bank customers.
 
 ## Errors
 
-On our own messages the joint model usually finds the intent and misses the state: 79% of its wrong states are `ACTIVE`. The wording fits as an explanation: in a typical (median) message of ours, 24% of
-the three-word phrases occur in the training data, against 53% for the generated test. Details, looked at after the test: [error analysis](docs/post_midterm/20_test_errors.md).
+With the correct intents supplied, the joint CF model predicted `ACTIVE` for 64 of its 81 incorrect state predictions (79%) across five runs on the 24 messages written by the authors. One possible explanation is wording. In a typical (median) message of ours, 24% of
+the three-word phrases occur in the CF training set, against 53% for standard messages and 49% for messages in pairs. Details, looked at after the test: [error analysis](docs/post_midterm/20_test_errors.md).
 
 | Message (written by us) | Right answer | Joint model | Likely cause |
 | --- | --- | --- | --- |
@@ -176,45 +185,66 @@ the three-word phrases occur in the training data, against 53% for the generated
 
 ## Run it
 
-Tested with Python 3.12 on Windows 11 with an RTX 4080 (CUDA 12.8).
+### Replay a saved example
+
+From the project root, run `python -m scripts.show_example` with Python 3.12. It needs only the standard library. The default pair shows a request that moves from now to later. Add `own-liza-12` for two correctly separated topics or `own-shai-03` and `own-liza-04` for mistakes. Each output gives the original message, reference, predictions and number of correct runs. This replays recorded results. To process **new text**, use the trained checkpoint described below.
+
+### Check published results on CPU
+
+Use a fresh virtual environment. The first installation needs the package or a local wheel. After that all three checks run offline. No key, training data download or GPU is required.
+
+**Windows PowerShell**
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-replay.txt
+.venv\Scripts\python -m pip check
+.venv\Scripts\python -m scripts.run2_test
+.venv\Scripts\python -m scripts.verify_release
+.venv\Scripts\python -m scripts.verify_splits
+```
+
+**Linux or macOS**
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-replay.txt
+.venv/bin/python -m pip check
+.venv/bin/python -m scripts.run2_test
+.venv/bin/python -m scripts.verify_release
+.venv/bin/python -m scripts.verify_splits
+```
+
+The original scorer checks the primary results. Look for `same as results/run2/test_results.json`. The separate verifier checks 924 report fields at published precision and validates the saved rows. `verify_splits` checks all 944 messages and the family assignments. See [what these tests establish](docs/post_midterm/21_reproducibility.md).
+
+### Full setup for notebooks, training and tests
+
+The original training used Python 3.12 on Windows 11 and an RTX 4080 (CUDA 12.8). From the project root in PowerShell use the environment above. Choose a PyTorch build for your own hardware on other systems.
+
+```powershell
+.venv\Scripts\python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 .venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m pip check
 .venv\Scripts\python -m ipykernel install --user --name quotedscope --display-name "QuotedScope (.venv)"
-.venv\Scripts\python -m pytest tests
+.venv\Scripts\python -m pytest tests -q -rs
+.venv\Scripts\python -m scripts.verify_splits --sources
 ```
 
-In a clean clone 8 tests are skipped, because they need private data or trained models.
+Some tests require private checkpoints or local source data and report skips when they are unavailable. Use the `quotedscope` kernel. To run a notebook without changing the saved outputs, substitute its actual filename in this example.
 
-On Linux or macOS use `.venv/bin/python` and the PyTorch build for your hardware.
-
-**From a clean clone** you can run the tests, make the figures, and tune and train every model on the same data as we did. Notebook 19 stops if the data differs from the locked experiment.
-The test can be scored again from the saved predictions of every system: `python -m scripts.run2_test` checks the fingerprints, computes the main results and compares them with ours.
-**Not published:** the trained models.
-
-| Step | Command | Needs |
-| --- | --- | --- |
-| Figures of this page | `.venv\Scripts\python -m nbconvert --to notebook --execute --inplace notebooks/22_figures.ipynb` | nothing |
-| **Training data** | `.venv\Scripts\python -m scripts.task2_partition` (downloads BANKING77), then `.venv\Scripts\python -m scripts.run2_data restore` | internet |
-| Tuning | the nbconvert command with `notebooks/14_train_compare.ipynb` | training data, GPU |
-| Final models | the same with `notebooks/19_final_models.ipynb` | training data, GPU |
-| One message | `.venv\Scripts\python -m scripts.predict "your message"` | a trained model |
-| **Test scores** | `.venv\Scripts\python -m scripts.run2_test` | nothing |
-| Test errors | the nbconvert command with `notebooks/21_test_errors.ipynb` | training data (`restore`), no GPU |
-| Test, the original run | `notebooks/20_test_once.ipynb` | our trained models and local files |
-| New data (optional) | notebooks 01 and 02 with a new `RUN` name | API key, about $5 |
-
-For paid steps copy `.env.example` to `.env` and fill in `OPENROUTER_API_KEY` (never commit `.env`). Paid calls are refused unless you also set this in the terminal: `$env:QS_ALLOW_PAID_API = "1"`.
-Notebooks 14 and 19 save over `results/run2/dev_comparison.json` and `results/run2/final_models.json`, which describe the models that we tested. To train the final models with our settings, run 19 without 14. Afterwards `git restore results/run2` brings our files back.
-`scripts.task2_partition` and notebook 01 write the date into two tracked files in `data/manifests/`; the split itself stays the same.
-
-**Inference example.** `python -m scripts.predict` with the message in the figure prints the three matters above, each with its values:
-
-```json
-{"intent": "wrong_amount_of_cash_received", "state": "ACTIVE", "polarity": "want", "time": "now", "completion": "open"}
+```powershell
+New-Item -ItemType Directory -Force exports | Out-Null
+.venv\Scripts\python -m nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=quotedscope --ExecutePreprocessor.timeout=-1 --output-dir=exports notebooks/15_error_analysis.ipynb
 ```
+
+| Goal | Workflow |
+| --- | --- |
+| Public analysis | Run 15, 21, 22 and 23 directly. Notebook 15 shows 16 refund cases and skips two blocks that need private fold predictions. Notebook 21 writes an ignored local review. The last two regenerate figures, so use a working copy. |
+| Optional legacy layout | `python -m scripts.run2_data restore` needs the full setup. It creates 468 gold fold records with no predictions under `data/pipeline/run2`. It refuses an existing directory. |
+| Repeat training | Run notebook 01 through its BANKING77 download cell. Set `$env:QS_TRAIN_ID = "trial-01"` before starting the training kernel. Notebook 14 trains for development, 15 can read those predictions under the same ID, and 19 trains final models with the **published** settings independently of 14. Model downloads and suitable hardware are required. |
+| New message | After 19, run `python -m scripts.predict --model models/repeats/trial-01/final/att_CF_13 "Please cancel my transfer."`. Weights are private. Topic-only `att0` checkpoints cannot supply full states. |
+| Historical evaluation | Notebooks 16–20 document the original workflow. Keep test construction, prompt selection and notebook 20 closed for the archived test. Use the CPU checks above for its results. |
+| New synthetic data | Optional and paid. Follow [the separate workflow](docs/post_midterm/21_reproducibility.md#new-synthetic-data) for notebooks 01 and 02. The default is a training sample with no approval recorded. |
 
 ## Repository
 
@@ -246,7 +276,7 @@ How the project changed after feedback: [since the proposal](docs/changes_since_
 ## Limits
 
 - English, single messages, 12 intents and at most three matters.
-- Almost all text is generated, and unclear messages were removed (15.8% of the standard test messages), so the scores are optimistic.
+- Of 120 standard assignments, 19 did not pass the combined generation and review process. Selection for clear, recognisable language may raise the measured scores.
 - 47 pairs and 24 messages written by us are small samples.
 - Edits also change the mix of states: 65 `UNWANTED` matters in the CF training set against 44 in S. The same generator made the training edits and the test pairs. Part of the gain from edited pairs may come from this ([details](docs/post_midterm/19_test_results.md#limits)).
 - The system is not ready for customers. A person should check every action.
@@ -260,7 +290,7 @@ We worked on the code together, mostly on Shai's computer, so most commits carry
 
 We chose the task, set the label rules, made the decisions, wrote and labelled test messages, and checked the work. We are responsible for all of it.
 
-**AI assistance.** Under our direction, an AI assistant (Claude) wrote much of the code and first drafts of the documents.
+**AI assistance.** Claude helped write code and initial documentation. ChatGPT helped review the work, revise software and prepare the presentation. [The annotation record](docs/post_midterm/17_test_set.md) covers assistance with the labelling workflow.
 
 | | Liza | Shai |
 | --- | --- | --- |
