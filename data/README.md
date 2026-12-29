@@ -67,7 +67,9 @@ They are a quick first look at the training set.
 Prompts: [pipeline_v2.py](../scripts/qs/pipeline_v2.py). Cost: $4.60 for training and development, $1.25 for the test.
 
 **Test labels.** Liza and Shai labelled the 221 messages by the guide. The assigned states were not in the labelling sheets.
-The two submissions matched on scored intents in 60 shared, prefiltered messages and on the labels for all 112 common mentions (reported κ = 1.0). Three cases went to discussion. Each author labelled the other author's 12 messages. The workflow included assistance with preparation, review and entry. [The annotation record](../docs/post_midterm/17_test_set.md) describes the roles and the limits of this figure.
+The two submissions matched on scored intents in 60 shared, prefiltered messages and on the labels for all 112 common mentions (reported κ = 1.0). Three cases went to discussion. Each author labelled the other author's 12 messages.
+Shai recorded the answers through an AI tool; the decisions were Shai's ([details](../docs/post_midterm/17_test_set.md)). This differs from our plan.
+An AI assistant checked our 24 messages against their assigned states; the wording is ours.
 
 219 of the 221 final labels matched their assignments. Separately, the equal-state pair `r2-test-c0017` failed the contrast rule. This left 219 messages for scoring. Only the training and development files should be used for model selection.
 
