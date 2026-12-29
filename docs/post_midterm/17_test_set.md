@@ -37,10 +37,7 @@
 - The answers are fixed ([manifest](../../results/run2/test_answers_manifest.json)): 101 standard messages, 47 valid pairs and 24 human-written messages. One pair is out because the
   changed matter has the same state in both messages of `r2-test-c0017`. Excluding both members from scoring leaves 101 + 94 + 24 = **219 scored messages**. The matching count above concerns assignments, a separate question.
 
-### Assistance and interpretation
-
-The authors worked separately on the shared items before comparing their results. The original plan called for unaided annotation. The workflow involved tools. Shai chose labels and used an AI assistant for the walkthrough and entry. Preparation also involved AI-assisted translation and review of possible readings. The published record does not track which suggestions, if any, affected individual final choices. The agreement figure therefore describes the two submissions under this workflow.
-
-Each author composed 12 messages to assignments. An assistant checked these against their intended states and flagged unclear wording. An early assisted rewrite of Shai's messages was discarded. The authors labelled one another's messages. The 24 are distinct from the 60 shared generated messages and from the [40-message pilot](08_label_pilot.md).
+Shai used an AI tool as a helper to go through the messages and write down the labels Shai chose. An AI assistant also checked our 24 messages
+against their assigned states and pointed out what was unclear; the wording is ours. An early version of Shai's messages that an AI tool had edited was not used. Using AI tools here differs from our plan, which said no AI tools for this file.
 
 Code: [notebook 17](../../notebooks/17_test_answers.ipynb). The scoring rules are in [LOCK.md](../../results/run2/LOCK.md), approved by both of us before any system was run on the test.
