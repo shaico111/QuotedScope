@@ -1,6 +1,6 @@
 # From the midterm to the final system
 
-These files record how the final system was built: the plan, each check, what it changed, and the results. They were written during the work (22 to 29 December 2026),
+These files record how the final system was built: the plan, each check, what it changed, and the results. They were written during the work (22 to 30 December 2026),
 so an early file can describe a plan that a later one changed. The final numbers are in [file 19](19_test_results.md); the summary is the [main README](../../README.md).
 
 | File | Contents |
@@ -21,6 +21,7 @@ so an early file can describe a plan that a later one changed. The final numbers
 | [19](19_test_results.md) | **Test results** |
 | [20](20_test_errors.md) | **Error analysis of the test** |
 | [21](21_reproducibility.md) | Scope of verification, experiment limits and new runs |
+| [22](22_matched_states.md) | Follow-up after the test: S and CF with equal label counts |
 | [Supplement](../../results/supplementary/analysis.md) | Recomputed secondary measures and exploratory analyses |
 
 ## Decisions that shaped the method

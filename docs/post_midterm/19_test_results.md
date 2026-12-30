@@ -51,6 +51,6 @@ The [reproducible appendix](../../results/supplementary/analysis.md) includes pe
 
 ## Limits
 
-The training conditions had equal numbers of messages but different distributions. CF contained 65 `UNWANTED` mentions versus 44 in S. Median character 5-gram similarity to the base was 0.539 for CF and 0.382 for S. One changed label can accompany changes in the surrounding facts. The same generator wrote the training edits and the test pairs. This comparison estimates the effect of those two data preparation procedures together.
+The training conditions had equal numbers of messages but different distributions. CF contained 65 `UNWANTED` mentions versus 44 in S. Median character 5-gram similarity to the base was 0.539 for CF and 0.382 for S. One changed label can accompany changes in the surrounding facts. The same generator wrote the training edits and the test pairs. This comparison estimates the effect of those two data preparation procedures together. A [follow-up on 12 development pairs](22_matched_states.md) with equal label counts gave a similar gain, but the sample is too small to settle this.
 
 Selection for clarity can increase scores. The only alternative writing sample comes from the two project authors, each labelling the other's 12 messages. The exploratory intervals do not cover new authors, training corpora or bank traffic. There was no correction for multiple secondary comparisons. A separate future test is needed for any model changes.

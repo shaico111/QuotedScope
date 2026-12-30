@@ -278,6 +278,7 @@ tests/          offline tests
 | 18–20 | language-model baselines, final models, the one-time test |
 | 21 | error analysis of the test |
 | 22–23 | figures; exploratory analysis of the final data |
+| 24 | follow-up on development data: S and CF with equal label counts |
 
 How the project changed after feedback: [since the proposal](docs/changes_since_proposal.md), [after the midterm](docs/post_midterm/README.md).
 
@@ -286,7 +287,7 @@ How the project changed after feedback: [since the proposal](docs/changes_since_
 - English, single messages, 12 intents and at most three matters.
 - Almost all text is generated. Of 120 standard assignments, 19 did not pass the combined generation and review process. Selection for clear, recognisable language may raise the measured scores.
 - 47 pairs and 24 messages written by us are small samples.
-- Edits also change the mix of states: 65 `UNWANTED` matters in the CF training set against 44 in S. The same generator made the training edits and the test pairs. Part of the gain from edited pairs may come from this ([details](docs/post_midterm/19_test_results.md#limits)).
+- Edits also change the mix of states: 65 `UNWANTED` matters in the CF training set against 44 in S. The same generator made the training edits and the test pairs. Part of the gain from edited pairs may come from this ([details](docs/post_midterm/19_test_results.md#limits)). In a check made after the test, on 12 development pairs with equal label counts, the gain stayed similar: 10.0 points, against 11.7 before matching ([file 22](docs/post_midterm/22_matched_states.md)). This sample is small, and one pair gives most of the gain.
 - The system is not ready for customers. A person should check every action.
 
 **Next:** collect about 20 messages written by people for each state, train on them, and score 100 new ones.
