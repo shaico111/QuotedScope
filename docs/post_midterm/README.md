@@ -22,6 +22,7 @@ so an early file can describe a plan that a later one changed. The final numbers
 | [20](20_test_errors.md) | **Error analysis of the test** |
 | [21](21_reproducibility.md) | Scope of verification, experiment limits and new runs |
 | [22](22_matched_states.md) | Follow-up after the test: S and CF with equal label counts |
+| [23](23_outside_writers.md) | Follow-up after the test: messages by 18 outside writers, with AI labels |
 | [Supplement](../../results/supplementary/analysis.md) | Recomputed secondary measures and exploratory analyses |
 
 ## Decisions that shaped the method

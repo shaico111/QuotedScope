@@ -7,6 +7,7 @@ What exists, what is published, and what the data can and cannot be used for.
 | Training, run2 | 632 = 286 base + 173 rewordings (S) + 173 edits (CF) | all: [processed/run2/](processed/run2/); 50 to read first: [samples/](samples/train_samples.jsonl) |
 | Development, run2 | 93 = 40 for tuning + 53 for evaluation (29 single, 12 pairs) | all: [processed/run2/](processed/run2/) |
 | Test | 221 = 101 standard + 96 in 48 pairs + 24 written by us; 47 pairs are scored | [processed/test1/](processed/test1/): the 219 scored messages with answers, and all predictions |
+| Outside writers | 142 by 18 people, in Hebrew, Russian and English; 127 are scored | [processed/outside1/](processed/outside1/): messages without personal details, English text, **AI labels** and predictions. See [file 23](../docs/post_midterm/23_outside_writers.md) |
 | BANKING77 source questions | 77 intents, [CC-BY-4.0](https://huggingface.co/datasets/PolyAI/banking77) | text downloaded by notebook 01, not copied here; labels, a few quoted questions and our split in [manifests/](manifests/) |
 | run1 (midterm) | 454 training messages with the older four states | counts only, see the [midterm report](../docs/midterm_report.md) |
 
@@ -77,8 +78,9 @@ An AI assistant checked our 24 messages against their assigned states; the wordi
 
 ## Limits
 
-- English, single messages, 12 intents, at most three matters.
-- The text is synthetic, except 24 test messages. It does not represent real customers of a bank. All personal names in the messages are invented, also in the 24 that we wrote.
+- Run2 and test1: English, single messages, 12 intents, at most three matters. The text is synthetic, except 24 test messages that we wrote. All personal names in it are invented.
+- Outside1: written by 18 people from described situations. Personal details are replaced by placeholders. Its labels were written by AI agents.
+- None of the data represents real customers of a bank.
 - The number of matters gives a hint about the state: `FULFILLED` and `REFUSED_CLOSED` never stand alone (0 of 89 one-matter bases, 0 of 195 one-matter texts across the training pool and 0 of 142 per arm).
 - 19 of 120 standard assignments failed the combined checks. Filtering may favour easier messages.
 - Five of seven states have eight writing hints each. `ACTIVE` and `UNWANTED` have no such eight-item list. The joint CF model scored 0.949 tuple F1 on generated standard messages and 0.527 on the 24 messages written by us. The comparison does not isolate the cause of the gap.

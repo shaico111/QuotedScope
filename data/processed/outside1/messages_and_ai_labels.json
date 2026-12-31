@@ -1,0 +1,3526 @@
+[
+ {
+  "record_id": "outside-001",
+  "writer": "W01",
+  "language": "HE",
+  "original": "היי, אני רוצה שתבדוק לי באיזה מדינות מדרום אמריקה הכרטיס לא עובד ולמה, כמו כן ביום שאקבל משכורת תמסור לי את שער הדולר הקנדי כדי שאוכל לבדוק המרה. תבדוק לי כשאחזור הביתה למה התשלום עבור המוזיאון לא עבר, זה עבד לי בכל מקום אחר.",
+  "english": "Hi, I want you to check for me in which countries in South America the card doesn't work and why, also on the day I get my salary give me the Canadian dollar rate so that I can check a conversion. Check for me when I get back home why the payment for the museum didn't go through, it worked for me everywhere else.",
+  "translated": true,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "באיזה מדינות מדרום אמריקה הכרטיס לא עובד"
+   },
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "ביום שאקבל משכורת תמסור לי את שער הדולר הקנדי"
+   },
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "תבדוק לי כשאחזור הביתה למה התשלום עבור המוזיאון לא עבר"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-002",
+  "writer": "W01",
+  "language": "HE",
+  "original": "אני צריך בבקשה לעדכן אתה המספר שלי. אני כרגע גר בארצות הברית וחייב שהמספר שלי מכאן יהיה רשום אצלכם בנתונים, לחלופין תפנו אלי רק במייל. ",
+  "english": "I need to update my number please. I currently live in the United States and my number from here has to be listed in your data, alternatively contact me only by email. ",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "לעדכן אתה המספר שלי"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-003",
+  "writer": "W01",
+  "language": "HE",
+  "original": "היי, עשיתי משיכה ויצא פחות כסף ממה שדרשתי בפעולה",
+  "english": "Hi, I made a withdrawal and less money came out than I requested in the operation",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "יצא פחות כסף ממה שדרשתי"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-004",
+  "writer": "W01",
+  "language": "HE",
+  "original": "אני צריך את עזרתכם בשני דברים, ביטלתי העברה שעשיתי לאחותי ואני רוצה שהיא תבוצע מחדש תודה. דבר שני אני מעוניין להחליף את הקוד הסודי הוא לא נוח לי לזכרון",
+  "english": "I need your help with two things, I cancelled a transfer I made to my sister and I want it to be carried out again thanks. Second thing I'm interested in changing the secret code it's not easy for me to remember",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "ביטלתי העברה שעשיתי לאחותי ואני רוצה שהיא תבוצע מחדש"
+   },
+   {
+    "intent": "change_pin",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "אני מעוניין להחליף את הקוד הסודי"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-005",
+  "writer": "W01",
+  "language": "HE",
+  "original": "היי, מה הסכום היומי שמותר לטעון לחשבון? אה לא משנה בעצם מצאתי רשום לי פה. הכנתם לי כרטיס עם שם לא נכון, אני צריך בבקשה שתחסמו ותכינו לי חדש",
+  "english": "Hi, what is the daily amount that's allowed to be loaded to the account? Oh never mind actually I found it, it's written here for me. You made me a card with an incorrect name, I need you please to block and make me a new one",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "לא משנה בעצם מצאתי רשום לי פה"
+   },
+   {
+    "intent": "other",
+    "evidence": "שתחסמו ותכינו לי חדש"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-006",
+  "writer": "W01",
+  "language": "HE",
+  "original": "היי, אני רוצה בבקשה לסגור את חשבון החסכון שלי ולהעביר את היתרה לעובר ושב. ",
+  "english": "Hi, I'd like please to close my savings account and transfer the balance to the current account. ",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "לסגור את חשבון החסכון שלי"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-007",
+  "writer": "W01",
+  "language": "HE",
+  "original": "היי, אין צורך כבר קיבלתי פיצוי",
+  "english": "Hi, no need I already got compensation",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "unclear",
+    "polarity": "unclear",
+    "time": "unclear",
+    "completion": "unclear",
+    "status": null,
+    "evidence": "אין צורך כבר קיבלתי פיצוי"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-008",
+  "writer": "W01",
+  "language": "HE",
+  "original": "כבר כמה פעמים אני רואה חיובים כפולים, אתם לא מחזירים את הכסף ועכשיו יש לי גם בעיה עם העברה שביצעתי. לא הגיוני שזו ההתנהלות שלכם!!!",
+  "english": "Several times already I see double charges, you don't return the money and now I also have a problem with a transfer I made. It makes no sense that this is how you conduct yourselves!!!",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "אני רואה חיובים כפולים, אתם לא מחזירים את הכסף"
+   },
+   {
+    "intent": "other",
+    "evidence": "בעיה עם העברה שביצעתי"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-009",
+  "writer": "W02",
+  "language": "RU",
+  "original": "Я вернула пальто в магазин два дня, пять дней назад, но мне деньги не зашли на банк. Я хочу получить эти деньги и видеть, что они мне пришли",
+  "english": "I returned a coat to the shop two days, five days ago, but the money didn't come in to my bank. I want to get this money and see that it has come to me",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "Я хочу получить эти деньги"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-010",
+  "writer": "W02",
+  "language": "RU",
+  "original": "Здравствуйте, я отправила перевод в детский сад, но почему-то его отменили. Я хочу его восстановить. И у меня, я хочу пополнить свой счёт, хотела бы узнать лимит и как это работает",
+  "english": "Hello, I sent a transfer to the kindergarten, but for some reason it was cancelled. I want to restore it. And I have, I want to top up my account, I'd like to find out the limit and how it works",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "его отменили. Я хочу его восстановить"
+   },
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "хотела бы узнать лимит"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-011",
+  "writer": "W02",
+  "language": "RU",
+  "original": "Здравствуйте, я не хочу активировать карту своего ребёнка, он ещё несовершеннолетний, я не хочу, чтобы она была активна, хочу, чтобы он был привязан к моему счёту. С меня два раза списали деньги за билет в кино. И почему-то мне их не возвращают. Почему? Я не понимаю. Два раза списали — это ваша ошибка. Банкомат мне выдал неверную сумму. Не понимаю, почему я должна вообще обращаться в банк для этого. Вы должны видеть все неполадки в банкомате",
+  "english": "Hello, I don't want to activate my child's card, he's still a minor, I don't want it to be active, I want him to be linked to my account. I was charged twice for a cinema ticket. And for some reason they're not returning it to me. Why? I don't understand. Charged twice — that's your mistake. The ATM gave me the wrong amount. I don't understand why I should have to contact the bank for this at all. You should see all the faults in the ATM",
+  "translated": true,
+  "n_intents": 4,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "я не хочу, чтобы она была активна"
+   },
+   {
+    "intent": "other",
+    "evidence": "хочу, чтобы он был привязан к моему счёту"
+   },
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "Два раза списали"
+   },
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "Банкомат мне выдал неверную сумму"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-012",
+  "writer": "W02",
+  "language": "RU",
+  "original": "Спасибо большое, я просила закрыть мой счёт, он уже закрыл. Всё отлично, спасибо",
+  "english": "Thank you very much, I asked to close my account, it has already closed. Everything's great, thank you",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "я просила закрыть мой счёт, он уже закрыл"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-013",
+  "writer": "W02",
+  "language": "RU",
+  "original": "Я начала учиться на косметолога, но курс мне не подошёл. Я хотела бы вернуть свои деньги. Но потом я решила доучиться, поэтому больше просьба отклонена. Я улетаю в Марокко. Хотела бы узнать, если работает карта. Но после того, как я получу визу, наверное. Как это работает вообще?",
+  "english": "I started studying to be a cosmetologist, but the course didn't suit me. I would like to get my money back. But then I decided to finish the course, so the request is any more declined. I'm flying off to Morocco. I'd like to find out if the card works. But after I get the visa, probably. How does it work at all?",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "поэтому больше просьба отклонена"
+   },
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "после того, как я получу визу"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-014",
+  "writer": "W02",
+  "language": "RU",
+  "original": "Я не понимаю, почему у меня активировали карту до того, как я её получила? Это ненормально",
+  "english": "I don't understand why my card was activated before I received it? This isn't normal",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "почему у меня активировали карту до того, как я её получила"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-015",
+  "writer": "W02",
+  "language": "RU",
+  "original": "Я на данный момент стою в очереди. Поменяла пин-карты, и всё работало. Почему я не могу провести свою карту в телефоне? Я не понимаю, почему я не могу провести карту на кассе",
+  "english": "I'm standing in line at the moment. I changed the card PINs, and everything worked. Why can't I put my card through in the phone? I don't understand why I can't put the card through at the till",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "я не могу провести карту на кассе"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-016",
+  "writer": "W02",
+  "language": "RU",
+  "original": "Мне не нужно заменять мой личный телефон на номер рабочий. Я хочу работать своим личным телефоном. Я так привыкла. И скажите, пожалуйста, если можно, курс валют отличается в будни от выходных?",
+  "english": "I don't need my personal phone replaced with a work number. I want to work with my personal phone. I'm used to it that way. And tell me, please, if possible, does the exchange rate differ on weekdays from weekends?",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "Мне не нужно заменять мой личный телефон"
+   },
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "курс валют отличается в будни от выходных"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-017",
+  "writer": "W03",
+  "language": "HE",
+  "original": "שלום ראיתי שסגרתם את החשבון המשותף שלנו, אני אשמח שיחזור לפעילות. דבר שני לגבי הכרטיס פג תוקף הסירוב מובן לי ולא צריך להפעיל אותו. דבר שלישי תשלחו לי בבקשה את שער האירו אבל אחרי שתאושר לי ההלוואה",
+  "english": "Hello, I saw that you closed our joint account, I'd be glad if it went back to being active. Second thing, about the card, expired, the refusal is clear to me and there's no need to activate it. Third thing, please send me the euro rate, but after the loan is approved for me",
+  "translated": true,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "סגרתם את החשבון המשותף שלנו, אני אשמח שיחזור לפעילות"
+   },
+   {
+    "intent": "activate_my_card",
+    "polarity": "want",
+    "time": "past",
+    "completion": "refused",
+    "status": "REFUSED_CLOSED",
+    "evidence": "הסירוב מובן לי ולא צריך להפעיל אותו"
+   },
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "את שער האירו אבל אחרי שתאושר לי ההלוואה"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-018",
+  "writer": "W03",
+  "language": "HE",
+  "original": "היי התכוונתי לשלוח העברה לחשבון אבל התבלבלתי במספר חשבון, אני רוצה שתבטלו את ההעברה.",
+  "english": "Hi, I meant to send a transfer to an account but I got the account number mixed up, I want you to cancel the transfer.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "אני רוצה שתבטלו את ההעברה"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-019",
+  "writer": "W03",
+  "language": "HE",
+  "original": "שלום אני רוצה לדעת מה יתרת החשבון שלי, אבל רק בתחילת החודש אחרי שאני אתכנן את התקציב.",
+  "english": "Hello I want to know what my account balance is, but only at the beginning of the month after I plan the budget.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "other",
+    "evidence": "אני רוצה לדעת מה יתרת החשבון שלי"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-020",
+  "writer": "W03",
+  "language": "HE",
+  "original": "היי הבנתי שקיבלתם בקשה לשנות את הכתובת שלי אבל לא ביקשתי שום שינוי ואני נשארת בכתובת הנוכחית, אני אשמח לביטול. לגבי החדר כושר החיוב הוחזר אז כבר לא צריך לטפל בזה.",
+  "english": "Hi, I understand that you received a request to change my address but I didn't ask for any change and I'm staying at the current address, I'd be glad for a cancellation. About the gym, the charge was returned so there's no need to deal with it anymore.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "לא ביקשתי שום שינוי ואני נשארת בכתובת הנוכחית"
+   },
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "החיוב הוחזר אז כבר לא צריך לטפל בזה"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-021",
+  "writer": "W03",
+  "language": "HE",
+  "original": "היי קיבלתי מכם קוד סודי חדש לכרטיס אבל אני רוצה להישאר עם הקוד הישן אז אני מבקשת להחזיר את הקוד הקודם. דבר נוסף, כשניסיתי לשלם בכרטיס התשלום לא עבר ולא טיפלתם בעניין הזה אבל שילמתי בדרך אחרת לכן זה כבר לא רלוונטי.",
+  "english": "Hi I got a new secret code from you for the card but I want to stay with the old code so I'm asking to bring back the previous code. Another thing, when I tried to pay with the card the payment didn't go through and you didn't deal with this matter but I paid another way so it's no longer relevant.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "change_pin",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "מבקשת להחזיר את הקוד הקודם"
+   },
+   {
+    "intent": "declined_card_payment",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": null,
+    "evidence": "שילמתי בדרך אחרת לכן זה כבר לא רלוונטי"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-022",
+  "writer": "W03",
+  "language": "HE",
+  "original": "היי שאלתם אם לבטל את ההעברה ששלחתי. אל תבטלו את ההעברה אני רוצה שהיא תבוצע. בנוסף דיברתי איתכם קודם על החזר שלא קיבלתי על נעליים פגומות. אני לא מקבלת את הסירוב, זה לא הגיוני שאני לא מקבלת החזר על מוצר פגום אני מבקשת שתבדקו את זה שוב ותחזירו לי את הכסף",
+  "english": "Hi you asked whether to cancel the transfer I sent. Don't cancel the transfer I want it to be carried out. Also I spoke with you earlier about a refund I didn't get for defective shoes. I don't accept the refusal, it doesn't make sense that I don't get a refund for a defective product I'm asking you to check this again and give me back the money",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "אל תבטלו את ההעברה"
+   },
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "אני לא מקבלת את הסירוב"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-023",
+  "writer": "W03",
+  "language": "HE",
+  "original": "שלום, אני התחתנתי לא מזמן ואני רוצה שהשם משפחה שלי יתעדכן בחשבון. חוץ מזה פניתי אליכם לשאול אם הכרטיס יעבוד גם בקננה אבל כבר קיבלתי תשובה מנציג אז זה כבר לא רלוונטי",
+  "english": "Hello, I got married not long ago and I want my last name to be updated in the account. Apart from that I contacted you to ask if the card will also work in Canada but I already got an answer from a representative so that's no longer relevant",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "אני רוצה שהשם משפחה שלי יתעדכן"
+   },
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "כבר קיבלתי תשובה מנציג"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-024",
+  "writer": "W03",
+  "language": "HE",
+  "original": "היי כשהייתי בחו\"ל ורציתי למשוך כסף לא קיבלתי את הסכום שרציתי. כתבתי לכם תלונה אבל קיבלתי דחייה. אני לא מסכימה עם הדחייה כי יש כאן טעות שלכם. הבאתם לי פחות ממה שחויבתי אז מבקשת שתבדקו ותתקנו את הסכום",
+  "english": "Hi when I was abroad and wanted to withdraw money I didn't get the amount I wanted. I wrote you a complaint but got a rejection. I don't agree with the rejection because there's a mistake of yours here. You gave me less than I was charged so I ask you to check and correct the amount",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "אני לא מסכימה עם הדחייה"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-025",
+  "writer": "W04",
+  "language": "EN",
+  "original": "Hello, I asked to have a post office box registered as my address but I got rejected, so I need my home address to be the address.\n    Hello, I asked to close my savings account and I saw that it was closed and I got the money, thank you!",
+  "english": "Hello, I asked to have a post office box registered as my address but I got rejected, so I need my home address to be the address.\n    Hello, I asked to close my savings account and I saw that it was closed and I got the money, thank you!",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "I need my home address to be the address"
+   },
+   {
+    "intent": "terminate_account",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "I saw that it was closed and I got the money"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-026",
+  "writer": "W04",
+  "language": "EN",
+  "original": "Hello, my salary arrives on January first, please tell me after the salary is on the account and on the same day, what the Canadian dollar rate.",
+  "english": "Hello, my salary arrives on January first, please tell me after the salary is on the account and on the same day, what the Canadian dollar rate.",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "tell me after the salary is on the account"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-027",
+  "writer": "W04",
+  "language": "EN",
+  "original": "Hello, I tried to get my money from the ATM and I got less than I asked.\n    I want an human to answer me and help me to get me the amount that I asked, it’s my money, I don’t understand why I get rejected.",
+  "english": "Hello, I tried to get my money from the ATM and I got less than I asked.\n    I want an human to answer me and help me to get me the amount that I asked, it’s my money, I don’t understand why I get rejected.",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "I don’t understand why I get rejected"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-028",
+  "writer": "W04",
+  "language": "EN",
+  "original": "Hello, I changed my card’s pin as the app asked me to, but I keep getting confused. I need that you let me return my previous pin that I already know and remember.\n    Hello, I need you to help me check if my card works in Vietnam. But only tomorrow after 10 am so I could get the approval for my leave first.",
+  "english": "Hello, I changed my card’s pin as the app asked me to, but I keep getting confused. I need that you let me return my previous pin that I already know and remember.\n    Hello, I need you to help me check if my card works in Vietnam. But only tomorrow after 10 am so I could get the approval for my leave first.",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "change_pin",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "let me return my previous pin"
+   },
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "only tomorrow after 10 am"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-029",
+  "writer": "W04",
+  "language": "EN",
+  "original": "Hello, my husband asked you to cancel a transfer that I did, we talked about it and I need your help to cancel the cancellation. I need the transfer to continue as planned.\n    Hello, I noticed that the parking that I payed was charged me twice, I need your help to return the money and to charge me only one time.",
+  "english": "Hello, my husband asked you to cancel a transfer that I did, we talked about it and I need your help to cancel the cancellation. I need the transfer to continue as planned.\n    Hello, I noticed that the parking that I payed was charged me twice, I need your help to return the money and to charge me only one time.",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "cancel the cancellation"
+   },
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "was charged me twice"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-030",
+  "writer": "W04",
+  "language": "EN",
+  "original": "Hello, I have an old account that I need to close. I have been asked to come to a branch but I live overseas. I need your help to close my account, I don’t have the ability to come or send someone instead of me.",
+  "english": "Hello, I have an old account that I need to close. I have been asked to come to a branch but I live overseas. I need your help to close my account, I don’t have the ability to come or send someone instead of me.",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "I need your help to close my account"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-031",
+  "writer": "W04",
+  "language": "EN",
+  "original": "Hello, I tried to purchase something at the pharmacy and I was declined, I know I have enough money on my bank account, I need your help to understand the reason for the cancellation. And I need you to help me get the approval to finish the purchase.\n    Hello, I saw that my card pin is supposed to be changed, I want the current pin to stay, I don’t need a new one, and I prefer the current pin that I already remember and don’t need to write anywhere.",
+  "english": "Hello, I tried to purchase something at the pharmacy and I was declined, I know I have enough money on my bank account, I need your help to understand the reason for the cancellation. And I need you to help me get the approval to finish the purchase.\n    Hello, I saw that my card pin is supposed to be changed, I want the current pin to stay, I don’t need a new one, and I prefer the current pin that I already remember and don’t need to write anywhere.",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "I was declined"
+   },
+   {
+    "intent": "change_pin",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "I want the current pin to stay"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-032",
+  "writer": "W04",
+  "language": "EN",
+  "original": "Hello, I noticed that the name on my card is wrong, please help me to cancel the activation that I did , I will need a new card with the right name.\n    Hello, I ordered this (add a photo from the website that I ordered) and I got this (add a photo from what I actually got) as you can see - there is no similarity between the two. Please help me get a refund, there is no room for mistakes, I have been deceived.\n    Hello, I asked what the daily amount that I can load to my account, but I found the answer on the app, so thank you anyway - I managed on my own.",
+  "english": "Hello, I noticed that the name on my card is wrong, please help me to cancel the activation that I did , I will need a new card with the right name.\n    Hello, I ordered this (add a photo from the website that I ordered) and I got this (add a photo from what I actually got) as you can see - there is no similarity between the two. Please help me get a refund, there is no room for mistakes, I have been deceived.\n    Hello, I asked what the daily amount that I can load to my account, but I found the answer on the app, so thank you anyway - I managed on my own.",
+  "translated": false,
+  "n_intents": 4,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "cancel the activation that I did"
+   },
+   {
+    "intent": "other",
+    "evidence": "I will need a new card with the right name"
+   },
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "Please help me get a refund"
+   },
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "I found the answer on the app"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-033",
+  "writer": "W05",
+  "language": "HE",
+  "original": "היי רציתי לבאר האם השירות של ההנק זמין בחול בגלל שאני חושב על לעבור לפורטוגל וחשוב לי לדעת אם השירות של הבנק זמין שם .\n    בנוסף עידכנתי את המייל שלי מהמייל הרגיל למייל של העבודה, אשמח שתחזירו למייל הרגיל שלי שהיה לפני העידכון",
+  "english": "Hi, I wanted to find out whether the bank's service is available abroad because I'm thinking about moving to Portugal and it's important for me to know if the bank's service is available there .\n    Also, I updated my email from the regular email to the work email, I'd be glad if you'd put it back to my regular email that was there before the update",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "חשוב לי לדעת אם השירות של הבנק זמין שם"
+   },
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "אשמח שתחזירו למייל הרגיל שלי"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-034",
+  "writer": "W05",
+  "language": "HE",
+  "original": "היי , רציתי להגיד תןדה על ההחזר של הכרטיס השני של האוטובוס שחוייבתי עליו",
+  "english": "Hi , I wanted to say thank you for the refund of the second bus ticket that I was charged for",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "ההחזר של הכרטיס השני של האוטובוס שחוייבתי עליו"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-035",
+  "writer": "W05",
+  "language": "HE",
+  "original": "היי שלום , רציתי לברר מה תהיה מגבלת הטעינה בכרטיס של הילד שלי? בכרטיס שיונפק לו ביום הולדת שלו .\n    בנוסף רציתי להגיד תודה שזיכיתם אותי על ההפרש של הכסף שהיה חסר לי במשיכה מהכספומט אך יש בעיה נוספת הכרטיס שלי נדחה בבית המרקחת וזה לא אמור לקרות אשמח שתפתרו לי את הבעיה הזאת תודה",
+  "english": "Hi hello , I wanted to find out what the loading limit will be on my child's card? On the card that will be issued to him on his birthday .\n    Also I wanted to say thank you for crediting me for the difference in the money that was missing for me in the withdrawal from the ATM but there's another problem my card was declined at the pharmacy and that's not supposed to happen I'd be glad if you'd solve this problem for me thank you",
+  "translated": true,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "מה תהיה מגבלת הטעינה בכרטיס של הילד שלי"
+   },
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "תודה שזיכיתם אותי על ההפרש"
+   },
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "הכרטיס שלי נדחה בבית המרקחת"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-036",
+  "writer": "W05",
+  "language": "HE",
+  "original": "תודה על ההצעה אבל אין צורך אני לא מעוניין להחליף קוד בנתיים .\n    אשמח אם תוכלו לשלוח לי את שער הפאונד כאשר הוא יירד מתחת ל4.5 שקלים",
+  "english": "Thanks for the offer but there's no need I'm not interested in changing the code for now .\n    I'd be glad if you could send me the pound rate when it goes below 4.5 shekels",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "change_pin",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "אני לא מעוניין להחליף קוד בנתיים"
+   },
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "כאשר הוא יירד מתחת ל4.5 שקלים"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-037",
+  "writer": "W05",
+  "language": "HE",
+  "original": "היי שלןם , ראיתי שקיבלתי החזר שלא הייתי אמור  לקבל הכסף היה אמור ללכת לתרומה לכן אשמח שתבטלו את ההחזר ותעבירו את הכסף שוב לעמותה",
+  "english": "Hi hello , I saw that I got a refund that I wasn't supposed to get the money was supposed to go to a donation so I'd be glad if you'd cancel the refund and transfer the money again to the charity",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "שתבטלו את ההחזר"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-038",
+  "writer": "W05",
+  "language": "HE",
+  "original": "היי , אני לא מצליח להבין למה הכרטיס שלי לא הופעל , המסמך שאתם טוענים שחסר נשלח אליכם כבר מזמן אני לא אמור לסבול מהשלכות בגלל שאתם לא ראיתם את המסמך ואני צריך שהכרטיס יופעל בהקדם",
+  "english": "Hi , I can't manage to understand why my card wasn't activated , the document that you claim is missing was sent to you long ago I'm not supposed to suffer consequences because you didn't see the document and I need the card to be activated as soon as possible",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "אני צריך שהכרטיס יופעל בהקדם"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-039",
+  "writer": "W05",
+  "language": "HE",
+  "original": "היי שלום , רציתי להחליף את הקוד הסודי דרך האפליקציה וראיתי שהבקשה סורבה ,אני לא חושב שיש סיבה שאגיע עד הסניף רק בשביל דבר שולי כמו החלפת קוד לכן אבקש שתאשרו לי להחליף אותו באפליקציה .\n    בנוגע להחזר על הארוחה שהתלוננתי עליה , אין צורך להחזר כבר פיצו אותי במסעדה עצמה",
+  "english": "Hi hello , I wanted to change the secret code through the app and saw that the request was refused , I don't think there's a reason for me to come all the way to the branch just for a minor thing like changing a code so I ask that you approve me to change it in the app .\n    Regarding the refund for the meal I complained about , no need for a refund they already compensated me at the restaurant itself",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "change_pin",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "הבקשה סורבה"
+   },
+   {
+    "intent": "request_refund",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "אין צורך להחזר"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-040",
+  "writer": "W05",
+  "language": "HE",
+  "original": "היי אני מבין שסירבתם לבקשה שלי לגבי הפיקדון אז שכבר יישאר פעיל .\n    הבנתי שסירבתם לביטול של ההעברה שביצעתי אני מעדכן שהעיניין כבר נפתר",
+  "english": "Hi I understand that you refused my request regarding the deposit so let it just stay active .\n    I understood that you refused the cancellation of the transfer I made I'm updating you that the matter has already been resolved",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "other",
+    "evidence": "סירבתם לבקשה שלי לגבי הפיקדון"
+   },
+   {
+    "intent": "cancel_transfer",
+    "polarity": "want",
+    "time": "past",
+    "completion": "refused",
+    "status": "REFUSED_CLOSED",
+    "evidence": "אני מעדכן שהעיניין כבר נפתר"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-041",
+  "writer": "W06",
+  "language": "RU",
+  "original": "Благодарю за быстрое исправление ошибки.",
+  "english": "Thank you for quickly fixing the mistake.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "unclear",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "Благодарю за быстрое исправление ошибки"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-042",
+  "writer": "W06",
+  "language": "RU",
+  "original": "Новая карта мне не нужна, я просил ее отменить, вы мне отказали. Ну и хрен с вами. \nПрошу вернуть прошлый пинкод для моей старой кредитной карты. Он мне дорог как память о друге.",
+  "english": "I don't need the new card, I asked to cancel it, you refused me. Well to hell with you. \nPlease bring back the previous PIN code for my old credit card. It's dear to me as a memory of a friend.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "other",
+    "evidence": "я просил ее отменить, вы мне отказали"
+   },
+   {
+    "intent": "change_pin",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "вернуть прошлый пинкод"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-043",
+  "writer": "W06",
+  "language": "RU",
+  "original": "Ну ок. Я могу передумать если вы предоставите мне скидки на все обслуживания и выдадите кредит на покупку квартиры без процентов. ",
+  "english": "Well ok. I may change my mind if you give me discounts on all services and give me a loan for buying an apartment without interest. ",
+  "translated": true,
+  "n_intents": "unclear",
+  "intents": [
+   {
+    "intent": "unclear",
+    "polarity": "unclear",
+    "time": "unclear",
+    "completion": "unclear",
+    "status": null,
+    "evidence": "Я могу передумать"
+   },
+   {
+    "intent": "other",
+    "evidence": "предоставите мне скидки на все обслуживания"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-044",
+  "writer": "W06",
+  "language": "RU",
+  "original": "Прошу срочно проверить и устранить неисправность моей кредитной карты.",
+  "english": "Please urgently check and fix the fault with my credit card.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "other",
+    "evidence": "устранить неисправность моей кредитной карты"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-045",
+  "writer": "W06",
+  "language": "RU",
+  "original": "Могу ли я положить миллион шекелей на счет. Так как я привез чемодан денег в подарок от бабушки и хочу поехать в Японию. Вы сообщаете мне что моя карта там не работает, прошу срочно предоставить мне кредитную карту которая будет там работать",
+  "english": "Can I put a million shekels into the account. Since I brought a suitcase of money as a gift from my grandmother and I want to go to Japan. You are telling me that my card doesn't work there, please urgently provide me with a credit card that will work there",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "Могу ли я положить миллион шекелей на счет"
+   },
+   {
+    "intent": "other",
+    "evidence": "прошу срочно предоставить мне кредитную карту которая будет там работать"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-046",
+  "writer": "W06",
+  "language": "RU",
+  "original": "Благодарю, однако я не нуждаюсь в возврате и товар оставил себе. \nПрошу вас изменить адрес моей регистрации на г. [CITY], но только после даты заезда в новую квартиру, о чем сообщу дополнительно ",
+  "english": "Thank you, however I don't need a refund and kept the product. \nPlease change my registered address to the city of [CITY], but only after the date of moving into the new apartment, which I will let you know about separately ",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "я не нуждаюсь в возврате"
+   },
+   {
+    "intent": "edit_personal_details",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "только после даты заезда в новую квартиру"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-047",
+  "writer": "W06",
+  "language": "RU",
+  "original": "Мать вашу, я ошибся, прошу вас в конце концов отправить этот перевод",
+  "english": "Damn you all, I made a mistake, I'm asking you to finally send this transfer",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "unclear",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "unclear",
+    "status": null,
+    "evidence": "прошу вас в конце концов отправить этот перевод"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-048",
+  "writer": "W06",
+  "language": "RU",
+  "original": "Я настоятельно прошу отменить этот платеж потому что он был сделан по ошибке. В случае вашего несогласия напишу жалобу в Центробанк и обращусь в суд. Прошу сообщить курс доллара на понедельник, так как предполагаю купить большую сумму.",
+  "english": "I strongly ask you to cancel this payment because it was made by mistake. If you disagree I will write a complaint to the Central Bank and go to court. Please tell me the dollar rate for Monday, since I expect to buy a large amount.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "отменить этот платеж"
+   },
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "сообщить курс доллара на понедельник"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-049",
+  "writer": "W07",
+  "language": "RU",
+  "original": "[NAME], добрый вечер!\n\nДеньги мне дошли, все ок. Спасибо! Сниму их в другом банкомате.\n\nУ меня появился еще один вопрос. Я в прошлый визит в банк закрыла счет (номер счета [ACCOUNT], у меня есть выписка), а сегодня поняла, что на него приходила пенсия. Можно ли как-то автоматически переправлять переводы на другой мой счет? Или они автоматически перевелись другому человечку? Или перевод заморозился?.. в общем, деньги я не получила, помогите разобраться, пожалуйста, как лучше выйти из ситуации",
+  "english": "[NAME], good evening!\n\nThe money reached me, all OK. Thank you! I'll withdraw it at another ATM.\n\nI have one more question. On my last visit to the bank I closed an account (account number [ACCOUNT], I have a statement), and today I realised that my pension was coming to it. Is it possible to somehow automatically redirect transfers to another account of mine? Or did they automatically go to some other person? Or did the transfer get frozen?.. anyway, I didn't get the money, please help me figure out how best to get out of the situation",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "Деньги мне дошли, все ок"
+   },
+   {
+    "intent": "other",
+    "evidence": "деньги я не получила, помогите разобраться"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-050",
+  "writer": "W07",
+  "language": "RU",
+  "original": "Здравствуйте! Вы писали по поводу возвращения средств из-за отмены рейса (оплата была с моей карты [CARD] [DATE], сайт пегасус). Не возвращайте, пожалуйста. Пусть они останутся в кошельке пегасус, там можно на них же купить новый билет на другую дату и я хочу так сделать",
+  "english": "Hello! You wrote about returning funds because of the flight cancellation (the payment was from my card [CARD] [DATE], the pegasus website). Please don't return them. Let them stay in the pegasus wallet, there you can use them to buy a new ticket for another date and that's what I want to do",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "Не возвращайте, пожалуйста"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-051",
+  "writer": "W07",
+  "language": "RU",
+  "original": "Добрый вечер!\nЯ увидел в приложении, что поменялись условия пополнения счета, но нигде не вижу как именно. Сегодня я работаю в ночную смену и не могу отвлекаться, но пришлите завтра днем, пожалуйста, подробную инструкцию о том, какие теперь есть ограничения на пополнение.\n\nИ еще одно. У нас с женой общая карточка, к ней сейчас поменялся пин. Жена не может запомнить, постоянно вводит старый, карточку постоянно замораживают. Я больше не могу, поменяйте пин на старый, пожалуйста",
+  "english": "Good evening!\nI saw in the app that the conditions for topping up the account have changed, but I can't see anywhere how exactly. Today I'm working a night shift and can't be distracted, but please send me tomorrow afternoon detailed instructions on what limits there are now on topping up.\n\nAnd one more thing. My wife and I have a shared card, its PIN has now changed. My wife can't remember it, she constantly enters the old one, the card constantly gets frozen. I can't take it anymore, change the PIN to the old one, please",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "пришлите завтра днем"
+   },
+   {
+    "intent": "change_pin",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "поменяйте пин на старый"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-052",
+  "writer": "W07",
+  "language": "RU",
+  "original": "[NAME], добрый день.\nВчера не чмогла оплатить жд билеты на сайте РЖД, операция отклонена. Другой оператор сказал, что проблема на стороне РЖД и что РЖД не принимает карты. Я очень извиняюсь, но я не верю в то, что национальный перевозчик не принимает карты национальной платежной системы. Разберитесь, пожалуйста, мне нужно купить билеты\nИ не так срочно, но тоже важно. Я собираюсь в Южную Америку и слышала, что карты этой платежной системы работают в Колумбии и где-то еще. Это так? В каких странах я смогу платить карточкой? Я должна быть в Колумбии, Эквадоре, Перу и Чили, но мне интересно и про другие, мв еще можем менять маршрут",
+  "english": "[NAME], good afternoon.\nYesterday I couldn't pay for train tickets on the RZD website, the operation was declined. Another operator said that the problem is on RZD's side and that RZD doesn't accept the cards. I'm very sorry, but I don't believe that the national carrier doesn't accept cards of the national payment system. Please sort it out, I need to buy tickets\nAnd not so urgent, but also important. I'm going to South America and heard that cards of this payment system work in Colombia and somewhere else. Is that so? In which countries will I be able to pay with the card? I'm supposed to be in Colombia, Ecuador, Peru and Chile, but I'm interested in others too, we can still change the route",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "операция отклонена"
+   },
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "В каких странах я смогу платить карточкой"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-053",
+  "writer": "W07",
+  "language": "RU",
+  "original": "Здравствуйте! Пишу по поводу своего прошлого обращения. Я дозвонилась на линию и поговорила с оператором вашего банка, который мне объяснил, что порча чипа не позволяет платить картой в принципе, поэтому ее и нельзя активировать. Претензию доставщикам уже отправила, а у вас тогда попозже закажу новую карту — пока все равно уезжаю. Хороших выходных!",
+  "english": "Hello! I'm writing about my previous request. I got through on the phone line and spoke with an operator of your bank, who explained to me that damage to the chip doesn't allow paying with the card at all, so it can't be activated either. I've already sent a complaint to the delivery people, and from you then I'll order a new card a bit later — I'm going away for now anyway. Have a good weekend!",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "want",
+    "time": "past",
+    "completion": "refused",
+    "status": "REFUSED_CLOSED",
+    "evidence": "порча чипа не позволяет платить картой в принципе, поэтому ее и нельзя активировать"
+   },
+   {
+    "intent": "other",
+    "evidence": "попозже закажу новую карту"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-054",
+  "writer": "W07",
+  "language": "RU",
+  "original": "Здравствуйте!\n\nУ меня две проблемы\n\nВо-первых, сегодня я получила сообщение о том, что вы начали процесс изменения моей фамилии в документах из-за ее смены после свадьбы. Тут ошибка — я не меняю фамилию, у меня после вступления в брак остается такая же. Отмените замену, пожалуйста. И я не хочу, чтобы в будущем банк инициировал какие-либо изменения моих данных без моего запроса.\n\nВо-вторых, вчера я заблокировать перевод ([AMOUNT] руб. [RECIPIENT] на [BANK], перевод в [TIME]). Вы его до сих не заблокировали, деньги ко мне до сих пор не вернулись, и я вижу, что в приложении напротив этого перевода стоит статус \"отказ в возврате\". Какая причина у отказа?",
+  "english": "Hello!\n\nI have two problems\n\nFirst, today I received a message that you have started the process of changing my last name in the documents because of its change after the wedding. There's a mistake here — I'm not changing my last name, after getting married mine stays the same. Cancel the replacement, please. And I don't want the bank to initiate any changes to my details in future without my request.\n\nSecond, yesterday I to block a transfer ([AMOUNT] rub. [RECIPIENT] to [BANK], transfer at [TIME]). You still haven't blocked it, the money still hasn't come back to me, and I see that in the app next to this transfer there is the status \"return refused\". What is the reason for the refusal?",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "Отмените замену"
+   },
+   {
+    "intent": "cancel_transfer",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "отказ в возврате"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-055",
+  "writer": "W08",
+  "language": "HE",
+  "original": "היי, אשמח לעזרתם במספר בעיות שנתקלתי בהן.\nקודם כל, נראה שההעברה שביצעתי לעמותה XXX כתרומה בתאריך [DATE] לא נקלטה או הוחזרה על ידי הנמען. לדעתי מדובר בטעות, הייתי רוצה לבצע את ההעברה הזו שוב. \n\nבנוסף, קיבלתי העברת כסף מחו״ל, מרחוק משפחה בטורקיה, הוא העביר לי את הסכום בלירות טורקיות. אשמח לדעת מה היה השער עבור העברה זו נכון לתאריך ההעברה, מכיוון שהייתה עלייה חדה בערך השקל לאחרונה.\n\nעניין נוסף, ניסיתי להחליף את הקוד הסודי לכרטיס דרך האפליקציה, אך קיבלתי סירוב. אין באפשרותי להגיע לסניף (אני גרה בעיר אחרת מהסניף שאליו אני שייכת), ואני לא רואה סיבה לסירוב, לכן אשמח לבדוק שוב את הבקשה שלי או ליצור איתי קשר לאישור נוסף בלי צורך להגיע לסניף.",
+  "english": "Hi, I'd be glad of your help with a number of problems I've run into.\nFirst of all, it looks like the transfer I made to the charity XXX as a donation on [DATE] was not received or was returned by the recipient. In my opinion this is a mistake, I would like to make this transfer again. \n\nAlso, I received a money transfer from abroad, from a distant relative in Turkey, he transferred the amount to me in Turkish lira. I'd be glad to know what the rate was for this transfer as of the date of the transfer, since there has been a sharp rise in the value of the shekel recently.\n\nAnother matter, I tried to change the secret code for the card through the app, but I got a refusal. I'm not able to get to the branch (I live in a different city from the branch I belong to), and I don't see a reason for the refusal, so I'd be glad if you'd check my request again or contact me for further approval without needing to come to the branch.",
+  "translated": true,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "other",
+    "evidence": "הייתי רוצה לבצע את ההעברה הזו שוב"
+   },
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "מה היה השער עבור העברה זו"
+   },
+   {
+    "intent": "change_pin",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "קיבלתי סירוב"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-056",
+  "writer": "W08",
+  "language": "HE",
+  "original": "היי, סליחה על הטרטור, אך שיניתי את דעתי ואני לא מעוניינת להפעיל את הכרטיס החדש, כי אין לי באמת צורך בו והזמנתי אותו כי נפלתי לטריק שיווקי של אחת העובדים שלכם. אשמח לבטל את הכרטיס ולא להפעילו.",
+  "english": "Hi, sorry for the bother, but I changed my mind and I'm not interested in activating the new card, because I don't really need it and I ordered it because I fell for a marketing trick by one of your employees. I'd be glad to cancel the card and not activate it.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "אני לא מעוניינת להפעיל את הכרטיס החדש"
+   },
+   {
+    "intent": "other",
+    "evidence": "אשמח לבטל את הכרטיס"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-057",
+  "writer": "W08",
+  "language": "HE",
+  "original": "שלום רב, \nיש לי שאלה בנוגע לשימוש בכרטיס האשראי שלי מחוץ לארץ, ספציפית בסינגפור. אני מתראיינת לעבודה שם, ועל כן במקרה ואתקבל, אטוס לשם לתקופה ארוכה, ואני צריכה לדעת אם הכרטיס שלי במקרה הזה תקף שם, האם יש עמלות או תנאים מיוחדים, או שעליי להוציא כרטיס אחר. אשמח לתשובה עד מהרה, כי לא יהיה לי הרבה זמן עד הטיסה לאחר קבלת התשובה.",
+  "english": "Hello, \nI have a question about using my credit card outside the country, specifically in Singapore. I'm interviewing for a job there, and so in case I get accepted, I'll fly there for a long period, and I need to know if my card is valid there in that case, whether there are fees or special conditions, or whether I have to get a different card. I'd be glad of an answer as soon as possible, because I won't have much time until the flight after getting the answer.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "אני צריכה לדעת אם הכרטיס שלי במקרה הזה תקף שם"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-058",
+  "writer": "W08",
+  "language": "HE",
+  "original": "היי, הבנתי שלא ניתן לחקור את סירוב העסקה שביצעתי היום בקיוסק [SHOP] כי מדובר היה בסכום קטן. מדובר בכרטיס אשר ביקשתי עבורו את החלפת הקוד הסודי וכבר השתמשתי בו ולא היו לי בעיות עם הכרטיס הזה לכן מניחה שאולי הבעיה הייתה במסוף, ואין לי טענות לבנק.",
+  "english": "Hi, I understand that it's not possible to investigate the refusal of the transaction I made today at the kiosk [SHOP] because it was a small amount. This is a card for which I asked for the change of the secret code and I've already used it and had no problems with this card so I assume that maybe the problem was in the terminal, and I have no complaints against the bank.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "past",
+    "completion": "refused",
+    "status": "REFUSED_CLOSED",
+    "evidence": "לא ניתן לחקור את סירוב העסקה"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-059",
+  "writer": "W08",
+  "language": "HE",
+  "original": "שלום רב,\nמוקדם יותר היום (באזור השעה [TIME]) ביקשתי למשוך כסף מהחשבון שלי דרך הכספומט בסניף [BRANCH], על סך 4000 ש״ח (הקבלה והתמונה של הסכום שקיבלתי מצורפת להודעה זאת), אך המכונה הוציאה רק 3200. הסניף היה סגור, ובמוקד הטלפוני נאמר לי שעליי לשלוח פנייה בכתב עם כלל הפרטים ובצירוף הקבלה (מספר הסניף, שעת המשיכה, סכום, וכו). אשמח לעזרתכם בנושא.",
+  "english": "Hello,\nEarlier today (around [TIME]) I asked to withdraw money from my account through the ATM at branch [BRANCH], in the amount of 4000 NIS (the receipt and the picture of the amount I received are attached to this message), but the machine put out only 3200. The branch was closed, and at the phone centre I was told that I have to send a written request with all the details and with the receipt attached (branch number, time of withdrawal, amount, etc). I'd be glad of your help with this.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "המכונה הוציאה רק 3200"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-060",
+  "writer": "W08",
+  "language": "HE",
+  "original": "שלום רב,\nפניתי מקודם לבנקאי בקשר לסגירת החשבון שיש בו פקדון, אך הבנתי שלא ניתן לסגור אותו עד סוף תקופת הפקדון, שהוא עוד שנתיים. אשמח לחידוד נוסף בעניין - האם אני יכולה להעביר את הכסף הזה ולסגור את החשבון בכל זאת? כמה אחוז עמלה תחזיקו מהוצאת הפקדון? \nאם לא, האם תיתכן הנחה בתנאי ניהול החשבון, עמלות וכו׳, או שיפור בתנאי הפקדון? בכל זאת שנתיים זה לא מעט זמן, אז אשמח להבנתכם.\n\nבנוסף, בעניין החיוב הכפול על מנוי חופשי חודשי קיבלתי את ההחזר, אז תודה רבה ל[NAME] שעזרה לטפל לי בנושא.",
+  "english": "Hello,\nI contacted the banker earlier about closing the account that has a deposit in it, but I understood that it can't be closed until the end of the deposit period, which is another two years. I'd be glad for one more clarification on the matter - can I transfer this money and close the account anyway? What percentage fee will you keep from taking out the deposit? \nIf not, would a discount be possible in the account management terms, fees etc., or an improvement in the deposit terms? After all two years is not a little time, so I'd be glad of your understanding.\n\nAlso, on the matter of the double charge for a monthly pass I got the refund, so many thanks to [NAME] who helped take care of this for me.",
+  "translated": true,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "הבנתי שלא ניתן לסגור אותו עד סוף תקופת הפקדון"
+   },
+   {
+    "intent": "other",
+    "evidence": "האם תיתכן הנחה בתנאי ניהול החשבון"
+   },
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "בעניין החיוב הכפול על מנוי חופשי חודשי קיבלתי את ההחזר"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-061",
+  "writer": "W08",
+  "language": "HE",
+  "original": "היי, לא שיניתי כתובת לאחרונה ולכן לא ביקשתי לעדכן אותה. לא מבינה מאיפה יש לכם כתובת נוספת ולמה בכללי נעשתה בדיקה כלשהי עבורי בלי בקשתי, יכול להיות שמדובר בטעות? בכל מקרה אין צורך לעדכן שום כתובת.\n\nלגבי הפעלת הכרטיס, צירפתי את כל המסמכים שהתבקשתי עוד בעת הבקשה הראשונה לפני שבוע, אשמח שתבדקו שוב שזה נקלט. בכללי אם יש צורך במסמכים נוספים אני אשמח לפירוט נוסף למה זה נחוץ, כי בחיים לא הייתי צריכה לצרף משהו כשהפעלתי את הכרטיסים בעבר, רק את קוד ההפעלה שקיבלתי וכבר הזנתי בבקשה להפעלת הכרטיס.\n\nאם בכל זאת יש בעיות, אשמח לשיחה חוזרת מהבנקאי.",
+  "english": "Hi, I haven't changed address recently and so I didn't ask to update it. I don't understand where you have another address from and why any check was done for me at all without my request, could it be a mistake? In any case there's no need to update any address.\n\nRegarding activating the card, I attached all the documents I was asked for already at the time of the first request a week ago, I'd be glad if you'd check again that it was received. In general if there's a need for more documents I'd be glad for more detail on why it's necessary, because never in my life have I had to attach something when I activated cards in the past, only the activation code I got and already entered in the request to activate the card.\n\nIf there are still problems, I'd be glad to get a call back from the banker.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "אין צורך לעדכן שום כתובת"
+   },
+   {
+    "intent": "activate_my_card",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "לגבי הפעלת הכרטיס, צירפתי את כל המסמכים"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-062",
+  "writer": "W08",
+  "language": "HE",
+  "original": "שלום רב,\nנראה שנחסמה ההעברה שלי לחברת הביטוח, ייתכן כי הייתה נראית חשודה או מסיבה אחרת כלשהי, ועל כן אשמח לעזרתכם בנושא. אני מאשרת שזו העברה שאני ביצעתי ואשמח שהכסף כן ישתחרר ויועבר לנמען עד מהרה, מכיוון שזה עניין שלא סובל עיכובים.\n\nבנוסף, עקב להימנע מחסימות נוספות או חשדנות כלשהי כלפי החשבון שלי, הייתי רוצה לוודא כי אפשרי לטעון לחשבון שלי סכום כסף על סך 60000 בבת אחת (תנועות של סכומים כאלה לא שגרתיים עבורי), או שנדרש אישור/הוכחה כלשהי ללגיטימיות של הכסף.",
+  "english": "Hello,\nIt looks like my transfer to the insurance company was blocked, possibly because it looked suspicious or for some other reason, and so I'd be glad of your help with this. I confirm that this is a transfer that I made and I'd be glad if the money would be released and transferred to the recipient as soon as possible, since this is a matter that can't bear delays.\n\nAlso, in order to avoid further blocks or any suspicion towards my account, I would like to make sure that it's possible to load to my account a sum of money of 60000 at once (movements of amounts like these are not routine for me), or whether some approval/proof of the legitimacy of the money is required.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "other",
+    "evidence": "אשמח שהכסף כן ישתחרר ויועבר לנמען"
+   },
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "אפשרי לטעון לחשבון שלי סכום כסף על סך 60000 בבת אחת"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-063",
+  "writer": "W09",
+  "language": "RU",
+  "original": "Здравствуйте! Я до этого писала вам по поводу отмены перевода. Я перевела деньги подруге и хотела отменить перевод, но получила отказ. Сейчас мы с подругой сами решили этот вопрос, поэтому ничего отменять уже не нужно. Хотела бы ещё узнать, сколько раз в день я могу пополнять свой счёт?",
+  "english": "Hello! I wrote to you before about cancelling a transfer. I transferred money to a friend and wanted to cancel the transfer, but got a refusal. Now my friend and I have sorted this out ourselves, so there's no need to cancel anything anymore. I'd also like to find out how many times a day I can top up my account?",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "want",
+    "time": "past",
+    "completion": "refused",
+    "status": "REFUSED_CLOSED",
+    "evidence": "получила отказ"
+   },
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "сколько раз в день я могу пополнять свой счёт"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-064",
+  "writer": "W09",
+  "language": "RU",
+  "original": "Здравствуйте! Я до этого обращалась к вам, чтобы закрыть свой счёт, но мне отказали. Можете помочь решить этот вопрос? Я всё-таки хочу закрыть свой счёт.\n    Также вы предложили мне поменять электронную почту, но в этом нет необходимости, потому что это моя основная почта, на которую приходят все важные сообщения. Я хотела бы её оставить.",
+  "english": "Hello! I contacted you before to close my account, but I was refused. Can you help resolve this question? I still want to close my account.\n    You also suggested that I change my email, but there's no need for that, because it's my main email, which all the important messages come to. I would like to keep it.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "мне отказали"
+   },
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "предложили мне поменять электронную почту, но в этом нет необходимости"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-065",
+  "writer": "W09",
+  "language": "RU",
+  "original": "Здравствуйте, Я обращалась к вам с просьбой активировать мою новую банковскую карту, но получила отказ. По какой причине мне отказале в активиции моей карты , так как сейчас я не могу осуществлять покупки.",
+  "english": "Hello, I contacted you with a request to activate my new bank card, but got a refusal. For what reason was I refused activation of my card , since now I can't make purchases.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "По какой причине мне отказале в активиции моей карты"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-066",
+  "writer": "W09",
+  "language": "RU",
+  "original": "Здравствуйте! Я планирую поездку в Бразилию и жду, когда мне подтвердят визу. Если всё подтвердится, то в следующем месяце я хотела бы узнать, смогу ли я там пользоваться своей кредитной картой.\n    Ранее мы с вами общались по поводу отмены перевода. Деньги уже вернулись, всё в порядке, спасибо, что решили этот вопрос.\n    Также у меня была ситуация с банкоматом. Я хотела снять 200 шекелей, но банкомат выдал мне только 150. По этому вопросу я получила отказ. ",
+  "english": "Hello! I'm planning a trip to Brazil and waiting for my visa to be confirmed. If everything is confirmed, then next month I'd like to find out whether I'll be able to use my credit card there.\n    Earlier we talked with you about cancelling a transfer. The money has already come back, everything's fine, thank you for resolving this question.\n    I also had a situation with an ATM. I wanted to withdraw 200 shekels, but the ATM gave me only 150. On this question I got a refusal. ",
+  "translated": true,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "в следующем месяце я хотела бы узнать, смогу ли я там пользоваться своей кредитной картой"
+   },
+   {
+    "intent": "cancel_transfer",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "Деньги уже вернулись, всё в порядке"
+   },
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "unclear",
+    "completion": "refused",
+    "status": null,
+    "evidence": "По этому вопросу я получила отказ"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-067",
+  "writer": "W09",
+  "language": "RU",
+  "original": "Доброе утро ,  Я ранее обращалась в банк, у меня была проблема с оплатой картой в нескольких магазинах,я скорее не правильно вводила код,  но на данный момент всё работает. Вы собираетесь сменить мой ПИН-код, но я хотела бы оставить свой прежний ПИН-код и продолжать пользоваться этой картой.",
+  "english": "Good morning ,  I contacted the bank earlier, I had a problem paying by card in several shops, I was more likely entering the code wrong,  but at the moment everything works. You are going to change my PIN code, but I would like to keep my previous PIN code and continue using this card.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "на данный момент всё работает"
+   },
+   {
+    "intent": "change_pin",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "я хотела бы оставить свой прежний ПИН-код"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-068",
+  "writer": "W09",
+  "language": "RU",
+  "original": "Здравствуйте! Я до этого заказывала у вас новую карточку, и вы мне её активировали, спасибо большое. Но на данный момент я не буду ей пользоваться. Скажите, пожалуйста, как можно её пока деактивировать? Если что, я обращусь к вам заново по этому вопросу.\n    Также хотела бы узнать, по какому курсу я могу обменять евро, так как скоро улетаю.",
+  "english": "Hello! I ordered a new card from you before, and you activated it for me, thank you very much. But at the moment I won't be using it. Tell me, please, how can it be deactivated for now? If anything, I'll contact you again about this question.\n    I'd also like to find out at what rate I can exchange euros, since I'm flying off soon.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "как можно её пока деактивировать"
+   },
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "по какому курсу я могу обменять евро"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-069",
+  "writer": "W09",
+  "language": "RU",
+  "original": "Добрый день , Я ужинала в ресторане Giraffe примерно в 7 вечера вчера , и у меня два раза списали деньги с дебетовой карты. Я сейчас найду чек и отправлю вам. После этого сможете разобраться с этим списанием и вернуть мне перевод. ",
+  "english": "Good afternoon , I had dinner at the restaurant Giraffe at about 7 in the evening yesterday , and I was charged twice on my debit card. I'll find the receipt now and send it to you. After that you can look into this charge and return the transfer to me. ",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "После этого сможете разобраться с этим списанием"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-070",
+  "writer": "W09",
+  "language": "RU",
+  "original": "Здравствуйте, Я заказала посылку, которая вовремя не пришла, и банк вернул мне за неё деньги. Спустя три месяца я всё-таки получила посылку. Подскажите, пожалуйста, как сейчас отменить возврат и вернуть деньги продавцу?",
+  "english": "Hello, I ordered a parcel, which didn't arrive on time, and the bank returned the money for it to me. Three months later I did receive the parcel after all. Tell me, please, how can I now cancel the refund and return the money to the seller?",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "отменить возврат и вернуть деньги продавцу"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-071",
+  "writer": "W10",
+  "language": "HE",
+  "original": "לגבי הכרטיס השני, התחרטתי, ארצה לסגור ולכבות אותו. \nאין לי שימוש בו יותר!!",
+  "english": "About the second card, I changed my mind, I'd like to close it and switch it off. \nI have no use for it anymore!!",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "other",
+    "evidence": "ארצה לסגור ולכבות אותו"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-072",
+  "writer": "W10",
+  "language": "HE",
+  "original": "היי, מבחינתי מקובל לא לבדוק את עניין הזה, כל עוד לא קורה לי בעוד מספר רכישות. \nלגבי הפרטים האישיים, מעדיף לחכות לשנות את שם המשפחה רק לאחר שינפיקו לי תעודת זהות חדשה ממשרד הפנים.",
+  "english": "Hi, as far as I'm concerned it's acceptable not to check this matter, as long as it doesn't happen to me in several more purchases. \nRegarding the personal details, I prefer to wait and change the last name only after I'm issued a new ID card by the Ministry of Interior.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "unclear",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": null,
+    "evidence": "מקובל לא לבדוק את עניין הזה"
+   },
+   {
+    "intent": "edit_personal_details",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "לשנות את שם המשפחה רק לאחר שינפיקו לי תעודת זהות"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-073",
+  "writer": "W10",
+  "language": "HE",
+  "original": "תודה רבה על ההסבר, מובן לי עכשיו 🙏",
+  "english": "Thank you very much for the explanation, it's clear to me now 🙏",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "unclear",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "תודה רבה על ההסבר"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-074",
+  "writer": "W10",
+  "language": "HE",
+  "original": "היי, מעוניין לדעת מה השער של הזלוטי עכשיו אל מול השקל. \nארצה לוודא שהחשבון שלי עם הכסף שהפקדתי, יסגר בסוף התקופה שסגרנו עליה.",
+  "english": "Hi, I'd like to know what the zloty rate is now against the shekel. \nI'd like to make sure that my account with the money I deposited, will close at the end of the period we settled on.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "מה השער של הזלוטי עכשיו"
+   },
+   {
+    "intent": "terminate_account",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "יסגר בסוף התקופה שסגרנו עליה"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-075",
+  "writer": "W10",
+  "language": "HE",
+  "original": "היי, מבקש להחזיר את הכסף על החיוב הכפול שחויבתי עליו. קניתי אחד בלבד ולא שניים, בטעות חויבתי פעמיים ואני דורש להחזר כספי. \nואני דורש שההעברה שביצעתי תגיע ולא תבוטל, אין לי בעיה לחכות מספר ימים עד לכך.",
+  "english": "Hi, I ask to return the money for the double charge I was charged. I bought only one and not two, by mistake I was charged twice and I demand a refund. \nAnd I demand that the transfer I made arrive and not be cancelled, I have no problem waiting a few days for that.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "בטעות חויבתי פעמיים"
+   },
+   {
+    "intent": "cancel_transfer",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "דורש שההעברה שביצעתי תגיע ולא תבוטל"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-076",
+  "writer": "W10",
+  "language": "HE",
+  "original": "אין סיבה לעדכן, הכתובת שיש אצלכם היא הכתובת הנכונה.",
+  "english": "There's no reason to update, the address you have is the correct address.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "אין סיבה לעדכן"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-077",
+  "writer": "W10",
+  "language": "HE",
+  "original": "אני רוצה את התיעוד עכשיו ושתבדקו את המצלמות ! \nלא יכול להיות שאני בא להוציא כסף, חצי ממנו לא יוצא ואני נענה בשלילה ואתם עונים ככה. \n\nהיי, \nפונה במטרה לקבל החזר על ספר שלא קיבלתי. \nלפני כשבועיים הזמנתי ספר ולא קיבלתי אותו עדיין, אשלח אסמכתא מסטימצקי לגבי זה. \n\nשלום, \nעזרתכם בהחלפת הקוד הסודי של הכרטיס לאור החלפת הכרטיס, לא דרך אפליקציה או אתר. \nבעזרת השם אגיע לכספומט ביום ראשון בתחילת שבוע.",
+  "english": "I want the footage now and for you to check the cameras ! \nIt can't be that I come to take out money, half of it doesn't come out and I get a negative answer and you reply like this. \n\nHi, \nI'm writing in order to get a refund for a book I didn't receive. \nAbout two weeks ago I ordered a book and I haven't received it yet, I'll send a confirmation from Steimatzky about this. \n\nHello, \nYour help with changing the card's secret code in light of the card replacement, not through an app or website. \nGod willing I'll get to an ATM on Sunday at the start of the week.",
+  "translated": true,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "חצי ממנו לא יוצא ואני נענה בשלילה"
+   },
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "לקבל החזר על ספר שלא קיבלתי"
+   },
+   {
+    "intent": "change_pin",
+    "polarity": "want",
+    "time": "unclear",
+    "completion": "open",
+    "status": null,
+    "evidence": "עזרתכם בהחלפת הקוד הסודי של הכרטיס"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-078",
+  "writer": "W10",
+  "language": "HE",
+  "original": "שלום, \nסליחה על החפירה ועל השיגעון. \nלפי הבנתי, בסוף ההצגה כן מתקיימת ואני אצטרך שהכרטיס ישאר תקף. \nכמובן והכסף על הכרטיס יחזור ואשלם על זה. \n\nהיי, \nשוקל לעבור לגור בפורטוגל עם המשפחה, ממש לעשות רילוקיישן לתקופת זמן ארוכה. \nהאם אתם זמינים שם? יהיה לי שם מענה או סניף?",
+  "english": "Hello, \nSorry for going on and on and for the craziness. \nAs I understand it, in the end the show is taking place and I'll need the ticket to stay valid. \nOf course and the money for the ticket will go back and I'll pay for it. \n\nHi, \nConsidering moving to live in Portugal with the family, really doing a relocation for a long period of time. \nAre you available there? Will I have service or a branch there?",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "unclear",
+    "status": null,
+    "evidence": "הכסף על הכרטיס יחזור ואשלם על זה"
+   },
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "האם אתם זמינים שם?"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-079",
+  "writer": "W11",
+  "language": "EN",
+  "original": "Hey, I want to load money into my bank account. What is the weekly limit for me?",
+  "english": "Hey, I want to load money into my bank account. What is the weekly limit for me?",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "What is the weekly limit for me?"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-080",
+  "writer": "W11",
+  "language": "EN",
+  "original": "Hi i tried to get my money but the atm is gave me only half , need your help asp i also want to get refund for gift i bought ",
+  "english": "Hi i tried to get my money but the atm is gave me only half , need your help asp i also want to get refund for gift i bought ",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "the atm is gave me only half"
+   },
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "i also want to get refund for gift"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-081",
+  "writer": "W11",
+  "language": "EN",
+  "original": "Why are you closed my account? I need it as backup ",
+  "english": "Why are you closed my account? I need it as backup ",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "Why are you closed my account? I need it"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-082",
+  "writer": "W11",
+  "language": "EN",
+  "original": "Hey, I transferred deposit to carpenter, but the deadline is on Thursday. I want you to decline the deposit if he will not answer me until Thursday.",
+  "english": "Hey, I transferred deposit to carpenter, but the deadline is on Thursday. I want you to decline the deposit if he will not answer me until Thursday.",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "decline the deposit if he will not answer me until Thursday"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-083",
+  "writer": "W11",
+  "language": "EN",
+  "original": "Hi i have a job interview in singapure i want to use my card there is it ok?\nAlso i want to close the credit card you send me i dont nees it ",
+  "english": "Hi i have a job interview in singapure i want to use my card there is it ok?\nAlso i want to close the credit card you send me i dont nees it ",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "in singapure i want to use my card there is it ok?"
+   },
+   {
+    "intent": "other",
+    "evidence": "i want to close the credit card you send me"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-084",
+  "writer": "W11",
+  "language": "EN",
+  "original": "I sent yesterday bank transferred to my sister, but she canceled the request, I talked to her and she still need the money. Is it possible to still use the same request or I need to open the new one?\nI I also bought new coach, but I saw that you charge me two times I bought only one I need your help with this. can you please explain again how is the card conversation rate is working",
+  "english": "I sent yesterday bank transferred to my sister, but she canceled the request, I talked to her and she still need the money. Is it possible to still use the same request or I need to open the new one?\nI I also bought new coach, but I saw that you charge me two times I bought only one I need your help with this. can you please explain again how is the card conversation rate is working",
+  "translated": false,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "Is it possible to still use the same request"
+   },
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "you charge me two times"
+   },
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "explain again how is the card conversation rate is working"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-085",
+  "writer": "W11",
+  "language": "EN",
+  "original": "Hi i need to change address to the old one ",
+  "english": "Hi i need to change address to the old one ",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "change address to the old one"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-086",
+  "writer": "W11",
+  "language": "EN",
+  "original": "Hey, I want to change phone number that connected to my bank account. How can I update it? You also asked me about my pin card or is there for identical digits as the security test?",
+  "english": "Hey, I want to change phone number that connected to my bank account. How can I update it? You also asked me about my pin card or is there for identical digits as the security test?",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "I want to change phone number"
+   },
+   {
+    "intent": "other",
+    "evidence": "You also asked me about my pin card"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-087",
+  "writer": "W12",
+  "language": "RU",
+  "original": "Добрый день, сегодня я перевела сумму на счет получателя А. Если получатель А не подтвердит получение этой суммы до 22ч завтрашнего дня, я отменяю эту операцию. Также прошу сегодня закрыть мой текущий счет №[ACCOUNT], открытый в Вашем банке на мое имя, заранее благодарна",
+  "english": "Good afternoon, today I transferred a sum to the account of recipient A. If recipient A does not confirm receipt of this sum by 22:00 tomorrow, I am cancelling this operation. I also ask you to close today my current account No. [ACCOUNT], opened in your bank in my name, thank you in advance",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "Если получатель А не подтвердит получение этой суммы до 22ч завтрашнего дня, я отменяю эту операцию"
+   },
+   {
+    "intent": "terminate_account",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "прошу сегодня закрыть мой текущий счет"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-088",
+  "writer": "W12",
+  "language": "RU",
+  "original": "Добрый день, прошу провести проверку банкомата в отделении банка №[BRANCH], в связи с недополучением мной денежных средств. Сегодня при запросе наличных 2000 шекелей, из указанного банкомата, была выдана сумма 1800 шекелей. При открытии личного кабинета банка, указана сумма списания 2000 шекелей. Прошу разобраться с произошедшей ситуацией, исправить ошибку до окончания завтрашнего дня. В противном случае, жалоба будет направлена в полицию для дальнейшего расследования.",
+  "english": "Good afternoon, I ask you to carry out a check of the ATM at bank branch No. [BRANCH], in connection with my not receiving the full amount of money. Today, when I requested 2000 shekels in cash, the said ATM gave out the sum of 1800 shekels. On opening the bank's personal account area, the amount debited is shown as 2000 shekels. I ask you to look into what happened and correct the mistake by the end of tomorrow. Otherwise, a complaint will be sent to the police for further investigation.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "была выдана сумма 1800 шекелей"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-089",
+  "writer": "W12",
+  "language": "RU",
+  "original": "Благодарю за скорый и исчерпывающий ответ на мой запрос о курсе фунта",
+  "english": "Thank you for the quick and thorough answer to my query about the pound rate",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "исчерпывающий ответ на мой запрос о курсе фунта"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-090",
+  "writer": "W12",
+  "language": "RU",
+  "original": "Прошу присылать мне корреспонденцию на старый адрес [ADDRESS_1], в связи с отменой переезда на [ADDRESS_2], и зафиксировать в личном кабинете предыдущий адрес [ADDRESS_1]",
+  "english": "Please send correspondence to me at the old address [ADDRESS_1], due to the cancellation of the move to [ADDRESS_2], and record the previous address [ADDRESS_1] in the personal account area",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "зафиксировать в личном кабинете предыдущий адрес"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-091",
+  "writer": "W12",
+  "language": "RU",
+  "original": "Прошу дать письменное пояснение по двойному списанию суммы 100 шекелей на счет компании такси, с указанием причины отказа вернуть излишнесписанной суммы на мой счет. При при получении новой карты на мое имя, хотела бы пополнить лимит денежных средств на ней, укажите разрешенный размер перечисления для этой карты.",
+  "english": "Please give a written explanation of the double debit of the sum of 100 shekels to the account of the taxi company, stating the reason for the refusal to return the excess amount debited to my account. On receiving a new card in my name, I would like to top up the limit of funds on it, state the permitted transfer amount for this card.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "с указанием причины отказа вернуть излишнесписанной суммы"
+   },
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "укажите разрешенный размер перечисления для этой карты"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-092",
+  "writer": "W12",
+  "language": "RU",
+  "original": "Благодарю за выпуск новой карты [CARD_2] на мое имя, карту получила сегодня [DATE_1]. Прошу отложить активацию новой карты до моего дополнительного распоряжения (примерно на полгода [DATE_2]), в связи с личными обстоятельствами. Прошу предоставить письменный ответ на отказ в моей просьбе вернуть средства за отмененный рейс в Прагу [DATE], для рассмотрения моим адвокатом и последующей жалобой в судебную инстанцию. Прошу дать письменный ответ о причине закрытия моего сберегательного счета в Вашем банке, в связи с моим несогласием данной ситуации.",
+  "english": "Thank you for issuing the new card [CARD_2] in my name, I received the card today [DATE_1]. Please postpone the activation of the new card until my further instruction (approximately half a year [DATE_2]), due to personal circumstances. Please provide a written reply on the refusal of my request to return the funds for the cancelled flight to Prague [DATE], for review by my lawyer and a subsequent complaint to a court. Please give a written reply about the reason for closing my savings account in your bank, as I do not agree with this situation.",
+  "translated": true,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "Прошу отложить активацию новой карты"
+   },
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "письменный ответ на отказ в моей просьбе вернуть средства"
+   },
+   {
+    "intent": "terminate_account",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "о причине закрытия моего сберегательного счета"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-093",
+  "writer": "W12",
+  "language": "RU",
+  "original": "Добрый день, прошу зафиксировать мой платеж 10000 шекелей компании [COMPANY], в счет завтрашней покупки (есть договоренность с продавцом на новый товар). Также проверить зачисление этой суммы с моей карты на счет компании [COMPANY], с письменным ответом на мой мейл до окончания банковского дня",
+  "english": "Good afternoon, please record my payment of 10000 shekels to the company [COMPANY], towards tomorrow's purchase (there is an agreement with the seller for a new product). Also check the crediting of this sum from my card to the account of the company [COMPANY], with a written reply to my email before the end of the banking day",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "other",
+    "evidence": "прошу зафиксировать мой платеж"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-094",
+  "writer": "W12",
+  "language": "RU",
+  "original": "Прошу дать письменный отказ в моей просьбе о смене пин кода карты [CARD_1], выпущенной на мое имя [DATE], для рассмотрения ситуации моим адвокатом. Благодарю за список стран, в которых возможна оплата по моей карте",
+  "english": "Please give a written refusal of my request to change the PIN code of the card [CARD_1], issued in my name [DATE], for review of the situation by my lawyer. Thank you for the list of countries in which payment with my card is possible",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "change_pin",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "письменный отказ в моей просьбе о смене пин кода"
+   },
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "Благодарю за список стран"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-095",
+  "writer": "W13",
+  "language": "HE",
+  "original": "שלום,\nאני לא מעוניינת בביטול העבדה. בנוסף, אשמח לדעת האם כרטטיס האשראי שלי פעיל בבולגריה ומהי עמלת השימוש במטבע חוץ",
+  "english": "Hello,\nI'm not interested in cancelling the work. Also, I'd be glad to know whether my credit card is active in Bulgaria and what the fee is for using foreign currency",
+  "translated": true,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "אני לא מעוניינת בביטול העבדה"
+   },
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "האם כרטטיס האשראי שלי פעיל בבולגריה"
+   },
+   {
+    "intent": "other",
+    "evidence": "מהי עמלת השימוש במטבע חוץ"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-096",
+  "writer": "W13",
+  "language": "HE",
+  "original": "שלום,\nבהמשך לשיחתנו, מבינה שלא ניתן לבצע החזר כספי, תודה לכם על הטיפול.\nתודה על התשובה בנושא שער היורו",
+  "english": "Hello,\nFurther to our conversation, I understand that a refund can't be made, thank you for handling it.\nThanks for the answer about the euro rate",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "past",
+    "completion": "refused",
+    "status": "REFUSED_CLOSED",
+    "evidence": "מבינה שלא ניתן לבצע החזר כספי"
+   },
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "תודה על התשובה בנושא שער היורו"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-097",
+  "writer": "W13",
+  "language": "HE",
+  "original": "שלום,\nמדוע סגרתם לי את חשבון הבנק? מבקשת לפתוח אותו שוב.\nלאחר הפתיחה, מה הסכום שניתן לטעון לחשבון?",
+  "english": "Hello,\nWhy did you close my bank account? I ask to open it again.\nAfter the opening, what is the amount that can be loaded to the account?",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "מבקשת לפתוח אותו שוב"
+   },
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "מה הסכום שניתן לטעון לחשבון"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-098",
+  "writer": "W13",
+  "language": "HE",
+  "original": "שלום,קיבלתי סירוב בהחלפת הקוד הסודי, מבקשת בכל זאת לאשר את ההחלפה.\nבנוסף, ביצעתי רכישה באתר פרומיס והעסקה נכשלה, אשמח לבירור מדוע",
+  "english": "Hello, I got a refusal on changing the secret code, I ask you to approve the change anyway.\nAlso, I made a purchase on the Promis website and the transaction failed, I'd be glad for a clarification why",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "change_pin",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "מבקשת בכל זאת לאשר את ההחלפה"
+   },
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "העסקה נכשלה, אשמח לבירור מדוע"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-099",
+  "writer": "W13",
+  "language": "HE",
+  "original": "שלום,\nמבקשת בדיקתכם בשנית בנושא החיוב הכפול הכרטיס אשראי שלי, בוצעה טעות בבית העסק וחויבתי פעמיים",
+  "english": "Hello,\nI ask you to check a second time the matter of the double charge my credit card, a mistake was made at the business and I was charged twice",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "מבקשת בדיקתכם בשנית בנושא החיוב הכפול"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-100",
+  "writer": "W13",
+  "language": "HE",
+  "original": "שלום,\nמבפר הטלפון שלי בחשבון עודכן לאחרונה, מבקשת לעדכן את מספר הטלפון שלי בחזרה למספר הקודם שלי [PHONE]",
+  "english": "Hello,\nMy phone number in the account was updated recently, I ask to update my phone number back to my previous number [PHONE]",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "בחזרה למספר הקודם שלי"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-101",
+  "writer": "W13",
+  "language": "HE",
+  "original": "שלום,\nקיבלתי כרטיס אשראי ואני מעוניינת להפעיל אותו, יש אפשרות להפעיל אותו מהתאריך 3.1?",
+  "english": "Hello,\nI received a credit card and I'm interested in activating it, is it possible to activate it from the date 3.1?",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "להפעיל אותו מהתאריך 3.1"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-102",
+  "writer": "W13",
+  "language": "HE",
+  "original": "שלום,\nמבקשת להשאיר את שם המשפחה שלי כפי שהוא רשום- [SURNAME]",
+  "english": "Hello,\nI ask to leave my last name as it is listed- [SURNAME]",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "להשאיר את שם המשפחה שלי כפי שהוא"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-103",
+  "writer": "W14",
+  "language": "EN",
+  "original": "Hi, I would like you to close my account after receiving my last salary , and thank you for answering my questions about how much money can be loaded into my account",
+  "english": "Hi, I would like you to close my account after receiving my last salary , and thank you for answering my questions about how much money can be loaded into my account",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "close my account after receiving my last salary"
+   },
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "thank you for answering my questions about how much money can be loaded"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-104",
+  "writer": "W14",
+  "language": "EN",
+  "original": "Hi I’m referring to you with three matters I would like your help with. I want to know in what countries my card works but can you send me the list next week when I choose a destination for my vacation? Secondly you recently changed my cards pin, I would like you to change it back to my previous pin. And last, I want to thank you for taking care of the refund have a great day!",
+  "english": "Hi I’m referring to you with three matters I would like your help with. I want to know in what countries my card works but can you send me the list next week when I choose a destination for my vacation? Secondly you recently changed my cards pin, I would like you to change it back to my previous pin. And last, I want to thank you for taking care of the refund have a great day!",
+  "translated": false,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "can you send me the list next week"
+   },
+   {
+    "intent": "change_pin",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "change it back to my previous pin"
+   },
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "thank you for taking care of the refund"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-105",
+  "writer": "W14",
+  "language": "EN",
+  "original": "Ok I understand why the refund is refused thanks for explaining and have a good day",
+  "english": "Ok I understand why the refund is refused thanks for explaining and have a good day",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "past",
+    "completion": "refused",
+    "status": "REFUSED_CLOSED",
+    "evidence": "I understand why the refund is refused"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-106",
+  "writer": "W14",
+  "language": "EN",
+  "original": "Hi, why are you suggesting that in the first place?  I never heard a bank suggest to change a cards pin, I prefer to stay with mine if it’s safe",
+  "english": "Hi, why are you suggesting that in the first place?  I never heard a bank suggest to change a cards pin, I prefer to stay with mine if it’s safe",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "change_pin",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "I prefer to stay with mine"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-107",
+  "writer": "W14",
+  "language": "EN",
+  "original": "Hi I’m referring to you before I’m transferring banks because of your unacceptable behavior that I’m not sure is even legal. I’m letting go the atm wrong amount but I don’t understand why wouldn’t you change my address? I moved out and I want to get the mail to my new house and not some stranger getting my mail, I demand you to handle it or I will transfer banks have a good day 😊",
+  "english": "Hi I’m referring to you before I’m transferring banks because of your unacceptable behavior that I’m not sure is even legal. I’m letting go the atm wrong amount but I don’t understand why wouldn’t you change my address? I moved out and I want to get the mail to my new house and not some stranger getting my mail, I demand you to handle it or I will transfer banks have a good day 😊",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": null,
+    "evidence": "I’m letting go the atm wrong amount"
+   },
+   {
+    "intent": "edit_personal_details",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "why wouldn’t you change my address"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-108",
+  "writer": "W14",
+  "language": "EN",
+  "original": "Hi, I think there is a problem with my account/card. I tried to send money to my friend [NAME] and the transaction failed also I went today to the shop and my payment failed, help me please solve the problem and send the money to my friend thanks",
+  "english": "Hi, I think there is a problem with my account/card. I tried to send money to my friend [NAME] and the transaction failed also I went today to the shop and my payment failed, help me please solve the problem and send the money to my friend thanks",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "other",
+    "evidence": "send the money to my friend"
+   },
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "my payment failed"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-109",
+  "writer": "W14",
+  "language": "EN",
+  "original": "Hi , I would like to buy 1000 euros , I’m interested in the rate you give today thank you",
+  "english": "Hi , I would like to buy 1000 euros , I’m interested in the rate you give today thank you",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "other",
+    "evidence": "I would like to buy 1000 euros"
+   },
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "I’m interested in the rate you give today"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-110",
+  "writer": "W14",
+  "language": "EN",
+  "original": "Hi, I received my new card and I would like you not to activate it until I say so thank you. In another matter, I was charged two times for one purchase and the other agent told me that you refuse to correct it, it’s not acceptable to me and I want my money back now or you will see me in court.",
+  "english": "Hi, I received my new card and I would like you not to activate it until I say so thank you. In another matter, I was charged two times for one purchase and the other agent told me that you refuse to correct it, it’s not acceptable to me and I want my money back now or you will see me in court.",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "not to activate it until I say so"
+   },
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "you refuse to correct it"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-111",
+  "writer": "W15",
+  "language": "RU",
+  "original": "здравствуйте, я не просила закрывать сберегательный счет детей попрошу открыть его заново на тех же условиях",
+  "english": "hello, I didn't ask to close the children's savings account I'd ask you to open it again on the same terms",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "попрошу открыть его заново"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-112",
+  "writer": "W15",
+  "language": "RU",
+  "original": "в смысле вы не хотите мне помочь с мошенником ? разберитесь а то это воровство!!!!!",
+  "english": "what do you mean you don't want to help me with the scammer ? sort it out or else this is theft!!!!!",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "other",
+    "evidence": "разберитесь а то это воровство"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-113",
+  "writer": "W15",
+  "language": "RU",
+  "original": "спасибо за объяснения на счет курса обмена по карте но так же я бы хотела проверить почему у меня не прошла транзакция",
+  "english": "thanks for the explanations about the exchange rate on the card but I'd also like to check why my transaction didn't go through",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "спасибо за объяснения на счет курса обмена"
+   },
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "почему у меня не прошла транзакция"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-114",
+  "writer": "W15",
+  "language": "RU",
+  "original": "здравствуйте когда я снимала деньги то произошла ошибка и банк мне выдал больше денег чем я хотела, я хочу их вернуть и так же хочу проверить какую сумму я могу вложить на счет за раз",
+  "english": "hello when I was withdrawing money there was a mistake and the bank gave me more money than I wanted, I want to return it and I also want to check what amount I can put into the account at one time",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "банк мне выдал больше денег чем я хотела"
+   },
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "какую сумму я могу вложить на счет за раз"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-115",
+  "writer": "W15",
+  "language": "RU",
+  "original": "здравствуйте можете пожалуйста перепроверить почему нельзя обновить номер телефона и если эта проблема не решиться я была бы рада обратному звонку",
+  "english": "hello can you please double-check why it's not possible to update the phone number and if this problem isn't solved I'd be glad to get a call back",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "want",
+    "time": "now",
+    "completion": "unclear",
+    "status": null,
+    "evidence": "перепроверить почему нельзя обновить номер телефона"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-116",
+  "writer": "W15",
+  "language": "RU",
+  "original": "здравствуйте мастерская подтвердила брак телефона который я купила сегодня попрошу вернуть деньги",
+  "english": "hello the repair shop confirmed a defect in the phone that I bought today I'd ask you to return the money",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "попрошу вернуть деньги"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-117",
+  "writer": "W15",
+  "language": "RU",
+  "original": "здравствуйте я в конце решила все же да остаться вашим клиентом и попрошу отменить закрытие счета и я бы хотела что перевод который был спланировал так же был осуществлен",
+  "english": "hello in the end I decided after all yes to stay your customer and I'd ask you to cancel the closing of the account and I would like the transfer that was planned to also be carried out",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "попрошу отменить закрытие счета"
+   },
+   {
+    "intent": "unclear",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "unclear",
+    "status": null,
+    "evidence": "перевод который был спланировал так же был осуществлен"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-118",
+  "writer": "W15",
+  "language": "RU",
+  "original": "отмените новую карту и не присылайте мне новую, мне не нужно несколько карточек просто так",
+  "english": "cancel the new card and don't send me a new one, I don't need several cards just for nothing",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "other",
+    "evidence": "отмените новую карту и не присылайте мне новую"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-119",
+  "writer": "W16",
+  "language": "EN",
+  "original": "Hi about our previous conversation, i get my new code and it works and we have agreed with my cousin that he will send me this money so this issue is resolved too, thank you ",
+  "english": "Hi about our previous conversation, i get my new code and it works and we have agreed with my cousin that he will send me this money so this issue is resolved too, thank you ",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "change_pin",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "i get my new code and it works"
+   },
+   {
+    "intent": "unclear",
+    "polarity": "want",
+    "time": "past",
+    "completion": "unclear",
+    "status": null,
+    "evidence": "he will send me this money so this issue is resolved too"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-120",
+  "writer": "W16",
+  "language": "EN",
+  "original": "Hi , i am canceled a transfer to my sister, but I changed my mind and i want this transfer to be completed ",
+  "english": "Hi , i am canceled a transfer to my sister, but I changed my mind and i want this transfer to be completed ",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "i want this transfer to be completed"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-121",
+  "writer": "W16",
+  "language": "EN",
+  "original": "My payment was declined and i don't understand why, i have money to this operation but I can't pay , your worker dont help me and don't explain me why my payment was rejected. I ask you to help me with this issue . I need to buy this ticket and i need a solution, thank you .\nPs my card arrived damaged and I can't activate it and you refuse resend it , if its your way to treat clients I don't need your card anymore, thank you ",
+  "english": "My payment was declined and i don't understand why, i have money to this operation but I can't pay , your worker dont help me and don't explain me why my payment was rejected. I ask you to help me with this issue . I need to buy this ticket and i need a solution, thank you .\nPs my card arrived damaged and I can't activate it and you refuse resend it , if its your way to treat clients I don't need your card anymore, thank you ",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "I ask you to help me with this issue"
+   },
+   {
+    "intent": "other",
+    "evidence": "my card arrived damaged and I can't activate it and you refuse resend it"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-122",
+  "writer": "W16",
+  "language": "EN",
+  "original": "Hi , im disappointed by your decision about the apartment this was a fraud, the photos don't represent the apartment and it now for what i was paid, i want you to look again on the evidence and make a refound ",
+  "english": "Hi , im disappointed by your decision about the apartment this was a fraud, the photos don't represent the apartment and it now for what i was paid, i want you to look again on the evidence and make a refound ",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "look again on the evidence and make a refound"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-123",
+  "writer": "W16",
+  "language": "EN",
+  "original": "Hi, i withdraw cash from the atm but it give less than it was supposed to, i have a receipt i send you photo of this ",
+  "english": "Hi, i withdraw cash from the atm but it give less than it was supposed to, i have a receipt i send you photo of this ",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "it give less than it was supposed to"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-124",
+  "writer": "W16",
+  "language": "EN",
+  "original": "Hi i was load money to my account, there is a week limit ? If yes what is the limit? ",
+  "english": "Hi i was load money to my account, there is a week limit ? If yes what is the limit? ",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "what is the limit?"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-125",
+  "writer": "W16",
+  "language": "EN",
+  "original": "Hi , i have 3 issues \nI have Turkish liras and i want to know what is the change rate . \nYou registered the wrong address, its my parents address not mine, i want to update it to my address.\nAnd you send me a credit card that I didn't order and I don't need it, i ask to cancel it ",
+  "english": "Hi , i have 3 issues \nI have Turkish liras and i want to know what is the change rate . \nYou registered the wrong address, its my parents address not mine, i want to update it to my address.\nAnd you send me a credit card that I didn't order and I don't need it, i ask to cancel it ",
+  "translated": false,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "i want to know what is the change rate"
+   },
+   {
+    "intent": "edit_personal_details",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "i want to update it to my address"
+   },
+   {
+    "intent": "other",
+    "evidence": "i ask to cancel it"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-126",
+  "writer": "W16",
+  "language": "EN",
+  "original": "Hi firs ,i want to keep my account, i need it for emergency, so i ask to not close it .\nSecondly i was charged twice for one order and i want fix it if it will not be corrected until tomorrow, thank you",
+  "english": "Hi firs ,i want to keep my account, i need it for emergency, so i ask to not close it .\nSecondly i was charged twice for one order and i want fix it if it will not be corrected until tomorrow, thank you",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "i ask to not close it"
+   },
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "i want fix it if it will not be corrected until tomorrow"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-127",
+  "writer": "W17",
+  "language": "EN",
+  "original": "Hi, you sent my an extra card and offered to activate. I request that you wont do that because i have no need for the extra one(i am content with my present card).\nAlso i wanted to thank you for your help with my money refund(double charge for petrol was corrected).",
+  "english": "Hi, you sent my an extra card and offered to activate. I request that you wont do that because i have no need for the extra one(i am content with my present card).\nAlso i wanted to thank you for your help with my money refund(double charge for petrol was corrected).",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "I request that you wont do that"
+   },
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "double charge for petrol was corrected"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-128",
+  "writer": "W17",
+  "language": "EN",
+  "original": "Hi, you refused to close my account on the base that i had an old fee. I find that reason unjustified and  unacceptable and urge you to change the decision and close my account. And i need you to tell me the Japanese yen rate, but only after i booked a flight(you will be informed).",
+  "english": "Hi, you refused to close my account on the base that i had an old fee. I find that reason unjustified and  unacceptable and urge you to change the decision and close my account. And i need you to tell me the Japanese yen rate, but only after i booked a flight(you will be informed).",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "urge you to change the decision and close my account"
+   },
+   {
+    "intent": "exchange_rate",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "only after i booked a flight"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-129",
+  "writer": "W17",
+  "language": "EN",
+  "original": "Hi, you changed my email address and i ask you to change it back.\nAlso i wanted to infrom you that i gave up about a sum of money that you refused to give me after your ATM gave me less money than asked for.",
+  "english": "Hi, you changed my email address and i ask you to change it back.\nAlso i wanted to infrom you that i gave up about a sum of money that you refused to give me after your ATM gave me less money than asked for.",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "you changed my email address and i ask you to change it back"
+   },
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "past",
+    "completion": "refused",
+    "status": "REFUSED_CLOSED",
+    "evidence": "i gave up about a sum of money that you refused to give me"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-130",
+  "writer": "W17",
+  "language": "EN",
+  "original": "Hi, someone saw my PIN and i want  to change it for my saftey.\nIn another matter i wanted to check if my card worked in turkey and got my answers.",
+  "english": "Hi, someone saw my PIN and i want  to change it for my saftey.\nIn another matter i wanted to check if my card worked in turkey and got my answers.",
+  "translated": false,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "change_pin",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "someone saw my PIN and i want  to change it"
+   },
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "past",
+    "completion": "done",
+    "status": "FULFILLED",
+    "evidence": "check if my card worked in turkey and got my answers"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-131",
+  "writer": "W17",
+  "language": "EN",
+  "original": "Hi, a product i ordered has not arrived and i ask for my money back. But because the product may still be on the way please give the money back only if the product has not come by the end of the week(i will infrom you in case it arrived)",
+  "english": "Hi, a product i ordered has not arrived and i ask for my money back. But because the product may still be on the way please give the money back only if the product has not come by the end of the week(i will infrom you in case it arrived)",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "only if the product has not come by the end of the week"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-132",
+  "writer": "W17",
+  "language": "EN",
+  "original": "Hi, i contacted you in the past about a transfer cancel and you accepted and canceled. I made a mistake and need the transfer to happen. Please undo the cancellation.",
+  "english": "Hi, i contacted you in the past about a transfer cancel and you accepted and canceled. I made a mistake and need the transfer to happen. Please undo the cancellation.",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "Please undo the cancellation"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-133",
+  "writer": "W17",
+  "language": "EN",
+  "original": "Hi i have a few matters to discusse.\nFirst, you opened a refund request for a purchase i made but the product is totally fine and the seller deserves his payment.\nSecond, in the past i asked you to activate one of my cards and you refused. It is fine please do not change that decision because i mange with another card.\nThird, i wish to know what is the smallest sum i can deposit into my account",
+  "english": "Hi i have a few matters to discusse.\nFirst, you opened a refund request for a purchase i made but the product is totally fine and the seller deserves his payment.\nSecond, in the past i asked you to activate one of my cards and you refused. It is fine please do not change that decision because i mange with another card.\nThird, i wish to know what is the smallest sum i can deposit into my account",
+  "translated": false,
+  "n_intents": 3,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "the product is totally fine and the seller deserves his payment"
+   },
+   {
+    "intent": "activate_my_card",
+    "polarity": "want",
+    "time": "past",
+    "completion": "refused",
+    "status": "REFUSED_CLOSED",
+    "evidence": "you refused. It is fine please do not change that decision"
+   },
+   {
+    "intent": "top_up_limits",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "what is the smallest sum i can deposit"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-134",
+  "writer": "W17",
+  "language": "EN",
+  "original": "Hi, i dont understand how a bank your scale allowes himself to have his  customer service standards be so low!\n I tried to pay for an hotel and my card was declined. I contacted you for help but you refused to help my!\nYour answer and approach is shallow and unacceptble and i feel hurt and enraged. After the humilation and mess you caused my i seriously consider if i want to remain your cuatomer.",
+  "english": "Hi, i dont understand how a bank your scale allowes himself to have his  customer service standards be so low!\n I tried to pay for an hotel and my card was declined. I contacted you for help but you refused to help my!\nYour answer and approach is shallow and unacceptble and i feel hurt and enraged. After the humilation and mess you caused my i seriously consider if i want to remain your cuatomer.",
+  "translated": false,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "you refused to help my"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-135",
+  "writer": "W18",
+  "language": "HE",
+  "original": "שלום, קיבלתי הודעה שהחשבון שלי ייסגר בקרוב.\nלא ברור לי למה. אני מעוניין להשאיר את החשבון פעיל.",
+  "english": "Hello, I got a message that my account will be closed soon.\nIt's not clear to me why. I'm interested in keeping the account active.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "terminate_account",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "אני מעוניין להשאיר את החשבון פעיל"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-136",
+  "writer": "W18",
+  "language": "HE",
+  "original": "ההעברה מאושרת.",
+  "english": "The transfer is approved.",
+  "translated": true,
+  "n_intents": "unclear",
+  "intents": [
+   {
+    "intent": "unclear",
+    "polarity": "unclear",
+    "time": "unclear",
+    "completion": "unclear",
+    "status": null,
+    "evidence": "ההעברה מאושרת"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-137",
+  "writer": "W18",
+  "language": "HE",
+  "original": "1. שלום, רציתי להעביר לטכנאי 500 שקל עבור טיפול במכונת כביסה. בטעות העברתי 5000 והטכנאי אישר את ההעברה. ביקשתי לבטל את ההעברה אבל סירבתם. מבקש שוב לבטל את העיסקה!! היא בוצעה בטעות והטכנאי אישר אותה למרות שידע שזה לא הסכום שמגיע לו! אם צריך - שמנהל ייפנה אליי.\n2. לא צריך לשנות כבר את הקוד של הכרטיס. התרגלתי אליו.",
+  "english": "1. Hello, I wanted to transfer 500 shekels to a technician for work on a washing machine. By mistake I transferred 5000 and the technician approved the transfer. I asked to cancel the transfer but you refused. I'm asking again to cancel the transaction!! It was made by mistake and the technician approved it even though he knew that this isn't the amount he's owed! If needed - have a manager contact me.\n2. No need to change the card's code anymore. I've gotten used to it.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "cancel_transfer",
+    "polarity": "want",
+    "time": "now",
+    "completion": "refused",
+    "status": "CONTESTED",
+    "evidence": "ביקשתי לבטל את ההעברה אבל סירבתם. מבקש שוב"
+   },
+   {
+    "intent": "change_pin",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "לא צריך לשנות כבר את הקוד של הכרטיס"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-138",
+  "writer": "W18",
+  "language": "HE",
+  "original": "1. קיבלתי זיכוי על עיסקה שבוטלה ובסוף היא בוצעה. מבקש להעביר את הסכום לבית העסק חזרה.\n2. אתמול ניסיתי לבצע עיסקה עם האשראי אבל הכרטיס סורב. היום בבוקר עבד טוב. מבקש לבדוק שוב מה הסיבה במידה וייקרה שוב בסוף השבוע.",
+  "english": "1. I got a credit for a transaction that was cancelled and in the end it was carried out. I ask to transfer the amount back to the business.\n2. Yesterday I tried to make a transaction with the credit card but the card was declined. This morning it worked fine. I ask you to check again what the reason is in case it happens again on the weekend.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "request_refund",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "מבקש להעביר את הסכום לבית העסק חזרה"
+   },
+   {
+    "intent": "declined_card_payment",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "מבקש לבדוק שוב מה הסיבה במידה וייקרה שוב בסוף השבוע"
+   }
+  ],
+  "label_source": "adjudicated"
+ },
+ {
+  "record_id": "outside-139",
+  "writer": "W18",
+  "language": "HE",
+  "original": "שלום, חוייבתי פעמיים על אותה עיסקה. מבקש לבטל אחת מהן.",
+  "english": "Hello, I was charged twice for the same transaction. I ask to cancel one of them.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "transaction_charged_twice",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "חוייבתי פעמיים על אותה עיסקה"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-140",
+  "writer": "W18",
+  "language": "HE",
+  "original": "היי,\n1. מבקש לבטל הפעלה של כרטיס שקיבלתי. אני לא מעוניין בכרטיס הזה יותר.\n2. היום ניגשתי לכספומט וביקשתי למשוך 200 שקל, אבל יצאו רק 150. מבקש לזכות את החשבון שלי על הסכום שלא קיבלתי או שמנהל הסניף ייצור איתי קשר עוד היום.",
+  "english": "Hi,\n1. I ask to cancel the activation of a card I received. I'm not interested in this card anymore.\n2. Today I went to an ATM and asked to withdraw 200 shekels, but only 150 came out. I ask to credit my account for the amount I didn't receive or for the branch manager to contact me today.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "activate_my_card",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "done",
+    "status": "REVERSAL",
+    "evidence": "לבטל הפעלה של כרטיס שקיבלתי"
+   },
+   {
+    "intent": "wrong_amount_of_cash_received",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "יצאו רק 150"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-141",
+  "writer": "W18",
+  "language": "HE",
+  "original": "1. אוקיי, תשאיר את שם החשבון כמו שהוא.\n2. אשמח לדעת אם הכרטיס שלי הוא בינלאומי. אני רוצה להשתמש בו בחו\"ל.",
+  "english": "1. Okay, leave the account name as it is.\n2. I'd be glad to know if my card is international. I want to use it abroad.",
+  "translated": true,
+  "n_intents": 2,
+  "intents": [
+   {
+    "intent": "edit_personal_details",
+    "polarity": "not_want",
+    "time": "now",
+    "completion": "open",
+    "status": "UNWANTED",
+    "evidence": "תשאיר את שם החשבון כמו שהוא"
+   },
+   {
+    "intent": "country_support",
+    "polarity": "want",
+    "time": "now",
+    "completion": "open",
+    "status": "ACTIVE",
+    "evidence": "אשמח לדעת אם הכרטיס שלי הוא בינלאומי"
+   }
+  ],
+  "label_source": "both_agree"
+ },
+ {
+  "record_id": "outside-142",
+  "writer": "W18",
+  "language": "HE",
+  "original": "היי, אני רוצה לשנות את הקוד שלי באשראי, אבל שהוא ישתנה ביום רביעי הבא כי אישתי עדיין בחו\"ל ורק אז היא חוזרת.",
+  "english": "Hi, I want to change my code on the credit card, but for it to change next Wednesday because my wife is still abroad and only then she's coming back.",
+  "translated": true,
+  "n_intents": 1,
+  "intents": [
+   {
+    "intent": "change_pin",
+    "polarity": "want",
+    "time": "later",
+    "completion": "open",
+    "status": "DEFERRED",
+    "evidence": "שהוא ישתנה ביום רביעי הבא"
+   }
+  ],
+  "label_source": "both_agree"
+ }
+]

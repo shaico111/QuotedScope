@@ -174,6 +174,7 @@ Trained neural models: mean of five seeds. All 14 rows, deviations and intervals
 2. **Fully correct pairs rose by 8.5 percentage points** [2.3, 14.7] across two architectures and five seeds on 47 generated pairs. On the 28 pairs whose edited intent was a direct action, the planned six-action analysis gained 7.1 points [0.0, 14.7]. Its interval includes zero. The exploratory analysis of the 38 multi-intent pairs also includes zero.
 3. **Haiku led on these data.** Zero-shot gave the highest standard tuple F1 (0.986). Eight examples gave the highest full-pair accuracy (45/47 vs 43/47). Both scored 0.947 tuple F1 on the 24 author messages. Our models run locally, so no message leaves the bank.
 4. **Joint CF fell from 0.949 to 0.527 tuple F1** between generated standard and author messages. The 24 messages come from two authors working to assignments. They cannot establish performance on bank customers.
+5. **On messages by 18 other people Joint CF scored 0.381 tuple F1 in English** (38 messages, five writers) and 0.379 on all 127 scored messages, most of them translated. This follow-up was run after the test and uses labels written by AI agents, not by people. [Details and limits](docs/post_midterm/23_outside_writers.md).
 
 ## Errors
 
