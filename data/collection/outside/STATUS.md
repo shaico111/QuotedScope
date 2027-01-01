@@ -1,8 +1,8 @@
 # QuotedScope · collection status
 
-**192 original messages received and published (96% of the 200-message collection target) · 8 more originals to reach the target**
+**200 original messages received and published (100% of the 200-message collection target)**
 
-Reconciled on 1 January 2027 after the 22:17 receipt of the QS-24 form; includes the two 19:02 forms. This is a collection count, **not a count of accepted or scorable labels**.
+Reconciled on 1 January 2027 after receipt of QS-26; includes QS-24 at 22:17 and the two 19:02 forms. This is a collection count, **not a count of accepted or scorable labels**.
 
 | Collection snapshot | Original messages | Review status |
 | --- | ---: | --- |
@@ -10,11 +10,12 @@ Reconciled on 1 January 2027 after the 22:17 receipt of the QS-24 form; includes
 | [QS-21](reviewed_26/) | 8 | Later original replies, already archived for review |
 | [QS-22 and QS-37](after_handoff_qs22_qs37/) | 16 | New originals: 9 ready for independent review (unlabelled), 5 require clarification, 2 context-empty diagnostics |
 | [QS-24](after_handoff_qs24/) | 8 | 4 ready for independent review (unlabelled), 4 require clarification; all originals retained |
-| **Total received/published** | **192** | Not 192 accepted or scored |
+| [QS-26](after_handoff_qs26/) | 8 | 2 ready for independent review (unlabelled), 6 require clarification; all originals retained; 3 separate feedback remarks |
+| **Total received/published** | **200** | Not 200 accepted or scored |
 
-The previous 12:56 Israel time status snapshot recorded 160 confirmed originals, 37 distinct recipients, 44 dispatch assignments and eight pending QS-30 items. An intervening journal snapshot counted 168 originals (72 Hebrew, 48 Russian, 48 English). The latest repository evidence adds 16 Russian originals (eight each from QS-22 and QS-37) while retaining the older snapshots. The subsequent QS-24 form adds eight Hebrew originals. Updated published-language totals are 80 Hebrew, 64 Russian and 48 English. The 17 feedback notes and the eight initial QS-30 drafts are excluded. No aggregate participant/dispatch status is inferred from the new files.
+The previous 12:56 Israel time status snapshot recorded 160 confirmed originals, 37 distinct recipients, 44 dispatch assignments and eight pending QS-30 items. An intervening journal snapshot counted 168 originals (72 Hebrew, 48 Russian, 48 English). The latest repository evidence adds 16 Russian originals (eight each from QS-22 and QS-37) while retaining the older snapshots. The subsequent QS-24 form adds eight Hebrew originals. QS-26 adds eight English originals. Updated published-language totals are 80 Hebrew, 64 Russian and 56 English. The 20 feedback notes and the eight initial QS-30 drafts are excluded. No aggregate participant/dispatch status is inferred from the new files.
 
-[The first 142](../../processed/outside1/messages_and_ai_labels.json), [the next 18](after_handoff/), [the QS-21 archived replies](reviewed_26/) and [QS-22/QS-37 replies](after_handoff_qs22_qs37/) and [QS-24 replies](after_handoff_qs24/) remain distinct. The later 50 originals (18 + 8 + 16 + 8) were outside the original Claude labelling run. [QS-31–37 questionnaires](qs31-37/) and [round 3 QS-38–52](round3/) are available; their presence does not imply that all were dispatched or answered.
+[The first 142](../../processed/outside1/messages_and_ai_labels.json), [the next 18](after_handoff/), [the QS-21 archived replies](reviewed_26/) and [QS-22/QS-37 replies](after_handoff_qs22_qs37/) and [QS-24 replies](after_handoff_qs24/) and [QS-26 replies](after_handoff_qs26/) remain distinct. The later 58 originals (18 + 8 + 16 + 8 + 8) were outside the original Claude labelling run. [QS-31–37 questionnaires](qs31-37/) and [round 3 QS-38–52](round3/) are available; their presence does not imply that all were dispatched or answered.
 
 ## Recent assignments
 
@@ -29,7 +30,7 @@ The previous 12:56 Israel time status snapshot recorded 160 confirmed originals,
 | QS-23 | P29 | Started, no replies yet | 0 | 0 |
 | QS-24 | — | Eight originals received; 4 require clarification; identity reconciliation pending | 8 | 0 |
 | QS-25 | P31 | Sent | 0 | 0 |
-| QS-26 | P22 | Sent | 0 | 0 |
+| QS-26 | P22 | Eight originals received; six require clarification; three separate remarks | 8 | 0 |
 | QS-27 | P32 | Sent | 0 | 0 |
 | QS-28 | P09 | Acknowledged | 0 | 0 |
 | QS-29 | P27 | Acknowledged | 0 | 0 |
