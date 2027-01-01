@@ -1,0 +1,90 @@
+"""Offline tests for experiments/generation_pilot (no API calls)."""
+import copy
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from experiments.generation_pilot import pilot as G  # noqa: E402
+from scripts.qs.labels_v2 import STATES  # noqa: E402
+
+ROWS = G.load()
+
+
+class Fake:
+    """Returns one text and a reading; the first reading can miss a matter."""
+    def __init__(self, s, bad=0, label=None):
+        self.s, self.bad, self.label, self.prompts = s, bad, label, []
+
+    def call(self, op, role, prompt):
+        self.prompts.append((op, prompt[1]["content"]))
+        return {"outcome": "ok", "message": "You said no to this last week and I would like it put right please."}
+
+    def read(self, op, message):
+        drop, self.bad = self.bad > 0, self.bad - 1
+        out = []
+        for x in self.s["old_assignment"]["intents"][drop:]:
+            p, t, c = STATES[x["state"]]
+            out.append({"label": x["label"], "polarity": p, "time": t, "completion": c, "evidence": message, "topic": "stated",
+                        "refusal": "You said no to this" if c == "refused" else "", "refused_by": "bank" if c == "refused" else ""})
+        return {"matters": out, "naturalness": "questionable"}
+
+
+def test_situations_and_new_prompt_hold_no_names_hints_or_usual_words():
+    G.check(ROWS)
+    bad = copy.deepcopy(ROWS)
+    bad[0]["card"]["facts"] += " They ask about the exchange rate."
+    with pytest.raises(AssertionError):
+        G.check(bad)
+
+
+def test_both_arms_get_the_same_facts():
+    for s in ROWS:
+        for arm in G.ARMS:
+            assert G.card_text(s["card"]) in G.first_prompt(s, arm)[1]["content"]
+        assert s["old_assignment"]["intents"][0]["label"] in G.first_prompt(s, "old")[1]["content"]
+
+
+@pytest.mark.parametrize("arm", G.ARMS)
+def test_one_repair_and_word_checks_do_not_reject(arm):
+    s = ROWS[1]
+    r = G.one(Fake(s), s, arm)
+    assert r["reader_agrees"] and r["first_attempt_ok"] and r["versions"][0]["word_checks"]
+    fake = Fake(s, bad=1)
+    r = G.one(fake, s, arm)
+    assert r["reader_agrees"] and not r["first_attempt_ok"] and len(r["versions"]) == 2
+    r = G.one(Fake(s, bad=2), s, arm)
+    assert not r["reader_agrees"] and len(r["versions"]) == 2
+
+
+def test_repair_of_the_new_arm_names_no_topic():
+    for s in ROWS:
+        issues = [f"the reader did not find the matter `{x['label']}` (x)" for x in s["old_assignment"]["intents"]]
+        text = G.repair_prompt(s, "new", "text", [*issues, "the reader found an unintended matter `exchange_rate` (x)"])[1]["content"]
+        assert not any(label in text for label in G.USUAL) and all(p in text for p in s["plain_matters"])
+
+
+def test_generation_needs_the_right_approval():
+    assert G.fingerprint(ROWS) == G.fingerprint(G.load())
+    changed = copy.deepcopy(ROWS)
+    changed[3]["card"]["facts"] += " More."
+    assert G.fingerprint(changed) != G.fingerprint(ROWS)
+    with pytest.raises(PermissionError):
+        G.generate(ROWS, "approved")
+
+
+@pytest.mark.parametrize("valid,prefer,usual,expected", [(12, "new", True, "go on"), (12, "old", True, "stop: no real"), (12, "new", False, "stop: no real"),
+                                                         (9, "new", True, "fix the prompt"), (7, "new", True, "stop")])
+def test_decision(valid, prefer, usual, expected):
+    side = G.sides(ROWS)
+    assert sum(v[0] == "old" for v in side.values()) == 6
+    words = "exchange rate, top up, countries"
+    res = [{"id": s["id"], "arm": a, "message": words if a == "old" and usual else "x", "reader_agrees": True, "first_attempt_ok": True}
+           for s in ROWS for a in G.ARMS]
+    natural = {i: side[i].index(prefer) + 1 for i in side}
+    meaning = {(s["id"], n): "no" if side[s["id"]][n - 1] == "new" and k >= valid else "yes" for k, s in enumerate(ROWS) for n in (1, 2)}
+    out = G.decide(ROWS, res, natural, meaning)
+    assert out["decision"].startswith(expected) and out["new"]["valid"] == valid
+    if expected == "stop":
+        assert out["decision"] == "stop"

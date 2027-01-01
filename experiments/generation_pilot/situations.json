@@ -1,0 +1,466 @@
+[
+ {
+  "id": "GP01",
+  "card": {
+   "reason_to_write": "They feel they paid more than they should have for something bought abroad.",
+   "facts": "On Monday they paid by card for a bicycle part from a shop in Norway. The price was 1,200 kroner and £94 left the account. Two friends paid the same price through other banks and less was taken from them.",
+   "desired_outcome": "They want the bank to tell them how many kroner it counted for one pound.",
+   "other_context": "They are happy with the shop."
+  },
+  "plain_matters": [
+   "The writer asks how the bank converted kroner into pounds and wants the answer now."
+  ],
+  "old_assignment": {
+   "spec_id": "r2-train-s0007",
+   "pool": "train",
+   "kind": "standard",
+   "k": 1,
+   "style": "phone-call turn (transcribed)",
+   "tone": "frustrated",
+   "opening": "greeting",
+   "directness": "direct",
+   "link": null,
+   "zero_kind": null,
+   "intents": [
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE",
+     "source_id": "tr-00397",
+     "source_text": "I want to know your exchange rates."
+    }
+   ]
+  }
+ },
+ {
+  "id": "GP02",
+  "card": {
+   "reason_to_write": "They look after the money of a youth football team and have to plan this week.",
+   "facts": "On Tuesday they put £600 into the account. Parents have now handed them another £900.",
+   "desired_outcome": "They want to know whether the account will take the whole £900 this week or whether they have to spread it out.",
+   "other_context": "The money is for shirts."
+  },
+  "plain_matters": [
+   "The writer asks how much money may be added to the account, and wants the answer now."
+  ],
+  "old_assignment": {
+   "spec_id": "r2-train-s0011",
+   "pool": "train",
+   "kind": "standard",
+   "k": 1,
+   "style": "short email",
+   "tone": "neutral",
+   "opening": "context",
+   "directness": "direct",
+   "link": null,
+   "zero_kind": null,
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE",
+     "source_id": "tr-02265",
+     "source_text": "Is topping up unlimited?"
+    }
+   ]
+  }
+ },
+ {
+  "id": "GP03",
+  "card": {
+   "reason_to_write": "They are getting ready for a drive next month.",
+   "facts": "On Saturday the till at a garden centre would not take their card. The bank found a fault and fixed it, and they have since paid there without trouble. Next month they drive through Serbia and North Macedonia.",
+   "desired_outcome": "They are grateful for the repair and need nothing more on it. They want to know today whether they can pay with this card at shops and petrol stations on the way.",
+   "other_context": "They are towing a trailer."
+  },
+  "plain_matters": [
+   "The failed garden centre payment has been solved by the bank and nothing more is needed.",
+   "The writer asks now whether the card works in Serbia and North Macedonia."
+  ],
+  "old_assignment": {
+   "spec_id": "r2-train-s0056",
+   "pool": "train",
+   "kind": "standard",
+   "k": 2,
+   "style": "in-app chat message",
+   "tone": "neutral",
+   "opening": "direct",
+   "directness": "direct",
+   "link": "situation",
+   "zero_kind": null,
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "FULFILLED",
+     "source_id": "tr-05915",
+     "source_text": "Why is it saying my card payment is declined when I made it?",
+     "finished": "thanks"
+    },
+    {
+     "label": "country_support",
+     "state": "ACTIVE",
+     "source_id": "tr-09945",
+     "source_text": "How do I find out what countries you service and what countries you do not?"
+    }
+   ]
+  }
+ },
+ {
+  "id": "GP04",
+  "card": {
+   "reason_to_write": "A new card has arrived in the post and they do not want to overspend this month.",
+   "facts": "Last week they asked how many zloty the bank gives for a pound. The bank sent the figure, which helped them plan. The new card has never been used and does not work yet. This month's salary will be paid into the same account.",
+   "desired_outcome": "They are thankful for the figure and need nothing more on it. They want the bank to get the new card working as soon as the salary has come in, and not before.",
+   "other_context": "The salary usually comes around the 28th."
+  },
+  "plain_matters": [
+   "The question about zloty for a pound has been answered and nothing more is needed.",
+   "The bank should make the new card usable, but only once the salary has come in."
+  ],
+  "old_assignment": {
+   "spec_id": "r2-train-s0054",
+   "pool": "train",
+   "kind": "standard",
+   "k": 2,
+   "style": "short email",
+   "tone": "neutral",
+   "opening": "context",
+   "directness": "direct",
+   "link": "main",
+   "zero_kind": null,
+   "intents": [
+    {
+     "label": "exchange_rate",
+     "state": "FULFILLED",
+     "source_id": "tr-00373",
+     "source_text": "I would like to know what your exchange rates are.",
+     "finished": "thanks"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "DEFERRED",
+     "source_id": "tr-09328",
+     "source_text": "Where do I go to activate my card?",
+     "deferral": "condition"
+    }
+   ]
+  }
+ },
+ {
+  "id": "GP05",
+  "card": {
+   "reason_to_write": "They have just noticed a mistake of their own.",
+   "facts": "They had asked the bank to stop £250 on its way to their brother-in-law, and yesterday the bank stopped it. They had misread a name on the list. This payment was right all along. Their daughter has also seen the four digits they type at the till.",
+   "desired_outcome": "They want the £250 to go to the brother-in-law after all. They also want different digits for the card.",
+   "other_context": "The daughter is twelve."
+  },
+  "plain_matters": [
+   "The bank already stopped the £250, and the writer wants that undone so that the money goes out.",
+   "The writer wants a new PIN for the card now."
+  ],
+  "old_assignment": {
+   "spec_id": "r2-train-s0086",
+   "pool": "train",
+   "kind": "standard",
+   "k": 2,
+   "style": "in-app chat message",
+   "tone": "frustrated",
+   "opening": "direct",
+   "directness": "direct",
+   "link": "main",
+   "zero_kind": null,
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "REVERSAL",
+     "source_id": "tr-02232",
+     "source_text": "I wanted to transfer money to another account, but now I don't have to so I'd like to cancel said transfer. How can I do that?",
+     "why": "mistake"
+    },
+    {
+     "label": "change_pin",
+     "state": "ACTIVE",
+     "source_id": "tr-06952",
+     "source_text": "Am I able to change my PIN at certain cash machines?"
+    }
+   ]
+  }
+ },
+ {
+  "id": "GP06",
+  "card": {
+   "reason_to_write": "Something they told the bank last week no longer holds.",
+   "facts": "Last week they told the bank to shut their account, because a new employer wanted to pay them somewhere else. The job fell through. The account is still open and the bank has not done anything yet.",
+   "desired_outcome": "They want to keep the account and want the bank to drop last week's instruction.",
+   "other_context": "They have been with the bank for nine years."
+  },
+  "plain_matters": [
+   "The writer no longer wants the account closed, and it has not been closed."
+  ],
+  "old_assignment": {
+   "spec_id": "r2-train-s0093",
+   "pool": "train",
+   "kind": "standard",
+   "k": 1,
+   "style": "web chat message",
+   "tone": "neutral",
+   "opening": "greeting",
+   "directness": "direct",
+   "link": null,
+   "zero_kind": null,
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "UNWANTED",
+     "source_id": "tr-06217",
+     "source_text": "Please help me delete this account.",
+     "trigger": "earlier_request",
+     "for_now": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "GP07",
+  "card": {
+   "reason_to_write": "They are out of pocket for something that never came.",
+   "facts": "In March they paid £68 by card for a folding table. It never arrived and the shop does not answer. Separately, they once sent £40 to the wrong cousin and asked the bank to stop it. The bank said no. The cousin has since handed them the £40 in cash.",
+   "desired_outcome": "They want the bank to get them the £68 back. They want nothing more done about the £40.",
+   "other_context": "The table was for a camping weekend."
+  },
+  "plain_matters": [
+   "The writer wants the £68 for the table back now.",
+   "The bank refused to stop the £40, and the writer needs nothing more on it."
+  ],
+  "old_assignment": {
+   "spec_id": "r2-train-s0079",
+   "pool": "train",
+   "kind": "standard",
+   "k": 2,
+   "style": "web chat message",
+   "tone": "chatty",
+   "opening": "context",
+   "directness": "direct",
+   "link": "main",
+   "zero_kind": null,
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "ACTIVE",
+     "source_id": "tr-05400",
+     "source_text": "Are refunds allowed for certain items."
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "REFUSED_CLOSED",
+     "source_id": "tr-02105",
+     "source_text": "I messed up and made a transaction using the wrong account.",
+     "refusal": "said_no",
+     "give_up": "other_way"
+    }
+   ]
+  }
+ },
+ {
+  "id": "GP08",
+  "card": {
+   "reason_to_write": "They are standing next to the machine and are short of cash.",
+   "facts": "They asked the cash machine at the library for £120. Five £20 notes came out. The account shows £120 taken.",
+   "desired_outcome": "They want the bank to find out what happened to the other £20 and put it right.",
+   "other_context": "Their bus leaves in ten minutes."
+  },
+  "plain_matters": [
+   "The machine paid out £100 instead of £120, and the writer wants this looked into now."
+  ],
+  "old_assignment": {
+   "spec_id": "r2-train-s0014",
+   "pool": "train",
+   "kind": "standard",
+   "k": 1,
+   "style": "web chat message",
+   "tone": "hurried",
+   "opening": "context",
+   "directness": "direct",
+   "link": null,
+   "zero_kind": null,
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "ACTIVE",
+     "source_id": "tr-02405",
+     "source_text": "I took out cash from the ATM, but something must have went wrong, My account shows the correct amount of cash I took out, but the ATM didn't give me that amount. How do I get my money back?"
+    }
+   ]
+  }
+ },
+ {
+  "id": "GP09",
+  "card": {
+   "reason_to_write": "They finally have the paper that was missing.",
+   "facts": "One £35 haircut appears two times on their account. They wrote about it before. The bank said no, because it only deals with this if there is a receipt. Yesterday the salon printed one for them.",
+   "desired_outcome": "They want the bank to take it up again and return the extra £35.",
+   "other_context": "They only went to the salon once that month."
+  },
+  "plain_matters": [
+   "One haircut was charged two times, the bank refused to correct it, and the writer now has the receipt and asks again."
+  ],
+  "old_assignment": {
+   "spec_id": "r2-train-s0019",
+   "pool": "train",
+   "kind": "standard",
+   "k": 1,
+   "style": "in-app chat message",
+   "tone": "frustrated",
+   "opening": "direct",
+   "directness": "direct",
+   "link": null,
+   "zero_kind": null,
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "CONTESTED",
+     "source_id": "tr-06437",
+     "source_text": "There is more than one charge on my account for a transaction.",
+     "refusal": "rule",
+     "protest": "obstacle_gone"
+    }
+   ]
+  }
+ },
+ {
+  "id": "GP10",
+  "card": {
+   "reason_to_write": "Their day started badly at a petrol station, and their plans to move have ended.",
+   "facts": "This morning the terminal at a petrol station would not accept their card, although there is enough money in the account. Two weeks ago the bank recorded the address of a new flat for them. The purchase of the flat has collapsed and they are staying where they were.",
+   "desired_outcome": "They want to know why the card was not accepted and want it put right. They want the bank to have their previous address on file again.",
+   "other_context": "They paid for the petrol in cash."
+  },
+  "plain_matters": [
+   "A card payment failed this morning, and the writer wants it looked into now.",
+   "The address was already changed, and the writer wants the earlier one restored."
+  ],
+  "old_assignment": {
+   "spec_id": "r2-train-s0103",
+   "pool": "train",
+   "kind": "standard",
+   "k": 2,
+   "style": "in-app chat message",
+   "tone": "neutral",
+   "opening": "direct",
+   "directness": "direct",
+   "link": "situation",
+   "zero_kind": null,
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "ACTIVE",
+     "source_id": "tr-05950",
+     "source_text": "I was just needing to know why my card got declined"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "REVERSAL",
+     "source_id": "tr-03719",
+     "source_text": "Where can I modify my details?",
+     "why": "changed"
+    }
+   ]
+  }
+ },
+ {
+  "id": "GP11",
+  "card": {
+   "reason_to_write": "They have sold a car and the money has to come into this account.",
+   "facts": "The bank corrected the spelling of their surname, and the last letter was addressed properly. They now have £4,000 in an account elsewhere. In August a cash machine gave them £50 instead of £70. The bank looked into it and rejected the claim. The shop that runs the machine has since paid them the £20.",
+   "desired_outcome": "They are glad about the surname and need nothing more on it. They want to know whether the £4,000 can be added in one go or has to be split. They want nothing more done about the £20.",
+   "other_context": "The buyer of the car paid quickly."
+  },
+  "plain_matters": [
+   "The surname has been corrected and nothing more is needed.",
+   "The writer asks now whether £4,000 may be added to the account at once.",
+   "The bank rejected the claim about the £20 from the cash machine, and the writer no longer needs it."
+  ],
+  "old_assignment": {
+   "spec_id": "r2-train-s0107",
+   "pool": "train",
+   "kind": "standard",
+   "k": 3,
+   "style": "in-app chat message",
+   "tone": "hurried",
+   "opening": "context",
+   "directness": "direct",
+   "link": "situation",
+   "zero_kind": null,
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "FULFILLED",
+     "source_id": "tr-03719",
+     "source_text": "Where can I modify my details?",
+     "finished": "thanks"
+    },
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE",
+     "source_id": "tr-02297",
+     "source_text": "What is the top-up limit?"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "REFUSED_CLOSED",
+     "source_id": "tr-02464",
+     "source_text": "Hey I am standing in front of an ATM here, it only gave me 10 pounds even though I wanted to withdraw 30! Seems like the app has 30 pounds, what do I do??",
+     "refusal": "after_review",
+     "give_up": "no_need"
+    }
+   ]
+  }
+ },
+ {
+  "id": "GP12",
+  "card": {
+   "reason_to_write": "They are putting their payments in order before renting a cabin.",
+   "facts": "The cabin costs 5,000 Czech koruna, to be paid by card. Separately, they sent £200 to a window cleaner yesterday, and it will only reach him on Friday. He has a new account number, and tomorrow they will send him the same sum there. They had also asked for different digits for their card. The bank said no, because the card was blocked. The block has since been lifted.",
+   "desired_outcome": "They want to know today how many pounds the bank would take for the cabin. Once tomorrow's payment to the window cleaner has gone out, the bank should stop the first one. They want the new digits after all.",
+   "other_context": "The cabin is for a walking holiday."
+  },
+  "plain_matters": [
+   "The writer asks now how the bank converts koruna into pounds.",
+   "The bank should stop the first £200 payment, but only after tomorrow's payment has gone out.",
+   "The bank refused to change the PIN because the card was blocked, the block is gone, and the writer asks again."
+  ],
+  "old_assignment": {
+   "spec_id": "r2-train-s0041",
+   "pool": "train",
+   "kind": "standard",
+   "k": 3,
+   "style": "in-app chat message",
+   "tone": "neutral",
+   "opening": "greeting",
+   "directness": "direct",
+   "link": "situation",
+   "zero_kind": null,
+   "intents": [
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE",
+     "source_id": "tr-00301",
+     "source_text": "Do you know what your exchange rates are?"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "DEFERRED",
+     "source_id": "tr-02221",
+     "source_text": "What do I need to do to cancel a transaction?",
+     "deferral": "after_step"
+    },
+    {
+     "label": "change_pin",
+     "state": "CONTESTED",
+     "source_id": "tr-06973",
+     "source_text": "Changing my PIN",
+     "refusal": "said_no",
+     "protest": "obstacle_gone"
+    }
+   ]
+  }
+ }
+]
