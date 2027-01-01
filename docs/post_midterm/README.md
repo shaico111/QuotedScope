@@ -30,7 +30,7 @@ so an early file can describe a plan that a later one changed. The final numbers
 | [40-message review](../../experiments/human_labels_40/review_handoff_20270101/) | 70 assignments; 11 user-reviewed decisions, H04 unresolved; no formal lock |
 | [GP situation review](../../experiments/generation_pilot/situation_review_20270101.md) | 12 cards reviewed; the seven approved edits are applied and the pilot has run, without a result yet |
 | [Urgency pilot concept](../../experiments/urgency_pilot/) | Prospective train-side matched design, not a run |
-| [Collection archive](../../data/collection/outside/) | 184 received original replies, including 16 new unscored originals |
+| [Collection archive](../../data/collection/outside/) | 192 received original replies: 142 at first handoff and 50 later, including 8 recent QS-24 originals ([review archive](../../data/collection/outside/after_handoff_qs24/)); collection count, not scoring |
 | [Supplement](../../results/supplementary/analysis.md) | Recomputed secondary measures and exploratory analyses |
 
 ## Status of the follow-up work
