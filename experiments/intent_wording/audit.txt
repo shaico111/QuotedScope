@@ -1,0 +1,204 @@
+Hits: mentions detected across 5 runs / opportunities, then mentions with majority / all mentions.
+Metrics: intent F1, tuple F1, exact match, state accuracy given topics, pooled misses, extras, non-active as ACTIVE, non-active total.
+
+ train 459
+exchange_rate phrase 44 of 44 extra hits 0
+top_up_limits phrase 48 of 48 extra hits 0
+country_support phrase 44 of 44 extra hits 0
+
+ gen 101
+exchange_rate phrase 11 of 11 extra hits 0
+top_up_limits phrase 10 of 10 extra hits 0
+country_support phrase 9 of 9 extra hits 0
+A [0.9866, 0.9488, 0.897, 0.9609, 8, 16, 9, 660]
+A action detect (524, 530, 106, 106) state (509, 530, 103, 106)
+A problem detect (214, 215, 43, 43) state (205, 215, 42, 43)
+A info detect (149, 150, 30, 30) state (146, 150, 30, 30)
+A exchange_rate detect (55, 55, 11, 11) state (54, 55, 11, 11)
+A top_up_limits detect (49, 50, 10, 10) state (49, 50, 10, 10)
+A country_support detect (45, 45, 9, 9) state (43, 45, 9, 9)
+A anchor 1 (149, 150, 30, 30)
+A anchor 0 (0, 0, 0, 0)
+
+ own 24
+exchange_rate phrase 2 of 3 extra hits 0
+top_up_limits phrase 2 of 2 extra hits 0
+country_support phrase 2 of 3 extra hits 0
+A [0.9218, 0.5274, 0.3167, 0.5737, 24, 4, 64, 155]
+A action detect (123, 125, 25, 25) state (60, 125, 12, 25)
+A problem detect (24, 25, 5, 5) state (22, 25, 4, 5)
+A info detect (19, 40, 3, 8) state (27, 40, 5, 8)
+A exchange_rate detect (11, 15, 2, 3) state (15, 15, 3, 3)
+A top_up_limits detect (2, 10, 0, 2) state (5, 10, 1, 2)
+A country_support detect (6, 15, 1, 3) state (7, 15, 1, 3)
+A anchor 1 (17, 30, 3, 6)
+A anchor 0 (2, 10, 0, 2)
+
+ outside 127
+exchange_rate phrase 2 of 16 extra hits 0
+top_up_limits phrase 4 of 15 extra hits 0
+country_support phrase 4 of 13 extra hits 0
+A [0.7196, 0.3786, 0.2378, 0.5524, 377, 64, 236, 610]
+A action detect (414, 525, 85, 105) state (255, 525, 52, 105)
+A problem detect (120, 200, 24, 40) state (127, 200, 27, 40)
+A info detect (34, 220, 7, 44) state (140, 220, 27, 44)
+A exchange_rate detect (5, 80, 1, 16) state (57, 80, 10, 16)
+A top_up_limits detect (6, 75, 1, 15) state (45, 75, 9, 15)
+A country_support detect (23, 65, 5, 13) state (38, 65, 8, 13)
+A anchor 1 (28, 50, 6, 10)
+A anchor 0 (6, 170, 1, 34)
+B [0.8361, 0.5583, 0.3638, 0.6677, 207, 82, 146, 610]
+B action detect (445, 525, 90, 105) state (319, 525, 64, 105)
+B problem detect (148, 200, 29, 40) state (142, 200, 29, 40)
+B info detect (145, 220, 28, 44) state (170, 220, 34, 44)
+B exchange_rate detect (60, 80, 11, 16) state (70, 80, 14, 16)
+B top_up_limits detect (41, 75, 8, 15) state (57, 75, 11, 15)
+B country_support detect (44, 65, 9, 13) state (43, 65, 9, 13)
+B anchor 1 (41, 50, 8, 10)
+B anchor 0 (104, 170, 20, 34)
+C [0.7194, 0.375, 0.2283, 0.563, 379, 62, 234, 610]
+C action detect (411, 525, 85, 105) state (254, 525, 52, 105)
+C problem detect (119, 200, 23, 40) state (131, 200, 27, 40)
+C info detect (36, 220, 7, 44) state (147, 220, 29, 44)
+C exchange_rate detect (6, 80, 1, 16) state (59, 80, 11, 16)
+C top_up_limits detect (7, 75, 1, 15) state (48, 75, 10, 15)
+C country_support detect (23, 65, 5, 13) state (40, 65, 8, 13)
+C anchor 1 (30, 50, 6, 10)
+C anchor 0 (6, 170, 1, 34)
+
+ EN 38
+exchange_rate phrase 0 of 5 extra hits 0
+top_up_limits phrase 0 of 5 extra hits 0
+country_support phrase 1 of 4 extra hits 0
+A [0.7697, 0.3809, 0.1842, 0.5695, 99, 18, 84, 190]
+A action detect (142, 160, 30, 32) state (75, 160, 16, 32)
+A problem detect (49, 65, 10, 13) state (45, 65, 9, 13)
+A info detect (5, 70, 1, 14) state (48, 70, 10, 14)
+A exchange_rate detect (0, 25, 0, 5) state (25, 25, 5, 5)
+A top_up_limits detect (0, 25, 0, 5) state (15, 25, 3, 5)
+A country_support detect (5, 20, 1, 4) state (8, 20, 2, 4)
+A anchor 1 (5, 5, 1, 1)
+A anchor 0 (0, 65, 0, 13)
+B [0.8714, 0.5427, 0.3579, 0.661, 51, 21, 52, 190]
+B action detect (143, 160, 29, 32) state (96, 160, 19, 32)
+B problem detect (60, 65, 12, 13) state (46, 65, 9, 13)
+B info detect (41, 70, 8, 14) state (53, 70, 11, 14)
+B exchange_rate detect (17, 25, 3, 5) state (23, 25, 5, 5)
+B top_up_limits detect (14, 25, 3, 5) state (20, 25, 4, 5)
+B country_support detect (10, 20, 2, 4) state (10, 20, 2, 4)
+B anchor 1 (5, 5, 1, 1)
+B anchor 0 (36, 65, 7, 13)
+C [0.7624, 0.3834, 0.1842, 0.5729, 102, 18, 78, 190]
+C action detect (140, 160, 28, 32) state (76, 160, 15, 32)
+C problem detect (48, 65, 9, 13) state (43, 65, 9, 13)
+C info detect (5, 70, 1, 14) state (50, 70, 10, 14)
+C exchange_rate detect (0, 25, 0, 5) state (25, 25, 5, 5)
+C top_up_limits detect (0, 25, 0, 5) state (15, 25, 3, 5)
+C country_support detect (5, 20, 1, 4) state (10, 20, 2, 4)
+C anchor 1 (5, 5, 1, 1)
+C anchor 0 (0, 65, 0, 13)
+
+ HE 49
+exchange_rate phrase 0 of 6 extra hits 0
+top_up_limits phrase 0 of 4 extra hits 0
+country_support phrase 1 of 6 extra hits 0
+A [0.6875, 0.3931, 0.2735, 0.5562, 157, 31, 83, 235]
+A action detect (151, 205, 30, 41) state (104, 205, 21, 41)
+A problem detect (47, 80, 9, 16) state (45, 80, 10, 16)
+A info detect (10, 80, 2, 16) state (54, 80, 11, 16)
+A exchange_rate detect (1, 30, 0, 6) state (22, 30, 4, 6)
+A top_up_limits detect (0, 20, 0, 4) state (8, 20, 2, 4)
+A country_support detect (9, 30, 2, 6) state (24, 30, 5, 6)
+A anchor 1 (4, 5, 1, 1)
+A anchor 0 (6, 75, 1, 15)
+B [0.835, 0.5924, 0.3878, 0.6603, 76, 38, 62, 235]
+B action detect (179, 205, 37, 41) state (132, 205, 26, 41)
+B problem detect (57, 80, 11, 16) state (54, 80, 11, 16)
+B info detect (53, 80, 9, 16) state (55, 80, 11, 16)
+B exchange_rate detect (24, 30, 4, 6) state (25, 30, 5, 6)
+B top_up_limits detect (8, 20, 1, 4) state (10, 20, 2, 4)
+B country_support detect (21, 30, 4, 6) state (20, 30, 4, 6)
+B anchor 1 (5, 5, 1, 1)
+B anchor 0 (48, 75, 8, 15)
+C [0.7006, 0.4031, 0.2571, 0.5781, 153, 28, 89, 235]
+C action detect (155, 205, 32, 41) state (103, 205, 21, 41)
+C problem detect (47, 80, 9, 16) state (52, 80, 11, 16)
+C info detect (10, 80, 2, 16) state (56, 80, 12, 16)
+C exchange_rate detect (1, 30, 0, 6) state (23, 30, 5, 6)
+C top_up_limits detect (0, 20, 0, 4) state (9, 20, 2, 4)
+C country_support detect (9, 30, 2, 6) state (24, 30, 5, 6)
+C anchor 1 (5, 5, 1, 1)
+C anchor 0 (5, 75, 1, 15)
+
+ RU 40
+exchange_rate phrase 2 of 5 extra hits 0
+top_up_limits phrase 4 of 6 extra hits 0
+country_support phrase 2 of 3 extra hits 0
+A [0.7058, 0.3569, 0.245, 0.5298, 121, 15, 69, 185]
+A action detect (121, 160, 25, 32) state (76, 160, 15, 32)
+A problem detect (24, 55, 5, 11) state (37, 55, 8, 11)
+A info detect (19, 70, 4, 14) state (38, 70, 6, 14)
+A exchange_rate detect (4, 25, 1, 5) state (10, 25, 1, 5)
+A top_up_limits detect (6, 30, 1, 6) state (22, 30, 4, 6)
+A country_support detect (9, 15, 2, 3) state (6, 15, 1, 3)
+A anchor 1 (19, 40, 4, 8)
+A anchor 0 (0, 30, 0, 6)
+B [0.7991, 0.5296, 0.34, 0.6842, 80, 23, 32, 185]
+B action detect (123, 160, 24, 32) state (91, 160, 19, 32)
+B problem detect (31, 55, 6, 11) state (42, 55, 9, 11)
+B info detect (51, 70, 11, 14) state (62, 70, 12, 14)
+B exchange_rate detect (19, 25, 4, 5) state (22, 25, 4, 5)
+B top_up_limits detect (19, 30, 4, 6) state (27, 30, 5, 6)
+B country_support detect (13, 15, 3, 3) state (13, 15, 3, 3)
+B anchor 1 (31, 40, 6, 8)
+B anchor 0 (20, 30, 5, 6)
+C [0.6964, 0.3287, 0.235, 0.5333, 124, 16, 67, 185]
+C action detect (116, 160, 25, 32) state (75, 160, 16, 32)
+C problem detect (24, 55, 5, 11) state (36, 55, 7, 11)
+C info detect (21, 70, 4, 14) state (41, 70, 7, 14)
+C exchange_rate detect (5, 25, 1, 5) state (11, 25, 1, 5)
+C top_up_limits detect (7, 30, 1, 6) state (24, 30, 5, 6)
+C country_support detect (9, 15, 2, 3) state (6, 15, 1, 3)
+C anchor 1 (20, 40, 4, 8)
+C anchor 0 (1, 30, 0, 6)
+twice (base,CF train, standard, own, participants) -> double charge
+38 37
+60 59
+14 14
+3 2
+7 7
+closed status, one in-scope matter (all / excluding rows with other)
+0 142
+0 142
+0 36
+0 36
+0 10
+0 10
+9 62
+5 48
+Message containing a mixed refusal in bases 23
+Refusal hint 'made my peace', families with a closed refusal
+19 78
+4 24
+0 4
+0 9
+No cue, both AI readers agree, removing shared prompt across folds
+A (6, 140, 1, 28)
+B (86, 140, 16, 28)
+C (6, 140, 1, 28)
+EN questionnaire wording vs reply anchor Counter({(False, False): 13, (True, True): 1})
+Case predictions by run
+own-liza-09 {'request_refund': 'DEFERRED'} Counter({(('request_refund', 'DEFERRED'), ('transaction_charged_twice', 'ACTIVE')): 1, (('request_refund', 'DEFERRED'), ('transaction_charged_twice', 'CONTESTED')): 1, (('request_refund', 'ACTIVE'), ('transaction_charged_twice', 'ACTIVE')): 1, (('request_refund', 'ACTIVE'), ('transaction_charged_twice', 'CONTESTED')): 1, (('request_refund', 'DEFERRED'),): 1})
+own-liza-04 {'activate_my_card': 'DEFERRED'} Counter({(('activate_my_card', 'ACTIVE'),): 5})
+own-liza-05 {'activate_my_card': 'REFUSED_CLOSED', 'terminate_account': 'CONTESTED'} Counter({(('activate_my_card', 'CONTESTED'), ('terminate_account', 'CONTESTED')): 5})
+own-shai-03 {'cancel_transfer': 'UNWANTED'} Counter({(('cancel_transfer', 'ACTIVE'),): 5})
+own-shai-01 {'declined_card_payment': 'ACTIVE', 'exchange_rate': 'ACTIVE'} Counter({(('declined_card_payment', 'ACTIVE'),): 3, (('declined_card_payment', 'ACTIVE'), ('exchange_rate', 'ACTIVE')): 1, (): 1})
+own-liza-06 {'activate_my_card': 'CONTESTED', 'country_support': 'ACTIVE', 'exchange_rate': 'ACTIVE'} Counter({(('activate_my_card', 'ACTIVE'), ('exchange_rate', 'ACTIVE')): 4, (('activate_my_card', 'ACTIVE'), ('country_support', 'ACTIVE'), ('exchange_rate', 'ACTIVE')): 1})
+own-liza-10 {'edit_personal_details': 'REVERSAL', 'top_up_limits': 'FULFILLED', 'cancel_transfer': 'UNWANTED'} Counter({(('cancel_transfer', 'UNWANTED'), ('edit_personal_details', 'REVERSAL')): 5})
+outside-079 {'top_up_limits': 'ACTIVE'} Counter({(): 5})
+outside-085 {'edit_personal_details': 'REVERSAL'} Counter({(('edit_personal_details', 'ACTIVE'),): 5})
+outside-109 {'exchange_rate': 'ACTIVE'} Counter({(): 5})
+outside-028 {'change_pin': 'REVERSAL', 'country_support': 'DEFERRED'} Counter({(('change_pin', 'UNWANTED'),): 5})
+outside-083 {'country_support': 'ACTIVE'} Counter({(('terminate_account', 'ACTIVE'),): 5})
+outside-057 {'country_support': 'ACTIVE'} Counter({(): 5})
+outside-128 {'terminate_account': 'CONTESTED', 'exchange_rate': 'DEFERRED'} Counter({(('terminate_account', 'CONTESTED'),): 5})
