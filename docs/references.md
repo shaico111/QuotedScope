@@ -37,6 +37,16 @@
 | Lampert, Dale, Paris. *Detecting Emails Containing Requests for Action.* NAACL 2010 | [N10-1142](https://aclanthology.org/N10-1142/) |
 | Zamula, Loskutov. *LLM-Based Intent Classification in Corporate Email Communications.* 2026 | [injoit.ru](https://injoit.ru/index.php/j1/article/view/2576/0) |
 
+## Prior course project
+
+Context only. It is a student project, not a peer-reviewed paper.
+
+| Reference | Link |
+| --- | --- |
+| Bolshinsky, Kupiec, Sasson, Margaliot. *QuickAssist: Intent-Aware Chatbot for Customer Support.* NLP course project, Holon Institute of Technology | [README](https://github.com/shaniKupiec/QuickAssist/blob/23ddf17e0d7708c3667f32031d230a831fe0247d/README.md) |
+
+QuickAssist writes replies to customers and compares models with and without the customer's intent. QuotedScope does not write replies: it finds every intent in a message and its state. The tasks and the measures differ, so the numbers cannot be compared.
+
 ## Data and models
 
 | Item | Licence | Link |

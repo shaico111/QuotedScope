@@ -14,7 +14,7 @@ On 47 generated pairs, training with state edits raised the fraction of fully co
 
 | Presentation | PowerPoint | PDF |
 | --- | --- | --- |
-| Final (January 2027): 17 slides and 5 for questions | [final.pptx](slides/final.pptx) | [final.pdf](slides/final.pdf) |
+| Final (January 2027): 17 slides and 6 for questions | [final.pptx](slides/final.pptx) | [final.pdf](slides/final.pdf) |
 | Midterm (December 2026): the earlier task with four states | [midterm.pptx](slides/midterm.pptx) | [midterm.pdf](slides/midterm.pdf) |
 | Proposal (November 2026): the original single-intent design | [proposal.pptx](slides/proposal.pptx) | [proposal.pdf](slides/proposal.pdf) |
 
