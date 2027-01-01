@@ -5,8 +5,8 @@ Guarantees enforced here, for every request:
   passes GPT-5.4 Mini on openai/flex and Gemini 3 Flash on google-vertex, no fallbacks, parameters required;
   the defaults below (Llama 3.1 8B on a pinned bf16 provider) are only used by the earlier task-3 pilot scripts;
 - a reproducible 31-bit seed per (record_id, attempt), logged;
-- a pre-request budget check against the $10 cap using the cumulative cost in the
-  API ledger (retries and rejected attempts included); stop at 80% for review;
+- a pre-request budget check against the $15 cap using the cumulative cost in the
+  API ledger (retries and rejected attempts included); stop at 95% ($14.25) for review;
 - every call (success or failure) is appended to the ledger with tokens, cost,
   provider actually used, generation id and finish reason.
 
@@ -40,8 +40,8 @@ PROVIDER = {
 }
 PRICE_PER_TOKEN = {"prompt": 0.22e-6, "completion": 0.22e-6}  # coreweave/bf16, checked 2026-12-05
 PAID_API_FLAG = "QS_ALLOW_PAID_API"
-BUDGET_CAP_USD = 10.0
-REVIEW_AT_FRACTION = 0.8
+BUDGET_CAP_USD = 15.0         # raised from $10 by Shai on 2026-12-24
+REVIEW_AT_FRACTION = 0.95     # stop at $14.25
 DEFAULTS = {"temperature": 0.8, "top_p": 0.95, "max_tokens": 400}
 
 
@@ -120,7 +120,7 @@ class Result:
 def chat(messages: list[dict], *, record_id: str, attempt: int, purpose: str,
          response_format: dict | None = None, seed: int | None = None,
          extra_provider: dict | None = None, model: str | None = None, provider: dict | None = None,
-         price: dict | None = None, **params) -> Result:
+         price: dict | None = None, retry_transient: bool = True, **params) -> Result:
     """One chat completion with all project guarantees. `seed` overrides seed_for() (repeatability tests only).
     `model` / `provider` / `price` replace the generator defaults (used by the label-support verifier, qs/verifier.py);
     the budget cap and the ledger are shared."""
@@ -149,7 +149,7 @@ def chat(messages: list[dict], *, record_id: str, attempt: int, purpose: str,
                                           "Content-Type": "application/json",
                                           "X-Title": "QuotedScope course project"})
     raw, err = {}, None
-    for backoff in (0, 2, 5, 15):  # temporary errors: retry the SAME endpoint
+    for backoff in ((0, 2, 5, 15) if retry_transient else (0,)):  # temporary errors: retry the SAME endpoint
         if backoff:
             time.sleep(backoff)
         try:

@@ -1,6 +1,6 @@
 {
   "gold": {
-    "path": "C:\\GitRepos\\QuotedScope\\data\\pipeline\\run1\\datasets\\dev_eval.jsonl",
+    "path": "data\\pipeline\\run1\\datasets\\dev_eval.jsonl",
     "n_standard": 56,
     "n_other": 12,
     "n_standard_instances": 96,

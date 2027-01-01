@@ -1,6 +1,6 @@
 # Evaluation report
 
-Gold: `C:\GitRepos\QuotedScope\data\pipeline\run1\datasets\dev_eval.jsonl` — 56 standard messages (96 intent instances; k distribution {0: 7, 1: 15, 2: 21, 3: 13}); 12 robustness-subset records excluded from standard metrics.
+Gold: `data\pipeline\run1\datasets\dev_eval.jsonl` — 56 standard messages (96 intent instances; k distribution {0: 7, 1: 15, 2: 21, 3: 13}); 12 robustness-subset records excluded from standard metrics.
 
 ## Intent detection (standard messages)
 

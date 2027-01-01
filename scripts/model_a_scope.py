@@ -236,7 +236,7 @@ def train_matched(cfg_name: str, seed: int, items: list[dict], steps: int = STEP
 
 def _notebook_model_a(ns: dict) -> None:
     """Load the historical training code (notebook 06) so it is re-run, not re-implemented."""
-    nb = json.loads((ROOT / "notebooks" / "06_train_evaluate.ipynb").read_text(encoding="utf-8"))
+    nb = json.loads((ROOT / "notebooks" / "midterm" / "06_train_evaluate.ipynb").read_text(encoding="utf-8"))
     cells = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
     for marker in ("def records_to_examples", "def train_model_a"):
         src = next(c for c in cells if marker in c)

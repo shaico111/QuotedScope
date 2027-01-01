@@ -1,0 +1,61 @@
+{
+ "train_main": {
+  "records": 286,
+  "roles": {
+   "standard": 286
+  },
+  "k": {
+   "0": 22,
+   "1": 89,
+   "2": 102,
+   "3": 73
+  }
+ },
+ "arm_S": {
+  "records": 346,
+  "roles": {
+   "standard": 346
+  },
+  "k": {
+   "1": 106,
+   "2": 140,
+   "3": 100
+  }
+ },
+ "arm_CF": {
+  "records": 346,
+  "roles": {
+   "standard": 346
+  },
+  "k": {
+   "1": 106,
+   "2": 140,
+   "3": 100
+  }
+ },
+ "dev_tune": {
+  "records": 40,
+  "roles": {
+   "standard": 40
+  },
+  "k": {
+   "0": 1,
+   "1": 13,
+   "2": 15,
+   "3": 11
+  }
+ },
+ "dev_eval": {
+  "records": 53,
+  "roles": {
+   "standard": 29,
+   "contrast_a": 12,
+   "contrast_b": 12
+  },
+  "k": {
+   "1": 19,
+   "2": 23,
+   "3": 11
+  }
+ }
+}

@@ -95,11 +95,15 @@ def refusable_actions() -> dict:
 # --------------------------------------------------------------------------------------------------
 # Specs
 # --------------------------------------------------------------------------------------------------
-def load_sources() -> pd.DataFrame:
+def load_sources(split: str = "train") -> pd.DataFrame:
+    """Eligible BANKING77 sources. The official test split needs an explicit split="test": it may only seed the generated
+    test set. Its pools are then the families of the partition (standard, contrast, human, reserve)."""
     src = pd.read_csv(ROOT / "data" / "manifests" / "sources.csv")
-    src = src[src["generation_eligible"] & (src["official_split"] == "train") & src["label"].isin(TOPICS)].copy()
-    train = pd.read_parquet(ROOT / "data" / "raw" / "data" / "train-00000-of-00001.parquet")
-    src["text"] = train.loc[src["official_index"].to_numpy(), "text"].to_numpy()
+    src = src[src["generation_eligible"] & (src["official_split"] == split) & src["label"].isin(TOPICS)].copy()
+    if split == "test":
+        src["pool"] = src["test_family"]
+    texts = pd.read_parquet(ROOT / "data" / "raw" / "data" / f"{split}-00000-of-00001.parquet")
+    src["text"] = texts.loc[src["official_index"].to_numpy(), "text"].to_numpy()
     return src[["source_id", "pool", "label", "text"]].reset_index(drop=True)
 
 
@@ -339,6 +343,7 @@ class RunStopped(RuntimeError):
 
 @dataclass
 class Run:
+    READER_CFG = READER                                  # class attribute: pipeline_v2 overrides it
     name: str
     run_cap_usd: float = 1.0
     workers: int = 8
@@ -364,7 +369,7 @@ class Run:
         """One cached LLM call. Returns the parsed JSON object or None."""
         if op_id in self.cache:
             return parse_json(self.cache[op_id]["content"])
-        cfg = WRITER if role == "writer" else READER
+        cfg = WRITER if role == "writer" else self.READER_CFG
         est = sum(len(m["content"]) for m in messages) / 3 * cfg["price"]["prompt"] + \
             cfg["params"]["max_tokens"] * cfg["price"]["completion"]
         with self.lock:
@@ -794,7 +799,7 @@ def preflight(*needs: str) -> None:
         if not all(f.exists() for f in files):
             missing.append(f"{need}: run  {fix}")
     if missing:
-        raise RuntimeError("Missing prerequisites (see README, 'Run it from a clean clone'):\n  " + "\n  ".join(missing))
+        raise RuntimeError("Missing prerequisites (see README, 'Run it'):\n  " + "\n  ".join(missing))
     print("preflight ok:", ", ".join(needs))
 
 

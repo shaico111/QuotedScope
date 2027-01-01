@@ -1,0 +1,2 @@
+# The fingerprints in results/run2/ are of these exact bytes
+data/processed/test1/*.json -text

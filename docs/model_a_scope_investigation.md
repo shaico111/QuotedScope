@@ -236,7 +236,7 @@ From the repository root, with `.venv` and `HF_HUB_OFFLINE=1` (model already cac
 .venv\Scripts\python -m pytest tests
 ```
 
-Then the last section of `notebooks/06_train_evaluate.ipynb` and all of `notebooks/07_demo.ipynb`.
+Then the last section of `notebooks/midterm/06_train_evaluate.ipynb` and all of `notebooks/midterm/07_demo.ipynb`.
 
 | Item | Location |
 |---|---|
@@ -257,7 +257,7 @@ study code was committed afterwards, in the first commit of this branch).
 `results/model_a_scope/`, `results/run1-a12/`, `visuals/pipeline_inference_a12.png`. A 19-slide draft deck
 (`slides/midterm_a12.*`) was later replaced by the final midterm deck.
 
-**Modified:** `notebooks/06_train_evaluate.ipynb`, `notebooks/07_demo.ipynb`, `scripts/train_single_intent.py`
+**Modified:** `notebooks/midterm/06_train_evaluate.ipynb`, `notebooks/midterm/07_demo.ipynb`, `scripts/train_single_intent.py`
 (optional labels, seed and output paths; defaults unchanged), `scripts/qs/openrouter.py` (paid-call guard),
 `.env.example`, `.gitignore`, `README.md`, `docs/midterm_report.md`, `docs/changes_since_proposal.md`,
 `docs/references.md`.

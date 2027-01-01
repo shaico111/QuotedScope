@@ -1,0 +1,3612 @@
+{
+ "standard": [
+  {
+   "record_id": "r2-test-s0000",
+   "message": "Hi, I just sent a transfer a few minutes ago to the wrong recipient and it hasn’t been completed yet. Please cancel it before it goes through.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0001",
+   "message": "Hi, could you please change your answer about the ATM cash withdrawal? The machine gave me £40 less than I asked for, and I was told no because the cash count had already balanced, but that was only because the dispenser error was found later. Also, one card purchase went through twice, and my account was closed by mistake, so could you cancel that closure and reopen it?",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "terminate_account",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0002",
+   "message": "I sent in the form for my card activation and was told by support that they won’t activate it because the request was outside the 30-day window, which feels ridiculous. Please just get the card activated after all. On top of that, a card payment didn’t go through and I was told nothing can be changed because the receipt was missing. I found another way to pay, and I’ve made my peace with that.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "declined_card_payment",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0004",
+   "message": "I received the new debit card on Tuesday, and the January statement matches my records.",
+   "intents": [],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0005",
+   "message": "Hi, could you tell me how much I can top up my account each time, and whether there’s a daily or monthly limit on how often I can do it? I’m trying to plan a few transfers and want to make sure I stay within the rules.",
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0007",
+   "message": "My card PIN change I asked for last week hasn’t gone through yet, so I’d appreciate it if that could be arranged. Also, could you let me know in which countries this card works, since I may be using it abroad soon?",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "country_support",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0008",
+   "message": "You still haven’t changed my surname to Patel on my account, even though I uploaded my marriage certificate last week and asked for it to be updated. Every statement is still showing my old name, and I need that fixed.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0009",
+   "message": "I’m sorting out a card payment from my trip to Spain, and I’d like to know which exchange rate your bank uses for foreign purchases. Also, one hotel charge went through twice, and I was told no when I asked about correcting the duplicate. I’ve stopped asking for it, but I wanted that noted.",
+   "intents": [
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0010",
+   "message": "After I moved into my new flat, you refused to change my address because the proof of address was dated more than 3 months old, but I don’t accept that because it clearly shows where I live and I need it updated. Also, my card was charged twice for the same hotel booking for £148.20, and you refused the refund while it was still pending; it has now gone through, so I expect the duplicate charge to be reversed.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0011",
+   "message": "My new card was activated yesterday, but I want it kept inactive from here on because I’m unhappy with how this turned out.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0012",
+   "message": "I noticed the card payment for the hotel booking on 12 March was taken even though I cancelled the room the same day, and the merchant said the charge should be reversed. It hasn’t shown back on my account, so I’d like the refund sorted out.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0013",
+   "message": "I paid with my card at the pharmacy and it was declined, so I’d like you to look into why it didn’t go through. Also, at the cash machine I asked for £200 but it gave me £180; I reported it and was told it was too late to correct, so I’ll leave that one.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0014",
+   "message": "Hi, I’ve moved flats and need you to close my old account. I also asked you to update my address to the new place, but you said no because the ID on file doesn’t match, and I won’t take it any further. And about the card payment to the hotel in Leeds, you’ve already turned down the refund claim, so I’ve sorted it through the hotel and it isn’t worth arguing about.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "request_refund",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0015",
+   "message": "I asked to close my account last week and was told it couldn’t be done, but I’ve now got the signed closure form from the branch. Please put that right and close it using this new document.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0017",
+   "message": "Hi,\n\nYou refused to refund my card payment for the hotel because I hadn’t sent the receipt. I’ve got it now, so please put this right and refund it to my account.\n\nThanks.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0018",
+   "message": "Hi, I’m writing about the transfer you refused to cancel last week — I’ve since found the merchant’s confirmation email, so would you change your answer on that? Also, your team said no to changing my card PIN, and I’ve made my peace with that. Lastly, a purchase from yesterday was charged twice on my account, and I need that checked and sorted out.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "change_pin",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0019",
+   "message": "After my weekend trip, I used the cash machine outside the station and asked for £120, but it only paid out £100, so I’d like that looked into. I also tried to pull back a transfer I’d sent to the hotel, and your team said it couldn’t be cancelled, so I’ve stopped asking for that and sorted it another way.",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0020",
+   "message": "My new card has arrived but it still needs activating. Also, please put my address back to my old one from now on, as I’m no longer staying with family and the recent update doesn’t fit where I live anymore.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0021",
+   "message": "Hello,\n\nYou refused my request to change my card PIN because my proof of address was out of date, but I’ve now received the new utility bill. I’d like to appeal that decision and ask for the PIN change again. Also, after I move on 14 May, please change my address to the new flat on Oak Street.\n\nBest regards",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0022",
+   "message": "Hi, my card payment to the hotel yesterday was declined, and when I asked about it I was told there was nothing to change. Would you change that answer?",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0023",
+   "message": "Hi there, I emailed earlier asking about changing my card PIN, but I’ve had a rethink and don’t want it changed for now. Thanks for leaving it as it is.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0025",
+   "message": "I received my new card, but your team said it can’t be activated because I missed the 30-day activation window, so I won’t take it any further. Separately, could you tell me which countries the card works in, or where your bank supports it?",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "country_support",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0026",
+   "message": "Hi, just checking whether this message went through okay. Thanks.",
+   "intents": [],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0028",
+   "message": "The same grocery order was charged two times on my card, so please look into that double charge not before the store has posted the final cancellation on their side.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0029",
+   "message": "My new address shows fine on the account, so that part works. What’s not clear is my card payment from this morning at the chemist — it went through on my side, then the terminal said declined and nothing was taken. I need someone to look into why that happened.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "declined_card_payment",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0030",
+   "message": "I asked to change my card PIN, but you said that can’t be done, so fair enough, I accept that. On a separate note, the cash machine paid out £20 less than I asked for, and since you’ve said you won’t correct it, it isn’t worth arguing about. I’ll also need to ask how much and how often I can top up the account when my new card arrives.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "top_up_limits",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0031",
+   "message": "I’ve just sorted out the card details I needed, and I’m leaving the PIN change for later after I’ve had a chance to check something else first. I’ll come back to it after that.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0032",
+   "message": "My new card still isn’t activated, could you switch it on so I can start using it? Also, from 15 January on, I’d like to ask which exchange rate you use when I pay abroad. I saw that card payment on my statement and I’m fine with it going through, so please don’t refund it by mistake — I’d rather keep the purchase as it is.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "request_refund",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0033",
+   "message": "I tried to pay with my card at the grocery checkout this afternoon, and it was declined even though there was money in the account. I called in about it and was told the bank wouldn’t do anything further, which doesn’t seem right. I’d like this put right and the declined payment sorted out.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0034",
+   "message": "Hi there, thanks for clearing up the exchange rate you use — that helps me work out what I’d be paying. Nice one on the top-up limits too, that was really clear. I’ll come back later with a question about which countries the card works in.",
+   "intents": [
+    {
+     "label": "exchange_rate",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "top_up_limits",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "country_support",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0035",
+   "message": "I sent a transfer this morning to the wrong IBAN, and your team refused to cancel it because the cutoff time had already passed. The payment hasn’t been booked by the other bank yet, so I want to appeal that refusal and have it stopped.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0036",
+   "message": "Saw the new app design after work and it actually looks really clean — the dark mode is a nice touch. I was just poking around for a minute before dinner and thought I’d say that.",
+   "intents": [],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0037",
+   "message": "They told me my new card couldn’t be activated, and I don’t accept that answer. Also, one purchase showed up twice on my statement, and your team said it couldn’t be corrected, so I’d like that put right after all.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0038",
+   "message": "I’m trying to sort this out fast: your team said no to changing my address after I sent the tenancy letter, and I need a manager to decide this because the move is done. Also, can you tell me which exchange rate you use when you convert card payments?",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0039",
+   "message": "I’m sorting out my travel plans, so thanks for confirming which countries the card works in — that’s helpful. Thanks as well for processing the refund on that purchase, really appreciated. Next Monday I’ll first need you to look into the cash machine that gave me £50 when I asked for £80.",
+   "intents": [
+    {
+     "label": "country_support",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "request_refund",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0040",
+   "message": "I noticed the transfer I sent yesterday went to the wrong account, and I’ll come back to it later to have it cancelled.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0041",
+   "message": "I’m getting ready for a trip next week, and thanks for activating my new card; could you also help me change the PIN on it, because the one I was given isn’t something I can keep using.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "change_pin",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0043",
+   "message": "I’m sorting out the move and the hotel charge you refused to refund because I didn’t have the receipt before your cutoff, but I’ve got the receipt now, so that payment should be refunded. I’ll come back to cancelling the transfer from the old flat on once the move paperwork is done. Also, how much or how often can I top up my travel card?",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0044",
+   "message": "I was taking out £40 at the station cash machine for my move, but it only gave me £20, so I’d like that looked into. I also saw the redirection notice from the new flat and got worried my bank details might be updated to the new address, but I don’t want my address changed on the account.",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0045",
+   "message": "My salary lands in this account every month and the rent goes out of it, so I guess the bank has a full picture of my life by now. Great little reminder of who gets to watch my money move around.",
+   "intents": [],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0046",
+   "message": "I saw a notice in the app saying my account is being closed, and I don't want that to happen — please keep it open. I’ve got the new card, but I’ll come back to activating it not before I’ve sorted the paperwork.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "UNWANTED"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0048",
+   "message": "I asked to close my account, but the bank refused it because my ID address did not match. I now have the updated proof of address from the council and would like to file an objection to that refusal so the account can be closed.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0049",
+   "message": "The train ticket was charged twice, and I can see the money back after you corrected the amount. When the hotel asks for the deposit, I’ll need to know how much I can top up and how often. The suitcase payment on my card was declined, and when I asked about it I was told no; it isn’t worth arguing about.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "top_up_limits",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "declined_card_payment",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0050",
+   "message": "Hi, I’m fed up. Can you tell me which exchange rate you use when you convert payments? The cash machine gave me £40 instead of the £60 I asked for, and you’ve corrected the amount, so I need nothing more on that. You already closed my account, and that should not have been done — my situation has changed since, so please put it right and reopen it.",
+   "intents": [
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0051",
+   "message": "Hello,\n\nAfter my hotel stay I found a charge on my card, and I’d like a refund on 15 March, as soon as I’ve sent the receipt. Also, I asked for a new card PIN for my debit card, but your team said it cannot be done; please issue the new PIN I requested.\n\nBest regards,",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "change_pin",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0052",
+   "message": "Hi, I’d asked about activating the new card after it arrived, but I’ve changed my mind and don’t want it activated. It’s still inactive and I’d rather keep it that way.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0054",
+   "message": "I need you to take back a refund that went through for a jacket order that was already replaced, so it shouldn’t have been done and needs putting right. Also, my card was charged twice for one supermarket purchase, and you’ve already said you can’t remove one of those payments, fair enough, I accept that.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0055",
+   "message": "Hi, sorry—I'm heading away tomorrow and I just need to check how much I can top up my account by, or how many top-ups I’m allowed in a day. Also, I rang about the new card and you said you couldn’t activate it, so fair enough, I accept that and I’ll leave it.",
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0056",
+   "message": "Your answer on which exchange rate you use makes that clear, so that part is fine. But the transfer I asked you to cancel was refused because it had already passed the cut-off, and I’ve since got the signed confirmation from the other side, so I don’t accept that refusal. Also, the address change should not have been done by mistake and needs putting back the way it was.",
+   "intents": [
+    {
+     "label": "exchange_rate",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0057",
+   "message": "I’m sorting out my flat move and had you send rent to the wrong place by mistake; your colleague said no, the transfer can’t be cancelled, so it isn’t worth arguing about. Once I’ve got everything settled, I want to close the account, but not before I’ve handled the move.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0058",
+   "message": "Hi, after I checked in for my hotel trip, the cash PIN on my card was changed and that should never have been done — it needs putting right and restored to the old one. Also, your team said no to the card payment refund, and I’m not going to keep arguing about it.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "request_refund",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0060",
+   "message": "I tried to change my address to my new flat, but your team said no because I hadn’t sent the final council tax letter yet, so I won’t take it any further. Once I’ve sorted the passport renewal, could you tell me which countries the card works in when I’m planning the trip?",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "country_support",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0061",
+   "message": "Hi there, I’m writing about the transfer I asked to stop yesterday — it has already gone out, and after thinking it over I don’t want that cancellation anymore. Also, I paid for a jacket online last week and the seller never sent it, so I’d like that card payment refunded.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "UNWANTED"
+    },
+    {
+     "label": "request_refund",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0063",
+   "message": "Please stop the wire I sent this morning for €900 to my old landlord — it hasn’t left yet, and I need it held before it clears. Also, which exchange rate do you use when you convert card payments abroad? And I need to set a new PIN for my debit card; the one I was given isn’t working for me.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "change_pin",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0064",
+   "message": "When I came in to update my surname after the divorce, I was told no because I didn’t have the decree yet, but I’ve got it now—would that answer be changed? The replacement card was activated last week, and since the old one turned up, I’d like the replacement card to be inactive from here on.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0065",
+   "message": "Hello, could you please let the transfer go through? You cancelled it after my request, but my situation has changed and that cancellation should not stand. Thank you.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0066",
+   "message": "I opened this account for salary payments, but I no longer need it and I’d like it closed. I had expected the closure request I sent last week to have been completed by now, but the account is still active. Please terminate the account and confirm when it has been done.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0067",
+   "message": "My card payment was declined when I tried to pay for groceries, so please check what went wrong and fix it. Also, when the refund from the shop lands, I need to ask which exchange rate you use. I asked to close the account and was told you can’t do that, so I’ll leave it.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0068",
+   "message": "My new PIN is working fine, so that part is done. I also asked to close the account, but it was refused because the proof of address I sent was older than three months; I now have a current statement, so please close the account after all.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0069",
+   "message": "I’m fed up because the cash machine was supposed to give me £200, but it paid out £160, and I need you to sort that wrong payout out. On top of that, you refused to refund the card payment for the cancelled booking, and I want that refunded after all.",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "request_refund",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0070",
+   "message": "After my weekend trip, my card payment for the airport shuttle was declined at the kiosk, and you said you wouldn’t change that — would you change your answer on it? You also refused the refund claim for the £38 museum ticket I bought online after the event was cancelled, and I understand why, so I won’t take it any further.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "request_refund",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0072",
+   "message": "I had my PIN updated yesterday at the branch, but that was a mistake and I need the old PIN put back if it can still be reversed. Please let me know whether you can undo it.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0073",
+   "message": "Hello, I’m calling about the new card you declined to activate after checking my details. I’ve since received a recent utility bill showing my current address, and I’d like to file an objection and have that refusal reconsidered based on this document.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0074",
+   "message": "I moved last week and received my new card in the post, but it hasn’t been activated yet, so please activate it for me. I also paid for a furniture delivery once and it was charged twice on my account; support said it can’t be corrected, and I insist it should be looked at by someone else at the bank.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0075",
+   "message": "Hi, could you please make my new card inactive again? I activated it last week, but my situation has changed and I need it turned back off if that’s still possible. Also, the ATM gave me €80 less than I asked for, and you refused my claim because I had not sent the receipt. I now have the receipt, and I do not accept that answer.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0076",
+   "message": "I moved into 14B Willow Street on Monday and updated my address in the app, but my account is still showing the old flat on Oak Road. The moving van company charged me for the booking yesterday, and I’d like the extra payment refunded.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "request_refund",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0077",
+   "message": "At the ATM on my trip, I asked for €200 but it only paid out €150, and your team refused to sort it because I reported it after the deadline. I’ve got the withdrawal slip now, so I’d like to appeal that. Also, the hotel breakfast was charged twice on my card, and you said no on that one, fair enough, I accept that.",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0078",
+   "message": "I’m sorting things out after moving home. Can you tell me which countries my card works in? I asked to close the old account, but your team said no, so I’ll leave it. After 14 May, once I have the receipt, I’ll ask for a refund for the train ticket.",
+   "intents": [
+    {
+     "label": "country_support",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "terminate_account",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "request_refund",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0079",
+   "message": "My hotel stay in Barcelona got charged twice on my card, so please check that later next Tuesday. Thanks for updating my new address; it works now in my profile. About the PIN change, your team refused it, and I’m not satisfied with that answer — please have a manager or colleague decide on it.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "change_pin",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0082",
+   "message": "Hi, I’m really fed up: can you tell me how much I’m allowed to top up the account, or how many times a month I can do it? Thanks for cancelling that transfer for me this morning. And about the new card, you said no to activating it because I missed the ID deadline, so I’ve stopped asking for it.",
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0083",
+   "message": "I asked for the transfer to be cancelled, and that has already been done. Please let it go through after all and process it from here on, because cancelling it was a mistake.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0084",
+   "message": "About the jacket order from last month, the store sent a replacement after the first one went missing, but the refund for the original item was paid into my account as well. Please take that refund back and reverse it.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0085",
+   "message": "I’ve just had a payment bounce and my card payment at the shop was declined, so please look into that not before the retailer has sorted their end. I also need to know how much I can top up the account by, or how often I’m allowed to top it up, because the limit isn’t clear. When I asked to change my PIN, the bank said no, so I’ll leave it.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "change_pin",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0086",
+   "message": "Hi, I moved last week and would like my address updated to my new one. Also, I withdrew €200 from an ATM, but it paid out €180; the bank checked it and said no to refunding the missing €20, and I’ve made my peace with that.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0087",
+   "message": "Please cancel the address change you made yesterday and put my old one back, because I entered the new flat number by mistake. I need the previous details restored.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0088",
+   "message": "Hi, the cash machine gave me £60 when I asked for £100, and that's still not been fixed — please investigate and put it right. My card PIN has been changed and I need nothing more on that.",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "change_pin",
+     "state": "FULFILLED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0089",
+   "message": "I’m setting up the app on my new phone and just wanted to send a quick test message. No action needed.",
+   "intents": [],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0090",
+   "message": "Please close my current account not before the house sale goes through and the payout lands in my solicitor’s account, since I need the bank details for the final transfer this week.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0092",
+   "message": "The cash machine gave me £40 when I asked for £60, and I’ll come back to it once I’m ready for you to look into it.",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0093",
+   "message": "I asked earlier about stopping the transfer I sent this morning, but I’ve changed my mind and it should go through as sent. I’m writing because I don’t want it cancelled after all.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0094",
+   "message": "Hi, I booked a hotel for a weekend trip and the card payment went through twice, so I’ve been charged two times for the same stay. I also tried to get a refund for the extra airport shuttle fee, but you refused it because I sent the claim after the 30-day deadline. Please have a manager or another colleague decide on that one.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "request_refund",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0095",
+   "message": "Please don’t activate the new card yet; I had asked about starting it, but I’ve changed my mind for now. Also, could you tell me which countries the card actually works in? I’m not sure whether it’s just here or if it’s accepted abroad. And I saw a note about changing my PIN in person, but I’d rather not have that done at the moment.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "UNWANTED"
+    },
+    {
+     "label": "country_support",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "change_pin",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0096",
+   "message": "You said no to checking the card payment that declined, so I can live with that. As soon as my passport renewal is done, I’d like to ask which countries my card works in. You also said no to fixing the restaurant charge that went through twice because it was marked pending, but that has cleared now—would you change your answer?",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "country_support",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0097",
+   "message": "I updated my home address last month after moving in with family, but my work situation has changed and I need the earlier address restored for my account mail. Could you let me know if it can be reversed and changed back?",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0098",
+   "message": "I applied to activate the new debit card for my recent move, but you rejected the request after checking it, so I’ll leave it. Please also close my current account; I asked for that when I switched everything over, and it hasn’t been processed yet.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0100",
+   "message": "My card payment for an online order was declined, although there was money in the account. Please check why it did not go through and fix the issue.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0103",
+   "message": "Please let the rent transfer to my old place go through after all; the cancellation you processed must not stand, because the landlord is waiting on it. The bakery charge on my debit card went through twice, and since you said you can’t sort that out, I’ve made my peace with that.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0105",
+   "message": "Hi, could you tell me if there’s a limit on how much I can top up my account, or how many top-ups I can do? I also asked to update my surname, but the bank said no, and I don’t accept that answer. Lastly, a refund was paid even though the item was replaced, so can it be reversed and taken back?",
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "request_refund",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0106",
+   "message": "Hello,\n\nI’ve applied for the replacement debit card, and once it arrives I’d like you to change the PIN on that card for me. Please wait until then.\n\nThank you.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0107",
+   "message": "Quick one: can you tell me which countries my card works in? Also your team rejected my claim about the cash machine giving me £20 less than I selected, and I don't accept that. And after you asked about my phone number, please leave it as it is and don't change it.",
+   "intents": [
+    {
+     "label": "country_support",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0108",
+   "message": "The duplicate card payment has been put right, so I can go ahead with the purchase that was charged two times. My new card was activated, but my situation has changed since and I’d like to keep it inactive if that can still be reversed.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0109",
+   "message": "I checked your reply about which exchange rate you use, and that was clear, nice one. Could you please change my card PIN for me as well? I’d asked about doing it and it hasn’t been done yet, so I’d like that taken care of when you can.",
+   "intents": [
+    {
+     "label": "exchange_rate",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "change_pin",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0111",
+   "message": "My circumstances have changed, and I need the account reopened so payments can go through again. It was closed after I asked for it to be shut down, but that no longer works for me, so please undo the closure.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0112",
+   "message": "I tried to change the PIN yesterday and was told the card wasn’t ready for it yet. I can use the card now, so could a manager approve the PIN change for me?",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0113",
+   "message": "Hi, I’m topping up my account for a trip and wanted to ask how much I can put in, and how many times I can top it up. I’ll ask about the exchange rate from once I’ve made the payment. Also, the cash machine by the station gave me £40 when I asked for £60, so please look into that.",
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0114",
+   "message": "I saw a note on my account saying a refund might be issued for the laptop case I bought last week, but I don’t want that. The case was cheaper than I expected and I’m fine keeping the charge, so please leave the payment as it is and don’t send anything back for it.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0115",
+   "message": "I asked to close my account after moving my salary elsewhere, but I was told the bank cannot do that. I do not accept that answer and want the account closed as requested.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0116",
+   "message": "I’m getting married next month, and once the marriage certificate comes through I’d like my surname updated from then on across the account. I’ll send the paperwork as soon as it’s issued.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0117",
+   "message": "My PIN was changed in error and it should not have been done — I need the old PIN restored because that update was a mistake and needs putting right.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0118",
+   "message": "I got your letter about closing my account, but I’d like to keep it open because my salary will be paid into it from next month. Please leave it as it is.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  },
+  {
+   "record_id": "r2-test-s0119",
+   "message": "After my card payment for the train ticket was declined and you said you wouldn’t change that answer, would you change your answer? Your explanation of which exchange rate you use helped, and I was also told the grocery purchase charged twice can’t be corrected because the claim was late, but I still insist on it.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "standard",
+   "changed_label": null
+  }
+ ],
+ "human": [
+  {
+   "record_id": "own-shai-01",
+   "message": "Hi when I Tried ordering tickes on TicketMaster I encountered an issue in which my card was declined even though I have balance in my account. Why was it blocked? Can you fix it for me? Also please report to me the exhange rates from NIS to GBP",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-shai-02",
+   "message": "Since you can't cancel this transfer that I sent this morning to Glenda, I'll handle it with her. While you're at it, please help me close my account as soon as I transfer all the money from this account.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-shai-03",
+   "message": "I got an SMS about you trying to cancel my transfer to my landlord. Don't cancel it!",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-shai-04",
+   "message": "Hi, I just called to say thanks for the service. You've been very helpful!",
+   "intents": [],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-shai-05",
+   "message": "Just updating that the hotel reservation that I was charged for yesterday was made by my boyfriend. Don't refund it! BTW (and answer once you are done managing the hotel thing since the hotel reservation is urgent) my card works abroad right? Which countries?",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "UNWANTED"
+    },
+    {
+     "label": "country_support",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-shai-06",
+   "message": "Thank you for the help with the top-up limits and the funds frequency, but I am still pissed about the double charge from the coffee shop that you refused to cancel last time I called. I was charged twice for one order and I still need you to fix this, since you haven't done anything about it last time. Also, what r the exchange rate for Euro payments?",
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-shai-07",
+   "message": "Hi, I was suppoused to move so I changed my address. I see the new address in my account but I don't see an option to change it without your costumer service, so here I am asking you to undo it and put my old address back.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-shai-08",
+   "message": "I saw your email about the supported countries for my credit card! Thank you for that! I also got a mail that you couldn't close my account because my salary still enters this account. I will keep my account open, I did this closure request by an accident. It was suppoused to be another account. My bad..  Still, I'm not okay with you refusing to cancel the transfer I sent this morning. I put in the wrong details and I really need you to cancel it.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "country_support",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-shai-09",
+   "message": "Thanks for helping me with the PIN change! The new PIN works! :-) About the transfer I sent to David earlier, leave it as is right now, unless I don't have enough money in my balance and then cancel it.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-shai-10",
+   "message": "I understand what youre saying regarding the transfer is already went out and cannot be cancelled, but I accidentally typed an extra 0 and I don't want a negative balance. Please escalate this to your manager! I still need that transfer cancelled.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-shai-11",
+   "message": "I got the new card, but I need to keep it inactive until you review the papers I sent you yesterday regarding my AMEX plan. Only then, I want you to activate it.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-shai-12",
+   "message": "Hey, I saw that you refunded me as i asked for the golden necklace. Apparently the business is in Israel and they have issues with delivery times because of the war. Can you cancel the refund?",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-liza-01",
+   "message": "My work email was set as the default email address on my account because I used it the last time I contacted support. Could you please make my old email address the default again?",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-liza-02",
+   "message": "I got married and changed my last name three weeks ago, but I’m now getting divorced. Please update my account to show my previous last name as soon as the waiting period for another name change ends.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-liza-03",
+   "message": "Since you declined my request to cancel the transfer, I’ll just ask Tal to send the money back. While checking my transactions, I noticed I was charged twice for the same purchase at the supermarket. Could you please look into the double charge right away?",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-liza-04",
+   "message": "I’ve already received my new card, but my old one is still valid. Could you please wait until my old card expires before activating the new one?",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-liza-05",
+   "message": "After you refused to activate my new card, I decided to close my account with you, but you turned down that request too. I’m tired of arguing with your support team. I no longer need the card activated, but I still want to close my account, and I don’t see any good reason for you to say no.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-liza-06",
+   "message": "I know you said no last time, but could you please activate my new card earlier than scheduled? I really need to know if I’ll be able to use it to pay in the US and Canada. What exchange rates will you use to convert US and Canadian dollars into shekels?",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "country_support",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-liza-07",
+   "message": "Yesterday I asked you to update my phone number, but I managed to keep my old one after talking to my mobile provider. I can see it’s still listed on my account, so please cancel yesterday’s request and leave everything as it is.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-liza-08",
+   "message": "I’d like to thank Natalie for helping me at your branch yesterday. She patiently answered all my questions and helped me find the right service counter.",
+   "intents": [],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-liza-09",
+   "message": "I ordered something online, and the seller has already pushed back the delivery date twice. We agreed I’d wait until the end of the week. If my order still hasn’t arrived by then, please refund my payment.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-liza-10",
+   "message": "You updated my address yesterday, but my move fell through. Could you please change it back to my old address? I understand from your last message that the top-up limit on my account is ₪50,000. That answers my question. Just to confirm, I made the ₪45,000 transfer myself to buy a new car, so please don’t cancel it.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "top_up_limits",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-liza-11",
+   "message": "Thank you for canceling yesterday’s transfer as I requested. I’d sent the money to the wrong account. I paid for a hotel stay through Booking.com, but I still haven’t received confirmation of my reservation. If my booking isn’t confirmed by Friday, please refund my hotel payment.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "request_refund",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  },
+  {
+   "record_id": "own-liza-12",
+   "message": "I’m at the supermarket checkout right now and my card payment was declined. Could you please look into this immediately? I also want to remind you that the ATM gave me only ₪700 instead of the ₪1,000 I requested. I believe you had no legal grounds to turn down my request. I demand that you review the case again. If you don’t, I’ll file a complaint.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": null,
+   "role": "human",
+   "changed_label": null
+  }
+ ],
+ "pairs": [
+  {
+   "record_id": "r2-test-c0000",
+   "message": "Hello, I’m frustrated that my card payment to the electrician was declined, and when I asked, I was told nothing can be done. I want to appeal that decision and get the charge approved. Also, please change my phone number on my account; the new number is 07700 900123.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0000",
+   "role": "contrast_a",
+   "changed_label": "declined_card_payment"
+  },
+  {
+   "record_id": "r2-test-c0000:CF",
+   "message": "My card payment to the electrician was declined when I tried to pay, and I need you to look into why it didn’t go through and sort it out. Also, please change my phone number on my account; the new number is 07700 900123.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0000",
+   "role": "contrast_b",
+   "changed_label": "declined_card_payment"
+  },
+  {
+   "record_id": "r2-test-c0001",
+   "message": "I’m setting up my account for regular use and wanted to check the limits before I start. Could you let me know how much can be added to the account in one top-up and whether there is a limit on how often top-ups can be made?",
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0001",
+   "role": "contrast_a",
+   "changed_label": "top_up_limits"
+  },
+  {
+   "record_id": "r2-test-c0001:CF",
+   "message": "I’m finishing the setup from my other bank first, and as soon as that’s done, could you let me know how much I can add in one top-up and whether there’s a limit on how often I can top up?",
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0001",
+   "role": "contrast_b",
+   "changed_label": "top_up_limits"
+  },
+  {
+   "record_id": "r2-test-c0003",
+   "message": "Hi, I’m in Lisbon and my card shows the hotel breakfast charged twice, so I’d like that checked. I’m also trying to figure out which exchange rate your side uses for euro card payments, because the amount on my statement doesn’t match the shop total.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0003",
+   "role": "contrast_a",
+   "changed_label": "exchange_rate"
+  },
+  {
+   "record_id": "r2-test-c0003:CF",
+   "message": "Hi, I’m in Lisbon and my card shows the hotel breakfast charged twice, so I’d like that checked. Your explanation of the euro exchange rate you use matches the statement amount I was looking at, so that makes sense now.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "FULFILLED"
+    }
+   ],
+   "group_id": "r2-test-c0003",
+   "role": "contrast_b",
+   "changed_label": "exchange_rate"
+  },
+  {
+   "record_id": "r2-test-c0004",
+   "message": "Hi, I’m frustrated because I booked a hotel and your team already said no to refunding the card payment, but I now have the hotel’s cancellation email showing they voided it. Would you change that answer? Also, can you tell me which countries my card works in? I’m trying to sort out a trip.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "country_support",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0004",
+   "role": "contrast_a",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0004:CF",
+   "message": "Hi, I’m disappointed because I asked about a hotel card payment refund and your team said no, even after I sent the hotel’s cancellation email showing they voided it. Fair enough, I accept that, so please leave it there. Also, can you tell me which countries my card works in? I’m trying to sort out a trip.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "country_support",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0004",
+   "role": "contrast_b",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0006",
+   "message": "Hi, I’d like to ask about a new card that was activated recently. My circumstances have changed since then, so is there any way that activation can be reversed and the card made inactive again? Also, I asked for my account to be closed, but someone at the bank said no. I’ve found another way to deal with it, so I won’t take it any further.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "terminate_account",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0006",
+   "role": "contrast_a",
+   "changed_label": "activate_my_card"
+  },
+  {
+   "record_id": "r2-test-c0006:CF",
+   "message": "Hi, I’d like to make sure the new card I asked about isn’t activated. I’ve changed my mind after sorting things out another way, so please leave it inactive. Also, I asked for my account to be closed, but someone at the bank said no. I’ve found another way to deal with it, so I won’t take it any further.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "UNWANTED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0006",
+   "role": "contrast_b",
+   "changed_label": "activate_my_card"
+  },
+  {
+   "record_id": "r2-test-c0008",
+   "message": "Hi, I’m following up on two card-related issues from my grocery trip. The cash machine gave me £60 when I asked for £80, so please investigate that withdrawal. Also, a supermarket purchase showed up twice, but you said it was too late to dispute it, and it isn’t worth arguing about. Thanks.",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0008",
+   "role": "contrast_a",
+   "changed_label": "transaction_charged_twice"
+  },
+  {
+   "record_id": "r2-test-c0008:CF",
+   "message": "Hi, I’m following up on two card-related issues from my grocery trip. The cash machine gave me £60 when I asked for £80, so please investigate that withdrawal. You’ve sorted out the supermarket purchase that was charged twice, so I can get on with my shopping again—thanks.",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "FULFILLED"
+    }
+   ],
+   "group_id": "r2-test-c0008",
+   "role": "contrast_b",
+   "changed_label": "transaction_charged_twice"
+  },
+  {
+   "record_id": "r2-test-c0009",
+   "message": "I had my card PIN changed last week when I thought I’d be using it for work, but my situation’s changed since then — could it be reversed and put back to the old PIN? Also, I paid for a train ticket that was cancelled by the seller and I’ve not had the refund yet, so could you sort that out too?",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "request_refund",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0009",
+   "role": "contrast_a",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0009:CF",
+   "message": "I had my card PIN changed last week when I thought I’d be using it for work, but my situation’s changed since then — could it be reversed and put back to the old PIN? I saw something on the seller’s site that made me worry the train ticket money might be sent back, but I’m content to leave it as paid because I did travel on a different route and don’t want that payment questioned.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "request_refund",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": "r2-test-c0009",
+   "role": "contrast_b",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0010",
+   "message": "You said no to refunding the Tesco payment, so I’ve stopped asking for it. You also cancelled the standing transfer to my daughter’s rent account, and that shouldn’t have been done — my pay has gone through, so please put it right and send it. And you refused to update my old phone number after I moved, but it isn’t worth arguing about.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0010",
+   "role": "contrast_a",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0010:CF",
+   "message": "You said no to refunding the Tesco payment, and I’m not accepting that, so please put it right. You also cancelled the standing transfer to my daughter’s rent account, and that shouldn’t have been done — my pay has gone through, so please put it right and send it. And you refused to update my old phone number after I moved, but it isn’t worth arguing about.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0010",
+   "role": "contrast_b",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0012",
+   "message": "My address was updated after I moved in with family, but that situation has changed and I need it put back to the old one I had on file. I also received the new card last week, and it still hasn’t been activated, which is making it useless.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0012",
+   "role": "contrast_a",
+   "changed_label": "activate_my_card"
+  },
+  {
+   "record_id": "r2-test-c0012:CF",
+   "message": "My address was updated after I moved in with family, but that situation has changed and I need it put back to the old one I had on file. Thanks for activating my new card, and I’m updating the rest of my records.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "FULFILLED"
+    }
+   ],
+   "group_id": "r2-test-c0012",
+   "role": "contrast_b",
+   "changed_label": "activate_my_card"
+  },
+  {
+   "record_id": "r2-test-c0013",
+   "message": "Your team refused to close my old account because you said the new address proof was missing. I have now sent the council tax letter, so I don't accept that answer and want the account closed. You also said no when I asked about the card payment that got declined at the train station; I've found another way to pay and I've stopped asking for it.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "declined_card_payment",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0013",
+   "role": "contrast_a",
+   "changed_label": "declined_card_payment"
+  },
+  {
+   "record_id": "r2-test-c0013:CF",
+   "message": "Your team refused to close my old account because you said the new address proof was missing. I have now sent the council tax letter, so I don't accept that answer and want the account closed. You also said no because the card-payment deadline had passed, but the card payment I tried at the train station was declined, so please get that sorted anyway.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "declined_card_payment",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": "r2-test-c0013",
+   "role": "contrast_b",
+   "changed_label": "declined_card_payment"
+  },
+  {
+   "record_id": "r2-test-c0014",
+   "message": "Hi, I asked a while ago to close my current account by mistake, and that change must not stand. Please reopen it so salary and card payments can go through again. Also, the card PIN update I requested has gone through, so nothing else is needed on that part.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "change_pin",
+     "state": "FULFILLED"
+    }
+   ],
+   "group_id": "r2-test-c0014",
+   "role": "contrast_a",
+   "changed_label": "change_pin"
+  },
+  {
+   "record_id": "r2-test-c0014:CF",
+   "message": "Hi, I asked a while ago to close my current account by mistake, and that change must not stand. Please reopen it so salary and card payments can go through again. Also, the PIN on my card was changed by mistake, and I need the old PIN put back because that update should not have gone through.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "change_pin",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": "r2-test-c0014",
+   "role": "contrast_b",
+   "changed_label": "change_pin"
+  },
+  {
+   "record_id": "r2-test-c0018",
+   "message": "I was told the PIN on my card can’t be changed because the 30-day waiting period hasn’t ended, and I’d like that put right. The cash machine gave me £20 when I asked for £100, so I’d like that dealt with as soon as the police report number comes through. I also need my address updated, not before I send the tenancy letter.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0018",
+   "role": "contrast_a",
+   "changed_label": "change_pin"
+  },
+  {
+   "record_id": "r2-test-c0018:CF",
+   "message": "The bank wouldn’t let me change the PIN because the 30-day cooling-off period after the card replacement hasn’t finished, but I’ve made my peace with that. The cash machine gave me £20 when I asked for £100, so I’d like that dealt with as soon as the police report number comes through. I also need my address updated, not before I send the tenancy letter.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0018",
+   "role": "contrast_b",
+   "changed_label": "change_pin"
+  },
+  {
+   "record_id": "r2-test-c0020",
+   "message": "Please don’t refund the supermarket payment from Monday. I made that purchase and I’m fine with the charge, even though the card was compromised.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": "r2-test-c0020",
+   "role": "contrast_a",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0020:CF",
+   "message": "Please take back the supermarket refund from Monday. It was paid out after the shop had already sent a replacement, so I shouldn’t have had that money and it needs putting right.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": "r2-test-c0020",
+   "role": "contrast_b",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0021",
+   "message": "Hi there, after my move next Monday I’d like to ask which countries your card works in. For my new card, your team said no because I missed the 30-day activation deadline, so I sorted it another way and it isn’t worth arguing about.",
+   "intents": [
+    {
+     "label": "country_support",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0021",
+   "role": "contrast_a",
+   "changed_label": "activate_my_card"
+  },
+  {
+   "record_id": "r2-test-c0021:CF",
+   "message": "Hi there, after my move next Monday I’d like to ask which countries your card works in. From next Monday on, and thanks for activating my new card, I’ll be able to sort out the rest.",
+   "intents": [
+    {
+     "label": "country_support",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "FULFILLED"
+    }
+   ],
+   "group_id": "r2-test-c0021",
+   "role": "contrast_b",
+   "changed_label": "activate_my_card"
+  },
+  {
+   "record_id": "r2-test-c0022",
+   "message": "I’ve attached the receipt and bank statement showing I was charged twice for one shop purchase. You told me it couldn’t be fixed, but please do get that refund through anyway. On the card PIN, you said no to changing it and I’ve stopped asking for it.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "change_pin",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0022",
+   "role": "contrast_a",
+   "changed_label": "transaction_charged_twice"
+  },
+  {
+   "record_id": "r2-test-c0022:CF",
+   "message": "I’ve attached the receipt and bank statement showing the same shop purchase was charged twice. Please look into the duplicate card payment and sort out the extra charge. On the card PIN, you said no to changing it and I’ve stopped asking for it.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "change_pin",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0022",
+   "role": "contrast_b",
+   "changed_label": "transaction_charged_twice"
+  },
+  {
+   "record_id": "r2-test-c0023",
+   "message": "Hi, thanks for confirming how often I can top up and how much went through. I also saw the café payment that was charged twice get reversed yesterday. Please undo the card activation and leave it inactive, as my situation has changed. Best,",
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": "r2-test-c0023",
+   "role": "contrast_a",
+   "changed_label": "top_up_limits"
+  },
+  {
+   "record_id": "r2-test-c0023:CF",
+   "message": "Hi, could you let me know how much I can top up or how often I’m allowed to add money to the account? I also saw the café payment that was charged twice get reversed yesterday. Please undo the card activation and leave it inactive, as my situation has changed. Best,",
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": "r2-test-c0023",
+   "role": "contrast_b",
+   "changed_label": "top_up_limits"
+  },
+  {
+   "record_id": "r2-test-c0024",
+   "message": "Hi, could you let me know which exchange rate you use when converting payments? I also asked to close my old account, but you reviewed it and said no, so I won’t take it any further. Thanks.",
+   "intents": [
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "terminate_account",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0024",
+   "role": "contrast_a",
+   "changed_label": "exchange_rate"
+  },
+  {
+   "record_id": "r2-test-c0024:CF",
+   "message": "As soon as I’ve finished the transfer paperwork, could you let me know which exchange rate you use when converting payments? I also asked to close my old account, but you reviewed it and said no, so I won’t take it any further. Thanks.",
+   "intents": [
+    {
+     "label": "exchange_rate",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0024",
+   "role": "contrast_b",
+   "changed_label": "exchange_rate"
+  },
+  {
+   "record_id": "r2-test-c0026",
+   "message": "Hello, I emailed last week about changing my surname after my wedding, but please leave my account name as it is. Could you also tell me which countries my card works in, and whether there’s a limit on how much or how often I can top up my account? Thanks.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "UNWANTED"
+    },
+    {
+     "label": "country_support",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0026",
+   "role": "contrast_a",
+   "changed_label": "edit_personal_details"
+  },
+  {
+   "record_id": "r2-test-c0026:CF",
+   "message": "Hello, I emailed last week asking to update the address on my account after I moved, but it hasn’t been changed yet. Could you also tell me which countries my card works in, and whether there’s a limit on how much or how often I can top up my account? Thanks.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "country_support",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0026",
+   "role": "contrast_b",
+   "changed_label": "edit_personal_details"
+  },
+  {
+   "record_id": "r2-test-c0027",
+   "message": "Hi, I need help with a card purchase from last Friday that was charged two times on my account. Please investigate the duplicate charge and correct it if needed.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0027",
+   "role": "contrast_a",
+   "changed_label": "transaction_charged_twice"
+  },
+  {
+   "record_id": "r2-test-c0027:CF",
+   "message": "Hi, I noticed a card purchase from last Friday was charged two times on my account. After the merchant has finished sorting it out, I’d like you to look into the duplicate charge later and fix it if needed.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0027",
+   "role": "contrast_b",
+   "changed_label": "transaction_charged_twice"
+  },
+  {
+   "record_id": "r2-test-c0028",
+   "message": "My card payment was declined yesterday when I tried to pay for dinner, and the terminal just wouldn’t take it even though I had the card with me. Could you please look into why it was rejected and fix whatever is stopping card payments from going through?",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0028",
+   "role": "contrast_a",
+   "changed_label": "declined_card_payment"
+  },
+  {
+   "record_id": "r2-test-c0028:CF",
+   "message": "Yesterday I tried to pay for dinner with my card, but the terminal declined it and the payment did not go through. Your team said there was nothing to do because I hadn’t sent the receipt in by the deadline, but please go ahead and sort out the card payment anyway.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": "r2-test-c0028",
+   "role": "contrast_b",
+   "changed_label": "declined_card_payment"
+  },
+  {
+   "record_id": "r2-test-c0030",
+   "message": "Hi, sorry—your answer about which exchange rate you use lets me work out the amount for my transfer, so that part is fine. For the payment I already sent, please cancel it first on Friday. I’m not asking you to do that today; I just need it lined up for then.",
+   "intents": [
+    {
+     "label": "exchange_rate",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0030",
+   "role": "contrast_a",
+   "changed_label": "exchange_rate"
+  },
+  {
+   "record_id": "r2-test-c0030:CF",
+   "message": "Hi, could you tell me which exchange rate you use for converting my transfer? For the payment I already sent, please cancel it first on Friday. I’m not asking you to do that today; I just need it lined up for then.",
+   "intents": [
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0030",
+   "role": "contrast_b",
+   "changed_label": "exchange_rate"
+  },
+  {
+   "record_id": "r2-test-c0032",
+   "message": "I’m sorting out my move to Spain next month, and I need my new address changed to 18 Oakview Lane, Bristol, BS8 2TR. Also, once my card payment in euros has gone through, I’d like to ask which exchange rate your bank uses for it, because I’m comparing the final amount on my statement.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0032",
+   "role": "contrast_a",
+   "changed_label": "edit_personal_details"
+  },
+  {
+   "record_id": "r2-test-c0032:CF",
+   "message": "I’m sorting out my move to Spain next month, but please leave my address in Bristol unchanged while I handle that. Also, once my card payment in euros has gone through, I’d like to ask which exchange rate your bank uses for it, because I’m comparing the final amount on my statement.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "UNWANTED"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0032",
+   "role": "contrast_b",
+   "changed_label": "edit_personal_details"
+  },
+  {
+   "record_id": "r2-test-c0034",
+   "message": "I moved my direct deposits to another bank after switching jobs, and the checking account I used here has just been sitting unused. I had asked for it to be closed last week, but I’m still seeing it listed in my online banking, so I’d like that account taken down and closed out.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0034",
+   "role": "contrast_a",
+   "changed_label": "terminate_account"
+  },
+  {
+   "record_id": "r2-test-c0034:CF",
+   "message": "I switched jobs and moved my direct deposits to another bank, so I had asked last week for the checking account here to be closed. After thinking it over, I’d like to keep that account open and cancel the close request, since I may need it again.",
+   "intents": [
+    {
+     "label": "terminate_account",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": "r2-test-c0034",
+   "role": "contrast_b",
+   "changed_label": "terminate_account"
+  },
+  {
+   "record_id": "r2-test-c0035",
+   "message": "One purchase on my card was charged twice, and you said no because I missed the 60-day dispute window, so I’ll leave that there. You’ve already answered my question about which countries the card works in, so that part’s clear. My account was closed, but I’m back in the UK for work and the closure must not stand — please reopen it.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "country_support",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": "r2-test-c0035",
+   "role": "contrast_a",
+   "changed_label": "terminate_account"
+  },
+  {
+   "record_id": "r2-test-c0035:CF",
+   "message": "One purchase on my card was charged twice, and you said no because I missed the 60-day dispute window, so I’ll leave that there. You’ve already answered my question about which countries the card works in, so that part’s clear. I’m having my account moved over for my work posting in the UK, and it must not be closed as part of that.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "country_support",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": "r2-test-c0035",
+   "role": "contrast_b",
+   "changed_label": "terminate_account"
+  },
+  {
+   "record_id": "r2-test-c0036",
+   "message": "Thanks for sorting the card payment issue so quickly — the purchase I tried to make yesterday was declined, and it’s gone through fine after you fixed it. Could you also change my card PIN for me? I haven’t had that done yet and need a new one.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "change_pin",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0036",
+   "role": "contrast_a",
+   "changed_label": "declined_card_payment"
+  },
+  {
+   "record_id": "r2-test-c0036:CF",
+   "message": "The purchase I tried to make yesterday was declined at the till, so could you look into what went wrong and sort it out for me? Could you also change my card PIN for me? I haven’t had that done yet and need a new one.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "change_pin",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0036",
+   "role": "contrast_b",
+   "changed_label": "declined_card_payment"
+  },
+  {
+   "record_id": "r2-test-c0038",
+   "message": "The refund for the train ticket has come through, so that's fine; can you activate my new debit card as soon as my council tax letter with the new address arrives? I've just moved and I'm waiting on that proof.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0038",
+   "role": "contrast_a",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0038:CF",
+   "message": "The train ticket refund shouldn't have gone through, as the shop already sent a replacement, so please take that back; can you activate my new debit card as soon as my council tax letter with the new address arrives? I've just moved and I'm waiting on that proof.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0038",
+   "role": "contrast_b",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0039",
+   "message": "I bought train tickets for a weekend trip and the card payment went through twice for the same purchase, so I need you to sort out that double charge. I also asked to cancel a transfer I’d sent for the hotel, and your team refused because it had already gone out. Please have another person at the bank handle that transfer issue and get this fixed.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": "r2-test-c0039",
+   "role": "contrast_a",
+   "changed_label": "transaction_charged_twice"
+  },
+  {
+   "record_id": "r2-test-c0039:CF",
+   "message": "My train tickets for a weekend trip were charged twice on the same card payment, and since you’ve fixed it I can move on with the trip, so thank you. I also asked to cancel a transfer I’d sent for the hotel, and your team refused because it had already gone out. Please have another person at the bank handle that transfer issue and get this fixed.",
+   "intents": [
+    {
+     "label": "transaction_charged_twice",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": "r2-test-c0039",
+   "role": "contrast_b",
+   "changed_label": "transaction_charged_twice"
+  },
+  {
+   "record_id": "r2-test-c0041",
+   "message": "My card payment at the pharmacy was declined even though there was money in the account, so can you look into why it didn’t go through? I can see the transfer I asked you to cancel has disappeared from pending, which is good.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "FULFILLED"
+    }
+   ],
+   "group_id": "r2-test-c0041",
+   "role": "contrast_a",
+   "changed_label": "cancel_transfer"
+  },
+  {
+   "record_id": "r2-test-c0041:CF",
+   "message": "My card payment at the pharmacy was declined even though there was money in the account, so can you look into why it didn’t go through? The transfer I asked you to cancel was taken out of pending, but that change must not stand because I’m unhappy with the result and want it to go through after all.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": "r2-test-c0041",
+   "role": "contrast_b",
+   "changed_label": "cancel_transfer"
+  },
+  {
+   "record_id": "r2-test-c0042",
+   "message": "Hi, I’m fed up with this purchase from Northside Electronics. Once they confirm the return and send me the receipt, I want the bank to refund the card payment I made for it.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0042",
+   "role": "contrast_a",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0042:CF",
+   "message": "Hi, I’m still waiting for the refund on the card payment I made to Northside Electronics. I returned the purchase, and they’ve already sent me the return receipt, so please put the money back on my card.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0042",
+   "role": "contrast_b",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0043",
+   "message": "Hi, thanks for fixing the cash machine issue — it paid out $20 when I asked for $100, and once you sorted it I could finally pay my rent. Please activate the new card you sent me as well; it hasn’t been turned on yet.",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0043",
+   "role": "contrast_a",
+   "changed_label": "wrong_amount_of_cash_received"
+  },
+  {
+   "record_id": "r2-test-c0043:CF",
+   "message": "Hi, the cash machine gave me $20 when I asked for $100, and when I called about it your team said it can’t be corrected, so I’ve sorted it another way and I’ll leave it. Please activate the new card you sent me as well; it hasn’t been turned on yet.",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0043",
+   "role": "contrast_b",
+   "changed_label": "wrong_amount_of_cash_received"
+  },
+  {
+   "record_id": "r2-test-c0045",
+   "message": "Thanks for updating my surname on the account last week. My account was closed after the transfer went wrong, which should not have happened, and I need it put right and reopened because I’m unhappy with the result.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": "r2-test-c0045",
+   "role": "contrast_a",
+   "changed_label": "terminate_account"
+  },
+  {
+   "record_id": "r2-test-c0045:CF",
+   "message": "Thanks for updating my surname on the account last week. I’d asked to have the account closed after the transfer issue, but I’ve changed my mind and want it kept open, as I need to carry on using it.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": "r2-test-c0045",
+   "role": "contrast_b",
+   "changed_label": "terminate_account"
+  },
+  {
+   "record_id": "r2-test-c0047",
+   "message": "I’m checking which countries your card works in, as I may be abroad soon. Also, my cash machine withdrawal was for €200 but it paid out €180; you looked into it and said no, and I’ve made my peace with that. You also cancelled a transfer I asked you to stop, but my situation has changed since then, so it shouldn’t have been done and needs to go through.",
+   "intents": [
+    {
+     "label": "country_support",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": "r2-test-c0047",
+   "role": "contrast_a",
+   "changed_label": "cancel_transfer"
+  },
+  {
+   "record_id": "r2-test-c0047:CF",
+   "message": "I’m checking which countries your card works in, as I may be abroad soon. Also, my cash machine withdrawal was for €200 but it paid out €180; you looked into it and said no, and I’ve made my peace with that. You also have a transfer I asked you to stop, but I’ve changed my mind since then and don’t want it cancelled, as it was already sent.",
+   "intents": [
+    {
+     "label": "country_support",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": "r2-test-c0047",
+   "role": "contrast_b",
+   "changed_label": "cancel_transfer"
+  },
+  {
+   "record_id": "r2-test-c0048",
+   "message": "After the move, my card payment for the hotel was declined, and you said it was too late without the receipt; I’ve got it now, so please sort that payment out. I also need to know how much I can top it up by, or how often. And when you said no to changing the PIN on the replacement card, I found a workaround and can live with that.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "change_pin",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0048",
+   "role": "contrast_a",
+   "changed_label": "change_pin"
+  },
+  {
+   "record_id": "r2-test-c0048:CF",
+   "message": "After the move, my card payment for the hotel was declined, and you said it was too late without the receipt; I’ve got it now, so please sort that payment out. I also need to know how much I can top it up by, or how often. I can see the PIN on the replacement card has been changed, thanks.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "top_up_limits",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "change_pin",
+     "state": "FULFILLED"
+    }
+   ],
+   "group_id": "r2-test-c0048",
+   "role": "contrast_b",
+   "changed_label": "change_pin"
+  },
+  {
+   "record_id": "r2-test-c0049",
+   "message": "Please refund the £49.99 charge from StreamFlix on my debit card; I was billed for a trial I cancelled, and I’ve already sent the receipt from the app. I also moved £800 to the wrong savings account this morning and need that transfer cancelled before it lands.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0049",
+   "role": "contrast_a",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0049:CF",
+   "message": "Please don’t refund the £49.99 StreamFlix charge on my debit card; I used the service for the month and I’m fine leaving that payment as it is. I also moved £800 to the wrong savings account this morning and need that transfer cancelled before it lands.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "UNWANTED"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0049",
+   "role": "contrast_b",
+   "changed_label": "request_refund"
+  },
+  {
+   "record_id": "r2-test-c0050",
+   "message": "You answered my question about how much I can top up the account with, so moving on, an ATM near me paid out £40 when I asked for £60 and the app shows the higher amount, so please investigate that. You also said no to closing the account because there was an overdraft balance, but that has now been cleared, so please put that right and close it.",
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "terminate_account",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": "r2-test-c0050",
+   "role": "contrast_a",
+   "changed_label": "terminate_account"
+  },
+  {
+   "record_id": "r2-test-c0050:CF",
+   "message": "You answered my question about how much I can top up the account with, so moving on, an ATM near me paid out £40 when I asked for £60 and the app shows the higher amount, so please investigate that. When I asked to close the account, someone there said no because of an overdraft balance, but that's been cleared and I don't need it any more, so I won't take it any further.",
+   "intents": [
+    {
+     "label": "top_up_limits",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "terminate_account",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0050",
+   "role": "contrast_b",
+   "changed_label": "terminate_account"
+  },
+  {
+   "record_id": "r2-test-c0051",
+   "message": "Hi, I moved last week and you turned down my address change because the proof showed my old flat, but I’ve got the new lease and a utility bill now, so could a manager or colleague change it for me? You also said no to the café card payment that went through twice, and I’ve sorted it with the merchant, so fair enough, I accept that.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0051",
+   "role": "contrast_a",
+   "changed_label": "transaction_charged_twice"
+  },
+  {
+   "record_id": "r2-test-c0051:CF",
+   "message": "Hi, I moved last week and you turned down my address change because the proof showed my old flat, but I’ve got the new lease and a utility bill now, so could a manager or colleague change it for me? You said the café card payment was charged twice and corrected the amount, and I need nothing more on that, I’m just keeping it separate from what’s still open.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "transaction_charged_twice",
+     "state": "FULFILLED"
+    }
+   ],
+   "group_id": "r2-test-c0051",
+   "role": "contrast_b",
+   "changed_label": "transaction_charged_twice"
+  },
+  {
+   "record_id": "r2-test-c0052",
+   "message": "Hi, I withdrew €150 from your cash machine, but it paid out €100. When I reported it, you said it couldn't be corrected because the machine showed the full amount, but I now have the ATM receipt and the missing €50 was not dispensed. Would you change that answer and credit the shortfall?",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": "r2-test-c0052",
+   "role": "contrast_a",
+   "changed_label": "wrong_amount_of_cash_received"
+  },
+  {
+   "record_id": "r2-test-c0052:CF",
+   "message": "Hi, I used your cash machine to take out €150, but it only gave me €100. The receipt I got shows €150, so the machine paid out less than I asked for. Please check what happened and credit the missing €50 if the withdrawal was recorded incorrectly.",
+   "intents": [
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0052",
+   "role": "contrast_b",
+   "changed_label": "wrong_amount_of_cash_received"
+  },
+  {
+   "record_id": "r2-test-c0053",
+   "message": "Please undo the address update from last week and put my old one back; my situation has changed and I need the earlier details restored. Also, I set a new card PIN yesterday by mistake, and I’d like that returned to the way it was before.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "change_pin",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": "r2-test-c0053",
+   "role": "contrast_a",
+   "changed_label": "edit_personal_details"
+  },
+  {
+   "record_id": "r2-test-c0053:CF",
+   "message": "My address has been updated, so I can get the letters and online verification code to the right place. Also, I set a new card PIN yesterday by mistake, and I’d like that returned to the way it was before.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "change_pin",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": "r2-test-c0053",
+   "role": "contrast_b",
+   "changed_label": "edit_personal_details"
+  },
+  {
+   "record_id": "r2-test-c0055",
+   "message": "I saw your email offering to change my card PIN for me, but please leave it alone — I don’t want it changed and nothing has been done. I’m away from my paperwork and just need the card as it is.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": "r2-test-c0055",
+   "role": "contrast_a",
+   "changed_label": "change_pin"
+  },
+  {
+   "record_id": "r2-test-c0055:CF",
+   "message": "You went ahead and changed my card PIN after I asked for that, but my circumstances have changed since then. Please cancel that change and restore the old PIN on the card, as I need it left as it was before.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": "r2-test-c0055",
+   "role": "contrast_b",
+   "changed_label": "change_pin"
+  },
+  {
+   "record_id": "r2-test-c0056",
+   "message": "Hello, I’m writing about my May trip booking and the cash I withdrew for it. Your team refused to refund the €86 hotel charge after saying the booking was non-refundable, but the hotel has since cancelled it and emailed me confirmation, so I insist on the refund. Also, the ATM in Barcelona gave me €150 when I asked for €200, and your staff said no to correcting the missing €50; the receipt is here, so I’d be grateful if a manager could decide on it.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": "r2-test-c0056",
+   "role": "contrast_a",
+   "changed_label": "wrong_amount_of_cash_received"
+  },
+  {
+   "record_id": "r2-test-c0056:CF",
+   "message": "Hello, I’m writing about my May trip booking and the cash I withdrew for it. Your team refused to refund the €86 hotel charge after saying the booking was non-refundable, but the hotel has since cancelled it and emailed me confirmation, so I insist on the refund. The ATM in Barcelona gave me €150 instead of the €200 I asked for, and your staff said no to fixing the missing €50, so no need to look at it again.",
+   "intents": [
+    {
+     "label": "request_refund",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0056",
+   "role": "contrast_b",
+   "changed_label": "wrong_amount_of_cash_received"
+  },
+  {
+   "record_id": "r2-test-c0057",
+   "message": "I’m calling about my current account from when I moved in with my partner — you activated the replacement card by text last Tuesday, so that part’s done. What I do want is the account closed, and I asked about changing my address too, but the bank said no, fair enough, I accept that.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0057",
+   "role": "contrast_a",
+   "changed_label": "activate_my_card"
+  },
+  {
+   "record_id": "r2-test-c0057:CF",
+   "message": "I’m calling about my current account from when I moved in with my partner — the replacement card you activated by text last Tuesday should stay inactive, as asking for that was a mistake. What I do want is the account closed, and I asked about changing my address too, but the bank said no, fair enough, I accept that.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "REVERSAL"
+    },
+    {
+     "label": "terminate_account",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "edit_personal_details",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0057",
+   "role": "contrast_b",
+   "changed_label": "activate_my_card"
+  },
+  {
+   "record_id": "r2-test-c0058",
+   "message": "Hi, I applied to have the new card switched on, but after looking over the details I’ve decided not to go ahead with that. I’d prefer it to stay inactive. I’d also like the PIN on the card changed, as I haven’t had that sorted yet and would like a different one set up. Thanks.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "UNWANTED"
+    },
+    {
+     "label": "change_pin",
+     "state": "ACTIVE"
+    }
+   ],
+   "group_id": "r2-test-c0058",
+   "role": "contrast_a",
+   "changed_label": "change_pin"
+  },
+  {
+   "record_id": "r2-test-c0058:CF",
+   "message": "Hi, I applied to have the new card switched on, but after looking over the details I’ve decided not to go ahead with that. I’d prefer it to stay inactive. Since the card isn’t going to be used, please leave the PIN as it is and don’t set a different one. Thanks.",
+   "intents": [
+    {
+     "label": "activate_my_card",
+     "state": "UNWANTED"
+    },
+    {
+     "label": "change_pin",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": "r2-test-c0058",
+   "role": "contrast_b",
+   "changed_label": "change_pin"
+  },
+  {
+   "record_id": "r2-test-c0059",
+   "message": "I sent the payment to my landlord this morning, and I’m handling the card purchase dispute separately. Please don’t stop that transfer or try to pull it back because of the card dispute.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "UNWANTED"
+    }
+   ],
+   "group_id": "r2-test-c0059",
+   "role": "contrast_a",
+   "changed_label": "cancel_transfer"
+  },
+  {
+   "record_id": "r2-test-c0059:CF",
+   "message": "I asked you to cancel the payment to my landlord this morning, but that change must not stand — the transfer needs to go through after all. The cancellation has left me in a bad spot, and I want the money sent as originally planned.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "REVERSAL"
+    }
+   ],
+   "group_id": "r2-test-c0059",
+   "role": "contrast_b",
+   "changed_label": "cancel_transfer"
+  },
+  {
+   "record_id": "r2-test-c0060",
+   "message": "My card payment for the hotel was declined, and when I asked about it you said it can't be looked into or changed, so I can live with that. Once my move paperwork is done, I'd like to ask later which countries the card works in. As soon as my old account is closed with my employer, please close this account too.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "REFUSED_CLOSED"
+    },
+    {
+     "label": "country_support",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0060",
+   "role": "contrast_a",
+   "changed_label": "declined_card_payment"
+  },
+  {
+   "record_id": "r2-test-c0060:CF",
+   "message": "My card payment for the hotel was declined, but you corrected it and got it through afterwards, so that part is no longer needed. Once my move paperwork is done, I'd like to ask later which countries the card works in. As soon as my old account is closed with my employer, please close this account too.",
+   "intents": [
+    {
+     "label": "declined_card_payment",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "country_support",
+     "state": "DEFERRED"
+    },
+    {
+     "label": "terminate_account",
+     "state": "DEFERRED"
+    }
+   ],
+   "group_id": "r2-test-c0060",
+   "role": "contrast_b",
+   "changed_label": "declined_card_payment"
+  },
+  {
+   "record_id": "r2-test-c0062",
+   "message": "Good morning, I sent a transfer this morning and it hasn’t left my account yet, so please cancel it. I also asked for my new card to be activated, but you said no, and I can live with that.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0062",
+   "role": "contrast_a",
+   "changed_label": "activate_my_card"
+  },
+  {
+   "record_id": "r2-test-c0062:CF",
+   "message": "Good morning, I sent a transfer this morning and it hasn’t left my account yet, so please cancel it. Also, thanks for activating my new card, so I can get on with things.",
+   "intents": [
+    {
+     "label": "cancel_transfer",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "activate_my_card",
+     "state": "FULFILLED"
+    }
+   ],
+   "group_id": "r2-test-c0062",
+   "role": "contrast_b",
+   "changed_label": "activate_my_card"
+  },
+  {
+   "record_id": "r2-test-c0063",
+   "message": "I brought in my marriage certificate and proof of address, but your staff said no to changing my surname, so please do it. Also, which exchange rate do you use for card purchases in euros? And the ATM paid out £20 when I asked for £40; the branch refused to sort it without the receipt, and it isn’t worth arguing about anymore.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0063",
+   "role": "contrast_a",
+   "changed_label": "exchange_rate"
+  },
+  {
+   "record_id": "r2-test-c0063:CF",
+   "message": "I brought in my marriage certificate and proof of address, but your staff said no to changing my surname, so please do it. Thanks for explaining which exchange rate you use for card purchases in euros; I need nothing more on it. And the ATM paid out £20 when I asked for £40; the branch refused to sort it without the receipt, and it isn’t worth arguing about anymore.",
+   "intents": [
+    {
+     "label": "edit_personal_details",
+     "state": "CONTESTED"
+    },
+    {
+     "label": "exchange_rate",
+     "state": "FULFILLED"
+    },
+    {
+     "label": "wrong_amount_of_cash_received",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0063",
+   "role": "contrast_b",
+   "changed_label": "exchange_rate"
+  },
+  {
+   "record_id": "r2-test-c0064",
+   "message": "I was trying to sort my card PIN before traveling, but it hasn’t been changed yet, so please do that for me. I also asked to cancel the transfer I sent yesterday, but you said no because it had already gone past the cut-off, so there’s no need to look at that again.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "REFUSED_CLOSED"
+    }
+   ],
+   "group_id": "r2-test-c0064",
+   "role": "contrast_a",
+   "changed_label": "cancel_transfer"
+  },
+  {
+   "record_id": "r2-test-c0064:CF",
+   "message": "I was trying to sort my card PIN before traveling, but it hasn’t been changed yet, so please do that for me. I asked to cancel the transfer I sent yesterday, but you refused because it had already been submitted for processing; I now have the recipient’s written agreement to send it back, so please let a manager decide whether the cancellation can be accepted.",
+   "intents": [
+    {
+     "label": "change_pin",
+     "state": "ACTIVE"
+    },
+    {
+     "label": "cancel_transfer",
+     "state": "CONTESTED"
+    }
+   ],
+   "group_id": "r2-test-c0064",
+   "role": "contrast_b",
+   "changed_label": "cancel_transfer"
+  }
+ ],
+ "pairs_not_valid": {
+  "r2-test-c0017": "the changed matter has the same state in both"
+ },
+ "removed": {}
+}

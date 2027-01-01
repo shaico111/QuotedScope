@@ -27,7 +27,7 @@ OUT = M.PRIV / "e2e"
 
 def notebook_model_b() -> dict:
     """TaggerB / predict_model_b exactly as notebook 06 defines them (definitions only, no training)."""
-    nb = json.loads((ROOT / "notebooks" / "06_train_evaluate.ipynb").read_text(encoding="utf-8"))
+    nb = json.loads((ROOT / "notebooks" / "midterm" / "06_train_evaluate.ipynb").read_text(encoding="utf-8"))
     cells = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
     from transformers import AutoTokenizer
     ns = {"torch": torch, "np": np, "json": json, "Path": Path, "ROOT": ROOT, "AutoTokenizer": AutoTokenizer,

@@ -215,7 +215,7 @@ def test_notebook_cells_compile():
     """A syntax error in a notebook cell only shows when the notebook runs; catch it here."""
     import nbformat
     from pathlib import Path
-    for path in sorted((Path(__file__).resolve().parents[1] / "notebooks").glob("*.ipynb")):
+    for path in sorted((Path(__file__).resolve().parents[1] / "notebooks").rglob("*.ipynb")):
         nb = nbformat.read(path, 4)
         for i, cell in enumerate(nb.cells):
             if cell.cell_type == "code":

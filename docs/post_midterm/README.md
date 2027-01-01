@@ -1,0 +1,43 @@
+# From the midterm to the final system
+
+These files record how the final system was built: the plan, each check, what it changed, and the results. They were written during the work (22 to 30 December 2026),
+so an early file can describe a plan that a later one changed. The final numbers are in [file 19](19_test_results.md); the summary is the [main README](../../README.md).
+
+| File | Contents |
+| --- | --- |
+| [01](01_feedback_analysis.md) | Feedback after the midterm and what we did with it |
+| [02](02_task_and_labels.md) | Task, three values, seven states, edge cases, research questions |
+| [03](03_data_plan.md) | Data plan: generation, splits, test sets |
+| [04](04_models_and_experiments.md) | Models, alternatives, experiments, statistics |
+| [08](08_label_pilot.md) | Pilot of the label rules on 40 messages, labelled by two language models |
+| [09](09_generation_trial.md) | First trials of the generation and what they changed |
+| [11](11_label_clarifications.md) | Clarified rules and stricter acceptance checks |
+| [13](13_first_ten_percent.md) | The first ten percent of the data: repeated phrases found and fixed |
+| [14](14_full_run.md) | The full data, and how far single words get |
+| [15](15_first_training.md) | Tuning and comparison on training folds and development data |
+| [16](16_error_analysis.md) | Errors before the test; one rule clarified |
+| [17](17_test_set.md) | The test set and how it was labelled |
+| [18](18_llm_baselines.md) | Language-model baselines: prompts and development results |
+| [19](19_test_results.md) | **Test results** |
+| [20](20_test_errors.md) | **Error analysis of the test** |
+| [21](21_reproducibility.md) | Scope of verification, experiment limits and new runs |
+| [22](22_matched_states.md) | Follow-up after the test: S and CF with equal label counts |
+| [23](23_outside_writers.md) | Follow-up after the test: messages by 18 outside writers, with AI labels |
+| [24](24_outside_training.md) | Follow-up after the test: training on messages by other people, with AI labels |
+| [Supplement](../../results/supplementary/analysis.md) | Recomputed secondary measures and exploratory analyses |
+
+## Decisions that shaped the method
+
+| Date | Decision | Reason |
+| --- | --- | --- |
+| 24 December | Three values and seven states replace the four midterm states | the old states could not say that the bank refused |
+| 24 December | Compare the same data sources under a common tuning cap | feedback after the midterm; no reason to assume that one wins |
+| 24 December | Classes are the main output, numbers from −1 to +1 a full comparison | a number between "wants" and "does not want" would mean "not raised" |
+| 24 December | People label one file, the test. Pilot, training and development data are checked by language models and an AI assistant | time goes where it matters most |
+| 24–25 December | Eight hints each for five states | one of two phrases appeared in 20 of 29 contested refusals |
+| 25 December | A word-count baseline with word × intent features | the fair opponent for "the model only learned words" |
+| 25 December | 24 messages written by us are a fixed part of the test | the only text that no language model wrote |
+| 25 December | Settings of the systems we train frozen before the test was generated; prompts of the language models chosen on development data | no tuning on the test |
+| 29 December | Rules, models and answers locked, then the test was scored once | [LOCK.md](../../results/run2/LOCK.md) |
+
+An AI assistant wrote much of the code and drafts of these notes, and read the generated messages. Files say where this matters for a result.

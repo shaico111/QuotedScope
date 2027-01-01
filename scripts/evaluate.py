@@ -401,7 +401,9 @@ def main(argv=None):
 
     all_gold = read_jsonl(a.gold)
     std = [r for r in all_gold if is_standard(r)]
-    res = {"gold": {"path": a.gold, "n_standard": len(std), "n_other": len(all_gold) - len(std),
+    gold_path = Path(a.gold).resolve()
+    shown = gold_path.relative_to(ROOT).as_posix() if gold_path.is_relative_to(ROOT) else gold_path.name   # no local paths in reports
+    res = {"gold": {"path": shown, "n_standard": len(std), "n_other": len(all_gold) - len(std),
                     "n_standard_instances": sum(len(r["intents"]) for r in std),
                     "k_distribution": dict(sorted(Counter(len(r["intents"]) for r in std).items()))},
            "detection": {}, "tagging": {}, "e2e": {}}

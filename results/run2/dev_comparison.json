@@ -1,0 +1,913 @@
+{
+ "note": "development data, not a test result",
+ "data_id": "b8a2b6adef",
+ "chosen": {
+  "att": {
+   "lam": 0.5,
+   "share": 0.6,
+   "lr": 5e-05
+  },
+  "cls": {
+   "lam": 0.5,
+   "share": 0.6,
+   "lr": 5e-05
+  },
+  "reg": {
+   "lam": 0.5,
+   "share": 0.6,
+   "lr": 5e-05
+  },
+  "pipeline": {
+   "detector": {
+    "share": 0.3,
+    "lr": 3e-05
+   },
+   "tagger": {
+    "steps": 800,
+    "lr": 5e-05
+   }
+  },
+  "words": {
+   "C_topic": 10,
+   "C_state": 10
+  },
+  "words x topic": {
+   "C_topic": 3,
+   "C_state": 10
+  }
+ },
+ "tuning": [
+  {
+   "system": "att",
+   "setting": "{\"lam\": 1.0, \"share\": 0.3, \"lr\": 5e-05}",
+   "tuple F1": 0.8917,
+   "sd": 0.0325
+  },
+  {
+   "system": "att",
+   "setting": "{\"lam\": 1.0, \"share\": 0.3, \"lr\": 3e-05}",
+   "tuple F1": 0.892,
+   "sd": 0.0189
+  },
+  {
+   "system": "att",
+   "setting": "{\"lam\": 1.0, \"share\": 0.6, \"lr\": 5e-05}",
+   "tuple F1": 0.9079,
+   "sd": 0.006
+  },
+  {
+   "system": "att",
+   "setting": "{\"lam\": 1.0, \"share\": 0.6, \"lr\": 3e-05}",
+   "tuple F1": 0.9066,
+   "sd": 0.018
+  },
+  {
+   "system": "att",
+   "setting": "{\"lam\": 0.5, \"share\": 0.3, \"lr\": 5e-05}",
+   "tuple F1": 0.921,
+   "sd": 0.0131
+  },
+  {
+   "system": "att",
+   "setting": "{\"lam\": 0.5, \"share\": 0.3, \"lr\": 3e-05}",
+   "tuple F1": 0.8966,
+   "sd": 0.0168
+  },
+  {
+   "system": "att",
+   "setting": "{\"lam\": 0.5, \"share\": 0.6, \"lr\": 5e-05}",
+   "tuple F1": 0.928,
+   "sd": 0.0278
+  },
+  {
+   "system": "att",
+   "setting": "{\"lam\": 0.5, \"share\": 0.6, \"lr\": 3e-05}",
+   "tuple F1": 0.9221,
+   "sd": 0.001
+  },
+  {
+   "system": "cls",
+   "setting": "{\"lam\": 1.0, \"share\": 0.3, \"lr\": 5e-05}",
+   "tuple F1": 0.4744,
+   "sd": 0.0596
+  },
+  {
+   "system": "cls",
+   "setting": "{\"lam\": 1.0, \"share\": 0.3, \"lr\": 3e-05}",
+   "tuple F1": 0.4651,
+   "sd": 0.0194
+  },
+  {
+   "system": "cls",
+   "setting": "{\"lam\": 1.0, \"share\": 0.6, \"lr\": 5e-05}",
+   "tuple F1": 0.5223,
+   "sd": 0.0274
+  },
+  {
+   "system": "cls",
+   "setting": "{\"lam\": 1.0, \"share\": 0.6, \"lr\": 3e-05}",
+   "tuple F1": 0.4719,
+   "sd": 0.0541
+  },
+  {
+   "system": "cls",
+   "setting": "{\"lam\": 0.5, \"share\": 0.3, \"lr\": 5e-05}",
+   "tuple F1": 0.4886,
+   "sd": 0.0388
+  },
+  {
+   "system": "cls",
+   "setting": "{\"lam\": 0.5, \"share\": 0.3, \"lr\": 3e-05}",
+   "tuple F1": 0.4917,
+   "sd": 0.0384
+  },
+  {
+   "system": "cls",
+   "setting": "{\"lam\": 0.5, \"share\": 0.6, \"lr\": 5e-05}",
+   "tuple F1": 0.5298,
+   "sd": 0.0049
+  },
+  {
+   "system": "cls",
+   "setting": "{\"lam\": 0.5, \"share\": 0.6, \"lr\": 3e-05}",
+   "tuple F1": 0.5021,
+   "sd": 0.018
+  },
+  {
+   "system": "reg",
+   "setting": "{\"lam\": 1.0, \"share\": 0.3, \"lr\": 5e-05}",
+   "tuple F1": 0.8001,
+   "sd": 0.0309
+  },
+  {
+   "system": "reg",
+   "setting": "{\"lam\": 1.0, \"share\": 0.3, \"lr\": 3e-05}",
+   "tuple F1": 0.7863,
+   "sd": 0.0348
+  },
+  {
+   "system": "reg",
+   "setting": "{\"lam\": 1.0, \"share\": 0.6, \"lr\": 5e-05}",
+   "tuple F1": 0.8774,
+   "sd": 0.0042
+  },
+  {
+   "system": "reg",
+   "setting": "{\"lam\": 1.0, \"share\": 0.6, \"lr\": 3e-05}",
+   "tuple F1": 0.8312,
+   "sd": 0.0052
+  },
+  {
+   "system": "reg",
+   "setting": "{\"lam\": 0.5, \"share\": 0.3, \"lr\": 5e-05}",
+   "tuple F1": 0.8383,
+   "sd": 0.0248
+  },
+  {
+   "system": "reg",
+   "setting": "{\"lam\": 0.5, \"share\": 0.3, \"lr\": 3e-05}",
+   "tuple F1": 0.8156,
+   "sd": 0.0354
+  },
+  {
+   "system": "reg",
+   "setting": "{\"lam\": 0.5, \"share\": 0.6, \"lr\": 5e-05}",
+   "tuple F1": 0.8993,
+   "sd": 0.0074
+  },
+  {
+   "system": "reg",
+   "setting": "{\"lam\": 0.5, \"share\": 0.6, \"lr\": 3e-05}",
+   "tuple F1": 0.8641,
+   "sd": 0.0095
+  },
+  {
+   "system": "pipeline",
+   "setting": "{\"detector\": {\"share\": 0.3, \"lr\": 5e-05}, \"tagger\": {\"steps\": 800, \"lr\": 5e-05}}",
+   "tuple F1": 0.9029,
+   "sd": 0.0182
+  },
+  {
+   "system": "pipeline",
+   "setting": "{\"detector\": {\"share\": 0.3, \"lr\": 3e-05}, \"tagger\": {\"steps\": 800, \"lr\": 5e-05}}",
+   "tuple F1": 0.9165,
+   "sd": 0.0366
+  },
+  {
+   "system": "pipeline",
+   "setting": "{\"detector\": {\"share\": 0.6, \"lr\": 5e-05}, \"tagger\": {\"steps\": 800, \"lr\": 5e-05}}",
+   "tuple F1": 0.9082,
+   "sd": 0.0351
+  },
+  {
+   "system": "pipeline",
+   "setting": "{\"detector\": {\"share\": 0.6, \"lr\": 3e-05}, \"tagger\": {\"steps\": 800, \"lr\": 5e-05}}",
+   "tuple F1": 0.9056,
+   "sd": 0.0319
+  },
+  {
+   "system": "pipeline",
+   "setting": "{\"detector\": {\"share\": 0.3, \"lr\": 3e-05}, \"tagger\": {\"steps\": 800, \"lr\": 3e-05}}",
+   "tuple F1": 0.8724,
+   "sd": 0.0219
+  },
+  {
+   "system": "pipeline",
+   "setting": "{\"detector\": {\"share\": 0.3, \"lr\": 3e-05}, \"tagger\": {\"steps\": 400, \"lr\": 5e-05}}",
+   "tuple F1": 0.8899,
+   "sd": 0.0163
+  },
+  {
+   "system": "pipeline",
+   "setting": "{\"detector\": {\"share\": 0.3, \"lr\": 3e-05}, \"tagger\": {\"steps\": 400, \"lr\": 3e-05}}",
+   "tuple F1": 0.8503,
+   "sd": 0.0152
+  },
+  {
+   "system": "words",
+   "setting": "{\"C_topic\": 10, \"C_state\": 10}",
+   "tuple F1": 0.6579,
+   "sd": null
+  },
+  {
+   "system": "words",
+   "setting": "{\"C_topic\": 1, \"C_state\": 10}",
+   "tuple F1": 0.6536,
+   "sd": null
+  },
+  {
+   "system": "words",
+   "setting": "{\"C_topic\": 3, \"C_state\": 10}",
+   "tuple F1": 0.6579,
+   "sd": null
+  },
+  {
+   "system": "words",
+   "setting": "{\"C_topic\": 30, \"C_state\": 10}",
+   "tuple F1": 0.6497,
+   "sd": null
+  },
+  {
+   "system": "words",
+   "setting": "{\"C_topic\": 10, \"C_state\": 1}",
+   "tuple F1": 0.6053,
+   "sd": null
+  },
+  {
+   "system": "words",
+   "setting": "{\"C_topic\": 10, \"C_state\": 3}",
+   "tuple F1": 0.6316,
+   "sd": null
+  },
+  {
+   "system": "words",
+   "setting": "{\"C_topic\": 10, \"C_state\": 30}",
+   "tuple F1": 0.6447,
+   "sd": null
+  },
+  {
+   "system": "words x topic",
+   "setting": "{\"C_topic\": 10, \"C_state\": 10}",
+   "tuple F1": 0.6974,
+   "sd": null
+  },
+  {
+   "system": "words x topic",
+   "setting": "{\"C_topic\": 1, \"C_state\": 10}",
+   "tuple F1": 0.6939,
+   "sd": null
+  },
+  {
+   "system": "words x topic",
+   "setting": "{\"C_topic\": 3, \"C_state\": 10}",
+   "tuple F1": 0.698,
+   "sd": null
+  },
+  {
+   "system": "words x topic",
+   "setting": "{\"C_topic\": 30, \"C_state\": 10}",
+   "tuple F1": 0.6842,
+   "sd": null
+  },
+  {
+   "system": "words x topic",
+   "setting": "{\"C_topic\": 3, \"C_state\": 1}",
+   "tuple F1": 0.6579,
+   "sd": null
+  },
+  {
+   "system": "words x topic",
+   "setting": "{\"C_topic\": 3, \"C_state\": 3}",
+   "tuple F1": 0.6846,
+   "sd": null
+  },
+  {
+   "system": "words x topic",
+   "setting": "{\"C_topic\": 3, \"C_state\": 30}",
+   "tuple F1": 0.698,
+   "sd": null
+  }
+ ],
+ "folds": {
+  "end_to_end": [
+   {
+    "system": "words",
+    "arm": "S",
+    "tuple F1": 0.5228,
+    "tuple F1 sd": null,
+    "whole message": 0.3706,
+    "whole message sd": null,
+    "changed matter right": 0.3242,
+    "changed matter right sd": null,
+    "both messages right": 0.1978,
+    "both messages right sd": null
+   },
+   {
+    "system": "words",
+    "arm": "CF",
+    "tuple F1": 0.5427,
+    "tuple F1 sd": null,
+    "whole message": 0.3951,
+    "whole message sd": null,
+    "changed matter right": 0.3297,
+    "changed matter right sd": null,
+    "both messages right": 0.1923,
+    "both messages right sd": null
+   },
+   {
+    "system": "words x topic",
+    "arm": "S",
+    "tuple F1": 0.5393,
+    "tuple F1 sd": null,
+    "whole message": 0.3811,
+    "whole message sd": null,
+    "changed matter right": 0.2912,
+    "changed matter right sd": null,
+    "both messages right": 0.1978,
+    "both messages right sd": null
+   },
+   {
+    "system": "words x topic",
+    "arm": "CF",
+    "tuple F1": 0.5879,
+    "tuple F1 sd": null,
+    "whole message": 0.4021,
+    "whole message sd": null,
+    "changed matter right": 0.4066,
+    "changed matter right sd": null,
+    "both messages right": 0.2198,
+    "both messages right sd": null
+   },
+   {
+    "system": "pipeline",
+    "arm": "S",
+    "tuple F1": 0.8583,
+    "tuple F1 sd": 0.0088,
+    "whole message": 0.7343,
+    "whole message sd": 0.007,
+    "changed matter right": 0.7454,
+    "changed matter right sd": 0.0277,
+    "both messages right": 0.6062,
+    "both messages right sd": 0.0127
+   },
+   {
+    "system": "pipeline",
+    "arm": "CF",
+    "tuple F1": 0.8723,
+    "tuple F1 sd": 0.0064,
+    "whole message": 0.7587,
+    "whole message sd": 0.016,
+    "changed matter right": 0.7894,
+    "changed matter right sd": 0.0032,
+    "both messages right": 0.63,
+    "both messages right sd": 0.0084
+   },
+   {
+    "system": "cls",
+    "arm": "S",
+    "tuple F1": 0.3674,
+    "tuple F1 sd": 0.0141,
+    "whole message": 0.2692,
+    "whole message sd": 0.0121,
+    "changed matter right": 0.1264,
+    "changed matter right sd": 0.0055,
+    "both messages right": 0.0788,
+    "both messages right sd": 0.0032
+   },
+   {
+    "system": "cls",
+    "arm": "CF",
+    "tuple F1": 0.4117,
+    "tuple F1 sd": 0.0171,
+    "whole message": 0.3019,
+    "whole message sd": 0.0283,
+    "changed matter right": 0.1978,
+    "changed matter right sd": 0.0343,
+    "both messages right": 0.1337,
+    "both messages right sd": 0.0193
+   },
+   {
+    "system": "att",
+    "arm": "S",
+    "tuple F1": 0.871,
+    "tuple F1 sd": 0.0049,
+    "whole message": 0.7599,
+    "whole message sd": 0.0112,
+    "changed matter right": 0.7033,
+    "changed matter right sd": 0.0145,
+    "both messages right": 0.5788,
+    "both messages right sd": 0.0271
+   },
+   {
+    "system": "att",
+    "arm": "CF",
+    "tuple F1": 0.8919,
+    "tuple F1 sd": 0.0082,
+    "whole message": 0.8054,
+    "whole message sd": 0.0193,
+    "changed matter right": 0.793,
+    "changed matter right sd": 0.0114,
+    "both messages right": 0.6923,
+    "both messages right sd": 0.0415
+   },
+   {
+    "system": "reg",
+    "arm": "S",
+    "tuple F1": 0.8459,
+    "tuple F1 sd": 0.0059,
+    "whole message": 0.6702,
+    "whole message sd": 0.0227,
+    "changed matter right": 0.6007,
+    "changed matter right sd": 0.0374,
+    "both messages right": 0.4542,
+    "both messages right sd": 0.0127
+   },
+   {
+    "system": "reg",
+    "arm": "CF",
+    "tuple F1": 0.8717,
+    "tuple F1 sd": 0.0067,
+    "whole message": 0.7273,
+    "whole message sd": 0.0126,
+    "changed matter right": 0.6978,
+    "changed matter right sd": 0.0095,
+    "both messages right": 0.5366,
+    "both messages right sd": 0.0168
+   }
+  ],
+  "topics_given": [
+   {
+    "system": "words",
+    "arm": "S",
+    "tuple F1": 0.5508,
+    "tuple F1 sd": null,
+    "whole message": 0.4161,
+    "whole message sd": null,
+    "changed matter right": 0.3407,
+    "changed matter right sd": null,
+    "both messages right": 0.2033,
+    "both messages right sd": null
+   },
+   {
+    "system": "words",
+    "arm": "CF",
+    "tuple F1": 0.5859,
+    "tuple F1 sd": null,
+    "whole message": 0.451,
+    "whole message sd": null,
+    "changed matter right": 0.3846,
+    "changed matter right sd": null,
+    "both messages right": 0.2253,
+    "both messages right sd": null
+   },
+   {
+    "system": "words x topic",
+    "arm": "S",
+    "tuple F1": 0.5781,
+    "tuple F1 sd": null,
+    "whole message": 0.4406,
+    "whole message sd": null,
+    "changed matter right": 0.3352,
+    "changed matter right sd": null,
+    "both messages right": 0.2088,
+    "both messages right sd": null
+   },
+   {
+    "system": "words x topic",
+    "arm": "CF",
+    "tuple F1": 0.625,
+    "tuple F1 sd": null,
+    "whole message": 0.472,
+    "whole message sd": null,
+    "changed matter right": 0.4615,
+    "changed matter right sd": null,
+    "both messages right": 0.2527,
+    "both messages right sd": null
+   },
+   {
+    "system": "pipeline",
+    "arm": "S",
+    "tuple F1": 0.8835,
+    "tuple F1 sd": 0.0113,
+    "whole message": 0.8089,
+    "whole message sd": 0.0146,
+    "changed matter right": 0.7656,
+    "changed matter right sd": 0.0374,
+    "both messages right": 0.685,
+    "both messages right sd": 0.0208
+   },
+   {
+    "system": "pipeline",
+    "arm": "CF",
+    "tuple F1": 0.9023,
+    "tuple F1 sd": 0.0137,
+    "whole message": 0.8392,
+    "whole message sd": 0.016,
+    "changed matter right": 0.804,
+    "changed matter right sd": 0.0127,
+    "both messages right": 0.7161,
+    "both messages right sd": 0.0032
+   },
+   {
+    "system": "cls",
+    "arm": "S",
+    "tuple F1": 0.3945,
+    "tuple F1 sd": 0.0203,
+    "whole message": 0.3089,
+    "whole message sd": 0.0199,
+    "changed matter right": 0.1429,
+    "changed matter right sd": 0.0055,
+    "both messages right": 0.0897,
+    "both messages right sd": 0.0084
+   },
+   {
+    "system": "cls",
+    "arm": "CF",
+    "tuple F1": 0.4408,
+    "tuple F1 sd": 0.0045,
+    "whole message": 0.3508,
+    "whole message sd": 0.0165,
+    "changed matter right": 0.2289,
+    "changed matter right sd": 0.0168,
+    "both messages right": 0.163,
+    "both messages right sd": 0.0222
+   },
+   {
+    "system": "att",
+    "arm": "S",
+    "tuple F1": 0.8887,
+    "tuple F1 sd": 0.007,
+    "whole message": 0.817,
+    "whole message sd": 0.0193,
+    "changed matter right": 0.7179,
+    "changed matter right sd": 0.0127,
+    "both messages right": 0.6282,
+    "both messages right sd": 0.0322
+   },
+   {
+    "system": "att",
+    "arm": "CF",
+    "tuple F1": 0.9056,
+    "tuple F1 sd": 0.0074,
+    "whole message": 0.8485,
+    "whole message sd": 0.0132,
+    "changed matter right": 0.804,
+    "changed matter right sd": 0.0114,
+    "both messages right": 0.7399,
+    "both messages right sd": 0.0248
+   },
+   {
+    "system": "reg",
+    "arm": "S",
+    "tuple F1": 0.875,
+    "tuple F1 sd": 0.0052,
+    "whole message": 0.789,
+    "whole message sd": 0.0141,
+    "changed matter right": 0.6703,
+    "changed matter right sd": 0.011,
+    "both messages right": 0.5751,
+    "both messages right sd": 0.0177
+   },
+   {
+    "system": "reg",
+    "arm": "CF",
+    "tuple F1": 0.8971,
+    "tuple F1 sd": 0.0111,
+    "whole message": 0.8252,
+    "whole message sd": 0.0218,
+    "changed matter right": 0.7582,
+    "changed matter right sd": 0.0145,
+    "both messages right": 0.652,
+    "both messages right sd": 0.0248
+   }
+  ],
+  "base_messages": 286,
+  "pairs": 182,
+  "seeds": [
+   13,
+   21,
+   42
+  ]
+ },
+ "dev_eval": {
+  "end_to_end": [
+   {
+    "system": "words",
+    "arm": "S",
+    "tuple F1": 0.68,
+    "tuple F1 sd": null,
+    "whole message": 0.4138,
+    "whole message sd": null,
+    "changed matter right": 0.25,
+    "changed matter right sd": null,
+    "both messages right": 0.25,
+    "both messages right sd": null
+   },
+   {
+    "system": "words",
+    "arm": "CF",
+    "tuple F1": 0.6735,
+    "tuple F1 sd": null,
+    "whole message": 0.4828,
+    "whole message sd": null,
+    "changed matter right": 0.25,
+    "changed matter right sd": null,
+    "both messages right": 0.25,
+    "both messages right sd": null
+   },
+   {
+    "system": "words x topic",
+    "arm": "S",
+    "tuple F1": 0.7347,
+    "tuple F1 sd": null,
+    "whole message": 0.5517,
+    "whole message sd": null,
+    "changed matter right": 0.3333,
+    "changed matter right sd": null,
+    "both messages right": 0.25,
+    "both messages right sd": null
+   },
+   {
+    "system": "words x topic",
+    "arm": "CF",
+    "tuple F1": 0.7525,
+    "tuple F1 sd": null,
+    "whole message": 0.5862,
+    "whole message sd": null,
+    "changed matter right": 0.4167,
+    "changed matter right sd": null,
+    "both messages right": 0.3333,
+    "both messages right sd": null
+   },
+   {
+    "system": "pipeline",
+    "arm": "S",
+    "tuple F1": 0.8756,
+    "tuple F1 sd": 0.0273,
+    "whole message": 0.7517,
+    "whole message sd": 0.0567,
+    "changed matter right": 0.8333,
+    "changed matter right sd": 0.0589,
+    "both messages right": 0.5333,
+    "both messages right sd": 0.095
+   },
+   {
+    "system": "pipeline",
+    "arm": "CF",
+    "tuple F1": 0.8956,
+    "tuple F1 sd": 0.0334,
+    "whole message": 0.7931,
+    "whole message sd": 0.0771,
+    "changed matter right": 0.9,
+    "changed matter right sd": 0.0697,
+    "both messages right": 0.6833,
+    "both messages right sd": 0.0913
+   },
+   {
+    "system": "cls",
+    "arm": "S",
+    "tuple F1": 0.4624,
+    "tuple F1 sd": 0.035,
+    "whole message": 0.3172,
+    "whole message sd": 0.0378,
+    "changed matter right": 0.2,
+    "changed matter right sd": 0.095,
+    "both messages right": 0.1333,
+    "both messages right sd": 0.0745
+   },
+   {
+    "system": "cls",
+    "arm": "CF",
+    "tuple F1": 0.5268,
+    "tuple F1 sd": 0.0442,
+    "whole message": 0.3655,
+    "whole message sd": 0.0393,
+    "changed matter right": 0.3,
+    "changed matter right sd": 0.0456,
+    "both messages right": 0.15,
+    "both messages right sd": 0.0697
+   },
+   {
+    "system": "att",
+    "arm": "S",
+    "tuple F1": 0.913,
+    "tuple F1 sd": 0.0149,
+    "whole message": 0.8207,
+    "whole message sd": 0.0289,
+    "changed matter right": 0.6833,
+    "changed matter right sd": 0.0373,
+    "both messages right": 0.55,
+    "both messages right sd": 0.0456
+   },
+   {
+    "system": "att",
+    "arm": "CF",
+    "tuple F1": 0.9311,
+    "tuple F1 sd": 0.0297,
+    "whole message": 0.8621,
+    "whole message sd": 0.0545,
+    "changed matter right": 0.8167,
+    "changed matter right sd": 0.0373,
+    "both messages right": 0.6333,
+    "both messages right sd": 0.0456
+   },
+   {
+    "system": "reg",
+    "arm": "S",
+    "tuple F1": 0.9345,
+    "tuple F1 sd": 0.0175,
+    "whole message": 0.8552,
+    "whole message sd": 0.0289,
+    "changed matter right": 0.6667,
+    "changed matter right sd": 0.0589,
+    "both messages right": 0.5,
+    "both messages right sd": 0.1021
+   },
+   {
+    "system": "reg",
+    "arm": "CF",
+    "tuple F1": 0.9431,
+    "tuple F1 sd": 0.0077,
+    "whole message": 0.869,
+    "whole message sd": 0.0154,
+    "changed matter right": 0.75,
+    "changed matter right sd": 0.0589,
+    "both messages right": 0.5167,
+    "both messages right sd": 0.0697
+   }
+  ],
+  "topics_given": [
+   {
+    "system": "words",
+    "arm": "S",
+    "tuple F1": 0.7222,
+    "tuple F1 sd": null,
+    "whole message": 0.5517,
+    "whole message sd": null,
+    "changed matter right": 0.3333,
+    "changed matter right sd": null,
+    "both messages right": 0.25,
+    "both messages right sd": null
+   },
+   {
+    "system": "words",
+    "arm": "CF",
+    "tuple F1": 0.7222,
+    "tuple F1 sd": null,
+    "whole message": 0.5517,
+    "whole message sd": null,
+    "changed matter right": 0.3333,
+    "changed matter right sd": null,
+    "both messages right": 0.25,
+    "both messages right sd": null
+   },
+   {
+    "system": "words x topic",
+    "arm": "S",
+    "tuple F1": 0.7963,
+    "tuple F1 sd": null,
+    "whole message": 0.6897,
+    "whole message sd": null,
+    "changed matter right": 0.4167,
+    "changed matter right sd": null,
+    "both messages right": 0.3333,
+    "both messages right sd": null
+   },
+   {
+    "system": "words x topic",
+    "arm": "CF",
+    "tuple F1": 0.8148,
+    "tuple F1 sd": null,
+    "whole message": 0.6897,
+    "whole message sd": null,
+    "changed matter right": 0.4167,
+    "changed matter right sd": null,
+    "both messages right": 0.4167,
+    "both messages right sd": null
+   },
+   {
+    "system": "pipeline",
+    "arm": "S",
+    "tuple F1": 0.8963,
+    "tuple F1 sd": 0.0211,
+    "whole message": 0.8069,
+    "whole message sd": 0.0393,
+    "changed matter right": 0.8333,
+    "changed matter right sd": 0.0589,
+    "both messages right": 0.6333,
+    "both messages right sd": 0.0745
+   },
+   {
+    "system": "pipeline",
+    "arm": "CF",
+    "tuple F1": 0.9148,
+    "tuple F1 sd": 0.0281,
+    "whole message": 0.8414,
+    "whole message sd": 0.0523,
+    "changed matter right": 0.95,
+    "changed matter right sd": 0.0456,
+    "both messages right": 0.7833,
+    "both messages right sd": 0.0456
+   },
+   {
+    "system": "cls",
+    "arm": "S",
+    "tuple F1": 0.4815,
+    "tuple F1 sd": 0.0321,
+    "whole message": 0.3448,
+    "whole message sd": 0.0422,
+    "changed matter right": 0.2333,
+    "changed matter right sd": 0.0697,
+    "both messages right": 0.2,
+    "both messages right sd": 0.095
+   },
+   {
+    "system": "cls",
+    "arm": "CF",
+    "tuple F1": 0.5481,
+    "tuple F1 sd": 0.0426,
+    "whole message": 0.4276,
+    "whole message sd": 0.0308,
+    "changed matter right": 0.3167,
+    "changed matter right sd": 0.0697,
+    "both messages right": 0.2,
+    "both messages right sd": 0.0745
+   },
+   {
+    "system": "att",
+    "arm": "S",
+    "tuple F1": 0.9185,
+    "tuple F1 sd": 0.0211,
+    "whole message": 0.8483,
+    "whole message sd": 0.0393,
+    "changed matter right": 0.7,
+    "changed matter right sd": 0.0456,
+    "both messages right": 0.5833,
+    "both messages right sd": 0.0
+   },
+   {
+    "system": "att",
+    "arm": "CF",
+    "tuple F1": 0.9444,
+    "tuple F1 sd": 0.0227,
+    "whole message": 0.8966,
+    "whole message sd": 0.0422,
+    "changed matter right": 0.8333,
+    "changed matter right sd": 0.0,
+    "both messages right": 0.6833,
+    "both messages right sd": 0.0373
+   },
+   {
+    "system": "reg",
+    "arm": "S",
+    "tuple F1": 0.9407,
+    "tuple F1 sd": 0.0304,
+    "whole message": 0.8897,
+    "whole message sd": 0.0567,
+    "changed matter right": 0.6833,
+    "changed matter right sd": 0.0373,
+    "both messages right": 0.5667,
+    "both messages right sd": 0.0913
+   },
+   {
+    "system": "reg",
+    "arm": "CF",
+    "tuple F1": 0.9556,
+    "tuple F1 sd": 0.0101,
+    "whole message": 0.9172,
+    "whole message sd": 0.0189,
+    "changed matter right": 0.7667,
+    "changed matter right sd": 0.0373,
+    "both messages right": 0.65,
+    "both messages right sd": 0.0697
+   }
+  ],
+  "seeds": [
+   13,
+   21,
+   42,
+   87,
+   100
+  ]
+ }
+}

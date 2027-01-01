@@ -29,14 +29,32 @@
 | Tack, Laban, Neville. *LLMs Get Lost in Evolving User Intent.* arXiv preprint, 2026 | [arXiv:2607.20734](https://arxiv.org/abs/2607.20734) |
 | Dror, Baumer, Shlomov, Reichart. *The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing.* ACL 2018 | [P18-1128](https://aclanthology.org/P18-1128/) |
 
+## Background for the task
+
+| Reference | Link |
+| --- | --- |
+| Schmitt et al. *Joint Aspect and Polarity Classification for Aspect-based Sentiment Analysis with End-to-End Neural Networks.* EMNLP 2018 | [arXiv:1808.09238](https://arxiv.org/abs/1808.09238) |
+| Lampert, Dale, Paris. *Detecting Emails Containing Requests for Action.* NAACL 2010 | [N10-1142](https://aclanthology.org/N10-1142/) |
+| Zamula, Loskutov. *LLM-Based Intent Classification in Corporate Email Communications.* 2026 | [injoit.ru](https://injoit.ru/index.php/j1/article/view/2576/0) |
+
+## Prior course project
+
+Context only. It is a student project, not a peer-reviewed paper.
+
+| Reference | Link |
+| --- | --- |
+| Bolshinsky, Kupiec, Sasson, Margaliot. *QuickAssist: Intent-Aware Chatbot for Customer Support.* NLP course project, Holon Institute of Technology | [README](https://github.com/shaniKupiec/QuickAssist/blob/23ddf17e0d7708c3667f32031d230a831fe0247d/README.md) |
+
+QuickAssist writes replies to customers and compares models with and without the customer's intent. QuotedScope does not write replies: it finds every intent in a message and its state. The tasks and the measures differ, so the numbers cannot be compared.
+
 ## Data and models
 
 | Item | Licence | Link |
 | --- | --- | --- |
 | BANKING77 (`PolyAI/banking77`): 10,003 train / 3,080 test, 77 intents | CC-BY-4.0 | [dataset card](https://huggingface.co/datasets/PolyAI/banking77) |
-| `distilbert-base-uncased` (Model A, Model B, single-intent baseline) | Apache-2.0 | [model card](https://huggingface.co/distilbert/distilbert-base-uncased) |
-| `Qwen/Qwen2.5-1.5B-Instruct` (planned zero-shot baseline) | Apache-2.0 | [model card](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) |
-| `openai/gpt-5.4-mini` (writer), `google/gemini-3-flash-preview` (blind reader), via OpenRouter | provider terms | [OpenRouter](https://openrouter.ai/) |
+| `distilbert-base-uncased` (all our trained neural models) | Apache-2.0 | [model card](https://huggingface.co/distilbert/distilbert-base-uncased) |
+| `Qwen/Qwen2.5-1.5B-Instruct` (baseline, not trained by us) | Apache-2.0 | [model card](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) |
+| `openai/gpt-5.4-mini` (writer), `google/gemini-3-flash-preview` (blind reader), `anthropic/claude-haiku-5.5` (baseline), via OpenRouter | provider terms | [OpenRouter](https://openrouter.ai/) |
 
 All generated messages are synthetic and labelled as AI-generated.
 

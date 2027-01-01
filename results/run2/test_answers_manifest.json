@@ -1,0 +1,26 @@
+{
+ "standard": 101,
+ "pairs": 47,
+ "human_written": 24,
+ "removed_messages": 0,
+ "pairs_not_valid": {
+  "the changed matter has the same state in both": 1
+ },
+ "discussed": 3,
+ "number_of_matters_marked_unclear": 0,
+ "final_answer_equals_assignment": "219 of 221",
+ "messages_with_other": 1,
+ "agreement_before_discussion": {
+  "messages": 60,
+  "same_intents": 60,
+  "everything_equal": 60,
+  "intents_found_by_both": 112,
+  "kappa": {
+   "polarity": 1.0,
+   "time": 1.0,
+   "completion": 1.0,
+   "state": 1.0
+  }
+ },
+ "sha256_gold": "1c61d2b7de3eb3826e779747135a0dce8ad79f57f6098944ca4396728d85ef8a"
+}

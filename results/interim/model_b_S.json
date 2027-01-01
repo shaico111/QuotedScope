@@ -15,10 +15,10 @@
     "holdout_fraction": 0.1
   },
   "train_records_files": [
-    "C:\\GitRepos\\QuotedScope\\data\\pipeline\\run1\\datasets\\arm_S.jsonl"
+    "data\\pipeline\\run1\\datasets\\arm_S.jsonl"
   ],
   "tune_records_files": [
-    "C:\\GitRepos\\QuotedScope\\data\\pipeline\\run1\\datasets\\dev_tune.jsonl"
+    "data\\pipeline\\run1\\datasets\\dev_tune.jsonl"
   ],
   "device": "NVIDIA GeForce RTX 4080",
   "sizes": {

@@ -1,5 +1,7 @@
 # Changes since the proposal
 
+These are the changes up to the midterm. What changed after it: [feedback and answers](post_midterm/01_feedback_analysis.md).
+
 ## Lecturer feedback on the proposal
 
 | # | Feedback | What we changed |
@@ -14,9 +16,9 @@
 | F8 | Report how well intents were found, where the state was wrong and which states are hard; show 2–3 examples | Detection, tagging and end-to-end metrics; per-state results; error analysis; worked examples of successes and failures |
 | F9 | A pre-set success threshold ("≥ 5 pp") is not meaningful | The hypothesis is directional (CF better than S), reported as an estimate with a 95% confidence interval |
 
-## The proposal and the project today
+## The proposal and the project at the midterm
 
-| | Proposal (Nov 2026) | Today |
+| | Proposal (Nov 2026) | Midterm (Dec 2026) |
 | --- | --- | --- |
 | Task | Two intents per message, exactly one active: predict the one BANKING77 label of the active request | 0–3 intents per message: detect each one and tag its state (`NOW`, `LATER`, `DONE`, `DECLINED`) |
 | Labels | all 77 BANKING77 intents | 12 BANKING77 topics (6 action, 3 problem, 3 info) |
