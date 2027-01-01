@@ -1,6 +1,6 @@
 # Pilot: old against new writing instructions
 
-Prepared on 1 January 2027. **Nothing has been generated yet.** The run waits for the approval of Shai and Liza.
+Prepared and run on 1 January 2027, after the team approved this version: 24 messages for $0.084. **There is no result yet:** the blind sheet has not been filled in.
 
 **Question.** If the writer model gets only the facts of a situation, without topic names, state hints or usual terms, does it write messages that are still correct and sound more like customers?
 
