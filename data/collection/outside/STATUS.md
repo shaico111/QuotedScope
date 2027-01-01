@@ -1,30 +1,30 @@
 # QuotedScope · collection status
 
-**160 of 200 messages confirmed (80%) · 40 to go**
+**184 original messages received and published (92% of the 200-message collection target) · 16 more originals to reach the target**
 
-Last change recorded on 1 January 2027, 12:56 Israel time.
+Reconciled on 1 January 2027 after the 19:02 receipt of two further complete forms. This is a collection count, **not a count of accepted or scorable labels**.
 
-We have 37 distinct recipients. Twenty contributed confirmed messages and one submitted a first version awaiting revision. We are waiting for first replies from 15 people. One recipient is no longer being followed up. Seven people have assignments in more than one round.
+| Collection snapshot | Original messages | Review status |
+| --- | ---: | --- |
+| [Round 1, QS-01–20](round1/assignments.csv) | 160 | Historical confirmed collection, including 142 at the first handoff and 18 afterwards |
+| [QS-21](reviewed_26/) | 8 | Later original replies, already archived for review |
+| [QS-22 and QS-37](after_handoff_qs22_qs37/) | 16 | New originals: 9 ready for independent review (unlabelled), 5 require clarification, 2 context-empty diagnostics |
+| **Total received/published** | **184** | Not 184 accepted or scored |
 
-| Kits | Assignments sent | Confirmed messages | Pending items |
-| --- | ---: | ---: | ---: |
-| [QS-01–20](round1/assignments.csv) | 28 | 160 | 0 |
-| [QS-21–30](round2/) | 10 | 0 | 8 |
-| QS-31–37 | 6 | 0 | 0 |
-| **Total** | **44** | **160** | **8** |
+The previous 12:56 Israel time status snapshot recorded 160 confirmed originals, 37 distinct recipients, 44 dispatch assignments and eight pending QS-30 items. An intervening journal snapshot counted 168 originals (72 Hebrew, 48 Russian, 48 English). The latest repository evidence adds 16 Russian originals (eight each from QS-22 and QS-37) while retaining the older snapshots. The updated published-language totals are 72 Hebrew, 64 Russian and 48 English. The 17 feedback notes and the eight initial QS-30 drafts are excluded. No aggregate participant/dispatch status is inferred from the new files.
 
-The confirmed messages include 72 in Hebrew, 48 in Russian and 40 in English. [The first 142](../../processed/outside1/messages_and_ai_labels.json) and [the next 18](after_handoff/) remain separate. The 18 later messages were outside the original Claude labelling run. The 17 feedback notes are excluded.
+[The first 142](../../processed/outside1/messages_and_ai_labels.json), [the next 18](after_handoff/), [the QS-21 archived replies](reviewed_26/) and [new replies](after_handoff_qs22_qs37/) remain distinct. The later 42 originals (18 + 8 + 16) were outside the original Claude labelling run. [QS-31–37 questionnaires](qs31-37/) and [round 3 QS-38–52](round3/) are available; their presence does not imply that all were dispatched or answered.
 
 ## Recent assignments
 
-**QS-30** has eight draft items awaiting revision. Count each item once after review. **QS-37** is free.
+**QS-30** has eight draft items awaiting revision, excluded from the total. **QS-37** is assigned and has eight original replies in the new archive. The table below retains previously documented assignment statuses except where actual new published replies establish an update. The new writer identifiers stay unlinked pending the collection-key reconciliation.
 
 **QS-36 is closed.** Both assignments for P05 (QS-04B and QS-36) remain in the dispatch totals. No further replies are expected from P05. Track QS-34 only under P34.
 
-| Kit | Participant | Status | Confirmed | Pending |
+| Kit | Participant | Latest documented status | Received originals | Pending drafts |
 | --- | --- | --- | ---: | ---: |
-| QS-21 | P10 | Sent | 0 | 0 |
-| QS-22 | P24 | Sent | 0 | 0 |
+| QS-21 | P10 | Eight originals archived for review | 8 | 0 |
+| QS-22 | — | Eight originals received; see review flags | 8 | 0 |
 | QS-23 | P29 | Started, no replies yet | 0 | 0 |
 | QS-24 | P30 | Sent | 0 | 0 |
 | QS-25 | P31 | Sent | 0 | 0 |
@@ -39,11 +39,11 @@ The confirmed messages include 72 in Hebrew, 48 in Russian and 40 in English. [T
 | QS-34 | P34 | Agreed to participate | 0 | 0 |
 | QS-35 | P33 | Agreed to participate | 0 | 0 |
 | QS-36 | P05 | Closed, no follow-up | 0 | 0 |
-| QS-37 | — | Unassigned | 0 | 0 |
+| QS-37 | — | Eight originals received; see review flags | 8 | 0 |
 
 ## First round
 
-QS-18 remains the only first-round kit without a reply. P26 is working on QS-18 after an earlier QS-08 assignment. Of the 28 first-round recipients, 20 sent all eight replies, seven have yet to reply and one is no longer being followed up.
+QS-18 remains the only first-round kit without a reply. P26 is working on QS-18 after an earlier QS-08 assignment. At the 12:56 snapshot, 20 of the 28 first-round recipients had sent all eight replies, seven had yet to reply and one was no longer followed up; the table includes the later documented withdrawal of P24.
 
 | Kit | Participant | Status | Confirmed | Pending |
 | --- | --- | --- | ---: | ---: |
@@ -70,12 +70,12 @@ QS-18 remains the only first-round kit without a reply. P26 is working on QS-18 
 | QS-18 | P21 | Awaiting reply, also assigned QS-33 | 0 | 0 |
 | QS-18B | P22 | Awaiting reply, also assigned QS-26 | 0 | 0 |
 | QS-19 | P23 | Confirmed (HE) | 8 | 0 |
-| QS-19 | P24 | Awaiting reply, also assigned QS-22 | 0 | 0 |
+| QS-19 | P24 | Earlier assignment only; no longer followed up | 0 | 0 |
 | QS-20 | P25 | Confirmed (HE) | 8 | 0 |
 | QS-18 | P26 | In progress | 0 | 0 |
 | QS-18 | P27 | Awaiting reply, also assigned QS-29 | 0 | 0 |
 | QS-08C | P28 | Confirmed (HE) | 8 | 0 |
 
-[First-round coverage and counting rules](README.md) · [Round 2 questionnaires](round2/)
+[First-round coverage and counting rules](README.md) · [Round 2 questionnaires](round2/) · [QS-31–37](qs31-37/) · [Round 3 questionnaires](round3/)
 
-Each person counts once across rounds. A dispatch can include a file sent for forwarding. Revisions, acknowledgements, test runs and feedback never add to the confirmed total. This page tracks collection progress only.
+Each original reply counts once per person and item. A dispatch can include a file sent for forwarding. Revisions, acknowledgements, test runs and feedback never add to the original-message total. A received original is not necessarily accepted for scoring. This page tracks collection progress only.

@@ -8,7 +8,7 @@ What exists, what is published, and what the data can and cannot be used for.
 | Development, run2 | 93 = 40 for tuning + 53 for evaluation (29 single, 12 pairs) | all: [processed/run2/](processed/run2/) |
 | Test | 221 = 101 standard + 96 in 48 pairs + 24 written by us; 47 pairs are scored | [processed/test1/](processed/test1/): the 219 scored messages with answers, and all predictions |
 | Outside writers | 142 by 18 people, in Hebrew, Russian and English; 127 are scored | [processed/outside1/](processed/outside1/): messages without personal details, English text, **AI labels** and predictions. See files [23](../docs/post_midterm/23_outside_writers.md) and [24](../docs/post_midterm/24_outside_training.md) |
-| Outside writer collection | 18 additional messages after the 142-message handoff and subsequent collection rounds | [Current status](collection/outside/STATUS.md), [collection log](collection/outside/), [separate unlabelled messages](collection/outside/after_handoff/) and [QS-21 to QS-30](collection/outside/round2/) |
+| Outside writer collection | 184 received/published originals = 142 first handoff + 18 later round 1 + 8 QS-21 + 16 QS-22/QS-37; not 184 accepted/scorable | [Current status](collection/outside/STATUS.md), [collection log](collection/outside/), [18 later originals](collection/outside/after_handoff/), [reviewed 26](collection/outside/reviewed_26/), [16 new originals](collection/outside/after_handoff_qs22_qs37/), [QS-21–30](collection/outside/round2/), [QS-31–37](collection/outside/qs31-37/), [QS-38–52](collection/outside/round3/) |
 | BANKING77 source questions | 77 intents, [CC-BY-4.0](https://huggingface.co/datasets/PolyAI/banking77) | text downloaded by notebook 01, not copied here; labels, a few quoted questions and our split in [manifests/](manifests/) |
 | run1 (midterm) | 454 training messages with the older four states | counts only, see the [midterm report](../docs/midterm_report.md) |
 
@@ -80,7 +80,7 @@ An AI assistant checked our 24 messages against their assigned states; the wordi
 ## Limits
 
 - Run2 and test1: English, single messages, 12 intents, at most three matters. The text is synthetic, except 24 test messages that we wrote. All personal names in it are invented.
-- Outside1: written by 18 people from described situations. Personal details are replaced by placeholders. Its labels were written by AI agents.
+- Outside1: written by 18 people from described situations. Personal details are replaced by placeholders. Its labels were written by AI agents. The later 184-original collection archive has a separate review history; its 16 newest originals include 9 unlabelled ready for review, 5 requiring clarification and 2 diagnostic cases. No model score is implied by publication. The [40-message review handoff](../experiments/human_labels_40/review_handoff_20270101/) is mixed-method, pending team verification and formal label lock, not independent gold.
 - None of the data represents real customers of a bank.
 - The number of matters gives a hint about the state: `FULFILLED` and `REFUSED_CLOSED` never stand alone (0 of 89 one-matter bases, 0 of 195 one-matter texts across the training pool and 0 of 142 per arm).
 - 19 of 120 standard assignments failed the combined checks. Filtering may favour easier messages.

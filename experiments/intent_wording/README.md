@@ -85,6 +85,16 @@ We fitted the project's [TF-IDF and logistic regression baseline](../../scripts/
 
 The pilot tests whole rewrites. The examples were edited for clarity after a draft run. The outside messages informed their design, so these are exploratory results on previously examined data. We did not retrain Joint CF or test state prediction in this pilot.
 
+## Follow-up review artifacts (1 January 2027)
+
+- [24 author-reviewed V2 boundary members](boundary_labels_liza.jsonl): original 24 IDs and text hashes. Do not apply these labels to rewritten V3 texts based on IDs alone.
+- [V3 boundary handoff](boundary_review_v3/): 18 triplet examples and 58 boundary variants (24 main pair members and 34 controls), [shuffled reader input](boundary_review_v3/QuotedScope_Blind_Review_58_EN.jsonl), [reader report](boundary_review_v3/independent_review/README.md), and English design companion. The independent reader was an AI agent; this is descriptive review of artificial drafts, not an independent human evaluation or trained-model test. See the V3 handoff for explicit uncertainties and separate candidate readings.
+- [40-message review handoff](../human_labels_40/review_handoff_20270101/): 70 mixed-method assignments, 11 user-reviewed decisions and H04 unresolved, pending team verification. No formal lock or model comparison.
+- [12 GP card review](../generation_pilot/situation_review_20270101.md): seven approved edits are logged, not applied; the original situations and generation rules are unchanged. The GP launch (maximum $0.50) waits until both the 40-message handoff and the GP review and disputed items have been checked and agreed by the teammate and Claude.
+- [Urgency-aware concept](../urgency_pilot/): proposal only. Four prospective boundary cases (including "by Friday") remain pending; no verified 57-message diagnostic artifact or urgency generation exists in this handoff.
+
+The original 48-pair pilot discussed above and the follow-up V2/V3 reviews are distinct evidence. Do not treat review agreement as model test scores or use it to retroactively change v2 or the frozen test.
+
 ## Next experiment
 
 The [generator plan and prompts](generator.md) separate the writer's situation from the intended label. Existing [generation code](../../scripts/qs/pipeline_v2.py) already varies directness, but it also supplies label names, repeated definitions and explicit hints. Compare two ways of describing the same new situations to the writer. Hold training size, topic and state counts, seeds, steps and threshold-selection procedure fixed.

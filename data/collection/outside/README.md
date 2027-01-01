@@ -2,6 +2,10 @@
 
 **[Current status and assignments · QS-01 to QS-37](STATUS.md)**
 
+## Latest collection handoff · 1 January 2027
+
+[16 new QS-22/QS-37 originals](after_handoff_qs22_qs37/) contain eight Russian replies per form. The unlabelled originals and separate review index retain all 16: 9 ready for independent review, 5 requiring clarification and 2 context-empty diagnostics. No final labels or model scores were added. The 184 distinct published originals comprise the 160 historical round 1 originals, 8 QS-21 originals archived in the earlier reviewed-26 package, and these 16 new originals. This is a received/published count, not a finalized or scorable count. The 34 reviewed-26 versions and 16 reviewed-15 versions must not be counted again.
+
 ## Review of 26 later replies
 
 [Review instructions](reviewed_26/) · [Unlabelled texts](reviewed_26/messages.jsonl)
@@ -39,4 +43,4 @@ The [scenario table](round1/scenarios.csv) uses the first matching item ID as `p
 - `P` identifies a person in the collection log, including a possible recipient. `W` identifies a writer who submitted a message. These numbers serve different purposes. The name key stays private.
 - The [first 142 records](round1/outside1_index.csv) link the published `record_id` and writer to their kit and item. All 142 first messages matched the original-language texts in the published file exactly.
 - The [later batch](after_handoff/) has a separate text file and index. Keep scenarios and assignment data away from reviewers during independent labelling.
-- [Round 2](round2/) contains the 1 January dispatch list and corrected V2 files for chat and Word. The [status page](STATUS.md) tracks subsequent changes, including QS-31 through QS-37.
+- [Round 2](round2/) contains the 1 January dispatch list and corrected V2 files for chat and Word. [QS-31–37](qs31-37/) contains the earlier extension and scenario index; [round 3 QS-38–52](round3/) records the later kits and duplicate-comparison findings. The [status page](STATUS.md) tracks collection changes. Keep scenario and assignment material away from independent reviewers until their labels are saved.

@@ -25,7 +25,17 @@ so an early file can describe a plan that a later one changed. The final numbers
 | [23](23_outside_writers.md) | Follow-up after the test: messages by 18 outside writers, with AI labels |
 | [24](24_outside_training.md) | Follow-up after the test: training on messages by other people, with AI labels |
 | [25](../../experiments/intent_wording/README.md) | Follow-up on wording cues, 48 diagnostic pairs and a three-topic pilot |
+| [25 follow-up: V2](../../experiments/intent_wording/boundary_labels_liza.jsonl) | 24 author-reviewed V2 diagnostic members, separate from revised V3 inputs |
+| [25 follow-up: V3](../../experiments/intent_wording/boundary_review_v3/) | 18 triplet examples and 58 diagnostic variants; independent AI-reader analysis, not trained-model test results |
+| [40-message review](../../experiments/human_labels_40/review_handoff_20270101/) | 70 assignments; 11 user-reviewed decisions, H04 unresolved; no formal lock |
+| [GP situation review](../../experiments/generation_pilot/situation_review_20270101.md) | 12 cards reviewed, seven approved edits recorded but not applied |
+| [Urgency pilot concept](../../experiments/urgency_pilot/) | Prospective train-side matched design, not a run |
+| [Collection archive](../../data/collection/outside/) | 184 received original replies, including 16 new unscored originals |
 | [Supplement](../../results/supplementary/analysis.md) | Recomputed secondary measures and exploratory analyses |
+
+## Status of the follow-up work
+
+The 40-message handoff and 12 GP situation-card decisions both await verification by the project teammate and agreement with Claude on disputed boundaries. No formal reference-label lock or new trained-model evaluation has occurred. The separate GP generation run (maximum $0.50) remains conditional on both reviews and disputes being checked; if a decision still needs the reviewer, wait. Nothing in this index authorizes a run. The prospective four boundary cases, including the "by Friday" timing case, remain pending; no verified 57-message diagnostic artifact is recorded. No urgency-pilot generation has taken place.
 
 ## Decisions that shaped the method
 
