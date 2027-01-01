@@ -17,10 +17,11 @@ One person fills a blind sheet: which text of each pair is more natural, and whe
 | --- | --- |
 | 10 to 12, and a real advantage | go on to the larger stage |
 | 10 to 12, no real advantage | stop |
+| 10 to 12, but fewer than 8 pairs with both messages valid | inconclusive, do not go on |
 | 8 or 9 | fix the prompt once and use 12 other situations |
 | 7 or fewer | stop |
 
-A real advantage means both: among the pairs where both messages are valid, the new text is chosen as more natural more often than the old one, and the usual words of the three information topics appear at most half as often. With 12 pairs this is a decision rule, not a statistical test.
+A real advantage means both: among the pairs where both messages are valid, the new text is chosen as more natural more often than the old one, and the usual words of the three information topics appear at most half as often. Both are counted only in pairs where both messages are valid. Failed messages are listed separately. With 12 pairs this is a decision rule, not a statistical test.
 
 ## Run
 

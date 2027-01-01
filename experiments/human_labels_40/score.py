@@ -4,7 +4,7 @@ r"""Score the human labels of 40 outside messages. CPU only, no training.
     python -m experiments.human_labels_40.score final FOLDER     2: people against AI labels, then A, B and C with the human labels
 
 FOLDER holds one sheet per labeller (NAME.xlsx), key.json, assignment_v2.json and, after the discussion, decided.json
-({"H01": {"request_refund": "ACTIVE"}, "H02": null}; null = left out). The folder stays local until everybody has finished.
+({"H01": {"request_refund": "ACTIVE"}, "H02": null}; null = left out). A decision replaces the automatic answer of any message. The folder stays local until everybody has finished.
 
 Rules fixed before any label came back: the 10 shared messages by majority of the complete answer; the others by
 one of the two first labellers ("primary"). The second labels of the third person, who had worked with the messages before,
@@ -95,6 +95,18 @@ def final_answer(i: str, sheets: dict, shared: set, primary: list) -> dict | Non
     return got[0] if len(got) == 1 and isinstance(got[0], dict) else None
 
 
+def settle(automatic: dict, decided: dict) -> dict:
+    """The decisions of the team go before the automatic choice, for every message. None = left out."""
+    unknown, missing = set(decided) - set(automatic), {i for i, a in automatic.items() if a is None} - set(decided)
+    if unknown or missing:
+        raise SystemExit(f"decided.json: unknown {sorted(unknown)}, still to decide {sorted(missing)}")
+    for i, a in decided.items():
+        bad = [t for t, s in (a or {}).items() if t != "other" and (t not in TYPE_OF or s not in ALLOWED[TYPE_OF[t]])]
+        if bad:
+            raise SystemExit(f"decided.json: {i} has an impossible answer for {', '.join(bad)}")
+    return {**automatic, **decided}
+
+
 def agreement(sheets: dict) -> None:
     for a, b in combinations(sheets, 2):
         both = [i for i in sheets[a] if i in sheets[b] and OWN not in (sheets[a][i], sheets[b][i])]
@@ -139,9 +151,7 @@ def main(step: str, folder: Path) -> None:
         return
     path = folder / "decided.json"
     decided = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    if set(decided) != set(open_):
-        raise SystemExit("decided.json must hold exactly the messages to discuss: " + ", ".join(open_))
-    human = {key[i]: topics(a) for i, a in {**human, **decided}.items() if a is not None}
+    human = {key[i]: topics(a) for i, a in settle(human, decided).items() if a is not None}
     ai, runs, _ = O.load()
     ai = [r for r in ai if r["record_id"] in human]
     of_ai = {r["record_id"]: {x["label"]: x["state"] for x in r["intents"]} for r in ai}

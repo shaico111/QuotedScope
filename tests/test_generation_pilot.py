@@ -111,3 +111,22 @@ def test_one_cap_for_all_versions(tmp_path, monkeypatch):
     assert G.spent_before() == pytest.approx(0.55) and G.folder() != old
     with pytest.raises(PermissionError, match="all versions"):
         G.generate(ROWS, G.fingerprint(ROWS))
+
+
+def test_empty_messages_do_not_count_as_fewer_usual_words():
+    side = G.sides(ROWS)
+    res = [{"id": s["id"], "arm": a, "message": "exchange rate, top up, countries" if a == "old" or k < 10 else " ", "reader_agrees": True,
+            "first_attempt_ok": True, "versions": [{"issues": []}]} for k, s in enumerate(ROWS) for a in G.ARMS]
+    natural, meaning = {i: side[i].index("new") + 1 for i in side}, {(i, n): "yes" for i in side for n in (1, 2)}
+    out = G.decide(ROWS, res, natural, meaning)
+    assert out["old"]["usual_words"] == out["new"]["usual_words"] and out["decision"].startswith("stop: no real")
+    assert out["new"]["valid"] == 10 and set(out["new"]["failed"].values()) == {"no message"}
+
+
+def test_too_few_valid_pairs_are_inconclusive():
+    side = G.sides(ROWS)
+    res = [{"id": s["id"], "arm": a, "message": "exchange rate" if a == "old" else "x", "reader_agrees": True, "first_attempt_ok": True,
+            "versions": [{"issues": []}]} for s in ROWS for a in G.ARMS]
+    meaning = {(s["id"], n): "no" if side[s["id"]][n - 1] == "old" and k >= 7 else "yes" for k, s in enumerate(ROWS) for n in (1, 2)}
+    out = G.decide(ROWS, res, {i: side[i].index("new") + 1 for i in side}, meaning)
+    assert out["new"]["valid"] == 12 and out["decision"].startswith("inconclusive")

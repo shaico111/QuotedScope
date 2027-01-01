@@ -27,6 +27,15 @@ def test_contradicting_rows_are_reported(bad):
         H.answer(bad)
 
 
+def test_a_decision_goes_before_the_automatic_answer():
+    fulfilled = {"transaction_charged_twice": "FULFILLED"}
+    out = H.settle({"H01": {"change_pin": "ACTIVE"}, "H07": {"request_refund": "FULFILLED"}, "H04": None}, {"H07": fulfilled, "H04": None})
+    assert out == {"H01": {"change_pin": "ACTIVE"}, "H07": fulfilled, "H04": None}
+    for bad in ({}, {"H04": None, "H99": None}, {"H04": {"change_pin": "done"}}):
+        with pytest.raises(SystemExit):
+            H.settle({"H04": None}, bad)
+
+
 def test_final_answer():
     a, b = {"change_pin": "ACTIVE"}, {"change_pin": "UNWANTED"}
     f = lambda d, n, l, shared: H.final_answer("H01", {p: {} if x == 0 else {"H01": x} for p, x in zip("abc", (d, n, l))}, {"H01"} if shared else set(), ["a", "b"])  # noqa: E731, E741

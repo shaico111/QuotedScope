@@ -28,7 +28,7 @@ from scripts.qs import pipeline_v2 as P
 
 HERE = Path(__file__).resolve().parent
 NAME, CAP, ARMS = "genpilot1", 0.50, ("old", "new")
-RULES = {"go": 10, "fix_once": 8, "of": 12, "natural": "only pairs where both messages are valid"}
+RULES = {"go": 10, "fix_once": 8, "of": 12, "compare": "only pairs where both messages are valid", "pairs": 8}
 # valid messages of the new arm: >= 10 go, 8-9 one fix and 12 other situations, else stop
 # The usual words of a topic. Kept apart from the decision for 9 topics; for the 3 information topics these are the
 # patterns of experiments/intent_wording/validate.py.
@@ -255,7 +255,7 @@ def models(rows: list[dict]) -> None:
 
 
 def usual_words(rows: list[dict], messages: dict) -> dict:
-    """How often the text about a topic uses the usual words of that topic: (used, all), information topics apart."""
+    """Only for rows with a valid message in both arms: an empty text has no usual words either. How often the text about a topic uses the usual words of that topic: (used, all), information topics apart."""
     out = {}
     for group, labels in (("information topics", INFO), ("other topics", tuple(x for x in USUAL if x not in INFO))):
         hits = [bool(re.search(USUAL[x["label"]], messages.get(s["id"]) or "", re.I)) for s in rows
@@ -271,13 +271,16 @@ def decide(rows: list[dict], res: list[dict], natural: dict, meaning: dict) -> d
     by = {(r["id"], r["arm"]): r for r in res}
     for arm in ARMS:
         human = {s["id"]: str(meaning[s["id"], side[s["id"]].index(arm) + 1]).lower() for s in rows}
-        ok = {i for i, v in human.items() if v == "yes" and by[i, arm]["message"]}
+        ok = {i for i, v in human.items() if v == "yes" and (by[i, arm]["message"] or "").strip()}
         good[arm], mine = ok, [by[s["id"], arm] for s in rows]
         out[arm] = {"valid": len(ok), "attempts": sum(len(r["versions"]) for r in mine),
                     "rejected_attempts": {f"{r['id']} v{n}": v["issues"] for r in mine for n, v in enumerate(r["versions"], 1) if v["issues"]}, "reader_agrees": sum(by[s["id"], arm]["reader_agrees"] for s in rows),
                     "first_attempt_ok": sum(by[s["id"], arm]["first_attempt_ok"] for s in rows),
-                    "to_discuss": sorted(i for i in human if (i in ok) != by[i, arm]["reader_agrees"] or human[i] == "unsure"),
-                    "usual_words": usual_words(rows, {s["id"]: by[s["id"], arm]["message"] for s in rows})}
+                    "failed": {i: "no message" if not (by[i, arm]["message"] or "").strip() else f"meaning: {human[i]}" for i in human if i not in ok},
+                    "to_discuss": sorted(i for i in human if (i in ok) != by[i, arm]["reader_agrees"] or human[i] == "unsure")}
+    pairs = [s for s in rows if s["id"] in good["old"] & good["new"]]
+    for arm in ARMS:
+        out[arm]["usual_words"] = usual_words(pairs, {s["id"]: by[s["id"], arm]["message"] for s in pairs})
     votes = [side[i][int(v) - 1] if str(v) in "12" else "same" for i, v in natural.items()
              if i in good["old"] and i in good["new"]]             # a wrong message cannot win on style
     out["more_natural"] = {**{a: votes.count(a) for a in (*ARMS, "same")}, "pairs_with_both_valid": len(votes)}
@@ -286,6 +289,7 @@ def decide(rows: list[dict], res: list[dict], natural: dict, meaning: dict) -> d
               and out["old"]["usual_words"]["information topics"][0] > 0)
     n = out["new"]["valid"]
     out["decision"] = ("stop" if n < RULES["fix_once"] else "fix the prompt once, then 12 other situations" if n < RULES["go"]
+                       else "inconclusive: too few pairs with both messages valid, do not go on" if len(pairs) < RULES["pairs"]
                        else "go on" if better else "stop: no real advantage over the old instructions")
     return out
 
