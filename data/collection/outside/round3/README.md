@@ -14,7 +14,8 @@ Half of the situations have one matter, 45 have two and 15 have three. The descr
 
 - [scenarios.csv](scenarios.csv) holds the texts in Hebrew, Russian and English. Keep it away from anyone who labels the replies.
 - The intended answers are not in the repository. Label each reply from its own text.
-- The situations were compared with the 240 of rounds 1 and 2 by text similarity. QS-31 to QS-37 are not in the repository, so they were not compared.
+- The initial comparison covered QS-01 to QS-30. We also compared the 120 situations here with all 56 in [QS-31 to QS-37](../qs31-37/scenarios.csv). None of the 6,720 pairs per language matched after normalizing Unicode, case, punctuation and spacing.
+- We ranked pairs by TF-IDF cosine similarity on character four-grams in each language. Some stories overlap despite different wording. For example, K37-02 and K40-01 both describe a double charge followed by a bank refusal and a cash repayment by the merchant. Consider this overlap when splitting examples for evaluation.
 
 | Kit | Three languages | Word |
 | --- | --- | --- |
