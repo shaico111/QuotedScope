@@ -62,7 +62,8 @@ def test_repair_of_the_new_arm_names_no_topic():
     for s in ROWS:
         issues = [f"the reader did not find the matter `{x['label']}` (x)" for x in s["old_assignment"]["intents"]]
         text = G.repair_prompt(s, "new", "text", [*issues, "the reader found an unintended matter `exchange_rate` (x)"])[1]["content"]
-        assert not any(label in text for label in G.USUAL) and all(p in text for p in s["plain_matters"])
+        assert not any(label in text for label in G.USUAL) and all(G.neutral(p) in text for p in s["plain_matters"])
+        assert not any(G.re.search(usual, text, G.re.I) for usual in G.USUAL.values())
 
 
 def test_generation_needs_the_right_approval():

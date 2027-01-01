@@ -59,7 +59,14 @@ def load() -> list[dict]:
 
 def card_text(card: dict) -> str:
     return (f"Why they write: {card['reason_to_write']}\nWhat happened: {card['facts']}\n"
-            f"What they want: {card['desired_outcome']}\nAlso true: {card['other_context']}")
+            f"What they want: {card['desired_outcome']}" + (f"\nAlso true: {card['other_context']}" if card["other_context"] else ""))
+
+
+def neutral(text: str) -> str:
+    """A planned matter without the usual words of its topic, for the repair prompt of the new arm."""
+    for usual, plain in ((r"\bchange the PIN\b", "change the digits for the card"), (r"\ba new PIN\b", "new digits"), (r"\bclosed\b", "shut")):
+        text = re.sub(usual, plain, text)
+    return text
 
 
 def first_prompt(s: dict, arm: str) -> list[dict]:
@@ -81,7 +88,7 @@ def repair_prompt(s: dict, arm: str, message: str, issues: list[str]) -> list[di
     lines = []                                                     # no topic name may reach the writer
     for x, plain in zip(s["old_assignment"]["intents"], s["plain_matters"]):
         if any(f"`{x['label']}`" in i for i in issues):
-            lines.append(f"- This was not clear: {plain}")
+            lines.append(f"- This was not clear: {neutral(plain)}")
     if any("extra banking matter" in i or "unintended matter" in i for i in issues):
         lines.append("- It seemed to ask the bank for something that the person does not want.")
     if any(i.startswith("length") for i in issues):
@@ -125,7 +132,7 @@ def one(run, s: dict, arm: str) -> dict:
 
 
 def fingerprint(rows: list[dict]) -> str:
-    parts = [rows, [[first_prompt(s, a) for a in ARMS] for s in rows], NEW_REPAIR, RULES, USUAL, P.reader_prompt("x"), v1.WRITER, v1.READER]
+    parts = [rows, [[first_prompt(s, a) for a in ARMS] for s in rows], NEW_REPAIR, [neutral(p) for s in rows for p in s["plain_matters"]], RULES, USUAL, P.reader_prompt("x"), v1.WRITER, v1.READER]
     return hashlib.sha256(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
 
 
@@ -135,6 +142,7 @@ def check(rows: list[dict]) -> None:
     assert {x["state"] for s in rows for x in s["old_assignment"]["intents"]} == set(P.STATES), "every state appears"
     for s in rows:
         spec = s["old_assignment"]
+        assert not any(re.search(usual, neutral(p), re.I) for p in s["plain_matters"] for usual in USUAL.values()), s["id"]
         assert spec["pool"] == "train" and len(s["plain_matters"]) == spec["k"] == len(spec["intents"])
         for text in (card_text(s["card"]), first_prompt(s, "new")[1]["content"]):
             for label, usual in USUAL.items():
