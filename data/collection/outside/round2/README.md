@@ -1,10 +1,10 @@
 # Round 2 · QS-21 to QS-30
 
-**Plan as of 1 January 2027.** We prepared ten V2 kits, each with eight situations. Participation and delivery are unconfirmed. No replies from this round are included in the 160 already collected.
+**[Current collection status](../STATUS.md)** · The 1 January 2027 dispatch list below includes all ten kits. Each kit has eight situations.
 
 Use **one file per person**. Send the **three-language TXT** by default. Participants choose one language at the start. The single-language chat files and offline Word file contain the same eight situations. All 80 new descriptions differ from the first round and from one another in each language.
 
-| Kit | Proposed participant | Chat with language choice | Single-language chat | Offline |
+| Kit | Participant | Chat with language choice | Single-language chat | Offline |
 | --- | --- | --- | --- | --- |
 | QS-21 | P10 | [TXT · HE / RU / EN](chat/HE_RU_EN/QS_21_Chat_HE_RU_EN_V2.txt) | [HE](chat/HE/QS_21_HE_CHAT_V2.txt) · [RU](chat/RU/QS_21_RU_CHAT_V2.txt) · [EN](chat/EN/QS_21_EN_CHAT_V2.txt) | [Word](word/QS_21_V2.docx) |
 | QS-22 | P24 | [TXT · HE / RU / EN](chat/HE_RU_EN/QS_22_Chat_HE_RU_EN_V2.txt) | [HE](chat/HE/QS_22_HE_CHAT_V2.txt) · [RU](chat/RU/QS_22_RU_CHAT_V2.txt) · [EN](chat/EN/QS_22_EN_CHAT_V2.txt) | [Word](word/QS_22_V2.docx) |
@@ -15,9 +15,9 @@ Use **one file per person**. Send the **three-language TXT** by default. Partici
 | QS-27 | P32 | [TXT · HE / RU / EN](chat/HE_RU_EN/QS_27_Chat_HE_RU_EN_V2.txt) | [HE](chat/HE/QS_27_HE_CHAT_V2.txt) · [RU](chat/RU/QS_27_RU_CHAT_V2.txt) · [EN](chat/EN/QS_27_EN_CHAT_V2.txt) | [Word](word/QS_27_V2.docx) |
 | QS-28 | P09 | [TXT · HE / RU / EN](chat/HE_RU_EN/QS_28_Chat_HE_RU_EN_V2.txt) | [HE](chat/HE/QS_28_HE_CHAT_V2.txt) · [RU](chat/RU/QS_28_RU_CHAT_V2.txt) · [EN](chat/EN/QS_28_EN_CHAT_V2.txt) | [Word](word/QS_28_V2.docx) |
 | QS-29 | P27 | [TXT · HE / RU / EN](chat/HE_RU_EN/QS_29_Chat_HE_RU_EN_V2.txt) | [HE](chat/HE/QS_29_HE_CHAT_V2.txt) · [RU](chat/RU/QS_29_RU_CHAT_V2.txt) · [EN](chat/EN/QS_29_EN_CHAT_V2.txt) | [Word](word/QS_29_V2.docx) |
-| QS-30 | **Open** · one of P21, P33, P34 | [TXT · HE / RU / EN](chat/HE_RU_EN/QS_30_Chat_HE_RU_EN_V2.txt) | [HE](chat/HE/QS_30_HE_CHAT_V2.txt) · [RU](chat/RU/QS_30_RU_CHAT_V2.txt) · [EN](chat/EN/QS_30_EN_CHAT_V2.txt) | [Word](word/QS_30_V2.docx) |
+| QS-30 | P35 | [TXT · HE / RU / EN](chat/HE_RU_EN/QS_30_Chat_HE_RU_EN_V2.txt) | [HE](chat/HE/QS_30_HE_CHAT_V2.txt) · [RU](chat/RU/QS_30_RU_CHAT_V2.txt) · [EN](chat/EN/QS_30_EN_CHAT_V2.txt) | [Word](word/QS_30_V2.docx) |
 
-**QS-30 is one open place.** Offer it to the first reserve candidate who agrees. If all three decline, recruit one more person. The [assignment table](assignments.csv) preserves the numbering of the 12 candidates. Six people already have a first-round ID. The other six receive P29–P34 in list order. A candidate only counts as a writer once a reply arrives.
+The [dispatch snapshot](assignments.csv) preserves the original candidate numbers. P35 took QS-30. The three previous reserves received other assignments. The responses column counts confirmed items only. See the [live status](../STATUS.md) for later updates.
 
 ## Collection procedure
 

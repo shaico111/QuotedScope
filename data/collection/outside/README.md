@@ -1,21 +1,22 @@
 # Outside writers · collection log
 
-**1 January 2027** · We have received **160 messages from 20 writers**. The first 142 are in the published analysis. The other 18 arrived later. Ten more kits are ready for a second round.
+**[Current status and assignments · QS-01 to QS-37](STATUS.md)**
+
+## First-round snapshot · 1 January 2027
 
 | Collection stage | Writers | HE | RU | EN | Messages |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [31 December handoff](../../processed/outside1/messages_and_ai_labels.json) | 18 | 56 | 46 | 40 | 142 |
 | [After the handoff](after_handoff/) | 3, including one returning writer | 16 | 2 | 0 | 18 |
-| Total so far | 20 distinct | 72 | 48 | 40 | 160 |
-| [QS-21 to QS-30](round2/) · planned | 0 confirmed | 0 | 0 | 0 | 0 |
+| Round 1 total | 20 distinct | 72 | 48 | 40 | 160 |
 
 The first [outside-writer analysis](../../../docs/post_midterm/23_outside_writers.md) used 142 messages and scored 127. The **18 later messages were outside that Claude labelling run**. They have no labels or scores here. The locked test, training data and published results are unchanged.
 
 ## Round 1 · QS-01 to QS-20
 
-[Assignments](round1/assignments.csv) list the current kit for each of 28 recipients. Twenty returned all eight messages and eight have yet to respond. We count the first message per person and item once. Revisions, resends and feedback do not increase the total. These are responses to fictional situations.
+[Assignments](round1/assignments.csv) show the first-round kits for 28 recipients. Twenty returned all eight messages. P26 switched from QS-08 to QS-18 before replying. We count the first message per person and item once. Revisions, resends and feedback do not increase the total. These are responses to fictional situations.
 
-| Measure | At handoff | Now |
+| Measure | At handoff | Round 1 snapshot |
 | --- | ---: | ---: |
 | Messages | 142 | 160 |
 | Numbered items with a reply, out of 160 | 142 | 152 |
@@ -30,4 +31,4 @@ The [scenario table](round1/scenarios.csv) uses the first matching item ID as `p
 - `P` identifies a person in the collection log, including a possible recipient. `W` identifies a writer who submitted a message. These numbers serve different purposes. The name key stays private.
 - The [first 142 records](round1/outside1_index.csv) link the published `record_id` and writer to their kit and item. All 142 first messages matched the original-language texts in the published file exactly.
 - The [later batch](after_handoff/) has a separate text file and index. Keep scenarios and assignment data away from reviewers during independent labelling.
-- [Round 2](round2/) contains the proposed assignments and the corrected V2 files for chat and Word. The nine proposed assignments could yield 72 replies. Filling the remaining place would bring the maximum to 80.
+- [Round 2](round2/) contains the 1 January dispatch list and corrected V2 files for chat and Word. The [status page](STATUS.md) tracks subsequent changes, including QS-31 through QS-37.
