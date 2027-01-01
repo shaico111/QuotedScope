@@ -297,23 +297,13 @@ How the project changed after feedback: [since the proposal](docs/changes_since_
 ## Team
 
 Liza and Shai worked on every part together, in meetings and on Discord: the task and label rules, the data, the models, the experiments, the slides and the documents.
-We worked on the code together, mostly on Shai's computer, so most commits carry Shai's name. They do not show who did what.
+We worked on the code together, mostly on one computer, so the names on the commits do not show who did what.
 
 We chose the task, set the label rules, made the decisions, wrote and labelled test messages, and checked the work. We are responsible for all of it.
 
 **AI assistance.** Under our direction, an AI assistant (Claude) wrote much of the code and first drafts of the documents.
 
-| | Liza | Shai |
-| --- | --- | --- |
-| Generated test messages labelled | 128 | 129 |
-| ... of which the same 60, to measure agreement | 60 | 60 |
-| Test messages written | 12 | 12 |
-| Messages of the other author labelled | 12 | 12 |
-
-Parts that one of us led:
-
-- **Liza:** the first README and work plan, the check of our label types for all 77 BANKING77 intents, separate experiments with generation and annotation in December, two scoring rules of the test lock, and a review of the answers notebook that led to three fixes.
-- **Shai:** running the generation, the training and the final test, the rule for “not yet” messages, and making messages that we wrote ourselves a fixed part of the test.
+We shared the work on the test equally. Each of us wrote 12 test messages and labelled the 12 of the other. We labelled 128 and 129 of the 197 generated test messages, of which the same 60 to measure agreement.
 
 Language models wrote and checked the generated messages, as described above.
 
