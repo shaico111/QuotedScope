@@ -3,8 +3,8 @@ r"""Score the human labels of 40 outside messages. CPU only, no training.
     python -m experiments.human_labels_40.score agree FOLDER     1: agreement between the people. Reads no AI label and no prediction
     python -m experiments.human_labels_40.score final FOLDER     2: people against AI labels, then A, B and C with the human labels
 
-FOLDER holds one sheet per labeller (NAME.xlsx), key.json, assignment_v2.json and, after the discussion, decided.json
-({"H01": {"request_refund": "ACTIVE"}, "H02": null}; null = left out). A decision replaces the automatic answer of any message. The folder stays local until everybody has finished.
+FOLDER holds one sheet per labeller (NAME.xlsx), key.json, assignment_v2.json. The decisions after the discussion are in
+decided.json next to this file ({"H01": {"request_refund": "ACTIVE"}, "H02": null}; null = left out). A decision replaces the automatic answer of any message. The folder stays local until everybody has finished.
 
 Rules fixed before any label came back: the 10 shared messages by majority of the complete answer; the others by
 one of the two first labellers ("primary"). The second labels of the third person, who had worked with the messages before,
@@ -149,7 +149,7 @@ def main(step: str, folder: Path) -> None:
     print(f"clear human answer: {len(human) - len(open_)} of {len(human)}; to discuss: {', '.join(open_) or 'none'}")
     if step == "agree":
         return
-    path = folder / "decided.json"
+    path = Path(__file__).with_name("decided.json")
     decided = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     human = {key[i]: topics(a) for i, a in settle(human, decided).items() if a is not None}
     ai, runs, _ = O.load()

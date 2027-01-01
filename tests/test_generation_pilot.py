@@ -130,3 +130,15 @@ def test_too_few_valid_pairs_are_inconclusive():
     meaning = {(s["id"], n): "no" if side[s["id"]][n - 1] == "old" and k >= 7 else "yes" for k, s in enumerate(ROWS) for n in (1, 2)}
     out = G.decide(ROWS, res, {i: side[i].index("new") + 1 for i in side}, meaning)
     assert out["new"]["valid"] == 12 and out["decision"].startswith("inconclusive")
+
+
+def test_reviewed_cards_and_their_prompts():
+    card = {s["id"]: s["card"] for s in ROWS}
+    assert {i for i, c in card.items() if not c["other_context"]} == {"GP03", "GP05", "GP07", "GP08", "GP11", "GP12"}
+    assert "monthly fee" in card["GP06"]["facts"] and "shut their account" in card["GP06"]["facts"]
+    for s in ROWS:
+        issues = [f"the reader did not find the matter `{x['label']}` (x)" for x in s["old_assignment"]["intents"]]
+        for arm in G.ARMS:
+            for prompt in (G.first_prompt(s, arm), G.repair_prompt(s, arm, "text", issues)):
+                text = prompt[1]["content"]
+                assert s["card"]["facts"] in text and ("Also true:" in text) == bool(s["card"]["other_context"])

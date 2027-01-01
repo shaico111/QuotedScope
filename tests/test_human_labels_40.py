@@ -43,3 +43,10 @@ def test_final_answer():
     assert f(H.UNCLEAR, H.UNCLEAR, a, True) is None
     assert f(a, 0, b, False) == a                # the third person's second label does not decide
     assert f(H.UNCLEAR, 0, a, False) is None and f(H.OWN, 0, a, False) is None
+
+
+def test_saved_decisions_are_possible_answers():
+    import json
+    saved = json.loads(Path(H.__file__).with_name("decided.json").read_text(encoding="utf-8"))
+    assert len(saved) == 16 and [i for i, a in saved.items() if a is None] == ["H04"]
+    assert H.settle(dict.fromkeys(saved), saved) == saved

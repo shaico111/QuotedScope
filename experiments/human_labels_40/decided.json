@@ -1,0 +1,18 @@
+{
+ "H02": {"declined_card_payment": "ACTIVE", "other": 1},
+ "H04": null,
+ "H05": {"activate_my_card": "UNWANTED", "transaction_charged_twice": "CONTESTED"},
+ "H06": {"declined_card_payment": "ACTIVE", "country_support": "ACTIVE"},
+ "H07": {"transaction_charged_twice": "FULFILLED"},
+ "H10": {"cancel_transfer": "ACTIVE", "exchange_rate": "ACTIVE"},
+ "H13": {"declined_card_payment": "ACTIVE", "other": 1},
+ "H17": {"edit_personal_details": "UNWANTED"},
+ "H18": {"other": 1},
+ "H24": {"change_pin": "REVERSAL", "country_support": "DEFERRED"},
+ "H28": {"activate_my_card": "REVERSAL", "exchange_rate": "ACTIVE"},
+ "H29": {"edit_personal_details": "REVERSAL"},
+ "H31": {"cancel_transfer": "REVERSAL", "transaction_charged_twice": "ACTIVE", "exchange_rate": "ACTIVE"},
+ "H33": {"declined_card_payment": "ACTIVE"},
+ "H36": {"top_up_limits": "DEFERRED", "change_pin": "REVERSAL"},
+ "H38": {"edit_personal_details": "ACTIVE", "terminate_account": "FULFILLED"}
+}

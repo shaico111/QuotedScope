@@ -69,7 +69,7 @@
    "reason_to_write": "They are getting ready for a drive next month.",
    "facts": "On Saturday the till at a garden centre would not take their card. The bank found a fault and fixed it, and they have since paid there without trouble. Next month they drive through Serbia and North Macedonia.",
    "desired_outcome": "They are grateful for the repair and need nothing more on it. They want to know today whether they can pay with this card at shops and petrol stations on the way.",
-   "other_context": "They are towing a trailer."
+   "other_context": ""
   },
   "plain_matters": [
    "The failed garden centre payment has been solved by the bank and nothing more is needed.",
@@ -150,7 +150,7 @@
    "reason_to_write": "They have just noticed a mistake of their own.",
    "facts": "They had asked the bank to stop £250 on its way to their brother-in-law, and yesterday the bank stopped it. They had misread a name on the list. This payment was right all along. Their daughter has also seen the four digits they type at the till.",
    "desired_outcome": "They want the £250 to go to the brother-in-law after all. They also want different digits for the card.",
-   "other_context": "The daughter is twelve."
+   "other_context": ""
   },
   "plain_matters": [
    "The bank already stopped the £250, and the writer wants that undone so that the money goes out.",
@@ -188,7 +188,7 @@
   "id": "GP06",
   "card": {
    "reason_to_write": "Something they told the bank last week no longer holds.",
-   "facts": "Last week they told the bank to shut their account, because a new employer wanted to pay them somewhere else. The job fell through. The account is still open and the bank has not done anything yet.",
+   "facts": "Last week they asked the bank to shut their account because the bank had introduced a monthly fee. The bank has since removed the fee. The account is still open, and the bank has not acted on the request yet.",
    "desired_outcome": "They want to keep the account and want the bank to drop last week's instruction.",
    "other_context": "They have been with the bank for nine years."
   },
@@ -224,7 +224,7 @@
    "reason_to_write": "They are out of pocket for something that never came.",
    "facts": "In March they paid £68 by card for a folding table. It never arrived and the shop does not answer. Separately, they once sent £40 to the wrong cousin and asked the bank to stop it. The bank said no. The cousin has since handed them the £40 in cash.",
    "desired_outcome": "They want the bank to get them the £68 back. They want nothing more done about the £40.",
-   "other_context": "The table was for a camping weekend."
+   "other_context": ""
   },
   "plain_matters": [
    "The writer wants the £68 for the table back now.",
@@ -265,7 +265,7 @@
    "reason_to_write": "They are standing next to the machine and are short of cash.",
    "facts": "They asked the cash machine at the library for £120. Five £20 notes came out. The account shows £120 taken.",
    "desired_outcome": "They want the bank to find out what happened to the other £20 and put it right.",
-   "other_context": "Their bus leaves in ten minutes."
+   "other_context": ""
   },
   "plain_matters": [
    "The machine paid out £100 instead of £120, and the writer wants this looked into now."
@@ -371,7 +371,7 @@
    "reason_to_write": "They have sold a car and the money has to come into this account.",
    "facts": "The bank corrected the spelling of their surname, and the last letter was addressed properly. They now have £4,000 in an account elsewhere. In August a cash machine gave them £50 instead of £70. The bank looked into it and rejected the claim. The shop that runs the machine has since paid them the £20.",
    "desired_outcome": "They are glad about the surname and need nothing more on it. They want to know whether the £4,000 can be added in one go or has to be split. They want nothing more done about the £20.",
-   "other_context": "The buyer of the car paid quickly."
+   "other_context": ""
   },
   "plain_matters": [
    "The surname has been corrected and nothing more is needed.",
@@ -420,7 +420,7 @@
    "reason_to_write": "They are putting their payments in order before renting a cabin.",
    "facts": "The cabin costs 5,000 Czech koruna, to be paid by card. Separately, they sent £200 to a window cleaner yesterday, and it will only reach him on Friday. He has a new account number, and tomorrow they will send him the same sum there. They had also asked for different digits for their card. The bank said no, because the card was blocked. The block has since been lifted.",
    "desired_outcome": "They want to know today how many pounds the bank would take for the cabin. Once tomorrow's payment to the window cleaner has gone out, the bank should stop the first one. They want the new digits after all.",
-   "other_context": "The cabin is for a walking holiday."
+   "other_context": ""
   },
   "plain_matters": [
    "The writer asks now how the bank converts koruna into pounds.",
