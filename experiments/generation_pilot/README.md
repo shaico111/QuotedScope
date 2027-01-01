@@ -5,7 +5,7 @@ Prepared on 1 January 2027. **Nothing has been generated yet.** The run waits fo
 **Question.** If the writer model gets only the facts of a situation, without topic names, state hints or usual terms, does it write messages that are still correct and sound more like customers?
 
 - **Situations.** [situations.json](situations.json) holds 12. Topics and states come from 12 assignments of the training data; the facts are new. All 12 topics and all 7 states appear.
-- **old**: the writer prompt of the training data plus these facts. **new**: the same facts as private notes, based on the [generation changes](https://github.com/shaico111/QuotedScope/blob/analysis/intent-wording/experiments/intent_wording/generator.md).
+- **old**: the writer prompt of the training data plus these facts. **new**: the same facts as private notes, based on the [generation changes](../intent_wording/generator.md).
 - **Equal for both**: generator, facts, style, tone, one repair at most, reader and checks. Checks that look for particular words are recorded but reject nothing.
 - **Not exactly the old process.** The old prompt never had concrete facts, so the old arm may come out better here than in the original data.
 
