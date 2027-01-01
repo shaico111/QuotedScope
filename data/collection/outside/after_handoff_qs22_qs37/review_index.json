@@ -1,0 +1,146 @@
+[
+  {
+    "message_id": "jan01-batch2-001",
+    "kit": "QS-37",
+    "item": 4,
+    "scenario_id": "K37-04",
+    "writer_group": "B",
+    "status": "requires_clarification",
+    "review_note": "Transfer cancellation reversal clear; exchange rate absent (not a reason to invent it)."
+  },
+  {
+    "message_id": "jan01-batch2-002",
+    "kit": "QS-37",
+    "item": 6,
+    "scenario_id": "K37-06",
+    "writer_group": "B",
+    "status": "received_unlabelled",
+    "review_note": "Code not further specified as PIN; clear desire to retain current code; scope uncertainty."
+  },
+  {
+    "message_id": "jan01-batch2-003",
+    "kit": "QS-22",
+    "item": 3,
+    "scenario_id": "K22-03",
+    "writer_group": "A",
+    "status": "requires_clarification",
+    "review_note": "Card reissue vs activation mismatch; email dispute (prior refusal not explicit); threat to leave is not necessarily closure request; country info deferred."
+  },
+  {
+    "message_id": "jan01-batch2-004",
+    "kit": "QS-37",
+    "item": 2,
+    "scenario_id": "K37-02",
+    "writer_group": "B",
+    "status": "diagnostic_context_empty",
+    "review_note": "Generic resolved problem without named action; cannot infer double charge or refusal. Hold as diagnostic."
+  },
+  {
+    "message_id": "jan01-batch2-005",
+    "kit": "QS-37",
+    "item": 1,
+    "scenario_id": "K37-01",
+    "writer_group": "B",
+    "status": "received_unlabelled",
+    "review_note": "Declined payment and challenge are clear; refusal only implied by wording, not explicit bank refusal."
+  },
+  {
+    "message_id": "jan01-batch2-006",
+    "kit": "QS-22",
+    "item": 7,
+    "scenario_id": "K22-07",
+    "writer_group": "A",
+    "status": "received_unlabelled",
+    "review_note": "Exchange rate directly requested; amount fictional given participant choice, does not identify person."
+  },
+  {
+    "message_id": "jan01-batch2-007",
+    "kit": "QS-37",
+    "item": 5,
+    "scenario_id": "K37-05",
+    "writer_group": "B",
+    "status": "requires_clarification",
+    "review_note": "Activation desired; prior bank refusal not explicit and shortage context lacks ATM details. No attachments were forwarded, do not process any photographs."
+  },
+  {
+    "message_id": "jan01-batch2-008",
+    "kit": "QS-22",
+    "item": 5,
+    "scenario_id": "K22-05",
+    "writer_group": "A",
+    "status": "received_unlabelled",
+    "review_note": "Keep account open; reversal of cancellation explicitly desired but feasibility question should be adjudicated."
+  },
+  {
+    "message_id": "jan01-batch2-009",
+    "kit": "QS-22",
+    "item": 2,
+    "scenario_id": "K22-02",
+    "writer_group": "A",
+    "status": "received_unlabelled",
+    "review_note": "Clear PIN reversal."
+  },
+  {
+    "message_id": "jan01-batch2-010",
+    "kit": "QS-22",
+    "item": 6,
+    "scenario_id": "K22-06",
+    "writer_group": "A",
+    "status": "received_unlabelled",
+    "review_note": "Refund refusal and conditional payment investigation; do not infer refund completed."
+  },
+  {
+    "message_id": "jan01-batch2-011",
+    "kit": "QS-22",
+    "item": 4,
+    "scenario_id": "K22-04",
+    "writer_group": "A",
+    "status": "requires_clarification",
+    "review_note": "ATM recheck and repayment request are clear, shortfall amount and explicit bank refusal absent. Do not infer wrong cash amount or CONTESTED solely from scenario."
+  },
+  {
+    "message_id": "jan01-batch2-012",
+    "kit": "QS-22",
+    "item": 1,
+    "scenario_id": "K22-01",
+    "writer_group": "A",
+    "status": "received_unlabelled",
+    "review_note": "Clearly anchors both topics; top-up frequency not repeated, but top-up context is explicit."
+  },
+  {
+    "message_id": "jan01-batch2-013",
+    "kit": "QS-37",
+    "item": 7,
+    "scenario_id": "K37-07",
+    "writer_group": "B",
+    "status": "received_unlabelled",
+    "review_note": "Refund, top-up limit, deferred closing clear; typographical slips kept."
+  },
+  {
+    "message_id": "jan01-batch2-014",
+    "kit": "QS-37",
+    "item": 8,
+    "scenario_id": "K37-08",
+    "writer_group": "B",
+    "status": "requires_clarification",
+    "review_note": "Email reversal explicit; rent issue settled but cancellation not named. No scenario-inferred cancellation status."
+  },
+  {
+    "message_id": "jan01-batch2-015",
+    "kit": "QS-37",
+    "item": 3,
+    "scenario_id": "K37-03",
+    "writer_group": "B",
+    "status": "received_unlabelled",
+    "review_note": "Clear unwanted closure and deferred country information."
+  },
+  {
+    "message_id": "jan01-batch2-016",
+    "kit": "QS-22",
+    "item": 8,
+    "scenario_id": "K22-08",
+    "writer_group": "A",
+    "status": "diagnostic_context_empty",
+    "review_note": "Context-empty closure; cannot identify either scenario intent. Hold as diagnostic no inferred labels."
+  }
+]
