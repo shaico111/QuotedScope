@@ -8,6 +8,7 @@ What exists, what is published, and what the data can and cannot be used for.
 | Development, run2 | 93 = 40 for tuning + 53 for evaluation (29 single, 12 pairs) | all: [processed/run2/](processed/run2/) |
 | Test | 221 = 101 standard + 96 in 48 pairs + 24 written by us; 47 pairs are scored | [processed/test1/](processed/test1/): the 219 scored messages with answers, and all predictions |
 | Outside writers | 142 by 18 people, in Hebrew, Russian and English; 127 are scored | [processed/outside1/](processed/outside1/): messages without personal details, English text, **AI labels** and predictions. See files [23](../docs/post_midterm/23_outside_writers.md) and [24](../docs/post_midterm/24_outside_training.md) |
+| Outside writer collection | 18 additional messages after the 142-message handoff and subsequent collection rounds | [Current status](collection/outside/STATUS.md), [collection log](collection/outside/), [separate unlabelled messages](collection/outside/after_handoff/) and [QS-21 to QS-30](collection/outside/round2/) |
 | BANKING77 source questions | 77 intents, [CC-BY-4.0](https://huggingface.co/datasets/PolyAI/banking77) | text downloaded by notebook 01, not copied here; labels, a few quoted questions and our split in [manifests/](manifests/) |
 | run1 (midterm) | 454 training messages with the older four states | counts only, see the [midterm report](../docs/midterm_report.md) |
 

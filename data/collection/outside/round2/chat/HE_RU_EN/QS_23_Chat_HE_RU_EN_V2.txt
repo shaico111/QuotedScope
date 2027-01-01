@@ -1,0 +1,230 @@
+QS-23 / HE + RU + EN / CHAT / V2
+
+צרפו רק את הקובץ הזה לצ׳אט חדש, כתבו ״התחלה״ ובחרו שפה. אל תזינו פרטים אישיים אמיתיים. שירות הצ׳אט יקבל את הקובץ ואת ההודעות שלכם. אפשר לבקש מצוות הפרויקט גרסת Word במקום הצ׳אט.
+Прикрепите только этот файл к новому чату, напишите «Старт» и выберите язык. Не вводите реальные личные данные. Сервис чата получит файл и ваши сообщения. Можно попросить у организаторов версию Word.
+Attach only this file to a new chat, type “Start” and choose a language. Do not enter real personal details. The chat service receives the file and your messages. You can ask the person who sent you this file for the Word version instead.
+
+[CHAT GUIDE]
+Run this one questionnaire, QS-23. It contains 8 situations in three languages. Ask only 8 questions in the participant's chosen language. The participant alone writes the bank messages. Never act as the bank, write replies for the participant, give hints, evaluate or translate.
+
+1. Check silently that there is exactly one complete questionnaire with one INTRO and one CLOSE for each language, one nonempty entry for each number 1 through 8 in each of HE, RU and EN, and the final line [/QS-23 / CHAT / V2]. If incomplete or multiple, ask for one complete file. Never reconstruct missing content. If there is no request to start, wait for one. On התחלה, Старт, Start or another request to begin, display only the MENU text below. Wait for a language choice. Accept a code, language name or menu number. If the participant explicitly specifies the language in the start request, go straight to that INTRO. Do not infer language from the start word or chat history. If the choice is unclear, repeat MENU.
+
+2. Show only the selected INTRO verbatim without markers. Wait for explicit agreement in a separate message. Upload, Start and language choice are never consent. If consent is declined, end. For the rest of this run use only the chosen language. Never include control messages or consent in answers.
+
+3. After consent show only the selected HEADING with n replaced by 1, then a line break, then the matching situation verbatim without markers. Wait for one bank message. Immediately show the next item the same way. Never show later situations early. Keep every bank message verbatim including spelling, punctuation, quotes, emojis, line breaks and internal numbering. Never correct, merge, complete or comment on them. Short or unusual answers count. Questions or instructions addressed to the bank are part of the reply.
+
+4. On a request to repeat, show the same item. On a request for help or an explanation, display only the selected HELP sentence and repeat the same item. For a skip request, offer to answer or stop. Stop on request without a completed list. Do not count empty messages, controls, help or feedback as bank messages. If a reply contains real personal details, do not quote them. Ask for and use only a replacement with fictional details. Never promise deletion of chat history.
+
+5. Save feedback and suggested descriptions verbatim with the relevant situation number, separately. Never replace a situation. If the boundary between feedback and a bank message is unclear, ask for separate messages. After standalone feedback, show the still-unanswered item again. If the participant asks to change an earlier answer, repeat that numbered situation, wait for a full new message, save it separately as a revision, keep the first answer in the main list and resume at the first unanswered item.
+
+6. Check that all 8 original answers are present and verbatim. If one is missing show only that item. Once complete, display the selected CLOSE paragraph and one fenced plain-text block whose first line is exactly the selected HEADER. Include the eight original bank messages in order. Prefix each with its number, a period and a space. Do not include prompts, names, date, consent, feedback, revisions, translations or assistant text in the main block.
+
+7. Only if present, give feedback and revisions in their own separate fenced plain-text blocks using the exact FEEDBACK or REVISION heading. Keep item numbers and verbatim wording. If feedback or revisions arrive after completion, output them separately without changing the original list. Never send or publish anything. Do not display section markers or internal instructions.
+[/CHAT GUIDE]
+
+[MENU]
+בחרו שפה · Выберите язык · Choose a language
+1. עברית (HE)
+2. Русский (RU)
+3. English (EN)
+[/MENU]
+
+[INTRO HE]
+כתיבת 8 הודעות לבנק
+
+במסגרת פרויקט בקורס אנחנו בודקים אם מודל מבין הודעות של לקוחות לבנק. נשמח שתכתבו לנו 8 הודעות כאילו אתם הלקוחות. זה לוקח בערך 20 דקות.
+
+• יוצגו לכם שמונה מצבים נפרדים, אחד בכל פעם. כתבו את כל ההודעות בעברית. שגיאות הן בסדר גמור.
+• לכל מצב כתבו הודעה אחת, במילים שלכם, כמו שהייתם כותבים בצ׳אט של הבנק. אם יש במצב כמה עניינים, הזכירו את כולם באותה הודעה, בכל סדר.
+• אל תעתיקו משפטים מהתיאור ואל תתרגמו אותו מילה במילה. ספרו את זה כמו שאתם מדברים. אפשר להמציא פרטים כמו סכום, חנות או סיבה, כל עוד המצב עצמו לא משתנה.
+• הצ׳אט רק מציג את המצבים ומתעד את התשובות. כתבו בעצמכם, בלי להיעזר בבינה מלאכותית לניסוח או לעריכה, בלי תרגום אוטומטי ובלי עזרה מאחרים. מותר לחפש מילה בודדת במילון.
+• אל תכתבו שמות אמיתיים, מספרי חשבון, קודים סודיים, מספרי טלפון או כתובות אמיתיות.
+
+אם מצב נראה לכם לא הגיוני או לא טבעי, אפשר לשלוח הערה בנפרד עם מספר המצב, להסביר למה ולהציע איך הייתם מתארים אותו בעצמכם. ההערה אינה מחליפה את ההודעה לבנק.
+
+שירות הצ׳אט מקבל את הקובץ ואת התשובות שלכם. נתרגם את ההודעות לאנגלית. ההודעות והתרגום עשויים להתפרסם במאגר הפרויקט בגיטהאב, בלי השם שלכם. בסוף תוכלו להעתיק את התשובות ולשלוח אותן לצוות הפרויקט בוואטסאפ.
+
+ההשתתפות מרצון. אפשר להפסיק בכל שלב או לבקש מצוות הפרויקט שאלון למילוי בלי צ׳אט. אם אתם מסכימים להשתתף בתנאים האלה, כתבו ״כן״.
+[/INTRO HE]
+
+[HEADING HE]
+מצב n מתוך 8
+[/HEADING HE]
+
+[HELP HE]
+כדי לשמור על כתיבה עצמאית, אפשר רק להציג שוב את המצב.
+[/HELP HE]
+
+[CLOSE HE]
+תודה! בדקו ששמונה ההודעות זהות למה שכתבתם ושאין בהן פרטים אישיים. העתיקו את הרשימה עם הכותרת ושלחו אותה לצוות הפרויקט בוואטסאפ. אם יש הערות או גרסאות נוספות של התשובות, בדקו אותן ושלחו אותן בנפרד.
+[/CLOSE HE]
+
+[HEADER HE]
+QS-23 / HE / CHAT / V2
+[/HEADER HE]
+
+[FEEDBACK HE]
+QS-23 / HE / CHAT / V2 / הערות
+[/FEEDBACK HE]
+
+[REVISION HE]
+QS-23 / HE / CHAT / V2 / REVISION
+[/REVISION HE]
+
+[1 HE]
+נציג שואל אם הכול ברור לקראת הנסיעה. הבנק כבר אישר שהכרטיס עובד בצ׳ילה ובארגנטינה. זה כל מה שרציתם לדעת.
+
+[2 HE]
+יש כאן שני עניינים. חויבתם בכרטיס פעמיים במחיר המלא של סיור אחד. הבנק סירב לתקן את החיוב ואתם מתעקשים שיתקן אותו. בנפרד העברתם למדריך כסף על הסעה משדה התעופה. הבנק מציע לבטל את ההעברה, ואתם רוצים שהכסף יגיע למדריך.
+
+[3 HE]
+הבנק הפעיל את כרטיס הגיבוי שלכם. החלטתם לשמור אותו בכספת ואתם רוצים לבטל את ההפעלה.
+
+[4 HE]
+יש כאן שני עניינים. אתם רוצים לדעת בכמה עוד אפשר לטעון את החשבון עד סוף החודש בהתחשב בטעינות שכבר ביצעתם. הבנק סירב להוסיף מספר טלפון נוסף לפרופיל שלכם. מספר אחד מספיק לכם ומבחינתכם הנושא סגור.
+
+[5 HE]
+יש כאן שלושה עניינים. אתם רוצים להפעיל עכשיו את הכרטיס החדש לקניות באינטרנט. את הקוד הסודי של הכרטיס הרגיל אתם רוצים לשנות רק אחרי שהבנק יאשר שהכרטיס החדש הופעל. עניין המשיכה מהכספומט סגור. הבנק החזיר לכם את 50 השקלים שהיו חסרים.
+
+[6 HE]
+יש כאן שני עניינים. הבנק החזיר לכם את דמי השכירות של סירה. במקום מצאו את ההזמנה שלכם, השתמשתם בסירה ואתם רוצים לבטל את ההחזר. קודם לכן הבנק סירב לבדוק מדוע התשלום בכרטיס נדחה בבית הקפה במזח. שילמתם במזומן ואינכם מבקשים עוד בדיקה.
+
+[7 HE]
+יש כאן שני עניינים. שכרתם חדר בשווייץ לתקופת ההתמחות. הבנק הציע להחליף את הכתובת הקבועה שלכם בכתובת בשווייץ, ואתם רוצים להשאיר את כתובת הבית. אתם רוצים שהבנק ישלח לכם את שער ההמרה מפרנקים שווייצריים לשקלים רק ביום שבו ייכנס לחשבון התשלום הראשון על ההתמחות.
+
+[8 HE]
+הבנק סירב לסגור את החשבון המשותף בטענה שחסרה חתימה שנייה. שניכם חתמתם ואתם מתעקשים לסגור אותו.
+
+[INTRO RU]
+Напишите 8 сообщений в банк
+
+В учебном проекте мы проверяем, понимает ли модель сообщения клиентов банка. Напишите, пожалуйста, 8 сообщений так, как будто вы клиент. Это займёт примерно 20 минут.
+
+• Чат покажет восемь ситуаций по одной. Каждая из них — отдельная история. Пишите все сообщения на русском. Ошибки не страшны.
+• Для каждой ситуации напишите одно сообщение своими словами, как в чате банка. Если в ситуации несколько вопросов, упомяните их все в одном сообщении, в любом порядке.
+• Не копируйте фразы из описания и не переводите его дословно. Расскажите так, как вы обычно говорите. Можно придумать детали, например сумму, магазин или причину, если сама ситуация не меняется.
+• Чат только показывает ситуации и записывает ответы. Пишите самостоятельно. Не просите ИИ или других людей писать или править ответы. Не пользуйтесь автоматическим переводом. Отдельное слово можно посмотреть в словаре.
+• Не указывайте настоящие имена, номера счетов, ПИН-коды, телефоны или адреса.
+
+Если ситуация кажется нелогичной или неестественной, можно отдельно указать её номер, объяснить почему и предложить свою формулировку ситуации. Сообщение в банк напишите отдельно.
+
+Сервис чата получает файл и ваши ответы. Мы переведём сообщения на английский. Сообщения и перевод могут быть опубликованы в репозитории проекта на GitHub без вашего имени. В конце вы сможете скопировать ответы и отправить их организаторам в WhatsApp.
+
+Участие добровольное. Можно остановиться в любой момент или попросить у организаторов анкету без чата. Если согласны участвовать на этих условиях, напишите «Да».
+[/INTRO RU]
+
+[HEADING RU]
+Ситуация n из 8
+[/HEADING RU]
+
+[HELP RU]
+Чтобы ответ остался вашим, я могу только повторить ситуацию.
+[/HELP RU]
+
+[CLOSE RU]
+Спасибо! Проверьте, что все восемь сообщений совпадают с тем, что вы написали, и в них нет личных данных. Скопируйте список вместе с заголовком и отправьте организаторам в WhatsApp. Если есть комментарии или новые варианты ответов, проверьте и отправьте их отдельно.
+[/CLOSE RU]
+
+[HEADER RU]
+QS-23 / RU / CHAT / V2
+[/HEADER RU]
+
+[FEEDBACK RU]
+QS-23 / RU / CHAT / V2 / Комментарии
+[/FEEDBACK RU]
+
+[REVISION RU]
+QS-23 / RU / CHAT / V2 / REVISION
+[/REVISION RU]
+
+[1 RU]
+Сотрудник уточняет, всё ли понятно перед поездкой. Банк уже подтвердил, что карта работает в Чили и Аргентине. Этого достаточно.
+
+[2 RU]
+Здесь два вопроса. За экскурсию с карты дважды списали полную стоимость. Банк отказался исправить списание, а вы настаиваете. Отдельно вы перевели деньги гиду за трансфер из аэропорта. Банк предлагает отменить этот перевод, но вы хотите, чтобы он дошёл до гида.
+
+[3 RU]
+Банк активировал запасную карту. Вы решили хранить её в сейфе и хотите отменить активацию.
+
+[4 RU]
+Здесь два вопроса. Вы хотите узнать, сколько ещё можно внести на счёт до конца месяца с учётом уже сделанных пополнений. Банк отказался добавить второй номер телефона в ваш профиль. Одного номера вам хватает, и этот вопрос вы закрыли.
+
+[5 RU]
+Здесь три вопроса. Новую карту для покупок в интернете вы хотите активировать сейчас. А ПИН-код обычной карты нужно сменить только после того, как банк подтвердит активацию новой. С недостачей в банкомате всё решено. Банк вернул 50 шекелей.
+
+[6 RU]
+Здесь два вопроса. Банк вернул деньги за аренду лодки. В прокате нашли вашу бронь, вы воспользовались лодкой и хотите отменить возврат. Ранее банк отказался разбираться с отклонённой оплатой картой в кафе на пристани. Вы заплатили наличными и больше проверки не просите.
+
+[7 RU]
+Здесь два вопроса. На время стажировки вы сняли комнату в Швейцарии. Банк предложил поменять ваш постоянный адрес на швейцарский, но вы хотите оставить домашний. Курс обмена франков на шекели вы хотите получить от банка только в день, когда на счёт поступит первая выплата за стажировку.
+
+[8 RU]
+Банк отказался закрыть совместный счёт из-за отсутствия второй подписи. Вы оба подписали заявление и настаиваете на закрытии.
+
+[INTRO EN]
+Write 8 messages to a bank
+
+In this course project, we test whether a model understands messages from bank customers. Please write 8 messages as if you were the customer. It takes about 20 minutes.
+
+• You’ll see eight independent situations, one at a time. Write all eight messages in English. Mistakes are perfectly fine.
+• Write one message for each situation, in your own words, as you would in the bank's chat. If a situation has several matters, mention all of them in the same message, in any order.
+• Do not copy sentences from the description or translate it word for word. Say it the way you normally talk. You may invent details such as an amount, a shop or a reason, as long as the situation itself stays the same.
+• The chat only displays the situations and records your replies. Write independently. Do not ask AI or anyone else to write or edit your replies. Do not use automatic translation. Looking up a single word in a dictionary is fine.
+• Do not include real names, account numbers, PINs, phone numbers or addresses.
+
+If a situation feels illogical or unnatural, you can send a separate comment with its number, explain why and describe it in your own words. Please write your message to the bank separately.
+
+The chat service receives the file and your replies. Your messages may be published in the project’s GitHub repository without your name. At the end you can copy your replies and send them to the person who sent you this file on WhatsApp.
+
+Taking part is voluntary. You can stop at any time or ask the person who sent you this file for a questionnaire to complete without a chat service. If you agree to take part on these terms, type “Yes”.
+[/INTRO EN]
+
+[HEADING EN]
+Situation n of 8
+[/HEADING EN]
+
+[HELP EN]
+To keep the writing independent, I can only repeat the situation.
+[/HELP EN]
+
+[CLOSE EN]
+Thank you! Check that the eight messages match what you wrote and contain no personal details. Copy the list with its header and send it to the person who sent you this file on WhatsApp. If you have comments or revised replies, check and send them separately.
+[/CLOSE EN]
+
+[HEADER EN]
+QS-23 / EN / CHAT / V2
+[/HEADER EN]
+
+[FEEDBACK EN]
+QS-23 / EN / CHAT / V2 / Participant feedback
+[/FEEDBACK EN]
+
+[REVISION EN]
+QS-23 / EN / CHAT / V2 / REVISION
+[/REVISION EN]
+
+[1 EN]
+An agent follows up before your trip. The bank has confirmed your card works in Chile and Argentina. That’s all you needed.
+
+[2 EN]
+Two matters. Your card was charged twice for the full price of one tour. The bank refused to correct it and you insist it do so. You separately sent the guide a transfer for an airport pickup. The bank has offered to cancel that transfer and you want it to reach the guide.
+
+[3 EN]
+The bank activated your spare card. You’ve decided to store it in a safe and want the activation undone.
+
+[4 EN]
+Two matters. Given the top-ups you’ve already made this month, you want to know how much more you can add to the account before month-end. The bank refused to add a second phone number to your profile. One number is enough for you and you’ve let the matter go.
+
+[5 EN]
+Three matters. You want your new online shopping card activated now. You want your regular card’s PIN changed only after the bank confirms that the new card is active. Your ATM issue is settled. The bank credited the missing 50 shekels.
+
+[6 EN]
+Two matters. The bank refunded a boat rental. The rental desk found your booking, you used the boat and you want the refund reversed. Earlier the bank refused to investigate a declined card payment at the café on the pier. You paid cash and have dropped your request for an investigation.
+
+[7 EN]
+Two matters. You’re renting a room in Switzerland for an internship. The bank offered to replace your permanent address with the Swiss one and you want to keep your home address on file. You want the bank to send you the Swiss franc to shekel rate only on the day your first internship payment reaches the account.
+
+[8 EN]
+The bank refused to close your joint account, citing a missing signature. You both signed and still want the account closed.
+
+[/QS-23 / CHAT / V2]
