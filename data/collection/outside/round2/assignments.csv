@@ -1,0 +1,13 @@
+candidate_no,participant_id,kit,role,participation,dispatch,responses,chat_file
+01,P10,QS-21,proposed,unconfirmed,unconfirmed,0,chat/HE_RU_EN/QS_21_Chat_HE_RU_EN_V2.txt
+02,P24,QS-22,proposed,unconfirmed,unconfirmed,0,chat/HE_RU_EN/QS_22_Chat_HE_RU_EN_V2.txt
+03,P29,QS-23,proposed,unconfirmed,unconfirmed,0,chat/HE_RU_EN/QS_23_Chat_HE_RU_EN_V2.txt
+04,P30,QS-24,proposed,unconfirmed,unconfirmed,0,chat/HE_RU_EN/QS_24_Chat_HE_RU_EN_V2.txt
+05,P31,QS-25,proposed,unconfirmed,unconfirmed,0,chat/HE_RU_EN/QS_25_Chat_HE_RU_EN_V2.txt
+06,P21,QS-30,reserve,unconfirmed,unconfirmed,0,chat/HE_RU_EN/QS_30_Chat_HE_RU_EN_V2.txt
+07,P22,QS-26,proposed,unconfirmed,unconfirmed,0,chat/HE_RU_EN/QS_26_Chat_HE_RU_EN_V2.txt
+08,P32,QS-27,proposed,unconfirmed,unconfirmed,0,chat/HE_RU_EN/QS_27_Chat_HE_RU_EN_V2.txt
+09,P09,QS-28,proposed,unconfirmed,unconfirmed,0,chat/HE_RU_EN/QS_28_Chat_HE_RU_EN_V2.txt
+10,P27,QS-29,proposed,unconfirmed,unconfirmed,0,chat/HE_RU_EN/QS_29_Chat_HE_RU_EN_V2.txt
+11,P33,QS-30,reserve,unconfirmed,unconfirmed,0,chat/HE_RU_EN/QS_30_Chat_HE_RU_EN_V2.txt
+12,P34,QS-30,reserve,unconfirmed,unconfirmed,0,chat/HE_RU_EN/QS_30_Chat_HE_RU_EN_V2.txt
