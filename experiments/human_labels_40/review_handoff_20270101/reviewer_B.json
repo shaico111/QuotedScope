@@ -1,0 +1,491 @@
+[
+  {
+    "h_id": "H01",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 1,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "top_up_limits",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H02",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 2,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "other",
+        "state": null,
+        "state_status": "not_applicable"
+      },
+      {
+        "slot": 2,
+        "topic": "declined_card_payment",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H03",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 2,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "country_support",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      },
+      {
+        "slot": 2,
+        "topic": "edit_personal_details",
+        "state": "REVERSAL",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H04",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": null,
+    "count_status": "unclear",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "country_support",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      },
+      {
+        "slot": 2,
+        "topic": "other",
+        "state": null,
+        "state_status": "not_applicable"
+      }
+    ]
+  },
+  {
+    "h_id": "H07",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 1,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "request_refund",
+        "state": "FULFILLED",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H08",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 1,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "request_refund",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H12",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 1,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "terminate_account",
+        "state": "UNWANTED",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H15",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 2,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "terminate_account",
+        "state": "CONTESTED",
+        "state_status": "selected"
+      },
+      {
+        "slot": 2,
+        "topic": "exchange_rate",
+        "state": "DEFERRED",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H16",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 1,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "terminate_account",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H17",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 1,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "edit_personal_details",
+        "state": "UNWANTED",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H18",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 1,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "other",
+        "state": null,
+        "state_status": "not_applicable"
+      }
+    ]
+  },
+  {
+    "h_id": "H20",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 1,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "request_refund",
+        "state": "CONTESTED",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H21",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 2,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "cancel_transfer",
+        "state": "REFUSED_CLOSED",
+        "state_status": "selected"
+      },
+      {
+        "slot": 2,
+        "topic": "top_up_limits",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H23",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 3,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "other",
+        "state": null,
+        "state_status": "not_applicable"
+      },
+      {
+        "slot": 2,
+        "topic": "exchange_rate",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      },
+      {
+        "slot": 3,
+        "topic": "change_pin",
+        "state": "CONTESTED",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H24",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 2,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "change_pin",
+        "state": "REVERSAL",
+        "state_status": "selected"
+      },
+      {
+        "slot": 2,
+        "topic": "country_support",
+        "state": "DEFERRED",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H25",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 2,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "exchange_rate",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      },
+      {
+        "slot": 2,
+        "topic": "terminate_account",
+        "state": "DEFERRED",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H26",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 3,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "top_up_limits",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      },
+      {
+        "slot": 2,
+        "topic": "wrong_amount_of_cash_received",
+        "state": "FULFILLED",
+        "state_status": "selected"
+      },
+      {
+        "slot": 3,
+        "topic": "declined_card_payment",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H27",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 3,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "terminate_account",
+        "state": "REVERSAL",
+        "state_status": "selected"
+      },
+      {
+        "slot": 2,
+        "topic": "activate_my_card",
+        "state": "REFUSED_CLOSED",
+        "state_status": "selected"
+      },
+      {
+        "slot": 3,
+        "topic": "exchange_rate",
+        "state": "DEFERRED",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H29",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 1,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "edit_personal_details",
+        "state": "REVERSAL",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H30",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 2,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "request_refund",
+        "state": "UNWANTED",
+        "state_status": "selected"
+      },
+      {
+        "slot": 2,
+        "topic": "edit_personal_details",
+        "state": "DEFERRED",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H32",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 2,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "edit_personal_details",
+        "state": "UNWANTED",
+        "state_status": "selected"
+      },
+      {
+        "slot": 2,
+        "topic": "exchange_rate",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H35",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 1,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "terminate_account",
+        "state": "FULFILLED",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H36",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 2,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "other",
+        "state": null,
+        "state_status": "not_applicable"
+      },
+      {
+        "slot": 2,
+        "topic": "other",
+        "state": null,
+        "state_status": "not_applicable"
+      }
+    ]
+  },
+  {
+    "h_id": "H38",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 2,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "edit_personal_details",
+        "state": "CONTESTED",
+        "state_status": "selected"
+      },
+      {
+        "slot": 2,
+        "topic": "terminate_account",
+        "state": "FULFILLED",
+        "state_status": "selected"
+      }
+    ]
+  },
+  {
+    "h_id": "H39",
+    "reviewer": "B",
+    "method": "ai_assisted",
+    "count": 3,
+    "count_status": "selected",
+    "slots": [
+      {
+        "slot": 1,
+        "topic": "country_support",
+        "state": "ACTIVE",
+        "state_status": "selected"
+      },
+      {
+        "slot": 2,
+        "topic": "exchange_rate",
+        "state": "DEFERRED",
+        "state_status": "selected"
+      },
+      {
+        "slot": 3,
+        "topic": "declined_card_payment",
+        "state": "DEFERRED",
+        "state_status": "selected"
+      }
+    ]
+  }
+]

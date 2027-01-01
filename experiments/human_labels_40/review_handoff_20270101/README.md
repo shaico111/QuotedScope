@@ -4,7 +4,7 @@
 
 ## Files and provenance
 
-- `reviewer_assignments.json`: 70 source annotation assignments, 40 opaque H-IDs, three opaque reviewers A/B/C. The original count, topic-state slots, repeated topics, missing selections and noncanonical flags are retained (English codes only). Null means a missing or nonapplicable selection per its status, not a newly assigned label. The raw workbooks and free-text notes are not reproduced.
+- `reviewer_A.json`, `reviewer_B.json`, `reviewer_C.json`: 70 source annotation assignments (separate files; see `reviewer_manifest.json` for counts and method mapping), 40 opaque H-IDs, three opaque reviewers A/B/C. The original count, topic-state slots, repeated topics, missing selections and noncanonical flags are retained (English codes only). Null means a missing or nonapplicable selection per its status, not a newly assigned label. The raw workbooks and free-text notes are not reproduced.
 - `adjudication_decisions.json`: all 12 reviewed discrepancies, with the explicit user-selected or accepted decisions, English rationale and evidence caveats. H04 remains unresolved; its two identifiable components are retained without inventing the first operation or count. H24 was initially unresolved and is now a user-reviewed decision after discussion. No hidden answer key is included.
 - `coverage.json`: one record per H-ID; distinguishes discussed, unresolved, agreement without adjudication, and single-review-only cases. It is not a merged reference-label set.
 
