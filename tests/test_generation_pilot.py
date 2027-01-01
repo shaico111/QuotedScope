@@ -80,7 +80,8 @@ def test_decision(valid, prefer, usual, expected):
     side = G.sides(ROWS)
     assert sum(v[0] == "old" for v in side.values()) == 6
     words = "exchange rate, top up, countries"
-    res = [{"id": s["id"], "arm": a, "message": words if a == "old" and usual else "x", "reader_agrees": True, "first_attempt_ok": True}
+    res = [{"id": s["id"], "arm": a, "message": words if a == "old" and usual else "x", "reader_agrees": True, "first_attempt_ok": True,
+            "versions": [{"issues": []}]}
            for s in ROWS for a in G.ARMS]
     natural = {i: side[i].index(prefer) + 1 for i in side}
     meaning = {(s["id"], n): "no" if side[s["id"]][n - 1] == "new" and k >= valid else "yes" for k, s in enumerate(ROWS) for n in (1, 2)}
@@ -88,3 +89,24 @@ def test_decision(valid, prefer, usual, expected):
     assert out["decision"].startswith(expected) and out["new"]["valid"] == valid
     if expected == "stop":
         assert out["decision"] == "stop"
+
+
+def test_a_wrong_message_cannot_win_on_style():
+    side = G.sides(ROWS)
+    res = [{"id": s["id"], "arm": a, "message": "x", "reader_agrees": a == "new", "first_attempt_ok": True,
+            "versions": [{"issues": ["bad"]}, {"issues": []}]} for s in ROWS for a in G.ARMS]
+    natural = {i: side[i].index("new") + 1 for i in side}
+    meaning = {(i, n): "yes" if side[i][n - 1] == "new" else "no" for i in side for n in (1, 2)}
+    out = G.decide(ROWS, res, natural, meaning)
+    assert out["more_natural"] == {"old": 0, "new": 0, "same": 0, "pairs_with_both_valid": 0}
+    assert out["old"]["attempts"] == 24 and len(out["old"]["rejected_attempts"]) == 12
+
+
+def test_one_cap_for_all_versions(tmp_path, monkeypatch):
+    monkeypatch.setattr(G.v1, "OUT", tmp_path)
+    old = tmp_path / f"{G.NAME}_older"
+    old.mkdir()
+    (old / "calls.jsonl").write_text('{"cost_usd": 0.3}\n{"cost_usd": 0.25}\n', encoding="utf-8")
+    assert G.spent_before() == pytest.approx(0.55) and G.folder() != old
+    with pytest.raises(PermissionError, match="all versions"):
+        G.generate(ROWS, G.fingerprint(ROWS))

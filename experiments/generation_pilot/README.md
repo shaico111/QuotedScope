@@ -20,7 +20,7 @@ One person fills a blind sheet: which text of each pair is more natural, and whe
 | 8 or 9 | fix the prompt once and use 12 other situations |
 | 7 or fewer | stop |
 
-A real advantage means both: the new text is chosen as more natural in more pairs than the old one, and the usual words of the three information topics appear at most half as often. With 12 pairs this is a decision rule, not a statistical test.
+A real advantage means both: among the pairs where both messages are valid, the new text is chosen as more natural more often than the old one, and the usual words of the three information topics appear at most half as often. With 12 pairs this is a decision rule, not a statistical test.
 
 ## Run
 
@@ -32,6 +32,6 @@ python -m experiments.generation_pilot.pilot --models          saved models on t
 python -m experiments.generation_pilot.pilot --report
 ```
 
-`HASH` is printed by the dry run and changes with any change in situations, prompts or rules. Paid calls also need `QS_ALLOW_PAID_API=1`. `--models` needs the local model weights.
+`HASH` is printed by the dry run and changes with any change in situations, prompts or rules. Each version has its own cache, and the $0.50 covers all versions together. The report lists the valid messages of both arms and every rejected attempt. Paid calls also need `QS_ALLOW_PAID_API=1`. `--models` needs the local model weights.
 
 The texts are for this decision only. They are not training or test data, and the locked test is not read.

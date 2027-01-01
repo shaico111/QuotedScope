@@ -28,7 +28,8 @@ from scripts.qs import pipeline_v2 as P
 
 HERE = Path(__file__).resolve().parent
 NAME, CAP, ARMS = "genpilot1", 0.50, ("old", "new")
-RULES = {"go": 10, "fix_once": 8, "of": 12}        # valid messages of the new arm: >= 10 go, 8-9 one fix and 12 other situations, else stop
+RULES = {"go": 10, "fix_once": 8, "of": 12, "natural": "only pairs where both messages are valid"}
+# valid messages of the new arm: >= 10 go, 8-9 one fix and 12 other situations, else stop
 # The usual words of a topic. Kept apart from the decision for 9 topics; for the 3 information topics these are the
 # patterns of experiments/intent_wording/validate.py.
 USUAL = {"exchange_rate": r"\bexchange\s+rates?\b", "top_up_limits": r"\btop(?:ped|ping)?[ -]up\b", "country_support": r"\bcountries\b",
@@ -148,7 +149,14 @@ def estimate(rows: list[dict]) -> tuple[float, float]:
 
 
 def folder() -> Path:
-    return v1.OUT / NAME
+    """One folder, so one cache, for each version of the situations, prompts and rules."""
+    return v1.OUT / f"{NAME}_{fingerprint(load())}"
+
+
+def spent_before() -> float:
+    """What the other versions of this pilot have cost. The cap is for all versions together."""
+    return sum(json.loads(line).get("cost_usd") or 0 for f in v1.OUT.glob(f"{NAME}_*/calls.jsonl") if f.parent != folder()
+               for line in f.read_text(encoding="utf-8").splitlines())
 
 
 def results() -> list[dict]:
@@ -159,7 +167,10 @@ def generate(rows: list[dict], approved: str) -> None:
     from concurrent.futures import ThreadPoolExecutor
     if approved != fingerprint(rows):
         raise PermissionError("the approval is for another version: run the dry run and approve its fingerprint")
-    run = P.Run(NAME, run_cap_usd=CAP)
+    left = CAP - spent_before()
+    if left <= 0:
+        raise PermissionError(f"the ${CAP:.2f} for all versions of the pilot are spent")
+    run = P.Run(folder().name, run_cap_usd=left)
     with ThreadPoolExecutor(4) as ex:
         out = list(ex.map(lambda job: one(run, *job), [(s, a) for s in rows for a in ARMS]))
     (folder() / "messages.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -248,17 +259,20 @@ def usual_words(rows: list[dict], messages: dict) -> dict:
 def decide(rows: list[dict], res: list[dict], natural: dict, meaning: dict) -> dict:
     """natural: id -> 1, 2 or same. meaning: (id, text number) -> yes, no or unsure. The person decides about the meaning;
     a message that the reader and the person see differently is listed for discussion."""
-    side, out = sides(rows), {}
+    side, out, good = sides(rows), {}, {}
     by = {(r["id"], r["arm"]): r for r in res}
     for arm in ARMS:
         human = {s["id"]: str(meaning[s["id"], side[s["id"]].index(arm) + 1]).lower() for s in rows}
         ok = {i for i, v in human.items() if v == "yes" and by[i, arm]["message"]}
-        out[arm] = {"valid": len(ok), "reader_agrees": sum(by[s["id"], arm]["reader_agrees"] for s in rows),
+        good[arm], mine = ok, [by[s["id"], arm] for s in rows]
+        out[arm] = {"valid": len(ok), "attempts": sum(len(r["versions"]) for r in mine),
+                    "rejected_attempts": {f"{r['id']} v{n}": v["issues"] for r in mine for n, v in enumerate(r["versions"], 1) if v["issues"]}, "reader_agrees": sum(by[s["id"], arm]["reader_agrees"] for s in rows),
                     "first_attempt_ok": sum(by[s["id"], arm]["first_attempt_ok"] for s in rows),
                     "to_discuss": sorted(i for i in human if (i in ok) != by[i, arm]["reader_agrees"] or human[i] == "unsure"),
                     "usual_words": usual_words(rows, {s["id"]: by[s["id"], arm]["message"] for s in rows})}
-    votes = [side[i][int(v) - 1] if str(v) in "12" else "same" for i, v in natural.items()]
-    out["more_natural"] = {a: votes.count(a) for a in (*ARMS, "same")}
+    votes = [side[i][int(v) - 1] if str(v) in "12" else "same" for i, v in natural.items()
+             if i in good["old"] and i in good["new"]]             # a wrong message cannot win on style
+    out["more_natural"] = {**{a: votes.count(a) for a in (*ARMS, "same")}, "pairs_with_both_valid": len(votes)}
     better = (out["more_natural"]["new"] > out["more_natural"]["old"]
               and 2 * out["new"]["usual_words"]["information topics"][0] <= out["old"]["usual_words"]["information topics"][0]
               and out["old"]["usual_words"]["information topics"][0] > 0)
