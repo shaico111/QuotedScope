@@ -24,6 +24,7 @@ so an early file can describe a plan that a later one changed. The final numbers
 | [22](22_matched_states.md) | Follow-up after the test: S and CF with equal label counts |
 | [23](23_outside_writers.md) | Follow-up after the test: messages by 18 outside writers, with AI labels |
 | [24](24_outside_training.md) | Follow-up after the test: training on messages by other people, with AI labels |
+| [25](../../experiments/intent_wording/README.md) | Follow-up on wording cues, 48 diagnostic pairs and a three-topic pilot |
 | [Supplement](../../results/supplementary/analysis.md) | Recomputed secondary measures and exploratory analyses |
 
 ## Decisions that shaped the method
