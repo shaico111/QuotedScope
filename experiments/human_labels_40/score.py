@@ -4,11 +4,13 @@ r"""Score the human labels of 40 outside messages. CPU only, no training.
     python -m experiments.human_labels_40.score final FOLDER     2: people against AI labels, then A, B and C with the human labels
 
 FOLDER holds one sheet per labeller (NAME.xlsx), key.json, assignment_v2.json. The decisions after the discussion are in
-decided.json next to this file ({"H01": {"request_refund": "ACTIVE"}, "H02": null}; null = left out). A decision replaces the automatic answer of any message. The folder stays local until everybody has finished.
+decided.json next to this file ({"H01": {"request_refund": "ACTIVE"}, "H02": null}; null = left out). A decision replaces the automatic answer of any message.
+accepted_after_ai_proposal.json holds four answers that were changed later, on a proposal by an AI assistant. They are not used for the main
+result: there the answers of the reviewers stay, so the number of messages is the same with and without them. The folder stays local until everybody has finished.
 
 Rules fixed before any label came back: the 10 shared messages by majority of the complete answer; the others by
 one of the two first labellers ("primary"). The second labels of the third person, who had worked with the messages before,
-measure agreement only. No majority, "unclear" or no fitting state: discussed without AI labels
+measure agreement only. Changed on 1 January 2027, after the labels came in: a decision also replaces an automatic answer. No majority, "unclear" or no fitting state: discussed without AI labels
 or predictions. A message that a labeller wrote does not count for that labeller.
 """
 from __future__ import annotations
@@ -151,15 +153,18 @@ def main(step: str, folder: Path) -> None:
         return
     path = Path(__file__).with_name("decided.json")
     decided = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    human = {key[i]: topics(a) for i, a in settle(human, decided).items() if a is not None}
+    human = settle(human, decided)
+    late = json.loads(Path(__file__).with_name("accepted_after_ai_proposal.json").read_text(encoding="utf-8"))
+    human, changed = ({key[i]: topics(a) for i, a in x.items() if a is not None} for x in (human, {**human, **late}))
     ai, runs, _ = O.load()
     ai = [r for r in ai if r["record_id"] in human]
     of_ai = {r["record_id"]: {x["label"]: x["state"] for x in r["intents"]} for r in ai}
-    print(f"\n{len(human)} messages. Human and AI answer equal: {sum(of_ai[i] == human[i] for i in human)}")
+    print(f"\n{len(human)} messages. People and AI answer equal: {sum(of_ai[i] == human[i] for i in human)}"
+          f" (with the {len(late)} answers changed after an AI proposal: {sum(of_ai[i] == changed[i] for i in changed)} of {len(changed)})")
     saved = json.loads((O.DATA / "training_predictions.json").read_text(encoding="utf-8"))["runs"]
     preds = {"A": [runs[f"att_CF_{s}"]["end_to_end"] for s in O.SEEDS],
              **{arm: [saved[f"{arm}_{s}"]["end_to_end"] for s in O.SEEDS] for arm in "BC"}}
-    for name, labels in (("human labels", human), ("AI labels, same messages", of_ai)):
+    for name, labels in (("labels of the reviewers", human), ("AI labels, same messages", of_ai)):
         print(name)
         compare([{**r, "intents": [{"label": k, "state": v} for k, v in labels[r["record_id"]].items()]} for r in ai], preds)
 

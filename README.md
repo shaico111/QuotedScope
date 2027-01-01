@@ -103,7 +103,7 @@ A disagreement gets one repair; after that the message is rejected. Of 938 train
 
 On 60 shared, prefiltered messages, the authors agreed on the intents and the labels of all 112 common mentions before discussion (reported κ = 1.0). The public archive contains the final answers and the agreement summary.
 
-Shai recorded the answers through an AI tool; the decisions were Shai's ([details](docs/post_midterm/17_test_set.md)). This differs from our plan. An AI assistant checked our 24 messages against their assigned states; the wording is ours.
+Shai recorded the answers through an AI tool; the decisions were Shai's ([details](docs/post_midterm/17_test_set.md)). This differs from our plan, so we do not call the test human-labelled. An AI assistant checked our 24 messages against their assigned states; the wording is ours.
 
 All training and development messages are in [data/processed/run2](data/processed/run2/); 50 of them to read first are in [data/samples](data/samples/train_samples.jsonl). The 219 scored test messages, our answers and all predictions are in [data/processed/test1](data/processed/test1/). Fields, counts, filters and limits: [data card](data/README.md).
 Prompts: [pipeline_v2.py](scripts/qs/pipeline_v2.py).
@@ -303,6 +303,8 @@ We worked on the code together, mostly on one computer, so the names on the comm
 We chose the task, set the label rules, made the decisions, wrote and labelled test messages, and checked the work. We are responsible for all of it.
 
 **AI assistance.** Under our direction, an AI assistant (Claude) wrote much of the code and first drafts of the documents.
+
+**Liza and Shai, both:** task and label rules, data generation and review, writing and labelling the test, model experiments, evaluation, documentation and slides.
 
 We shared the work on the test equally. Each of us wrote 12 test messages and labelled the 12 of the other. We labelled 128 and 129 of the 197 generated test messages, of which the same 60 to measure agreement.
 

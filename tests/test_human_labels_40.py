@@ -47,6 +47,7 @@ def test_final_answer():
 
 def test_saved_decisions_are_possible_answers():
     import json
-    saved = json.loads(Path(H.__file__).with_name("decided.json").read_text(encoding="utf-8"))
-    assert len(saved) == 16 and [i for i, a in saved.items() if a is None] == ["H04"]
+    saved, late = (json.loads(Path(H.__file__).with_name(f).read_text(encoding="utf-8")) for f in ("decided.json", "accepted_after_ai_proposal.json"))
+    assert set(late) == {"H05", "H28", "H33", "H38"} and not set(late) & set(saved) and H.settle(dict.fromkeys(late), late) == late
+    assert len(saved) == 12 and [i for i, a in saved.items() if a is None] == ["H04"]
     assert H.settle(dict.fromkeys(saved), saved) == saved

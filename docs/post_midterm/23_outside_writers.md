@@ -2,7 +2,7 @@
 
 Follow-up of 31 December 2026, after the test was scored. The test, its answers and the final models did not change.
 
-> **The reference labels here were written by AI agents, not by people.** They are not comparable in quality to the human labels of the test. Read the scores as a rough picture.
+> **The reference labels here were written by AI agents, not by people.** They are not comparable in quality to the authors' labels of the test. Read the scores as a rough picture.
 
 ## Question
 
@@ -55,7 +55,7 @@ Intervals resample whole writers, 10,000 times. With five to seven writers per l
 - **AI labels.** All three labelling agents are Claude models, so their agreement is not independent evidence. Haiku is from the same family, so we did not score it here.
 - **Few writers.** The English result rests on five people.
 - **Translation.** 89 of the 127 messages are translations. The labels come from the original text, but the models read the English. Literal wording, such as “secret code” for PIN, probably causes some of the missed intents.
-- **Not a clean comparison with 0.527.** Those 24 messages have human labels and were written by us for the test.
+- **Not a clean comparison with 0.527.** Those 24 messages were written and labelled by us for the test.
 - Eight of the 127 messages are longer than the 128 tokens the models read.
 - The writers did not all get the same instructions: a few forms had extra explanations or a checklist.
 

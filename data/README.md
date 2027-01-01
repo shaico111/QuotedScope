@@ -7,7 +7,7 @@ What exists, what is published, and what the data can and cannot be used for.
 | Training, run2 | 632 = 286 base + 173 rewordings (S) + 173 edits (CF) | all: [processed/run2/](processed/run2/); 50 to read first: [samples/](samples/train_samples.jsonl) |
 | Development, run2 | 93 = 40 for tuning + 53 for evaluation (29 single, 12 pairs) | all: [processed/run2/](processed/run2/) |
 | Test | 221 = 101 standard + 96 in 48 pairs + 24 written by us; 47 pairs are scored | [processed/test1/](processed/test1/): the 219 scored messages with answers, and all predictions |
-| Outside writers | 142 by 18 people, in Hebrew, Russian and English; 127 are scored | [processed/outside1/](processed/outside1/): messages without personal details, English text, **AI labels** and predictions. See files [23](../docs/post_midterm/23_outside_writers.md) and [24](../docs/post_midterm/24_outside_training.md) |
+| Outside writers | 142 by 18 people, in Hebrew, Russian and English; 127 are scored | [processed/outside1/](processed/outside1/): messages without personal details, English text, **AI labels** and predictions. The collection owner confirmed that the writers agreed to anonymous publication. See files [23](../docs/post_midterm/23_outside_writers.md) and [24](../docs/post_midterm/24_outside_training.md) |
 | Outside writer collection | 184 received/published originals = 142 first handoff + 18 later round 1 + 8 QS-21 + 16 QS-22/QS-37; not 184 accepted/scorable | [Current status](collection/outside/STATUS.md), [collection log](collection/outside/), [18 later originals](collection/outside/after_handoff/), [reviewed 26](collection/outside/reviewed_26/), [16 new originals](collection/outside/after_handoff_qs22_qs37/), [QS-21–30](collection/outside/round2/), [QS-31–37](collection/outside/qs31-37/), [QS-38–52](collection/outside/round3/) |
 | BANKING77 source questions | 77 intents, [CC-BY-4.0](https://huggingface.co/datasets/PolyAI/banking77) | text downloaded by notebook 01, not copied here; labels, a few quoted questions and our split in [manifests/](manifests/) |
 | run1 (midterm) | 454 training messages with the older four states | counts only, see the [midterm report](../docs/midterm_report.md) |
@@ -70,7 +70,7 @@ Prompts: [pipeline_v2.py](../scripts/qs/pipeline_v2.py). Cost: $4.60 for trainin
 
 **Test labels.** Liza and Shai labelled the 221 messages by the guide. The assigned states were not in the labelling sheets.
 The two submissions matched on scored intents in 60 shared, prefiltered messages and on the labels for all 112 common mentions (reported κ = 1.0). Three cases went to discussion. Each author labelled the other author's 12 messages.
-Shai recorded the answers through an AI tool; the decisions were Shai's ([details](../docs/post_midterm/17_test_set.md)). This differs from our plan.
+Shai recorded the answers through an AI tool; the decisions were Shai's ([details](../docs/post_midterm/17_test_set.md)). This differs from our plan, so we do not call the test human-labelled.
 An AI assistant checked our 24 messages against their assigned states; the wording is ours.
 
 219 of the 221 final labels matched their assignments. Separately, the equal-state pair `r2-test-c0017` failed the contrast rule. This left 219 messages for scoring. Only the training and development files should be used for model selection.

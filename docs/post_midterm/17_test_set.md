@@ -40,4 +40,6 @@
 Shai used an AI tool as a helper to go through the messages and write down the labels Shai chose. An AI assistant also checked our 24 messages
 against their assigned states and pointed out what was unclear; the wording is ours. An early version of Shai's messages that an AI tool had edited was not used. Using AI tools here differs from our plan, which said no AI tools for this file.
 
+The plan also said that in this case we would not call the test human-labelled. We therefore say: labelled by the authors, one of them with an AI tool that showed the messages and recorded the answers. The time that author spent was not recorded.
+
 Code: [notebook 17](../../notebooks/17_test_answers.ipynb). The scoring rules are in [LOCK.md](../../results/run2/LOCK.md), approved by both of us before any system was run on the test.
