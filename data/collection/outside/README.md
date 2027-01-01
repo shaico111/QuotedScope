@@ -4,7 +4,7 @@
 
 ## Latest collection handoff · 1 January 2027
 
-[16 new QS-22/QS-37 originals](after_handoff_qs22_qs37/) contain eight Russian replies per form. The unlabelled originals and separate review index retain all 16: 9 ready for independent review, 5 requiring clarification and 2 context-empty diagnostics. No final labels or model scores were added. The 184 distinct published originals comprise the 160 historical round 1 originals, 8 QS-21 originals archived in the earlier reviewed-26 package, and these 16 new originals. This is a received/published count, not a finalized or scorable count. The 34 reviewed-26 versions and 16 reviewed-15 versions must not be counted again.
+[16 new QS-22/QS-37 originals](after_handoff_qs22_qs37/) contain eight Russian replies per form. The unlabelled originals and separate review index retain all 16: 9 ready for independent review, 5 requiring clarification and 2 context-empty diagnostics. No final labels or model scores were added. [Eight later QS-24 originals](after_handoff_qs24/) increase the collection to 192 distinct published originals: 160 historical round 1 originals, 8 QS-21 originals, 16 QS-22/QS-37 originals, and 8 QS-24 originals. The QS-24 set contains four ready for independent review and four requiring clarification; all eight originals are retained. None was part of the original 142-message handoff. This is a received/published count, not a finalized or scorable count. The 34 reviewed-26 versions and 16 reviewed-15 versions must not be counted again.
 
 ## Review of 26 later replies
 

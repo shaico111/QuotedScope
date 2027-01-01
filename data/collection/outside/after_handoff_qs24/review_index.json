@@ -1,0 +1,188 @@
+[
+  {
+    "message_id": "jan01-batch3-001",
+    "kit": "QS-24",
+    "item": 5,
+    "scenario_id": "K24-05",
+    "writer_group": "A",
+    "status": "requires_clarification",
+    "review_note": "Extra bus charge and acceptance clear, but double charge vs surcharge is not explicit. ATM payout problem is clear, insistence clear; bank refusal to investigate without receipt is not stated, so do not infer refused. Classify bus problem provisionally pending independent reading.",
+    "provisional_text_only_reading": [
+      {
+        "intent": "transaction_charged_twice",
+        "polarity": "want",
+        "time": "past",
+        "completion": "refused",
+        "evidence": "חיוב מוסף בנסיעה האוטובוס. קיבלתי את סירובכם והחלטתי שאפנה במקום לחברת האוטובוסים"
+      },
+      {
+        "intent": "wrong_amount_of_cash_received",
+        "polarity": "want",
+        "time": "now",
+        "completion": "open",
+        "evidence": "קיבלתי 100 שקלים פחות מהכספומט, לא קיבלתי קבלה באותו רגע"
+      }
+    ]
+  },
+  {
+    "message_id": "jan01-batch3-002",
+    "kit": "QS-24",
+    "item": 2,
+    "scenario_id": "K24-02",
+    "writer_group": "A",
+    "status": "requires_clarification",
+    "review_note": "Activation is conditional and customer describes self-activation in app; deferred bank action versus explicit refusal now is a genuine reading boundary. Top-up limit notification only after first top-up is implied; monthly remaining allowance is not explicit. Do not insert missing facts.",
+    "provisional_text_only_reading": [
+      {
+        "intent": "activate_my_card",
+        "polarity": "not_want",
+        "time": "now",
+        "completion": "open",
+        "evidence": "אני לא מעוניינת בשירות הזה, אני רוצה להפעיל את הכרטיס באפליקציה רק אחרי שאאשר באפליקציה שקיבלתי אותו"
+      },
+      {
+        "intent": "top_up_limits",
+        "polarity": "want",
+        "time": "later",
+        "completion": "open",
+        "evidence": "אין טעם לעדכן אותי במגבלה טרם אטען אותו פעם ראשונה"
+      }
+    ]
+  },
+  {
+    "message_id": "jan01-batch3-003",
+    "kit": "QS-24",
+    "item": 8,
+    "scenario_id": "K24-08",
+    "writer_group": "A",
+    "status": "received_unlabelled",
+    "review_note": "Another PIN change after exposure and express refusal (new value not reversal; rules 2,6); declined metro payment resolved explicitly.",
+    "provisional_text_only_reading": [
+      {
+        "intent": "change_pin",
+        "polarity": "want",
+        "time": "now",
+        "completion": "refused",
+        "evidence": "רציתי לשנות את הקוד שוב ונתקלתי בהודעת סירוב. מתעקת להחליף אותו שוב"
+      },
+      {
+        "intent": "declined_card_payment",
+        "polarity": "want",
+        "time": "past",
+        "completion": "done",
+        "evidence": "התקלה שהכרטיס נדחה בתשלום ברכבת התחתית, מאשרת מהצד שלי שהכל עובד כשורה"
+      }
+    ]
+  },
+  {
+    "message_id": "jan01-batch3-004",
+    "kit": "QS-24",
+    "item": 4,
+    "scenario_id": "K24-04",
+    "writer_group": "A",
+    "status": "received_unlabelled",
+    "review_note": "Country support now; FX information already obtained; explicit travel-card refusal now overrides customer's own future activation (rule 9).",
+    "provisional_text_only_reading": [
+      {
+        "intent": "country_support",
+        "polarity": "want",
+        "time": "now",
+        "completion": "open",
+        "evidence": "אם בכרטיס הרגיל שלי ניתן לשלם בקוריאה הדרומית וביפן"
+      },
+      {
+        "intent": "exchange_rate",
+        "polarity": "want",
+        "time": "past",
+        "completion": "done",
+        "evidence": "כבר קיבלתי את כל הפרטים שהייתי צריכה,אין צורך להציק עוד בנושא"
+      },
+      {
+        "intent": "activate_my_card",
+        "polarity": "not_want",
+        "time": "now",
+        "completion": "open",
+        "evidence": "אסרב בנימוס ואפעיל כאשר אראה לנכוו"
+      }
+    ]
+  },
+  {
+    "message_id": "jan01-batch3-005",
+    "kit": "QS-24",
+    "item": 1,
+    "scenario_id": "K24-01",
+    "writer_group": "A",
+    "status": "received_unlabelled",
+    "review_note": "Tour cancelled by merchant, refund not received. User asks bank help; merchant's silence not a bank refusal.",
+    "provisional_text_only_reading": [
+      {
+        "intent": "request_refund",
+        "polarity": "want",
+        "time": "now",
+        "completion": "open",
+        "evidence": "לא ניתן לי החזר כספי. אשמח לעזרתכם"
+      }
+    ]
+  },
+  {
+    "message_id": "jan01-batch3-006",
+    "kit": "QS-24",
+    "item": 7,
+    "scenario_id": "K24-07",
+    "writer_group": "A",
+    "status": "requires_clarification",
+    "review_note": "Keep account open now: no stated bank refusal (so not REFUSED_CLOSED from standalone text). Refund received and customer wants it reversed; studio rental absent, irrelevant to intent. Account closure's prior refusal is a critical scenario mismatch.",
+    "provisional_text_only_reading": [
+      {
+        "intent": "terminate_account",
+        "polarity": "not_want",
+        "time": "now",
+        "completion": "open",
+        "evidence": "החלטתי להשאיר את החשבון פתוח"
+      },
+      {
+        "intent": "request_refund",
+        "polarity": "not_want",
+        "time": "now",
+        "completion": "done",
+        "evidence": "קיבלתי החזר על חיוב שלא. זהיתי בפירוט, לאחר בירורים נוספים הנושא נבדק והחיוב מוכר,אשמח לבטל את ההחזר"
+      }
+    ]
+  },
+  {
+    "message_id": "jan01-batch3-007",
+    "kit": "QS-24",
+    "item": 3,
+    "scenario_id": "K24-03",
+    "writer_group": "A",
+    "status": "received_unlabelled",
+    "review_note": "Private address possibly email due to typo; same in-scope personal details intent either way. No proposed change has been implemented.",
+    "provisional_text_only_reading": [
+      {
+        "intent": "edit_personal_details",
+        "polarity": "not_want",
+        "time": "now",
+        "completion": "open",
+        "evidence": "החלפת הכתובת מיית הפרטית שלי בכתובת מטה המתנדבים. אני מדגישה שאני לא מעוניינת"
+      }
+    ]
+  },
+  {
+    "message_id": "jan01-batch3-008",
+    "kit": "QS-24",
+    "item": 6,
+    "scenario_id": "K24-06",
+    "writer_group": "A",
+    "status": "requires_clarification",
+    "review_note": "Asked to cancel previously, now wants reinstatement. 'להחזיר ... לתוקף' strongly suggests completed cancellation but cancellation itself isn't stated. Reversal versus withdrawal of open cancellation request: no gold assignment.",
+    "provisional_text_only_reading": [
+      {
+        "intent": "cancel_transfer",
+        "polarity": "not_want",
+        "time": "now",
+        "completion": "unclear",
+        "evidence": "ביקשתי לבטל את ההעברה לטכנאי הסאונד.בנסיבות משמחות הטכנאי כן יעבוד בסוף בהופעה. אשמח להחזיר את ההעברה לתוקף"
+      }
+    ]
+  }
+]
