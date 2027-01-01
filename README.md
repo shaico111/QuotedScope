@@ -175,6 +175,7 @@ Trained neural models: mean of five seeds. All 14 rows, deviations and intervals
 3. **Haiku led on these data.** Zero-shot gave the highest standard tuple F1 (0.986). Eight examples gave the highest full-pair accuracy (45/47 vs 43/47). Both scored 0.947 tuple F1 on the 24 author messages. Our models run locally, so no message leaves the bank.
 4. **Joint CF fell from 0.949 to 0.527 tuple F1** between generated standard and author messages. The 24 messages come from two authors working to assignments. They cannot establish performance on bank customers.
 5. **On messages by 18 other people Joint CF scored 0.381 tuple F1 in English** (38 messages, five writers) and 0.379 on all 127 scored messages, most of them translated. This follow-up was run after the test and uses labels written by AI agents, not by people. [Details and limits](docs/post_midterm/23_outside_writers.md).
+6. **Adding about 100 messages by other people to the training data, most of them translated by an AI agent, raised tuple F1 on writers the model had not seen from 0.379 to 0.558** (+0.179 [0.147, 0.224], the same 127 messages). The same number of generated rewordings did not help (0.375). The two additions also differ in situations and in the mix of states, so this does not show that human wording alone is the reason. The labels are AI labels in training and in scoring, so this is a direction for the next version and not a final score. [Details and limits](docs/post_midterm/24_outside_training.md).
 
 ## Errors
 
