@@ -1,0 +1,202 @@
+[
+  {
+    "h_id": "H01",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H02",
+    "assignment_count": 3,
+    "status": "user_reviewed_pending_team_verification"
+  },
+  {
+    "h_id": "H03",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H04",
+    "assignment_count": 3,
+    "status": "unresolved"
+  },
+  {
+    "h_id": "H05",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H06",
+    "assignment_count": 2,
+    "status": "user_reviewed_pending_team_verification"
+  },
+  {
+    "h_id": "H07",
+    "assignment_count": 2,
+    "status": "user_reviewed_pending_team_verification"
+  },
+  {
+    "h_id": "H08",
+    "assignment_count": 3,
+    "status": "agreement_not_adjudicated"
+  },
+  {
+    "h_id": "H09",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H10",
+    "assignment_count": 2,
+    "status": "user_reviewed_pending_team_verification"
+  },
+  {
+    "h_id": "H11",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H12",
+    "assignment_count": 3,
+    "status": "agreement_not_adjudicated"
+  },
+  {
+    "h_id": "H13",
+    "assignment_count": 2,
+    "status": "user_reviewed_pending_team_verification"
+  },
+  {
+    "h_id": "H14",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H15",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H16",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H17",
+    "assignment_count": 3,
+    "status": "user_reviewed_pending_team_verification"
+  },
+  {
+    "h_id": "H18",
+    "assignment_count": 2,
+    "status": "user_reviewed_pending_team_verification"
+  },
+  {
+    "h_id": "H19",
+    "assignment_count": 2,
+    "status": "agreement_not_adjudicated"
+  },
+  {
+    "h_id": "H20",
+    "assignment_count": 2,
+    "status": "agreement_not_adjudicated"
+  },
+  {
+    "h_id": "H21",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H22",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H23",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H24",
+    "assignment_count": 3,
+    "status": "user_reviewed_pending_team_verification"
+  },
+  {
+    "h_id": "H25",
+    "assignment_count": 3,
+    "status": "agreement_not_adjudicated"
+  },
+  {
+    "h_id": "H26",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H27",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H28",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H29",
+    "assignment_count": 3,
+    "status": "user_reviewed_pending_team_verification"
+  },
+  {
+    "h_id": "H30",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H31",
+    "assignment_count": 2,
+    "status": "user_reviewed_pending_team_verification"
+  },
+  {
+    "h_id": "H32",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H33",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H34",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H35",
+    "assignment_count": 2,
+    "status": "agreement_not_adjudicated"
+  },
+  {
+    "h_id": "H36",
+    "assignment_count": 3,
+    "status": "user_reviewed_pending_team_verification"
+  },
+  {
+    "h_id": "H37",
+    "assignment_count": 2,
+    "status": "agreement_not_adjudicated"
+  },
+  {
+    "h_id": "H38",
+    "assignment_count": 3,
+    "status": "agreement_not_adjudicated"
+  },
+  {
+    "h_id": "H39",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  },
+  {
+    "h_id": "H40",
+    "assignment_count": 1,
+    "status": "single_review_only"
+  }
+]
