@@ -12,6 +12,8 @@
 
 The first [outside-writer analysis](../../../docs/post_midterm/23_outside_writers.md) used 142 messages and scored 127. The **18 later messages were outside that Claude labelling run**. They have no labels or scores here. The locked test, training data and published results are unchanged.
 
+[Review of the 15 unscored replies](reviewed_15/) contains 16 versions for a separate check. Start with the [unlabelled messages](reviewed_15/messages.jsonl). These versions add no new submissions or scores.
+
 ## Round 1 · QS-01 to QS-20
 
 [Assignments](round1/assignments.csv) show the first-round kits for 28 recipients. Twenty returned all eight messages. P26 switched from QS-08 to QS-18 before replying. We count the first message per person and item once. Revisions, resends and feedback do not increase the total. These are responses to fictional situations.

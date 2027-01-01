@@ -1,0 +1,848 @@
+{
+  "dataset": "outside1",
+  "purpose": "Review of the 15 unscored first submissions",
+  "date": "2027-01-01",
+  "original_run": {
+    "submissions": 142,
+    "scored": 127,
+    "unscored": 15,
+    "unchanged": true
+  },
+  "review_counts": {
+    "decisions": {
+      "accepted": 15
+    },
+    "working_variants": 16,
+    "by_source": {
+      "author_revision": 1,
+      "author_fragments_combined": 1,
+      "editorial_adaptation": 13,
+      "author_followup": 1
+    }
+  },
+  "use_notes": [
+    "One group per original submission. A second version does not add a participant or an independent observation. Do not append these items to the original scores.",
+    "Accepted refers to the text choices made in this review. Suggested labels and new English translations have not been independently validated.",
+    "Author revisions and combined fragments use participant wording. Editorial adaptations may introduce information from the scenario. Keep them separate from unedited data.",
+    "Use only the selected text or its checked translation as input. Keep revisions and contrast pairs together, and check for writer and prompt overlap with any evaluation data.",
+    "Token lengths refer only to the original English text. Check the new wording against the tokenizer and model input limit before use."
+  ],
+  "records": [
+    {
+      "source_record_id": "outside-043",
+      "kit": "QS-03",
+      "item": 8,
+      "writer": "W06",
+      "scenario_id": "K03-08",
+      "prompt_group": "K03-08",
+      "language": "RU",
+      "decision": "accepted",
+      "revision_type": "third",
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-004",
+          "variant_id": "outside-043-working",
+          "source": "author_revision",
+          "text": "Я получил информацию что ваш банк является предпочтительным на рынке банковских услуг и поэтому я решил не закрывать счет в вашем банке",
+          "english_draft": "I've been told that your bank is the preferred choice on the banking market and so I've decided not to close my account with you",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "terminate_account",
+              "status": "UNWANTED",
+              "polarity": "not_want",
+              "time": "now",
+              "completion": "open",
+              "evidence_spans": [
+                "я решил не закрывать счет"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "terminate_account",
+              "status": "UNWANTED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-072",
+      "kit": "QS-13",
+      "item": 8,
+      "writer": "W10",
+      "scenario_id": "K13-08",
+      "prompt_group": "K13-08",
+      "language": "HE",
+      "decision": "accepted",
+      "revision_type": "combined",
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-016",
+          "variant_id": "outside-072-working",
+          "source": "author_fragments_combined",
+          "text": "הכרטיס אשראי נדחה בקיוסק, אתם סירבתם לחקור את העניין בעקבות שזה סכום קטן, וזה מקובל עליי.\nלגבי הפרטים האישיים, מעדיף לחכות לשנות את שם המשפחה רק לאחר שינפיקו לי תעודת זהות חדשה ממשרד הפנים.",
+          "english_draft": "My credit card was declined at the kiosk. You refused to look into it because it was such a small amount, and I'm fine with that.\nAs for my personal details, I'd rather wait to change my last name until the Ministry of the Interior issues me a new ID.",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "declined_card_payment",
+              "status": "REFUSED_CLOSED",
+              "polarity": "want",
+              "time": "past",
+              "completion": "refused",
+              "evidence_spans": [
+                "נדחה בקיוסק",
+                "סירבתם לחקור",
+                "וזה מקובל עליי"
+              ]
+            },
+            {
+              "intent": "edit_personal_details",
+              "status": "DEFERRED",
+              "polarity": "want",
+              "time": "later",
+              "completion": "open",
+              "evidence_spans": [
+                "לשנות את שם המשפחה רק לאחר שינפיקו לי תעודת זהות חדשה"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "declined_card_payment",
+              "status": "REFUSED_CLOSED"
+            },
+            {
+              "intent": "edit_personal_details",
+              "status": "DEFERRED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-007",
+      "kit": "QS-20",
+      "item": 6,
+      "writer": "W01",
+      "scenario_id": "K20-06",
+      "prompt_group": "K20-06",
+      "language": "HE",
+      "decision": "accepted",
+      "revision_type": null,
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-010",
+          "variant_id": "outside-007-working",
+          "source": "editorial_adaptation",
+          "text": "היי, אין צורך בהחזר על הארוחה, כבר קיבלתי פיצוי מהמסעדה.",
+          "english_draft": "Hi, I don't need a refund for the meal, the restaurant has already compensated me.",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "request_refund",
+              "status": "UNWANTED",
+              "polarity": "not_want",
+              "time": "now",
+              "completion": "open",
+              "evidence_spans": [
+                "אין צורך בהחזר על הארוחה",
+                "כבר קיבלתי פיצוי מהמסעדה"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "request_refund",
+              "status": "UNWANTED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-066",
+      "kit": "QS-04",
+      "item": 6,
+      "writer": "W09",
+      "scenario_id": "K04-06",
+      "prompt_group": "K04-06",
+      "language": "RU",
+      "decision": "accepted",
+      "revision_type": null,
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-011",
+          "variant_id": "outside-066-working",
+          "source": "editorial_adaptation",
+          "text": "Здравствуйте! Я планирую поездку в Бразилию и жду, когда мне подтвердят визу. Если всё подтвердится, то в следующем месяце я хотела бы узнать, смогу ли я там пользоваться своей кредитной картой.\n    Ранее мы с вами общались по поводу отмены перевода. Деньги уже вернулись, всё в порядке, спасибо, что решили этот вопрос.\n    Также у меня была ситуация с банкоматом. Я хотела снять 200 шекелей, но банкомат выдал мне только 150. По этому вопросу я получила отказ, настаивать больше не буду.",
+          "english_draft": "Hello! I'm planning a trip to Brazil and waiting for my visa to be confirmed. If everything is confirmed, next month I'd like to find out if I'll be able to use my credit card there.\nWe spoke earlier about cancelling a transfer. The money is back, everything's fine, thank you for sorting that out.\nI also had an issue with an ATM. I wanted to withdraw 200 shekels, but the ATM only gave me 150. My claim was turned down and I won't press it any further.",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "country_support",
+              "status": "DEFERRED",
+              "polarity": "want",
+              "time": "later",
+              "completion": "open",
+              "evidence_spans": [
+                "в следующем месяце я хотела бы узнать, смогу ли я там пользоваться своей кредитной картой"
+              ]
+            },
+            {
+              "intent": "cancel_transfer",
+              "status": "FULFILLED",
+              "polarity": "want",
+              "time": "past",
+              "completion": "done",
+              "evidence_spans": [
+                "отмены перевода",
+                "Деньги уже вернулись"
+              ]
+            },
+            {
+              "intent": "wrong_amount_of_cash_received",
+              "status": "REFUSED_CLOSED",
+              "polarity": "want",
+              "time": "past",
+              "completion": "refused",
+              "evidence_spans": [
+                "банкомат выдал мне только 150",
+                "я получила отказ, настаивать больше не буду"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "country_support",
+              "status": "DEFERRED"
+            },
+            {
+              "intent": "cancel_transfer",
+              "status": "FULFILLED"
+            },
+            {
+              "intent": "wrong_amount_of_cash_received",
+              "status": "REFUSED_CLOSED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-136",
+      "kit": "QS-06",
+      "item": 2,
+      "writer": "W18",
+      "scenario_id": "K06-02",
+      "prompt_group": "K06-02",
+      "language": "HE",
+      "decision": "accepted",
+      "revision_type": "combined",
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-013",
+          "variant_id": "outside-136-working",
+          "source": "editorial_adaptation",
+          "text": "ההעברה מאושרת, אל תבטלו אותה.\nענית לי כבר על שער ההמרה לפרנק שוויצרי.",
+          "english_draft": "The transfer is approved, don't cancel it.\nYou've already answered my question about the Swiss franc exchange rate.",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "cancel_transfer",
+              "status": "UNWANTED",
+              "polarity": "not_want",
+              "time": "now",
+              "completion": "open",
+              "evidence_spans": [
+                "ההעברה מאושרת, אל תבטלו אותה"
+              ]
+            },
+            {
+              "intent": "exchange_rate",
+              "status": "FULFILLED",
+              "polarity": "want",
+              "time": "past",
+              "completion": "done",
+              "evidence_spans": [
+                "ענית לי כבר על שער ההמרה לפרנק שוויצרי"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "cancel_transfer",
+              "status": "UNWANTED"
+            },
+            {
+              "intent": "exchange_rate",
+              "status": "FULFILLED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-073",
+      "kit": "QS-13",
+      "item": 5,
+      "writer": "W10",
+      "scenario_id": "K13-05",
+      "prompt_group": "K13-05",
+      "language": "HE",
+      "decision": "accepted",
+      "revision_type": "followup",
+      "relationship": "paired_variants",
+      "variants": [
+        {
+          "message_id": "review-001",
+          "variant_id": "outside-073-author",
+          "source": "author_followup",
+          "text": "מובן לי המצב איך לטעון את הכסף לחשבון, תודה רבה על ההסבר. ",
+          "english_draft": "I understand how to top up the account now, thank you very much for explaining.",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "other",
+              "evidence_spans": [
+                "איך לטעון את הכסף לחשבון",
+                "תודה רבה על ההסבר"
+              ]
+            }
+          ],
+          "in_scope_target": []
+        },
+        {
+          "message_id": "review-012",
+          "variant_id": "outside-073-working",
+          "source": "editorial_adaptation",
+          "text": "עכשיו ברור לי כמה פעמים בחודש אפשר לטעון את החשבון, תודה רבה על ההסבר.",
+          "english_draft": "Now I understand how many times a month I can top up the account, thanks for explaining.",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "top_up_limits",
+              "status": "FULFILLED",
+              "polarity": "want",
+              "time": "past",
+              "completion": "done",
+              "evidence_spans": [
+                "עכשיו ברור לי כמה פעמים בחודש אפשר לטעון את החשבון"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "top_up_limits",
+              "status": "FULFILLED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-041",
+      "kit": "QS-03",
+      "item": 2,
+      "writer": "W06",
+      "scenario_id": "K03-02",
+      "prompt_group": "K03-02",
+      "language": "RU",
+      "decision": "accepted",
+      "revision_type": "repeat",
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-005",
+          "variant_id": "outside-041-working",
+          "source": "editorial_adaptation",
+          "text": "Купюры застряли в банкомате, и я получил не ту сумму, но сотрудник банка помог мне своевременно. Я доволен тем что ошибка была исправлена.",
+          "english_draft": "Some bills got stuck in the ATM and I got the wrong amount, but a bank employee helped me promptly. I'm glad the mistake was fixed.",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "wrong_amount_of_cash_received",
+              "status": "FULFILLED",
+              "polarity": "want",
+              "time": "past",
+              "completion": "done",
+              "evidence_spans": [
+                "Купюры застряли в банкомате, и я получил не ту сумму",
+                "ошибка была исправлена"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "wrong_amount_of_cash_received",
+              "status": "FULFILLED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-021",
+      "kit": "QS-09B",
+      "item": 3,
+      "writer": "W03",
+      "scenario_id": "K09-03",
+      "prompt_group": "K09-03",
+      "language": "HE",
+      "decision": "accepted",
+      "revision_type": null,
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-014",
+          "variant_id": "outside-021-working",
+          "source": "editorial_adaptation",
+          "text": "היי קיבלתי מכם קוד סודי חדש לכרטיס אבל אני רוצה להישאר עם הקוד הישן אז אני מבקשת להחזיר את הקוד הקודם. דבר נוסף, כשניסיתי לשלם בכרטיס התשלום לא עבר ואמרתם שלא תוכלו לעזור לי אבל שילמתי בדרך אחרת לכן זה כבר לא רלוונטי.",
+          "english_draft": "Hi, you gave me a new PIN for my card but I want to keep the old one so please put the old PIN back. One other thing, when I tried to pay by card the payment didn't go through and you said you couldn't help me but I paid another way so it doesn't matter anymore.",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "change_pin",
+              "status": "REVERSAL",
+              "polarity": "not_want",
+              "time": "now",
+              "completion": "done",
+              "evidence_spans": [
+                "קיבלתי מכם קוד סודי חדש לכרטיס",
+                "מבקשת להחזיר את הקוד הקודם"
+              ]
+            },
+            {
+              "intent": "declined_card_payment",
+              "status": "REFUSED_CLOSED",
+              "polarity": "want",
+              "time": "past",
+              "completion": "refused",
+              "evidence_spans": [
+                "התשלום לא עבר ואמרתם שלא תוכלו לעזור לי",
+                "זה כבר לא רלוונטי"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "change_pin",
+              "status": "REVERSAL"
+            },
+            {
+              "intent": "declined_card_payment",
+              "status": "REFUSED_CLOSED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-115",
+      "kit": "QS-14",
+      "item": 1,
+      "writer": "W15",
+      "scenario_id": "K14-01",
+      "prompt_group": "K14-01",
+      "language": "RU",
+      "decision": "accepted",
+      "revision_type": null,
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-003",
+          "variant_id": "outside-115-working",
+          "source": "editorial_adaptation",
+          "text": "здравствуйте вы отказались обновить номер телефона потому что он иностранный, можете пожалуйста перепроверить и всё же поменять номер? если эта проблема не решится я была бы рада обратному звонку",
+          "english_draft": "hello you refused to update my phone number because it's a foreign one, could you please double-check and change it after all? if this doesn't get sorted out I'd appreciate a call back",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "edit_personal_details",
+              "status": "CONTESTED",
+              "polarity": "want",
+              "time": "now",
+              "completion": "refused",
+              "evidence_spans": [
+                "вы отказались обновить номер телефона",
+                "всё же поменять номер"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "edit_personal_details",
+              "status": "CONTESTED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-117",
+      "kit": "QS-14",
+      "item": 7,
+      "writer": "W15",
+      "scenario_id": "K14-07",
+      "prompt_group": "K14-07",
+      "language": "RU",
+      "decision": "accepted",
+      "revision_type": null,
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-002",
+          "variant_id": "outside-117-working",
+          "source": "editorial_adaptation",
+          "text": "здравствуйте я в конце решила все же да остаться вашим клиентом и попрошу отменить закрытие счета и проведите пожалуйста тот перевод который ваша служба безопасности отменила",
+          "english_draft": "hello in the end I did decide to stay with you and I'd like to ask you to stop the account closure and please put through that transfer your security team cancelled",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "terminate_account",
+              "status": "UNWANTED",
+              "polarity": "not_want",
+              "time": "now",
+              "completion": "open",
+              "evidence_spans": [
+                "попрошу отменить закрытие счета"
+              ]
+            },
+            {
+              "intent": "cancel_transfer",
+              "status": "REVERSAL",
+              "polarity": "not_want",
+              "time": "now",
+              "completion": "done",
+              "evidence_spans": [
+                "проведите пожалуйста тот перевод который ваша служба безопасности отменила"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "terminate_account",
+              "status": "UNWANTED"
+            },
+            {
+              "intent": "cancel_transfer",
+              "status": "REVERSAL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-119",
+      "kit": "QS-11",
+      "item": 6,
+      "writer": "W16",
+      "scenario_id": "K11-06",
+      "prompt_group": "K11-06",
+      "language": "EN",
+      "decision": "accepted",
+      "revision_type": null,
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-006",
+          "variant_id": "outside-119-working",
+          "source": "editorial_adaptation",
+          "text": "Hi about our previous conversation, i got my new PIN for the card and it works. You said you couldn’t cancel the transfer to my cousin, but we have agreed that he will send me this money so this issue is resolved too, thank you",
+          "english_draft": "Hi about our previous conversation, i got my new PIN for the card and it works. You said you couldn’t cancel the transfer to my cousin, but we have agreed that he will send me this money so this issue is resolved too, thank you",
+          "translated": false,
+          "suggested_annotations": [
+            {
+              "intent": "change_pin",
+              "status": "FULFILLED",
+              "polarity": "want",
+              "time": "past",
+              "completion": "done",
+              "evidence_spans": [
+                "new PIN for the card and it works"
+              ]
+            },
+            {
+              "intent": "cancel_transfer",
+              "status": "REFUSED_CLOSED",
+              "polarity": "want",
+              "time": "past",
+              "completion": "refused",
+              "evidence_spans": [
+                "You said you couldn’t cancel the transfer",
+                "this issue is resolved too"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "change_pin",
+              "status": "FULFILLED"
+            },
+            {
+              "intent": "cancel_transfer",
+              "status": "REFUSED_CLOSED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-078",
+      "kit": "QS-13",
+      "item": 2,
+      "writer": "W10",
+      "scenario_id": "K13-02",
+      "prompt_group": "K13-02",
+      "language": "HE",
+      "decision": "accepted",
+      "revision_type": null,
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-009",
+          "variant_id": "outside-078-working",
+          "source": "editorial_adaptation",
+          "text": "שלום, \nסליחה על החפירה ועל השיגעון. \nלפי הבנתי, בסוף ההצגה כן מתקיימת ואני אצטרך שהכרטיס ישאר תקף. \nכבר זיכיתם אותי על הכרטיס, אפשר לבטל את הזיכוי? \n\nהיי, \nשוקל לעבור לגור בפורטוגל עם המשפחה, ממש לעשות רילוקיישן לתקופת זמן ארוכה. \nהאם אתם זמינים שם? יהיה לי שם מענה או סניף?",
+          "english_draft": "Hello,\nSorry to keep going on about this.\nAs I understand it, the show is going ahead after all and I'll need the ticket to stay valid.\nYou've already credited me for the ticket, can you reverse the credit?\n\nHi,\nI'm thinking of moving to Portugal with my family, really relocating for a long time.\nAre you available there? Would I have support or a branch there?",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "request_refund",
+              "status": "REVERSAL",
+              "polarity": "not_want",
+              "time": "now",
+              "completion": "done",
+              "evidence_spans": [
+                "כבר זיכיתם אותי על הכרטיס",
+                "אפשר לבטל את הזיכוי"
+              ]
+            },
+            {
+              "intent": "country_support",
+              "status": "ACTIVE",
+              "polarity": "want",
+              "time": "now",
+              "completion": "open",
+              "evidence_spans": [
+                "לגור בפורטוגל",
+                "האם אתם זמינים שם?"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "request_refund",
+              "status": "REVERSAL"
+            },
+            {
+              "intent": "country_support",
+              "status": "ACTIVE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-107",
+      "kit": "QS-01",
+      "item": 8,
+      "writer": "W14",
+      "scenario_id": "K01-08",
+      "prompt_group": "K01-08",
+      "language": "EN",
+      "decision": "accepted",
+      "revision_type": "repeat",
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-015",
+          "variant_id": "outside-107-working",
+          "source": "editorial_adaptation",
+          "text": "Hi I’m referring to you before I’m transferring banks because of your unacceptable behavior that I’m not sure is even legal. You refused to look into the wrong amount I got from the ATM and I’m letting that go, but I don’t understand why you refused to change my address. I moved out and I want to get the mail to my new house and not some stranger getting my mail, I demand you to handle and update my address or else I will transfer banks have a good day 😊",
+          "english_draft": "Hi I’m referring to you before I’m transferring banks because of your unacceptable behavior that I’m not sure is even legal. You refused to look into the wrong amount I got from the ATM and I’m letting that go, but I don’t understand why you refused to change my address. I moved out and I want to get the mail to my new house and not some stranger getting my mail, I demand you to handle and update my address or else I will transfer banks have a good day 😊",
+          "translated": false,
+          "suggested_annotations": [
+            {
+              "intent": "wrong_amount_of_cash_received",
+              "status": "REFUSED_CLOSED",
+              "polarity": "want",
+              "time": "past",
+              "completion": "refused",
+              "evidence_spans": [
+                "You refused to look into the wrong amount I got from the ATM",
+                "I’m letting that go"
+              ]
+            },
+            {
+              "intent": "edit_personal_details",
+              "status": "CONTESTED",
+              "polarity": "want",
+              "time": "now",
+              "completion": "refused",
+              "evidence_spans": [
+                "why you refused to change my address",
+                "I demand you to handle and update my address"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "wrong_amount_of_cash_received",
+              "status": "REFUSED_CLOSED"
+            },
+            {
+              "intent": "edit_personal_details",
+              "status": "CONTESTED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-077",
+      "kit": "QS-13",
+      "item": 1,
+      "writer": "W10",
+      "scenario_id": "K13-01",
+      "prompt_group": "K13-01",
+      "language": "HE",
+      "decision": "accepted",
+      "revision_type": "combined",
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-007",
+          "variant_id": "outside-077-working",
+          "source": "editorial_adaptation",
+          "text": "אני רוצה את התיעוד עכשיו ושתבדקו את המצלמות ! \nלא יכול להיות שאני בא להוציא כסף, חצי ממנו לא יוצא ואני נענה בשלילה ואתם עונים ככה. \n\nבדקתי שוב, ההחזר על הספר אצלי, תודה רבה. \n\nשלום, \nעזרתכם בהחלפת הקוד הסודי של הכרטיס לאור החלפת הכרטיס, לא דרך אפליקציה או אתר. \nלגבי הקוד הסודי, ביום ראשון, כשאגיע פיזית אל מול הכספומט.",
+          "english_draft": "I want the footage now and I want you to check the cameras!\nHow can I go to withdraw money, only get half of it, get turned down and have you answer me like this?\n\nI checked again, I got the refund for the book, thank you very much.\n\nHello,\nPlease help me change my card PIN since I got a replacement card, not through the app or website.\nAs for the PIN, on Sunday when I'm actually at the ATM.",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "wrong_amount_of_cash_received",
+              "status": "CONTESTED",
+              "polarity": "want",
+              "time": "now",
+              "completion": "refused",
+              "evidence_spans": [
+                "שתבדקו את המצלמות",
+                "חצי ממנו לא יוצא ואני נענה בשלילה"
+              ]
+            },
+            {
+              "intent": "request_refund",
+              "status": "FULFILLED",
+              "polarity": "want",
+              "time": "past",
+              "completion": "done",
+              "evidence_spans": [
+                "ההחזר על הספר אצלי"
+              ]
+            },
+            {
+              "intent": "change_pin",
+              "status": "DEFERRED",
+              "polarity": "want",
+              "time": "later",
+              "completion": "open",
+              "evidence_spans": [
+                "בהחלפת הקוד הסודי של הכרטיס",
+                "לגבי הקוד הסודי, ביום ראשון"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "wrong_amount_of_cash_received",
+              "status": "CONTESTED"
+            },
+            {
+              "intent": "request_refund",
+              "status": "FULFILLED"
+            },
+            {
+              "intent": "change_pin",
+              "status": "DEFERRED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_record_id": "outside-047",
+      "kit": "QS-03",
+      "item": 6,
+      "writer": "W06",
+      "scenario_id": "K03-06",
+      "prompt_group": "K03-06",
+      "language": "RU",
+      "decision": "accepted",
+      "revision_type": "third",
+      "relationship": "single_working_version",
+      "variants": [
+        {
+          "message_id": "review-008",
+          "variant_id": "outside-047-working",
+          "source": "editorial_adaptation",
+          "text": "Несмотря на ваш отказ прошу отменить двойное списание, согласен с отказом закрыть счет и прошу провести перевод который вы отменили",
+          "english_draft": "Despite your refusal I'm asking you to reverse the double charge, I accept your refusal to close the account and please put through the transfer you cancelled",
+          "translated": true,
+          "suggested_annotations": [
+            {
+              "intent": "transaction_charged_twice",
+              "status": "CONTESTED",
+              "polarity": "want",
+              "time": "now",
+              "completion": "refused",
+              "evidence_spans": [
+                "Несмотря на ваш отказ прошу отменить двойное списание"
+              ]
+            },
+            {
+              "intent": "terminate_account",
+              "status": "REFUSED_CLOSED",
+              "polarity": "want",
+              "time": "past",
+              "completion": "refused",
+              "evidence_spans": [
+                "согласен с отказом закрыть счет"
+              ]
+            },
+            {
+              "intent": "cancel_transfer",
+              "status": "REVERSAL",
+              "polarity": "not_want",
+              "time": "now",
+              "completion": "done",
+              "evidence_spans": [
+                "прошу провести перевод который вы отменили"
+              ]
+            }
+          ],
+          "in_scope_target": [
+            {
+              "intent": "transaction_charged_twice",
+              "status": "CONTESTED"
+            },
+            {
+              "intent": "terminate_account",
+              "status": "REFUSED_CLOSED"
+            },
+            {
+              "intent": "cancel_transfer",
+              "status": "REVERSAL"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
