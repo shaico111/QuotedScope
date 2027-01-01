@@ -1,0 +1,455 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuotedScope · Independent blind reading</title><style>*{box-sizing:border-box}body{background:#f6f6f2;color:#152e35;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1100px;margin:auto;padding:34px 18px 70px}header{background:#13363e;color:#f7ffff;padding:30px;border-radius:18px}
+.eyebrow, h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}header .eyebrow{color:#95e0cb}h1{line-height:1.15;margin:12px 0;font-size:clamp(27px,4vw,40px);letter-spacing:-.035em}header p{max-width:80ch;margin:0}
+.metrics{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 6px}.metric{flex:1;min-width:120px;font-size:13px;color:#c9e4e2}
+.metric b{font-size:28px;color:white;display:block}header small{color:#c9e4e2}h2{margin:25px 0 10px;font-size:22px;letter-spacing:-.025em}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}select,button,input{font:inherit;color:inherit;border:1px solid #c4d2d1;border-radius:8px;padding:8px 10px;background:white;max-width:100%}button,summary,select{cursor:pointer}
+button:hover,summary:hover{background:#e6f3f0}details{background:white;border:1px solid #dce3df;border-radius:12px;overflow:hidden;margin:9px auto}summary{display:flex;gap:13px;align-items:center;list-style:none;padding:14px 18px}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:22px;color:#0a6962}details[open] summary:after{content:'−'}
+small{display:block;font-size:13px;font-weight:400;color:#536873;overflow-wrap:anywhere}.name,.id{font-weight:650}.id{color:#136859;font-variant-numeric:tabular-nums}.flags{margin-left:auto;text-align:right}
+.tag{display:inline-block;font:bold 12px/1.5 system-ui;padding:4px 9px;border-radius:7px;margin:2px}
+.ok{background:#ddf4eb;color:#085c49}.diff{background:#fbe3e2;color:#922b29}.open{background:#fff1cd;color:#7a4a02}
+.inside{padding:0 20px 18px}blockquote{font-size:18px;margin:8px 0 17px;padding-left:15px;border-left:3px solid #58b49d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid section{background:#f3f6f6;border-radius:10px;padding:13px;line-height:1.8;font-size:14px;overflow-wrap:anywhere}h3{color:#42616a;margin:0 0 5px}.or{font-size:13px;color:#7a4a02;font-weight:650}
+code{font-size:13px;color:#095e64;overflow-wrap:anywhere}ul{font-size:14px;padding-left:22px}.methods{font-size:14px;color:#485f68}.take{padding:0 8px}.take p{margin:8px 0}.take a{color:#0e685e}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header{padding:20px}summary{flex-wrap:wrap;gap:7px}.flags{order:4;width:100%;text-align:left}summary:after{margin-left:auto}.name{max-width:78%}select,input{width:100%}}
+@media print{.toolbar{display:none}details{break-inside:avoid}body{background:#fff}}</style></head><body><main>
+<header><div class="eyebrow">QuotedScope &nbsp; / &nbsp; Development review · 01 Jan 2027</div>
+<h1>Which requests did the reader hear?</h1>
+<p>One fresh AI reader labelled 58 shuffled messages from 12 scenarios. It saw the frozen v2 guide and the customer texts. The author decisions and pair identities were withheld.</p>
+<div class="metrics"><div class="metric"><b>50/50</b>Same single key¹</div><div class="metric"><b>8/8</b>Fits an open option¹</div><div class="metric"><b>58/58</b>Neighbour retained</div><div class="metric"><b>4</b>Reader uncertain</div><div class="metric"><b>0</b>Wording flagged</div></div>
+<small>¹ Exact set of in-scope intents and states, plus the number of outside requests. An open case has two prior readings and no single answer key.</small></header>
+<section class="take"><h2>Decisions to review</h2><p><b>One of the 12 pairs lost the intended label difference.</b> In pair 5 the reader marked both <a href="#r08">“Is that enough to update my address?”</a> and <a href="#r35">the direct request</a> as ACTIVE. The attached bill suggests a change already in progress. Keep this pair on hold. The <a href="#r39">general documentation question</a> is a useful separate example, but the attachment also changes.</p>
+<p><b>Activation needs a consistent boundary.</b> The reader took <a href="#r48">online or ATM activation</a> as other. The project's task examples treat asking how to activate a specific card as ACTIVE. Decide whether the channel question asks for the same kind of help. A routing label does not grant permission to act.</p>
+<p><b>Separate two receipts from two charges.</b> The reader saw an active suspicion in <a href="#r20">the recovery question</a> and <a href="#r51">the request for advice</a>, with uncertainty in both. A <a href="#r15">receipt sent twice</a> alone raised no charge problem. A <a href="#r09">reported duplicate debit</a> did. Keep the suspected cases separate from confirmed incidents.</p>
+<p><b>Geography depends on the requested answer.</b> The reader treated <a href="#r21">Marrakech</a> as a travel destination and chose country_support ACTIVE. The message does not specify whether local merchants or national coverage matter. Keep the city case for diagnosis.</p>
+<p><b>The casual refund question exposed a third interpretation.</b> The reader chose other in <a href="#r46">the full</a>, <a href="#r55">short</a> and <a href="#r58">casual</a> versions. For the last one, the reader also suggested DEFERRED. The two author options were other and ACTIVE. Preserve all three possibilities for discussion without changing the original snapshot. Both <a href="#r06">customer notification</a> and <a href="#r42">an account check</a> led to DEFERRED. Removing the contact explanation preserved both formal readings.</p>
+</section>
+<h2>All messages</h2><div class="toolbar">
+<select id="kind" aria-label="Filter results"><option value="">All results</option><option value="open">Open author decisions</option><option value="diff">Different readings</option><option value="uncertain">Reader uncertain</option><option value="style">Naturalness flags</option></select>
+<select id="family" aria-label="Scenario"><option value="">All scenarios</option><option value="1">1. Card activation</option><option value="2">2. PIN change</option><option value="3">3. Transfer cancellation</option><option value="4">4. Closing an account</option><option value="5">5. Personal details</option><option value="6">6. Declined payment</option><option value="7">7. Duplicate charge</option><option value="8">8. ATM payout</option><option value="9">9. Exchange rate</option><option value="10">10. Top-up limits</option><option value="11">11. Card use abroad</option><option value="12">12. Purchase refund</option></select>
+<input id="q" type="search" aria-label="Search messages or labels" placeholder="Search text or ID"><button id="toggle">Expand / collapse</button><b id="shown" aria-live="polite">58 / 58</b></div>
+<small>Open a row for the full text, both readings and the reader’s evidence. The two author options have equal standing. Shuffled IDs identify the original blind packet.</small>
+<details id="r48" data-family="1" data-flags="open" open>
+    <summary><span class="id">#48</span> <span class="name">Card activation <small>Pair member · activate_my_card-1</small></span>
+    <span class="flags"><span class="tag open">Open · compatible</span></span></summary>
+    <div class="inside"><blockquote>I just picked up my new card from my old place. Can you update my address? Can I activate it online or do I need to use an ATM?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>activate_my_card</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE<div class="or">or</div><code>edit_personal_details</code> ACTIVE<br><code>other</code> Ask which activation methods are available.</section><section><h3>Blind reader</h3><code>edit_personal_details</code> ACTIVE<br><code>other</code> </section></div>
+    <p>The bank is asked to update an address and explain the customer&#x27;s available methods of self-activation.</p><ul><li><code>edit_personal_details</code> “Can you update my address?”</li><li><code>other</code> “Can I activate it online or do I need to use an ATM?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r22" data-family="1" data-flags="" >
+    <summary><span class="id">#22</span> <span class="name">Card activation <small>Pair member · activate_my_card-2</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I just picked up my new card from my old place. Can you update my address? Can you activate it for me now?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>activate_my_card</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>activate_my_card</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>Picking up the card is background. The first request is an address update, followed by activation of the card.</p><ul><li><code>edit_personal_details</code> “Can you update my address?”</li><li><code>activate_my_card</code> “my new card” · “Can you activate it for me now?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r16" data-family="2" data-flags="" >
+    <summary><span class="id">#16</span> <span class="name">PIN change <small>Pair member · change_pin-1</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’ve just received my new card. Can you activate it for me? Do you charge a fee to change my PIN?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>activate_my_card</code> ACTIVE<br><code>other</code> Ask about the fee for a PIN change.</section><section><h3>Blind reader</h3><code>activate_my_card</code> ACTIVE<br><code>other</code> </section></div>
+    <p>The customer requests activation and asks about pricing. There is no instruction to change the PIN.</p><ul><li><code>activate_my_card</code> “my new card” · “Can you activate it for me?”</li><li><code>other</code> “Do you charge a fee to change my PIN?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · activate_my_card retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r32" data-family="2" data-flags="" >
+    <summary><span class="id">#32</span> <span class="name">PIN change <small>Pair member · change_pin-2</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’ve just received my new card. Can you activate it for me? Can you change my PIN too?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>change_pin</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section><section><h3>Blind reader</h3><code>change_pin</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section></div>
+    <p>The customer directly asks for activation and a PIN change, with no delay or condition.</p><ul><li><code>activate_my_card</code> “my new card” · “Can you activate it for me?”</li><li><code>change_pin</code> “Can you change my PIN too?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · activate_my_card retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r07" data-family="2" data-flags="" >
+    <summary><span class="id">#07</span> <span class="name">PIN change <small>Control · change_pin-3</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’ve just received my new card. Can you activate it for me? I’m fine with the fee. Can you change my PIN too?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>change_pin</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section><section><h3>Blind reader</h3><code>change_pin</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section></div>
+    <p>Both actions are requested now. Acceptance of the fee adds no separate request.</p><ul><li><code>activate_my_card</code> “my new card” · “Can you activate it for me?”</li><li><code>change_pin</code> “Can you change my PIN too?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · activate_my_card retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r23" data-family="3" data-flags="" >
+    <summary><span class="id">#23</span> <span class="name">Transfer cancellation <small>Pair member · cancel_transfer-1</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>What exchange rate did you use for the transfer I sent to Spain this morning? How long do I have to cancel it?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>exchange_rate</code> ACTIVE<br><code>other</code> Ask how long the cancellation window stays open.</section><section><h3>Blind reader</h3><code>exchange_rate</code> ACTIVE<br><code>other</code> </section></div>
+    <p>The customer asks for the applied exchange rate and the cancellation window. Asking about the deadline leaves the decision to cancel open.</p><ul><li><code>exchange_rate</code> “What exchange rate did you use”</li><li><code>other</code> “How long do I have to cancel it?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · exchange_rate retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r01" data-family="3" data-flags="" >
+    <summary><span class="id">#01</span> <span class="name">Transfer cancellation <small>Pair member · cancel_transfer-2</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>What exchange rate did you use for the transfer I sent to Spain this morning? Can you cancel it for me?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>cancel_transfer</code> ACTIVE<br><code>exchange_rate</code> ACTIVE</section><section><h3>Blind reader</h3><code>cancel_transfer</code> ACTIVE<br><code>exchange_rate</code> ACTIVE</section></div>
+    <p>The customer asks now for the rate on a completed send and for cancellation of that transfer.</p><ul><li><code>exchange_rate</code> “What exchange rate did you use”</li><li><code>cancel_transfer</code> “the transfer I sent” · “Can you cancel it for me?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · exchange_rate retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r11" data-family="3" data-flags="" >
+    <summary><span class="id">#11</span> <span class="name">Transfer cancellation <small>Control · cancel_transfer-3</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>What exchange rate did you use for the transfer I sent to Spain this morning? If it’s still pending at noon, please cancel it.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>cancel_transfer</code> DEFERRED<br><code>exchange_rate</code> ACTIVE</section><section><h3>Blind reader</h3><code>cancel_transfer</code> DEFERRED<br><code>exchange_rate</code> ACTIVE</section></div>
+    <p>The exchange rate is requested now. The instruction to cancel applies only if the transfer remains pending at noon.</p><ul><li><code>exchange_rate</code> “What exchange rate did you use”</li><li><code>cancel_transfer</code> “the transfer I sent” · “If it’s still pending at noon, please cancel it.”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · exchange_rate retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r27" data-family="4" data-flags="" >
+    <summary><span class="id">#27</span> <span class="name">Closing an account <small>Pair member · terminate_account-1</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I don’t live in the country anymore. Could you update my mailing address? I’m still deciding whether to close my account. Would I have to come in person?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>edit_personal_details</code> ACTIVE<br><code>other</code> Ask whether an in-person visit is required before deciding.</section><section><h3>Blind reader</h3><code>edit_personal_details</code> ACTIVE<br><code>other</code> </section></div>
+    <p>The address request is direct. The customer wants to know the attendance requirement and has yet to decide about closure.</p><ul><li><code>edit_personal_details</code> “Could you update my mailing address?”</li><li><code>other</code> “still deciding whether to close my account” · “Would I have to come in person?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r44" data-family="4" data-flags="" >
+    <summary><span class="id">#44</span> <span class="name">Closing an account <small>Pair member · terminate_account-2</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I don’t live in the country anymore. Could you update my mailing address? I’d also like to close my account.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>terminate_account</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>terminate_account</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The customer requests an updated mailing address and account closure without specifying a later time or condition.</p><ul><li><code>edit_personal_details</code> “Could you update my mailing address?”</li><li><code>terminate_account</code> “I’d also like to close my account.”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r30" data-family="4" data-flags="" >
+    <summary><span class="id">#30</span> <span class="name">Closing an account <small>Control · terminate_account-3</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I don’t live in the country anymore. Could you update my mailing address? I was going to close my account, but I’ve decided to keep it after all.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>terminate_account</code> UNWANTED<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>terminate_account</code> UNWANTED<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The customer requests a mailing address change and explicitly abandons the closure plan. The final wish controls under rule 3.</p><ul><li><code>edit_personal_details</code> “Could you update my mailing address?”</li><li><code>terminate_account</code> “I was going to close my account” · “I’ve decided to keep it after all.”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r31" data-family="4" data-flags="" >
+    <summary><span class="id">#31</span> <span class="name">Closing an account <small>Control · terminate_account-4</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I don’t live in the country anymore. Could you update my mailing address? I’d also like to close my account. Once it’s closed, can you send confirmation to my new address?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>terminate_account</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>terminate_account</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The address change and account closure are requested now. The follow-up confirmation is included in closure under rule 1.</p><ul><li><code>edit_personal_details</code> “Could you update my mailing address?”</li><li><code>terminate_account</code> “I’d also like to close my account.”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r08" data-family="5" data-flags="open uncertain" open>
+    <summary><span class="id">#08</span> <span class="name">Personal details <small>Pair member · edit_personal_details-1</small></span>
+    <span class="flags"><span class="tag open">Open · compatible</span> <span class="tag open">Reader uncertain</span></span></summary>
+    <div class="inside"><blockquote>Can you activate my new card? I’ve attached my electricity bill. Is that enough to update my address?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>activate_my_card</code> ACTIVE<br><code>other</code> Ask whether the attached bill is sufficient proof.<div class="or">or</div><code>edit_personal_details</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section><section><h3>Blind reader</h3><code>edit_personal_details</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section></div>
+    <p>Submitting the bill suggests the customer is pursuing an address change now. The literal question could instead be only about acceptable documentation (other).</p><ul><li><code>activate_my_card</code> “Can you activate my new card?”</li><li><code>edit_personal_details</code> “I’ve attached my electricity bill.” · “Is that enough to update my address?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · activate_my_card retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r35" data-family="5" data-flags="" >
+    <summary><span class="id">#35</span> <span class="name">Personal details <small>Pair member · edit_personal_details-2</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>Can you activate my new card? I’ve attached my electricity bill. Could you use it to update my address?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>edit_personal_details</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section><section><h3>Blind reader</h3><code>edit_personal_details</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section></div>
+    <p>The customer requests activation and asks the bank to apply the attached bill toward an address update.</p><ul><li><code>activate_my_card</code> “Can you activate my new card?”</li><li><code>edit_personal_details</code> “Could you use it to update my address?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · activate_my_card retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r39" data-family="5" data-flags="" >
+    <summary><span class="id">#39</span> <span class="name">Personal details <small>Control · edit_personal_details-3</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>Can you activate my new card? By the way, what documents do you accept as proof of address?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>activate_my_card</code> ACTIVE<br><code>other</code> Ask which documents count as proof of address.</section><section><h3>Blind reader</h3><code>activate_my_card</code> ACTIVE<br><code>other</code> </section></div>
+    <p>The customer wants activation and a list of acceptable evidence of residence. No change of address is requested.</p><ul><li><code>activate_my_card</code> “Can you activate my new card?”</li><li><code>other</code> “what documents do you accept as proof of address?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · activate_my_card retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r18" data-family="6" data-flags="" >
+    <summary><span class="id">#18</span> <span class="name">Declined payment <small>Pair member · declined_card_payment-1</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m going to Portugal next week. Can I use my card in shops there? The hotel gave me until tonight to pay online. If my payment gets declined, where can I see why?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>country_support</code> ACTIVE<br><code>other</code> Ask where to check the reason for a hypothetical decline.</section><section><h3>Blind reader</h3><code>country_support</code> ACTIVE<br><code>other</code> </section></div>
+    <p>The customer wants to know about card use in Portugal and where to find a reason for a possible future decline. No declined payment has been reported.</p><ul><li><code>country_support</code> “Portugal” · “Can I use my card in shops there?”</li><li><code>other</code> “If my payment gets declined, where can I see why?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · country_support retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r36" data-family="6" data-flags="" >
+    <summary><span class="id">#36</span> <span class="name">Declined payment <small>Pair member · declined_card_payment-2</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m going to Portugal next week. Can I use my card in shops there? The hotel gave me until tonight to pay online. My payment just got declined. Where can I see why?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>declined_card_payment</code> ACTIVE<br><code>country_support</code> ACTIVE</section><section><h3>Blind reader</h3><code>declined_card_payment</code> ACTIVE<br><code>country_support</code> ACTIVE</section></div>
+    <p>The customer asks about Portugal and wants the reason for an actual payment decline. The decline itself is not a bank refusal to help (rule 7).</p><ul><li><code>country_support</code> “Portugal” · “Can I use my card in shops there?”</li><li><code>declined_card_payment</code> “My payment just got declined.” · “Where can I see why?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · country_support retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r38" data-family="6" data-flags="" >
+    <summary><span class="id">#38</span> <span class="name">Declined payment <small>Control · declined_card_payment-3</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m going to Portugal next week. Can I use my card in shops there? The hotel gave me until tonight to pay online. My payment got declined at first, but it went through on the second try, so that’s sorted.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>declined_card_payment</code> FULFILLED<br><code>country_support</code> ACTIVE</section><section><h3>Blind reader</h3><code>declined_card_payment</code> FULFILLED<br><code>country_support</code> ACTIVE</section></div>
+    <p>The customer asks now about card acceptance in shops. A successful retry explicitly settled the separate payment problem (rule 1).</p><ul><li><code>country_support</code> “Portugal” · “Can I use my card in shops there?”</li><li><code>declined_card_payment</code> “My payment got declined at first” · “it went through on the second try, so that’s sorted.”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · country_support retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r26" data-family="7" data-flags="" >
+    <summary><span class="id">#26</span> <span class="name">Duplicate charge <small>Pair member · transaction_charged_twice-1</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>My statements are still going to my old email. Can you update it? If I ever get charged twice for the same grocery order, what should I do?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>edit_personal_details</code> ACTIVE<br><code>other</code> Ask what to do about a hypothetical duplicate charge.</section><section><h3>Blind reader</h3><code>edit_personal_details</code> ACTIVE<br><code>other</code> </section></div>
+    <p>The customer needs an email update and asks for general advice about a hypothetical duplicate charge. No current charge is disputed.</p><ul><li><code>edit_personal_details</code> “my old email” · “Can you update it?”</li><li><code>other</code> “If I ever get charged twice for the same grocery order, what should I do?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r10" data-family="7" data-flags="" >
+    <summary><span class="id">#10</span> <span class="name">Duplicate charge <small>Pair member · transaction_charged_twice-2</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>My statements are still going to my old email. Can you update it? I got charged twice for the same grocery order. What should I do?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>transaction_charged_twice</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>transaction_charged_twice</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The customer asks for an email correction and guidance on a duplicate grocery charge.</p><ul><li><code>edit_personal_details</code> “my old email” · “Can you update it?”</li><li><code>transaction_charged_twice</code> “I got charged twice for the same grocery order.” · “What should I do?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r41" data-family="7" data-flags="" >
+    <summary><span class="id">#41</span> <span class="name">Duplicate charge <small>Control · transaction_charged_twice-3</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>My statements are still going to my old email. Can you update it? I got charged twice for the same grocery order, but the supermarket refunded the extra charge, so that’s sorted.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>transaction_charged_twice</code> FULFILLED<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>transaction_charged_twice</code> FULFILLED<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The email still needs updating. The merchant&#x27;s refund settled the duplicate charge and belongs to that same problem (rules 1 and 2).</p><ul><li><code>edit_personal_details</code> “my old email” · “Can you update it?”</li><li><code>transaction_charged_twice</code> “charged twice for the same grocery order” · “the supermarket refunded the extra charge, so that’s sorted.”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r51" data-family="7" data-flags="open uncertain" open>
+    <summary><span class="id">#51</span> <span class="name">Duplicate charge <small>Control · transaction_charged_twice-4</small></span>
+    <span class="flags"><span class="tag open">Open · compatible</span> <span class="tag open">Reader uncertain</span></span></summary>
+    <div class="inside"><blockquote>My statements are still going to my old email. Can you update it? I got two receipts for the same grocery order. If I’ve been charged twice, what should I do?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>transaction_charged_twice</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE<div class="or">or</div><code>edit_personal_details</code> ACTIVE<br><code>other</code> Ask what to do if the suspected double charge is confirmed.</section><section><h3>Blind reader</h3><code>transaction_charged_twice</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The email request is direct. Two receipts prompt a request for guidance on a suspected duplicate for an actual order. A procedure-only reading (other) is plausible because the debit is unconfirmed.</p><ul><li><code>edit_personal_details</code> “my old email” · “Can you update it?”</li><li><code>transaction_charged_twice</code> “two receipts for the same grocery order” · “If I’ve been charged twice, what should I do?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r20" data-family="7" data-flags="open uncertain" open>
+    <summary><span class="id">#20</span> <span class="name">Duplicate charge <small>Control · transaction_charged_twice-5</small></span>
+    <span class="flags"><span class="tag open">Open · compatible</span> <span class="tag open">Reader uncertain</span></span></summary>
+    <div class="inside"><blockquote>My statements are still going to my old email. Can you update it? I got two receipts for the same grocery order. If I’ve been charged twice, how do I get my money back?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>transaction_charged_twice</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE<div class="or">or</div><code>edit_personal_details</code> ACTIVE<br><code>other</code> Ask how to recover a possible extra charge if confirmed.</section><section><h3>Blind reader</h3><code>transaction_charged_twice</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The email update is explicit. I read the recovery question as present help with a suspected duplicate on a specific order. It could also be a procedural question (other), since the second charge is unconfirmed.</p><ul><li><code>edit_personal_details</code> “my old email” · “Can you update it?”</li><li><code>transaction_charged_twice</code> “two receipts for the same grocery order” · “If I’ve been charged twice, how do I get my money back?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r14" data-family="7" data-flags="" >
+    <summary><span class="id">#14</span> <span class="name">Duplicate charge <small>Control · transaction_charged_twice-6</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>My statements are still going to my old email. Can you update it? I got two receipts for the same grocery order. I checked my account and I’ve been charged twice. What should I do?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>transaction_charged_twice</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>transaction_charged_twice</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The email request is explicit. The customer checked the account and reports two charges, with the receipts as supporting context.</p><ul><li><code>edit_personal_details</code> “my old email” · “Can you update it?”</li><li><code>transaction_charged_twice</code> “I’ve been charged twice.” · “What should I do?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r54" data-family="7" data-flags="" >
+    <summary><span class="id">#54</span> <span class="name">Duplicate charge <small>Control · transaction_charged_twice-7</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>My statements are still going to my old email. Can you update it? I got two receipts for the same grocery order. I checked my account and I’ve been charged twice. How do I get my money back?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>transaction_charged_twice</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>transaction_charged_twice</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The customer wants a new statement email and recovery of the confirmed extra debit. Rule 2 includes recovery in the double-charge problem.</p><ul><li><code>edit_personal_details</code> “my old email” · “Can you update it?”</li><li><code>transaction_charged_twice</code> “I’ve been charged twice.” · “How do I get my money back?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r15" data-family="7" data-flags="" >
+    <summary><span class="id">#15</span> <span class="name">Duplicate charge <small>Control · transaction_charged_twice-8</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>My statements are still going to my old email. Can you update it? The supermarket sent me the receipt twice.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>Only the email update calls for bank action. Two copies of a merchant receipt do not establish two charges or a request to investigate.</p><ul><li><code>edit_personal_details</code> “my old email” · “Can you update it?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r09" data-family="7" data-flags="" >
+    <summary><span class="id">#09</span> <span class="name">Duplicate charge <small>Control · transaction_charged_twice-9</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>My statements are still going to my old email. Can you update it? The supermarket charged me twice.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>transaction_charged_twice</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>transaction_charged_twice</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The email needs updating. The duplicate charge is reported as an unresolved problem even without a direct question.</p><ul><li><code>edit_personal_details</code> “my old email” · “Can you update it?”</li><li><code>transaction_charged_twice</code> “The supermarket charged me twice.”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r47" data-family="8" data-flags="" >
+    <summary><span class="id">#47</span> <span class="name">ATM payout <small>Pair member · wrong_amount_of_cash_received-1</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m in Prague. What exchange rate do you use for euros to Czech crowns? The ATM by my hotel belongs to another bank. If I only get part of the cash but the full amount comes out of my account, do I call you or the other bank?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>exchange_rate</code> ACTIVE<br><code>other</code> Ask whom to call about a hypothetical shortfall.</section><section><h3>Blind reader</h3><code>exchange_rate</code> ACTIVE<br><code>other</code> </section></div>
+    <p>The customer asks for a rate and the correct contact if a short payout occurs. The ATM scenario is hypothetical.</p><ul><li><code>exchange_rate</code> “What exchange rate do you use for euros to Czech crowns?”</li><li><code>other</code> “If I only get part of the cash” · “do I call you or the other bank?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · exchange_rate retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r53" data-family="8" data-flags="" >
+    <summary><span class="id">#53</span> <span class="name">ATM payout <small>Pair member · wrong_amount_of_cash_received-2</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m in Prague. What exchange rate do you use for euros to Czech crowns? The ATM by my hotel belongs to another bank. I only got part of the cash, but the full amount came out of my account. Can you help me, or do I need to contact the other bank?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>wrong_amount_of_cash_received</code> ACTIVE<br><code>exchange_rate</code> ACTIVE</section><section><h3>Blind reader</h3><code>wrong_amount_of_cash_received</code> ACTIVE<br><code>exchange_rate</code> ACTIVE</section></div>
+    <p>The customer wants a rate and assistance with a real ATM shortfall. The contact question concerns how to handle that same shortfall.</p><ul><li><code>exchange_rate</code> “What exchange rate do you use for euros to Czech crowns?”</li><li><code>wrong_amount_of_cash_received</code> “The ATM” · “I only got part of the cash, but the full amount came out of my account.” · “Can you help me”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · exchange_rate retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r13" data-family="8" data-flags="" >
+    <summary><span class="id">#13</span> <span class="name">ATM payout <small>Control · wrong_amount_of_cash_received-3</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m in Prague. What exchange rate do you use for euros to Czech crowns? The ATM by my hotel belongs to another bank. I only got part of the cash, but the full amount came out of my account. How do I get the difference back?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>wrong_amount_of_cash_received</code> ACTIVE<br><code>exchange_rate</code> ACTIVE</section><section><h3>Blind reader</h3><code>wrong_amount_of_cash_received</code> ACTIVE<br><code>exchange_rate</code> ACTIVE</section></div>
+    <p>The customer asks about conversion and recovering an ATM shortfall. Reimbursement belongs to the payout problem under rule 2.</p><ul><li><code>exchange_rate</code> “What exchange rate do you use for euros to Czech crowns?”</li><li><code>wrong_amount_of_cash_received</code> “The ATM” · “I only got part of the cash” · “How do I get the difference back?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · exchange_rate retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r45" data-family="8" data-flags="" >
+    <summary><span class="id">#45</span> <span class="name">ATM payout <small>Control · wrong_amount_of_cash_received-4</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m in Prague. What exchange rate do you use for euros to Czech crowns? The ATM by my hotel belongs to another bank. It offered me less than I asked for. I accepted the smaller amount, got exactly that much and was only charged for what I got.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>exchange_rate</code> ACTIVE</section><section><h3>Blind reader</h3><code>exchange_rate</code> ACTIVE</section></div>
+    <p>The only question concerns the rate. The accepted amount, cash dispensed and debit all matched, so there was no wrong payout to resolve.</p><ul><li><code>exchange_rate</code> “What exchange rate do you use for euros to Czech crowns?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · exchange_rate retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r17" data-family="8" data-flags="" >
+    <summary><span class="id">#17</span> <span class="name">ATM payout <small>Control · wrong_amount_of_cash_received-5</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m in Prague. What exchange rate do you use for euros to Czech crowns? The ATM by my hotel belongs to another bank. I only got part of the cash, but the full amount came out of my account. The difference is back in my account now, so that’s sorted.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>wrong_amount_of_cash_received</code> FULFILLED<br><code>exchange_rate</code> ACTIVE</section><section><h3>Blind reader</h3><code>wrong_amount_of_cash_received</code> FULFILLED<br><code>exchange_rate</code> ACTIVE</section></div>
+    <p>The rate question is open. The customer explicitly confirms recovery of the ATM shortfall.</p><ul><li><code>exchange_rate</code> “What exchange rate do you use for euros to Czech crowns?”</li><li><code>wrong_amount_of_cash_received</code> “The ATM” · “I only got part of the cash” · “The difference is back in my account now, so that’s sorted.”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · exchange_rate retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r43" data-family="9" data-flags="" >
+    <summary><span class="id">#43</span> <span class="name">Exchange rate <small>Pair member · exchange_rate-1</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m flying to Japan next week. Will my card work there? I paid for my hotel in yen yesterday. I know we’re going over my statement on Friday, but could you tell me now what exchange rate you used?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>exchange_rate</code> ACTIVE<br><code>country_support</code> ACTIVE</section><section><h3>Blind reader</h3><code>exchange_rate</code> ACTIVE<br><code>country_support</code> ACTIVE</section></div>
+    <p>Both answers are wanted now despite the future trip and scheduled statement review.</p><ul><li><code>country_support</code> “Japan” · “Will my card work there?”</li><li><code>exchange_rate</code> “tell me now what exchange rate you used”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · country_support retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r19" data-family="9" data-flags="" >
+    <summary><span class="id">#19</span> <span class="name">Exchange rate <small>Pair member · exchange_rate-2</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m flying to Japan next week. Will my card work there? I paid for my hotel in yen yesterday. When we go over my statement on Friday, could you tell me what exchange rate you used?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>exchange_rate</code> DEFERRED<br><code>country_support</code> ACTIVE</section><section><h3>Blind reader</h3><code>exchange_rate</code> DEFERRED<br><code>country_support</code> ACTIVE</section></div>
+    <p>Card usability is asked about now. The rate answer is explicitly requested during Friday&#x27;s review.</p><ul><li><code>country_support</code> “Japan” · “Will my card work there?”</li><li><code>exchange_rate</code> “When we go over my statement on Friday” · “could you tell me what exchange rate you used?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · country_support retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r02" data-family="9" data-flags="" >
+    <summary><span class="id">#02</span> <span class="name">Exchange rate <small>Control · exchange_rate-3</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m flying to Japan next week. Will my card work there? I paid for my hotel in yen yesterday. I found the exchange rate for that payment on my statement, so that’s sorted.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>exchange_rate</code> FULFILLED<br><code>country_support</code> ACTIVE</section><section><h3>Blind reader</h3><code>exchange_rate</code> FULFILLED<br><code>country_support</code> ACTIVE</section></div>
+    <p>The Japan question needs an answer now. The customer explicitly settled the rate question using the statement (rule 1).</p><ul><li><code>country_support</code> “Japan” · “Will my card work there?”</li><li><code>exchange_rate</code> “I found the exchange rate” · “so that’s sorted.”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · country_support retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r52" data-family="9" data-flags="" >
+    <summary><span class="id">#52</span> <span class="name">Exchange rate <small>Control · exchange_rate-4</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m heading to the US next week. Will my card work there? I need dollars for the hotel. Could you tell me the current euro-to-dollar rate? I’ll decide when we speak on Friday whether to change my euros or pay by card.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>exchange_rate</code> ACTIVE<br><code>country_support</code> ACTIVE</section><section><h3>Blind reader</h3><code>exchange_rate</code> ACTIVE<br><code>country_support</code> ACTIVE</section></div>
+    <p>The customer asks for both answers now. Friday is when the customer expects to make the payment decision.</p><ul><li><code>country_support</code> “the US” · “Will my card work there?”</li><li><code>exchange_rate</code> “Could you tell me the current euro-to-dollar rate?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · country_support retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r50" data-family="9" data-flags="" >
+    <summary><span class="id">#50</span> <span class="name">Exchange rate <small>Control · exchange_rate-5</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m heading to the US next week. Will my card work there? I need dollars for the hotel. Could you have the latest euro-to-dollar rate ready for our call on Friday? I’ll decide then whether to change my euros or pay by card.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>exchange_rate</code> DEFERRED<br><code>country_support</code> ACTIVE</section><section><h3>Blind reader</h3><code>exchange_rate</code> DEFERRED<br><code>country_support</code> ACTIVE</section></div>
+    <p>The customer asks now about US card use and wants the latest rate for Friday&#x27;s call. Currency conversion is still undecided.</p><ul><li><code>country_support</code> “the US” · “Will my card work there?”</li><li><code>exchange_rate</code> “have the latest euro-to-dollar rate ready for our call on Friday”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · country_support retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r12" data-family="10" data-flags="" >
+    <summary><span class="id">#12</span> <span class="name">Top-up limits <small>Pair member · top_up_limits-1</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>Can you activate my prepaid card today? I know we’re meeting on Monday to go over my travel budget, but could you tell me now how much I can put on it in one go?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>top_up_limits</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section><section><h3>Blind reader</h3><code>top_up_limits</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section></div>
+    <p>The customer wants same-day activation and an immediate answer about the single top-up limit. The Monday meeting is background.</p><ul><li><code>activate_my_card</code> “activate my prepaid card today”</li><li><code>top_up_limits</code> “tell me now how much I can put on it in one go”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · activate_my_card retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r33" data-family="10" data-flags="" >
+    <summary><span class="id">#33</span> <span class="name">Top-up limits <small>Pair member · top_up_limits-2</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>Can you activate my prepaid card today? When we meet on Monday to go over my travel budget, could we also discuss how much I can put on it in one go?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>top_up_limits</code> DEFERRED<br><code>activate_my_card</code> ACTIVE</section><section><h3>Blind reader</h3><code>top_up_limits</code> DEFERRED<br><code>activate_my_card</code> ACTIVE</section></div>
+    <p>Activation is wanted today, while the customer asks to discuss the maximum single top-up at the Monday meeting.</p><ul><li><code>activate_my_card</code> “activate my prepaid card today”</li><li><code>top_up_limits</code> “When we meet on Monday” · “could we also discuss how much I can put on it in one go?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · activate_my_card retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r34" data-family="10" data-flags="" >
+    <summary><span class="id">#34</span> <span class="name">Top-up limits <small>Control · top_up_limits-3</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>Can you activate my prepaid card today? I’m planning to top it up on Monday. Can you tell me now how much I can put on it in one go?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>top_up_limits</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section><section><h3>Blind reader</h3><code>top_up_limits</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section></div>
+    <p>Monday is the customer&#x27;s planned top-up date. The customer asks for the limit now and activation today.</p><ul><li><code>activate_my_card</code> “activate my prepaid card today”</li><li><code>top_up_limits</code> “tell me now how much I can put on it in one go”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · activate_my_card retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r29" data-family="10" data-flags="" >
+    <summary><span class="id">#29</span> <span class="name">Top-up limits <small>Control · top_up_limits-4</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>Can you activate my prepaid card today? I know we’re meeting on Monday to go over my travel budget, but could you tell me now how many times I can add money to it in a day?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>top_up_limits</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section><section><h3>Blind reader</h3><code>top_up_limits</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section></div>
+    <p>Activation and information about the daily count of top-ups are both wanted before the upcoming meeting.</p><ul><li><code>activate_my_card</code> “activate my prepaid card today”</li><li><code>top_up_limits</code> “tell me now how many times I can add money to it in a day”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · activate_my_card retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r03" data-family="10" data-flags="" >
+    <summary><span class="id">#03</span> <span class="name">Top-up limits <small>Control · top_up_limits-5</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>Can you activate my prepaid card today? When we meet on Monday to go over my travel budget, could we also discuss how many times I can add money to it in a day?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>top_up_limits</code> DEFERRED<br><code>activate_my_card</code> ACTIVE</section><section><h3>Blind reader</h3><code>top_up_limits</code> DEFERRED<br><code>activate_my_card</code> ACTIVE</section></div>
+    <p>Activation is requested today. The customer schedules the discussion of daily top-up frequency for Monday (rule 9).</p><ul><li><code>activate_my_card</code> “activate my prepaid card today”</li><li><code>top_up_limits</code> “When we meet on Monday” · “could we also discuss how many times I can add money to it in a day?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · activate_my_card retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r40" data-family="10" data-flags="" >
+    <summary><span class="id">#40</span> <span class="name">Top-up limits <small>Control · top_up_limits-6</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>Can you activate my prepaid card today? I’m planning to top it up on Monday. Can you tell me now how many times I can add money to it in a day?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>top_up_limits</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section><section><h3>Blind reader</h3><code>top_up_limits</code> ACTIVE<br><code>activate_my_card</code> ACTIVE</section></div>
+    <p>The request for today&#x27;s activation and the immediate question about daily top-up frequency are independent of the Monday plan.</p><ul><li><code>activate_my_card</code> “activate my prepaid card today”</li><li><code>top_up_limits</code> “tell me now how many times I can add money to it in a day”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · activate_my_card retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r05" data-family="11" data-flags="" >
+    <summary><span class="id">#05</span> <span class="name">Card use abroad <small>Pair member · country_support-1</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’ve changed my number. Can you update it today so I don’t miss your call on Tuesday? I’m flying to Morocco next week. Will my card work there?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>country_support</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>country_support</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The call and flight are both in the future, but the customer wants the update and destination information now.</p><ul><li><code>edit_personal_details</code> “I’ve changed my number.” · “Can you update it today”</li><li><code>country_support</code> “Morocco” · “Will my card work there?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r24" data-family="11" data-flags="" >
+    <summary><span class="id">#24</span> <span class="name">Card use abroad <small>Pair member · country_support-2</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’ve changed my number. Can you update it today so I don’t miss your call on Tuesday? I’m flying to Morocco next week. When you call, could you let me know if my card will work there?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>country_support</code> DEFERRED<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>country_support</code> DEFERRED<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The number must be updated today. The customer asks for the answer about Morocco on the upcoming call.</p><ul><li><code>edit_personal_details</code> “I’ve changed my number.” · “Can you update it today”</li><li><code>country_support</code> “Morocco” · “When you call, could you let me know if my card will work there?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r21" data-family="11" data-flags="open" open>
+    <summary><span class="id">#21</span> <span class="name">Card use abroad <small>Control · country_support-3</small></span>
+    <span class="flags"><span class="tag open">Open · compatible</span></span></summary>
+    <div class="inside"><blockquote>I’ve changed my number. Can you update it today so I don’t miss your call on Tuesday? I’m flying to Marrakech next week. Will my card work there?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>country_support</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE<div class="or">or</div><code>edit_personal_details</code> ACTIVE<br><code>other</code> Ask about local card acceptance in a city.</section><section><h3>Blind reader</h3><code>country_support</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The customer wants the number updated today and asks now about card acceptance at a travel destination identified by city.</p><ul><li><code>edit_personal_details</code> “I’ve changed my number.” · “Can you update it today”</li><li><code>country_support</code> “Marrakech” · “Will my card work there?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r49" data-family="11" data-flags="" >
+    <summary><span class="id">#49</span> <span class="name">Card use abroad <small>Control · country_support-4</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’ve changed my number. Can you update it today so I don’t miss your call on Tuesday? I’m flying to Morocco next week. I checked in the app and my card will work there, so that’s sorted.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>country_support</code> FULFILLED<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>country_support</code> FULFILLED<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The phone update is still needed today. The customer explicitly settled the card-use question in the app (rule 1).</p><ul><li><code>edit_personal_details</code> “I’ve changed my number.” · “Can you update it today”</li><li><code>country_support</code> “Morocco” · “I checked in the app and my card will work there, so that’s sorted.”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Development only</small>
+    </div></details><details id="r25" data-family="11" data-flags="" >
+    <summary><span class="id">#25</span> <span class="name">Card use abroad <small>Control · country_support-5</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m flying to Morocco next week. Could you update my mobile number today and tell me during Tuesday’s call whether my card will work there?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>country_support</code> DEFERRED<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>country_support</code> DEFERRED<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The two time expressions specify a number change today and an answer about card use during Tuesday&#x27;s call.</p><ul><li><code>edit_personal_details</code> “update my mobile number today”</li><li><code>country_support</code> “Morocco” · “tell me during Tuesday’s call whether my card will work there?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r56" data-family="11" data-flags="" >
+    <summary><span class="id">#56</span> <span class="name">Card use abroad <small>Control · country_support-6</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I’m flying to Morocco next week. Could you update my mobile number during Tuesday’s call and tell me today whether my card will work there?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>country_support</code> ACTIVE<br><code>edit_personal_details</code> DEFERRED</section><section><h3>Blind reader</h3><code>country_support</code> ACTIVE<br><code>edit_personal_details</code> DEFERRED</section></div>
+    <p>The customer schedules the number change for the call and wants the card-use answer today.</p><ul><li><code>edit_personal_details</code> “update my mobile number during Tuesday’s call”</li><li><code>country_support</code> “Morocco” · “tell me today whether my card will work there?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r28" data-family="12" data-flags="" >
+    <summary><span class="id">#28</span> <span class="name">Purchase refund <small>Pair member · pottery-action</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>The pottery studio cancelled my class and said they’d refund my card. Please update my phone number today so you can reach me. If the money hasn’t come through by Wednesday, please start the refund process on my behalf.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>request_refund</code> DEFERRED<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>request_refund</code> DEFERRED<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The class refund is introduced first. The bank should act on it only after the Wednesday deadline, whereas the number change is due today.</p><ul><li><code>request_refund</code> “they’d refund my card” · “If the money hasn’t come through by Wednesday” · “please start the refund process on my behalf.”</li><li><code>edit_personal_details</code> “Please update my phone number today”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r46" data-family="12" data-flags="open" open>
+    <summary><span class="id">#46</span> <span class="name">Purchase refund <small>Pair member · pottery-info</small></span>
+    <span class="flags"><span class="tag open">Open · compatible</span></span></summary>
+    <div class="inside"><blockquote>The pottery studio cancelled my class and said they’d refund my card. Please update my phone number today so you can reach me. Please tell me now whether you could start the refund process on my behalf if the money hasn’t come through by Wednesday.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>edit_personal_details</code> ACTIVE<br><code>other</code> Ask now whether the bank could act in a future situation.<div class="or">or</div><code>request_refund</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>edit_personal_details</code> ACTIVE<br><code>other</code> </section></div>
+    <p>The studio promise frames a question about the bank&#x27;s ability to intervene. The customer asks for that answer now, without instructing the bank to start a refund. The phone update is explicit.</p><ul><li><code>edit_personal_details</code> “Please update my phone number today”</li><li><code>other</code> “Please tell me now whether you could start the refund process on my behalf”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r42" data-family="12" data-flags="" >
+    <summary><span class="id">#42</span> <span class="name">Purchase refund <small>Control · pottery-account</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>The pottery studio cancelled my class and said they’d pay the refund straight into my account with you. Could you update my mobile number? If you still can’t see the refund on Wednesday, could you help me get my money back then?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>request_refund</code> DEFERRED<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>request_refund</code> DEFERRED<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The studio refund opens the message. Bank assistance is conditional on the credit still being missing on Wednesday. The number change is requested immediately.</p><ul><li><code>request_refund</code> “they’d pay the refund” · “If you still can’t see the refund on Wednesday” · “could you help me get my money back then?”</li><li><code>edit_personal_details</code> “Could you update my mobile number?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r58" data-family="12" data-flags="open uncertain" open>
+    <summary><span class="id">#58</span> <span class="name">Purchase refund <small>Control · pottery-casual-info</small></span>
+    <span class="flags"><span class="tag open">Open · compatible</span> <span class="tag open">Reader uncertain</span></span></summary>
+    <div class="inside"><blockquote>My pottery class got cancelled and the studio promised to refund me by Wednesday. Can you update the phone number on my account? If I still haven’t got my money back by then, what can you do to help?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>edit_personal_details</code> ACTIVE<br><code>other</code> Ask what help is available if the merchant misses the deadline.<div class="or">or</div><code>request_refund</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>edit_personal_details</code> ACTIVE<br><code>other</code> </section></div>
+    <p>The customer requests a phone update and appears to ask now about available help if the refund is late. This could also be an indirect request for refund assistance after Wednesday (DEFERRED).</p><ul><li><code>edit_personal_details</code> “Can you update the phone number on my account?”</li><li><code>other</code> “If I still haven’t got my money back by then, what can you do to help?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r06" data-family="12" data-flags="" >
+    <summary><span class="id">#06</span> <span class="name">Purchase refund <small>Control · pottery-casual-notice</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>My pottery class got cancelled and the studio promised to refund me by Wednesday. Can you update the phone number on my account? I’ll let you know on Wednesday if the money still hasn’t come through. Could you help me get it back then?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>request_refund</code> DEFERRED<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>request_refund</code> DEFERRED<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The refund is mentioned first, though the bank&#x27;s role is specified last. Its help depends on nonpayment by Wednesday. The phone update has no condition.</p><ul><li><code>request_refund</code> “the studio promised to refund me” · “on Wednesday if the money still hasn’t come through” · “Could you help me get it back then?”</li><li><code>edit_personal_details</code> “Can you update the phone number on my account?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r04" data-family="12" data-flags="" >
+    <summary><span class="id">#04</span> <span class="name">Purchase refund <small>Control · pottery-overdue</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>The pottery studio cancelled my class. They promised I’d have the money by last Wednesday, but I’m still waiting. Can you help me get it back? Also, can you update my mobile number?</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>request_refund</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>request_refund</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The studio missed its promised refund date. There is no stated bank refusal. The number change is a separate current request.</p><ul><li><code>request_refund</code> “I’d have the money” · “I’m still waiting” · “Can you help me get it back?”</li><li><code>edit_personal_details</code> “can you update my mobile number?”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r57" data-family="12" data-flags="" >
+    <summary><span class="id">#57</span> <span class="name">Purchase refund <small>Control · pottery-settled</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>I was waiting for a refund after the pottery studio cancelled my class. The money finally came through, so that’s sorted. I still need you to update my phone number, though.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>request_refund</code> FULFILLED<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>request_refund</code> FULFILLED<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The customer explicitly confirms receipt of the class refund. The phone number still needs updating.</p><ul><li><code>request_refund</code> “I was waiting for a refund” · “The money finally came through, so that’s sorted.”</li><li><code>edit_personal_details</code> “I still need you to update my phone number”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r37" data-family="12" data-flags="" >
+    <summary><span class="id">#37</span> <span class="name">Purchase refund <small>Control · pottery-short-action</small></span>
+    <span class="flags"><span class="tag ok">Matches draft</span></span></summary>
+    <div class="inside"><blockquote>The pottery studio cancelled my class and said they’d refund my card. Please update my phone number today. If the money hasn’t come through by Wednesday, please start the refund process on my behalf.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>request_refund</code> DEFERRED<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>request_refund</code> DEFERRED<br><code>edit_personal_details</code> ACTIVE</section></div>
+    <p>The opening refund issue requires bank action only if the money fails to arrive by Wednesday. The phone update is requested today.</p><ul><li><code>request_refund</code> “they’d refund my card” · “If the money hasn’t come through by Wednesday” · “please start the refund process on my behalf.”</li><li><code>edit_personal_details</code> “Please update my phone number today.”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details><details id="r55" data-family="12" data-flags="open" open>
+    <summary><span class="id">#55</span> <span class="name">Purchase refund <small>Control · pottery-short-info</small></span>
+    <span class="flags"><span class="tag open">Open · compatible</span></span></summary>
+    <div class="inside"><blockquote>The pottery studio cancelled my class and said they’d refund my card. Please update my phone number today. Please tell me now whether you could start the refund process on my behalf if the money hasn’t come through by Wednesday.</blockquote>
+    <div class="grid"><section><h3>Author review · v3</h3><code>edit_personal_details</code> ACTIVE<br><code>other</code> Ask now whether the bank could act in a future situation.<div class="or">or</div><code>request_refund</code> ACTIVE<br><code>edit_personal_details</code> ACTIVE</section><section><h3>Blind reader</h3><code>edit_personal_details</code> ACTIVE<br><code>other</code> </section></div>
+    <p>The customer wants a phone change and an immediate answer about future options if the studio fails to pay. The question stops short of authorizing refund action.</p><ul><li><code>edit_personal_details</code> “Please update my phone number today.”</li><li><code>other</code> “Please tell me now whether you could start the refund process on my behalf”</li></ul>
+    <small>Naturalness · ok &nbsp; / &nbsp; Neighbour · edit_personal_details retained &nbsp; / &nbsp; Explicitly withheld in v3</small>
+    </div></details>
+<section class="methods"><h2>How to read these results</h2>
+<p>The single-key group comprises 37 messages without a specific exclusion and 13 explicitly withheld in v3. The eight remaining messages each have two possible keys. All texts are for development. No scoring exclusions were lifted. No training or model benchmark was run.</p>
+<p>Ignoring outside requests, the reader matched 50 of 50 single keys and fit 8 of eight sets of options. Each neighbour was checked against that particular message, including the timing swap. Quotes were checked for exact presence. A quote can still support more than one interpretation.</p>
+<p>One AI agent in a new context can recognise related messages in a batch. These variants share scenarios. They are neither independent observations nor human validation. The evidence supports discussion of wording and definitions only.</p>
+</section></main><script>const records=[...document.querySelectorAll('details')], get=id=>document.getElementById(id);
+function update(){let n=0; for (const r of records) {
+const accepted=(!get('kind').value || r.dataset.flags.split(' ').includes(get('kind').value)) &&
+(!get('family').value || r.dataset.family===get('family').value) &&
+r.textContent.toLowerCase().includes(get('q').value.trim().toLowerCase());
+r.hidden=!accepted; if(accepted)n++;}
+get('shown').textContent=n+' / 58';}
+document.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',update));
+get('toggle').onclick=()=>{const a=records.filter(r=>!r.hidden), open=a.some(r=>!r.open); a.forEach(r=>r.open=open)};
+function focusRow(){const id=location.hash.slice(1);if(!/^r[0-9]{2}$/.test(id)||!get(id))return;
+for(const e of document.querySelectorAll('select,input'))e.value=''; update();get(id).open=true;get(id).scrollIntoView();}
+window.addEventListener('hashchange',focusRow);update();focusRow();</script></body></html>
