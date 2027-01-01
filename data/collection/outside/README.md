@@ -2,6 +2,12 @@
 
 **[Current status and assignments · QS-01 to QS-37](STATUS.md)**
 
+## Review of 26 later replies
+
+[Review instructions](reviewed_26/) · [Unlabelled texts](reviewed_26/messages.jsonl)
+
+This batch combines the 18 first-round replies received after the handoff with eight new replies to QS-21. Eight of the 26 replies also have an edited version. The 34 texts count as 26 submissions. The QS-21 replies were recorded after the 12:56 status snapshot on 1 January 2027.
+
 ## First-round snapshot · 1 January 2027
 
 | Collection stage | Writers | HE | RU | EN | Messages |
@@ -10,7 +16,7 @@
 | [After the handoff](after_handoff/) | 3, including one returning writer | 16 | 2 | 0 | 18 |
 | Round 1 total | 20 distinct | 72 | 48 | 40 | 160 |
 
-The first [outside-writer analysis](../../../docs/post_midterm/23_outside_writers.md) used 142 messages and scored 127. The **18 later messages were outside that Claude labelling run**. They have no labels or scores here. The locked test, training data and published results are unchanged.
+The first [outside-writer analysis](../../../docs/post_midterm/23_outside_writers.md) used 142 messages and scored 127. The **18 later messages were outside that Claude labelling run**. The [later review](reviewed_26/) provides provisional labels for these messages. The locked test, training data and published results are unchanged.
 
 [Review of the 15 unscored replies](reviewed_15/) contains 16 versions for a separate check. Start with the [unlabelled messages](reviewed_15/messages.jsonl). These versions add no new submissions or scores.
 
