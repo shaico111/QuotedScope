@@ -267,6 +267,7 @@ results/        run2/ is the final test; run1*/, interim/ and model_a_scope/ bel
 visuals/        figures
 docs/           annotation guides, references, midterm report; post_midterm/ shows how the final system was built
 configs/        settings of the midterm detector and cue rules
+experiments/    follow-up work after the test: label boundaries, generation pilot, wording checks
 tests/          offline tests
 ```
 
