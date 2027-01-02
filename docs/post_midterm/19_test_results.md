@@ -43,13 +43,17 @@ Fine-tuned rows show means across five seeds. The ± value gives the sample stan
 
 The [reproducible appendix](../../results/supplementary/analysis.md) includes per-seed effects, subgroup intervals, dimension scores, topic omissions, next steps and the Qwen sensitivity check.
 
+- **Standard messages.** Over both architectures, CF gained +0.012 [−0.004, +0.028] in tuple F1 and +0.027 [−0.001, +0.055] in whole-message accuracy, so a gain is not established. For Joint alone the gain was +0.024 [+0.004, +0.046], for Pipeline alone +0.000 [−0.020, +0.019].
 - **Several topics.** On 38 multi-intent pairs, CF gained 5.53 points [−0.26, +11.32]. Nine single-intent pairs account for 19 of 40 additional correct model–pair decisions (47.5%). The pooled gain alone cannot establish a benefit on complex cases.
 - **Mixed states.** The 28 pairs with multiple states in each message gained 6.07 points [−1.43, +13.21]. Only 18 of these are in the 28-pair action analysis.
 - **Negative requests.** The gain was 14.62 points on the 13 pairs with `UNWANTED` and 6.18 on the remaining 34. These small groups cannot establish a difference between effects.
 - **Author writing.** Joint CF fell from 0.949 to 0.527 tuple F1 and from 0.897 to 0.317 whole-message accuracy. Its author intent F1 was 0.922. Even with the correct intents, state accuracy was only about 57%. [Examples and error counts](20_test_errors.md) show why a human must review proposed actions.
+- **Linear model on author writing.** On the same 24 messages, Joint CF minus TF-IDF × intent CF was +0.09 [−0.06, +0.23] in tuple F1 and −0.02 [−0.17, +0.12] in whole-message accuracy. The large lead on standard messages is not established here. These two intervals were calculated on 2 January 2027 from the saved predictions, with messages resampled 10,000 times.
 - **Qwen.** The historical parser accepted overlong predictions. Treating those outputs as invalid changes standard zero-shot F1 from 0.262 to 0.245. Eight-example F1 stays at 0.439 because those two affected rows were in the pairs. Neither primary question uses Qwen.
 
 ## Limits
+
+No generated training message and no test message consists only of closed matters (`FULFILLED` or `REFUSED_CLOSED`). How the systems handle such a message was not tested.
 
 The training conditions had equal numbers of messages but different distributions. CF contained 65 `UNWANTED` mentions versus 44 in S. Median character 5-gram similarity to the base was 0.539 for CF and 0.382 for S. One changed label can accompany changes in the surrounding facts. The same generator wrote the training edits and the test pairs. This comparison estimates the effect of those two data preparation procedures together. A [follow-up on 12 development pairs](22_matched_states.md) with equal label counts gave a similar gain, but the sample is too small to settle this.
 

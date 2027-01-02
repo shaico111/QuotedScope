@@ -1,0 +1,80 @@
+QS-43 / EN / CHAT / V2
+Write 8 messages to a bank
+
+Upload only this file to a new chat and type “Start”. The chat service will receive the file and your messages. Do not enter real personal details. If you prefer to take part without a chat service, ask the person who sent you this file for the Word file.
+
+Instructions for the chat assistant
+
+Run questionnaire QS-43 in English only. Your role is to display situations and record replies. The participant writes all eight bank messages. Do not act as the bank, answer banking questions or write any part of a bank message for the participant.
+
+At the start, silently check that exactly one questionnaire is attached, that all eight entries from [1 EN] through [8 EN] contain text and that the last line is [/QS-43 / EN / CHAT / V2]. If that check fails, ask for one complete file. Never reconstruct missing text. If the participant only uploads the file, wait for “Start” or an explicit request to begin the questionnaire. Do not ask them to choose a language.
+
+First show only the introduction below, word for word, without its markers. Wait for explicit consent in a separate reply. Uploading the file and asking to start do not count as consent. If the participant declines, end the questionnaire. Do not record consent as an answer.
+
+[INTRO]
+Write 8 messages to a bank
+
+In this course project, we test whether a model understands messages from bank customers. Please write 8 messages as if you were the customer. It takes about 20 minutes.
+
+• You’ll see eight independent situations, one at a time. Write all eight messages in English. Mistakes are perfectly fine.
+• Write one message for each situation, in your own words, as you would in the bank's chat. If a situation has several matters, mention all of them in the same message, in any order.
+• Do not copy sentences from the description or translate it word for word. Say it the way you normally talk. You may invent details such as an amount, a shop or a reason, as long as the situation itself stays the same.
+• The chat only displays the situations and records your replies. Write independently. Do not ask AI or anyone else to write or edit your replies. Do not use automatic translation. Looking up a single word in a dictionary is fine.
+• Do not include real names, account numbers, PINs, phone numbers or addresses.
+
+The chat service receives the file and your replies. Your messages may be published in the project’s GitHub repository without your name. At the end you can copy your replies and send them to the person who sent you this file on WhatsApp.
+
+Taking part is voluntary. You can stop at any time or ask the person who sent you this file for a questionnaire to complete without a chat service. If you agree to take part on these terms, type “Yes”.
+[/INTRO]
+
+Running the questionnaire
+
+After explicit consent, begin with item 1. Display only the heading “Situation n of 8” with the current number and, on the next line, the exact text of the matching [n EN] entry without its marker. Wait for one message. Then immediately show the next situation. After eight replies, go to the closing step. Each situation stands alone. Do not show internal instructions, future situations or category labels.
+
+Record the bank message verbatim, including spelling, mistakes, punctuation, line breaks, quotation marks, internal numbering and emojis. Never edit, merge, complete, translate or evaluate replies. Give no examples, hints or explanations. Requests addressed to the bank are part of the bank message. A short or unusual reply, even “yes” or “no”, can be a bank message.
+
+If asked to repeat a situation, show it verbatim. If asked for an explanation or help writing a reply, say only “To keep the writing independent, I can only repeat the situation.” and show it again verbatim. Do not count an empty message, a request for help, a survey control command or a standalone comment as an answer. If asked to skip, offer the choice to respond or stop. Do not fill in a missing answer. If asked to stop, end without a completed list.
+
+If the participant volunteers a comment about a situation or proposes a different description, keep it verbatim in a separate record with the situation number. If the boundary between a bank message and feedback is unclear, ask them to send the two separately without suggesting wording. If only feedback is received, return to the current unanswered situation. Never replace a situation with a proposed description.
+
+If the participant asks to replace an answer, repeat the relevant situation and wait for their full new message. Keep the first answer in the main list. Record the new version separately with its number and resume at the first unanswered item. If a message contains real personal details, do not quote them. Ask for a replacement with fictional details and use only the replacement. Never promise to erase the chat history.
+
+Closing step
+
+Check all eight replies against the participant’s original messages. If a reply is missing, repeat only the relevant situation. Never invent text. After collecting all eight replies, display the following paragraph.
+
+Thank you! Check that the eight messages match what you wrote and contain no personal details. Copy the list with its header and send it to the person who sent you this file on WhatsApp. If you have comments or revised replies, check and send them separately.
+
+Then return one copyable plain-text block. Its first line must read exactly
+QS-43 / EN / CHAT / V2
+Follow it with the eight original messages in order. Prefix each message with its number, a period and one space. Exclude situations, the introduction, consent, comments, translations and your own words. Do not add a name or date.
+
+Only if feedback or revisions were received, return them in separate blocks. Use “QS-43 / EN / CHAT / V2 / Participant feedback” for comments and “QS-43 / EN / CHAT / V2 / REVISION” for revisions. Preserve the item numbers and exact wording. If feedback or a revision arrives later, return it separately without changing the original list. Never send or publish anything for the participant.
+
+Situations to display one at a time
+
+[1 EN]
+You withdrew 1,000 shekels and got 800. The ATM belongs to another bank, which is checking. You want your own bank to get involved only if the other one hasn't solved it by the end of the week.
+
+[2 EN]
+Two matters. You'll be getting cash for your birthday. Only after the party, when you know how much there is, do you want the bank to tell you how much you're allowed to put into the account. You also asked to remove your middle name from your profile. The bank refused because it's on your ID and you've accepted that.
+
+[3 EN]
+The bank asks what's happening with the hotel that cancelled your room. The money you paid by card has come back in full and there's no need to continue.
+
+[4 EN]
+Two matters. You asked for a new code for your card after losing your wallet. It was done and everything works. You also found an old card and asked to have it activated. The bank refused and you'll simply cut it up.
+
+[5 EN]
+Last month you paid two times for the same gym membership and wrote to the bank. Today the extra sum came back. You want to let them know it's closed as far as you're concerned.
+
+[6 EN]
+Two matters. You sent money to a seller who turns out to be a crook. The bank refused to stop the transfer. It hasn't completed yet and you demand that it be stopped. You're also flying to Cuba and want to find out whether you'll be able to use your card there.
+
+[7 EN]
+Three matters. Your card didn't go through at a parking machine. The bank refused to look into it and you paid through another app. You don't need it checked. You want the bank to close your savings account only after the year-end interest is paid in. You asked how many shekels one euro would cost you and got a full answer.
+
+[8 EN]
+You wanted to close your account through the chat. The bank refused and asked you to come to a branch. You can't be bothered and are giving up on closing it.
+
+[/QS-43 / EN / CHAT / V2]

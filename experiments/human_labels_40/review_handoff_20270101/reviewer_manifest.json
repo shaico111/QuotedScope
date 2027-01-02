@@ -1,0 +1,32 @@
+{
+  "total_assignments": 70,
+  "unique_h_ids": 40,
+  "reviewers": [
+    {
+      "reviewer": "A",
+      "file": "reviewer_A.json",
+      "assignments": 20,
+      "method_counts": {
+        "ai_assisted_user_confirmed_or_corrected": 10,
+        "no_ai_assistance_recorded": 10
+      }
+    },
+    {
+      "reviewer": "B",
+      "file": "reviewer_B.json",
+      "assignments": 25,
+      "method_counts": {
+        "ai_assisted": 25
+      }
+    },
+    {
+      "reviewer": "C",
+      "file": "reviewer_C.json",
+      "assignments": 25,
+      "method_counts": {
+        "method_unconfirmed_mechanically_recovered": 25
+      }
+    }
+  ],
+  "combined_snapshot_commit": "1bd9a39b4296438e113d35aaddbe693182a4dc2d"
+}

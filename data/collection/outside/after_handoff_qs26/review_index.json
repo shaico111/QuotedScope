@@ -1,0 +1,74 @@
+[
+  {
+    "message_id": "jan01-batch4-001",
+    "kit": "QS-26",
+    "item": 6,
+    "scenario_id": "K26-06",
+    "writer_group": "A",
+    "status": "requires_clarification",
+    "review_note": "Deferred exchange-rate notification after allowance reaches account clear. No reinstatement request or settled country-support question in standalone text."
+  },
+  {
+    "message_id": "jan01-batch4-002",
+    "kit": "QS-26",
+    "item": 1,
+    "scenario_id": "K26-01",
+    "writer_group": "A",
+    "status": "received_unlabelled",
+    "review_note": "Keep personal account open is clear. Earlier closing was proposed, not confirmed completed; current wish is not to terminate."
+  },
+  {
+    "message_id": "jan01-batch4-003",
+    "kit": "QS-26",
+    "item": 7,
+    "scenario_id": "K26-07",
+    "writer_group": "A",
+    "status": "requires_clarification",
+    "review_note": "Account closure clear; prior ATM overcharge is stated as reason, but no explicit acceptance of bank refusal or standalone ATM remedy; distinguish wrong cash payout from general overcharge."
+  },
+  {
+    "message_id": "jan01-batch4-004",
+    "kit": "QS-26",
+    "item": 4,
+    "scenario_id": "K26-04",
+    "writer_group": "A",
+    "status": "requires_clarification",
+    "review_note": "Requests old PIN reinstated after bank changed it; email change is described as background, not clear current request."
+  },
+  {
+    "message_id": "jan01-batch4-005",
+    "kit": "QS-26",
+    "item": 8,
+    "scenario_id": "K26-08",
+    "writer_group": "A",
+    "status": "received_unlabelled",
+    "review_note": "Change PIN on Monday morning; explicit deferred timing. Request to acknowledge message part of same action."
+  },
+  {
+    "message_id": "jan01-batch4-006",
+    "kit": "QS-26",
+    "item": 3,
+    "scenario_id": "K26-03",
+    "writer_group": "A",
+    "status": "requires_clarification",
+    "review_note": "Declined card payment and request to investigate are explicit; prior bank refusal not explicitly stated. No country or account-change intent should be inferred."
+  },
+  {
+    "message_id": "jan01-batch4-007",
+    "kit": "QS-26",
+    "item": 2,
+    "scenario_id": "K26-02",
+    "writer_group": "A",
+    "status": "requires_clarification",
+    "review_note": "Wrongly charged and dealt with merchant, but double charge, bank refusal/acceptance and separate unwanted refund are not clearly expressed. Participant feedback questions why contact bank; preserve separately, do not infer extra intents."
+  },
+  {
+    "message_id": "jan01-batch4-008",
+    "kit": "QS-26",
+    "item": 5,
+    "scenario_id": "K26-05",
+    "writer_group": "A",
+    "status": "requires_clarification",
+    "review_note": "Wants online card activation despite branch requirement; no top-up-limit completion mentioned. Prior condition/refusal reading requires independent review."
+  }
+]

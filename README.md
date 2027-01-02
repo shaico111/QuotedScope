@@ -103,7 +103,7 @@ A disagreement gets one repair; after that the message is rejected. Of 938 train
 
 On 60 shared, prefiltered messages, the authors agreed on the intents and the labels of all 112 common mentions before discussion (reported κ = 1.0). The public archive contains the final answers and the agreement summary.
 
-Shai recorded the answers through an AI tool; the decisions were Shai's ([details](docs/post_midterm/17_test_set.md)). This differs from our plan. An AI assistant checked our 24 messages against their assigned states; the wording is ours.
+Shai recorded the answers through an AI tool; the decisions were Shai's ([details](docs/post_midterm/17_test_set.md)). This differs from our plan, so we do not call the test human-labelled. An AI assistant checked our 24 messages against their assigned states; the wording is ours.
 
 All training and development messages are in [data/processed/run2](data/processed/run2/); 50 of them to read first are in [data/samples](data/samples/train_samples.jsonl). The 219 scored test messages, our answers and all predictions are in [data/processed/test1](data/processed/test1/). Fields, counts, filters and limits: [data card](data/README.md).
 Prompts: [pipeline_v2.py](scripts/qs/pipeline_v2.py).
@@ -172,8 +172,12 @@ Trained neural models: mean of five seeds. All 14 rows, deviations and intervals
 
 1. **No clear winner between Joint and Pipeline.** Over both training conditions the difference in tuple micro-F1 on 101 standard messages was −0.002 [−0.028, +0.023]. The higher Joint CF score alone does not settle this comparison.
 2. **Fully correct pairs rose by 8.5 percentage points** [2.3, 14.7] across two architectures and five seeds on 47 generated pairs. On the 28 pairs whose edited intent was a direct action, the planned six-action analysis gained 7.1 points [0.0, 14.7]. Its interval includes zero. The exploratory analysis of the 38 multi-intent pairs also includes zero.
-3. **Haiku led on these data.** Zero-shot gave the highest standard tuple F1 (0.986). Eight examples gave the highest full-pair accuracy (45/47 vs 43/47). Both scored 0.947 tuple F1 on the 24 author messages. Our models run locally, so no message leaves the bank.
+   - The gain is clear for Joint alone (+13.2 [5.5, 21.7]), but not for Pipeline alone (+3.8 [−3.8, 11.5]).
+   - On the 101 standard messages, the gain in tuple F1 over both architectures is not established: +0.012 [−0.004, +0.028].
+3. **Haiku led on these data.** Zero-shot gave the highest standard tuple F1 (0.986). Eight examples gave the highest full-pair accuracy (45/47 vs 43/47). Both scored 0.947 tuple F1 on the 24 author messages. Our trained models can run on a local computer. We did not measure their speed or test them in a bank.
 4. **Joint CF fell from 0.949 to 0.527 tuple F1** between generated standard and author messages. The 24 messages come from two authors working to assignments. They cannot establish performance on bank customers.
+   - On these 24 messages the lead of Joint CF over the simple TF-IDF × intent model is not established either: 0.527 against 0.438, a difference of +0.09 [−0.06, +0.23]. We calculated this interval after the test.
+   - No generated training message and no test message consists only of closed matters (`FULFILLED` or `REFUSED_CLOSED`). The scores therefore say nothing about such messages.
 5. **On messages by 18 other people Joint CF scored 0.381 tuple F1 in English** (38 messages, five writers) and 0.379 on all 127 scored messages, most of them translated. This follow-up was run after the test and uses labels written by AI agents, not by people. [Details and limits](docs/post_midterm/23_outside_writers.md).
 6. **Adding about 100 messages by other people to the training data, most of them translated by an AI agent, raised tuple F1 on writers the model had not seen from 0.379 to 0.558** (+0.179 [0.147, 0.224], the same 127 messages). The same number of generated rewordings did not help (0.375). The two additions also differ in situations and in the mix of states, so this does not show that human wording alone is the reason. The labels are AI labels in training and in scoring, so this is a direction for the next version and not a final score. [Details and limits](docs/post_midterm/24_outside_training.md).
 
@@ -267,6 +271,7 @@ results/        run2/ is the final test; run1*/, interim/ and model_a_scope/ bel
 visuals/        figures
 docs/           annotation guides, references, midterm report; post_midterm/ shows how the final system was built
 configs/        settings of the midterm detector and cue rules
+experiments/    follow-up work after the test: label boundaries, generation pilot, wording checks
 tests/          offline tests
 ```
 
@@ -297,23 +302,15 @@ How the project changed after feedback: [since the proposal](docs/changes_since_
 ## Team
 
 Liza and Shai worked on every part together, in meetings and on Discord: the task and label rules, the data, the models, the experiments, the slides and the documents.
-We worked on the code together, mostly on Shai's computer, so most commits carry Shai's name. They do not show who did what.
+We worked on the code together, mostly on one computer, so the names on the commits do not show who did what.
 
 We chose the task, set the label rules, made the decisions, wrote and labelled test messages, and checked the work. We are responsible for all of it.
 
 **AI assistance.** Under our direction, an AI assistant (Claude) wrote much of the code and first drafts of the documents.
 
-| | Liza | Shai |
-| --- | --- | --- |
-| Generated test messages labelled | 128 | 129 |
-| ... of which the same 60, to measure agreement | 60 | 60 |
-| Test messages written | 12 | 12 |
-| Messages of the other author labelled | 12 | 12 |
+**Liza and Shai, both:** task and label rules, data generation and review, writing and labelling the test, model experiments, evaluation, documentation and slides.
 
-Parts that one of us led:
-
-- **Liza:** the first README and work plan, the check of our label types for all 77 BANKING77 intents, separate experiments with generation and annotation in December, two scoring rules of the test lock, and a review of the answers notebook that led to three fixes.
-- **Shai:** running the generation, the training and the final test, the rule for “not yet” messages, and making messages that we wrote ourselves a fixed part of the test.
+We shared the work on the test equally. Each of us wrote 12 test messages and labelled the 12 of the other. We labelled 128 and 129 of the 197 generated test messages, of which the same 60 to measure agreement.
 
 Language models wrote and checked the generated messages, as described above.
 

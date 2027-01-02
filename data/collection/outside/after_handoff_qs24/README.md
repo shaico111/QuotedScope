@@ -1,0 +1,5 @@
+# QS-24 — eight later-received first replies
+
+Eight original-language messages; no editing, no translations, no further replies. Not part of the 142-message handoff or the 42 subsequently published originals. The collector authorized anonymized publication after explaining the conditions. No separate assent event or independent-writing observation is asserted here. AI-assistance status unverified; no human-independent claim.
+
+For blind review, provide only messages.jsonl and the frozen v2 annotation guide. The original item mapping and provisional text-only readings are in review_index.json; read only after blind decisions saved. Four received_unlabelled; four requires_clarification (not automatically mislabeled and no edits suggested); zero context-empty. All eight retained. No gold labels, no model prediction, no scoring, no training or translation performed. The 184 previous original submissions remain unchanged. These eight add to 192 distinct published originals; zero exact/normalized duplicates against the 208 previously published unique original/editorial texts. No participant identity is included.

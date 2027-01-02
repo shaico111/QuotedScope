@@ -1,0 +1,11 @@
+candidate_no,participant_id,kit,role,participation,dispatch,responses,chat_file,pending_items
+01,P10,QS-21,assigned,unconfirmed,sent,0,chat/HE_RU_EN/QS_21_Chat_HE_RU_EN_V2.txt,0
+02,P24,QS-22,assigned,unconfirmed,sent,0,chat/HE_RU_EN/QS_22_Chat_HE_RU_EN_V2.txt,0
+03,P29,QS-23,assigned,started,sent,0,chat/HE_RU_EN/QS_23_Chat_HE_RU_EN_V2.txt,0
+04,P30,QS-24,assigned,unconfirmed,sent,0,chat/HE_RU_EN/QS_24_Chat_HE_RU_EN_V2.txt,0
+05,P31,QS-25,assigned,unconfirmed,sent,0,chat/HE_RU_EN/QS_25_Chat_HE_RU_EN_V2.txt,0
+07,P22,QS-26,assigned,unconfirmed,sent,0,chat/HE_RU_EN/QS_26_Chat_HE_RU_EN_V2.txt,0
+08,P32,QS-27,assigned,unconfirmed,sent,0,chat/HE_RU_EN/QS_27_Chat_HE_RU_EN_V2.txt,0
+09,P09,QS-28,assigned,acknowledged,sent,0,chat/HE_RU_EN/QS_28_Chat_HE_RU_EN_V2.txt,0
+10,P27,QS-29,assigned,acknowledged,sent,0,chat/HE_RU_EN/QS_29_Chat_HE_RU_EN_V2.txt,0
+13,P35,QS-30,assigned,awaiting_revision,sent,0,chat/HE_RU_EN/QS_30_Chat_HE_RU_EN_V2.txt,8

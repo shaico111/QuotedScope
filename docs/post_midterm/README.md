@@ -24,7 +24,25 @@ so an early file can describe a plan that a later one changed. The final numbers
 | [22](22_matched_states.md) | Follow-up after the test: S and CF with equal label counts |
 | [23](23_outside_writers.md) | Follow-up after the test: messages by 18 outside writers, with AI labels |
 | [24](24_outside_training.md) | Follow-up after the test: training on messages by other people, with AI labels |
+| [25](../../experiments/intent_wording/README.md) | Follow-up on wording cues, 48 diagnostic pairs and a three-topic pilot |
+| [25 follow-up: V2](../../experiments/intent_wording/boundary_labels_liza.jsonl) | 24 author-reviewed V2 diagnostic members, separate from revised V3 inputs |
+| [25 follow-up: V3](../../experiments/intent_wording/boundary_review_v3/) | 18 triplet examples and 58 diagnostic variants; independent AI-reader analysis, not trained-model test results |
+| [40-message review](../../experiments/human_labels_40/review_handoff_20270101/) | 70 assignments; 11 user-reviewed decisions, H04 unresolved; no formal lock |
+| [GP situation review](../../experiments/generation_pilot/situation_review_20270101.md) | 12 cards reviewed; the seven approved edits are applied; the [pilot](../../experiments/generation_pilot/README.md) has run and was stopped |
+| [Urgency pilot concept](../../experiments/urgency_pilot/) | Prospective train-side matched design, not a run |
+| [Collection archive](../../data/collection/outside/) | 200 received original replies: 142 at first handoff and 58 later, including [8 QS-24](../../data/collection/outside/after_handoff_qs24/) and [8 QS-26 originals](../../data/collection/outside/after_handoff_qs26/); collection count, not scoring |
 | [Supplement](../../results/supplementary/analysis.md) | Recomputed secondary measures and exploratory analyses |
+
+## Status of the follow-up work
+
+As of 2 January 2027:
+
+- **40-message review:** 11 disputed messages are decided and H04 is open. The reviewers agree with the AI labels on [34 of 39](../../experiments/human_labels_40/README.md). No model was scored with these labels.
+- **Generation pilot:** run once for $0.084 and [stopped](../../experiments/generation_pilot/README.md#result). At most 9 of 12 new messages were valid; 10 were needed.
+- **Wording about time:** a [check of the saved models](../../experiments/urgency_pilot/sensitivity/) on 57 outside messages is published. The urgency pilot itself is only a concept: nothing was generated.
+- **Still open:** four boundary cases, including "by Friday". The [label guide](../annotation_guide_v2.md) is unchanged.
+
+None of this changes the test, its labels or the final models.
 
 ## Decisions that shaped the method
 
