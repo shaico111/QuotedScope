@@ -35,7 +35,14 @@ so an early file can describe a plan that a later one changed. The final numbers
 
 ## Status of the follow-up work
 
-The 40-message handoff and 12 GP situation-card decisions both await verification by the project teammate and agreement with Claude on disputed boundaries. No formal reference-label lock or new trained-model evaluation has occurred. The separate GP generation run (maximum $0.50) remains conditional on both reviews and disputes being checked; if a decision still needs the reviewer, wait. Nothing in this index authorizes a run. The prospective four boundary cases, including the "by Friday" timing case, remain pending; no verified 57-message diagnostic artifact is recorded. No urgency-pilot generation has taken place.
+As of 2 January 2027:
+
+- **40-message review:** 11 disputed messages are decided and H04 is open. The reviewers agree with the AI labels on [34 of 39](../../experiments/human_labels_40/README.md). No model was scored with these labels.
+- **Generation pilot:** run once for $0.084 and [stopped](../../experiments/generation_pilot/README.md#result). At most 9 of 12 new messages were valid; 10 were needed.
+- **Wording about time:** a [check of the saved models](../../experiments/urgency_pilot/sensitivity/) on 57 outside messages is published. The urgency pilot itself is only a concept: nothing was generated.
+- **Still open:** four boundary cases, including "by Friday". The [label guide](../annotation_guide_v2.md) is unchanged.
+
+None of this changes the test, its labels or the final models.
 
 ## Decisions that shaped the method
 

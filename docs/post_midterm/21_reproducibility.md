@@ -8,7 +8,7 @@ The [quick start](../../README.md#run-it) uses a CPU and the public files. The a
 | --- | --- | --- |
 | [Rule pilot](08_label_pilot.md) | 40 cases read with Gemini and GPT | 39/40 matching intent sets and 66/67 matching shared states. The exercise refined the rules. |
 | [Development](15_first_training.md) | Five folds of training families, three seeds, 286 bases and 182 edited partners | In CF, `cls` scored 0.412 and `att` 0.892 on base tuple F1. Both attention and sharing of output classifiers changed. The difference cannot be attributed to attention alone. |
-| [Final evaluation](19_test_results.md) | 101 generated standard messages, 47 generated pairs and 24 author messages | Five seeds for each fine-tuned configuration. One run per linear configuration and prompt. The 60 shared human labellings provide a separate agreement summary in [file 17](17_test_set.md). |
+| [Final evaluation](19_test_results.md) | 101 generated standard messages, 47 generated pairs and 24 author messages | Five seeds for each fine-tuned configuration. One run per linear configuration and prompt. The 60 messages labelled by both authors provide a separate agreement summary in [file 17](17_test_set.md). |
 
 The 182 held-out training partners include edits from incomplete families. Each final training condition uses only 173 children from families with both alternatives available. The 40 development messages for tuning and the 53 for evaluation are separate from those folds.
 
